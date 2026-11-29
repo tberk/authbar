@@ -1,0 +1,64 @@
+import AppKit
+import SwiftUI
+
+/// Shows the Add Account and Settings windows (an agent app has no main window).
+@MainActor
+final class WindowCoordinator: NSObject, NSWindowDelegate {
+    private let model: AppModel
+    private var addWindow: NSWindow?
+    private var settingsWindow: NSWindow?
+
+    init(model: AppModel) { self.model = model }
+
+    func showAddAccount(mode: AddAccountMode) {
+        if let addWindow {
+            present(addWindow)
+            return
+        }
+        Task { [weak self] in
+            guard let self, await model.unlock() else { return }
+            let view = AddAccountView(initialMode: mode, close: { [weak self] in self?.addWindow?.close() })
+                .environment(model)
+            let window = makeWindow(title: "Add Account", content: view)
+            addWindow = window
+            model.surfaceDidAppear()
+            present(window)
+        }
+    }
+
+    func showSettings() {
+        if settingsWindow == nil {
+            settingsWindow = makeWindow(title: "AuthBar Settings", content: SettingsView().environment(model))
+            model.surfaceDidAppear()
+        }
+        present(settingsWindow!)
+    }
+
+    /// Windows that can show or create secrets close as soon as the app locks.
+    func closeSensitiveWindows() {
+        addWindow?.close()
+    }
+
+    private func makeWindow(title: String, content: some View) -> NSWindow {
+        let window = NSWindow(contentViewController: NSHostingController(rootView: content))
+        window.title = title
+        window.styleMask = [.titled, .closable]
+        window.isReleasedWhenClosed = false
+        window.sharingType = .none
+        window.delegate = self
+        window.center()
+        return window
+    }
+
+    private func present(_ window: NSWindow) {
+        NSApp.activate()
+        window.makeKeyAndOrderFront(nil)
+    }
+
+    func windowWillClose(_ notification: Notification) {
+        guard let window = notification.object as? NSWindow else { return }
+        if window === addWindow { addWindow = nil }
+        if window === settingsWindow { settingsWindow = nil }
+        model.surfaceDidDisappear()
+    }
+}

@@ -1,0 +1,36 @@
+import AppKit
+
+@main
+@MainActor
+enum Main {
+    static func main() {
+        let app = NSApplication.shared
+        let delegate = AppDelegate()
+        app.delegate = delegate
+        app.setActivationPolicy(.accessory) // menu bar only, no Dock icon
+        app.run()
+    }
+}
+
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    private let model = AppModel()
+    private var statusController: StatusItemController?
+    private var windows: WindowCoordinator?
+    private var lockObserver: SystemLockObserver?
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        let windows = WindowCoordinator(model: model)
+        self.windows = windows
+        statusController = StatusItemController(model: model, windows: windows)
+        lockObserver = SystemLockObserver { [weak model] in model?.lock() }
+        model.onLock = { [weak windows] in windows?.closeSensitiveWindows() }
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        model.clipboard.clearIfStillOurs()
+        model.lock()
+    }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+}

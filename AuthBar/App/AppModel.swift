@@ -1,0 +1,249 @@
+import AppKit
+import AuthBarCore
+import LocalAuthentication
+import Observation
+import os
+
+private let log = Logger(subsystem: "AuthBar", category: "app")
+
+/// Central state. Secrets are never stored here: they are fetched from the
+/// Keychain for a single code computation and wiped immediately.
+@MainActor
+@Observable
+final class AppModel {
+    enum LockState: Equatable { case locked, unlocking, unlocked }
+
+    private(set) var lockState: LockState = .locked
+    private(set) var accounts: [Account] = []
+    var searchText = ""
+    var errorMessage: String?
+    /// Bumped each time the panel opens so the view can refocus search.
+    private(set) var panelOpenCount = 0
+    private(set) var copiedAccountID: UUID?
+
+    let settings = AppSettings()
+    @ObservationIgnored let clipboard = Clipboard()
+    @ObservationIgnored private let store = KeychainStore()
+    @ObservationIgnored private var context: LAContext?
+    @ObservationIgnored private var lockTask: Task<Void, Never>?
+    @ObservationIgnored private var activeSurfaces = 0
+    /// One code per account for the current window; not secret material,
+    /// but still dropped on lock and when the panel closes.
+    @ObservationIgnored private var codeCache: [UUID: (counter: UInt64, code: String)] = [:]
+    @ObservationIgnored var onLock: (() -> Void)?
+
+    var isUnlocked: Bool { lockState == .unlocked }
+    var isSearching: Bool { !searchText.trimmingCharacters(in: .whitespaces).isEmpty }
+    var visibleAccounts: [Account] { AccountList.filter(accounts, query: searchText) }
+
+    // MARK: - Locking
+
+    /// Asks for Touch ID (or the Mac password) if locked. Returns true if unlocked.
+    func unlock() async -> Bool {
+        if lockState == .unlocked { return true }
+        guard lockState == .locked else { return false }
+        lockState = .unlocking
+
+        let ctx = LAContext()
+        ctx.localizedCancelTitle = "Cancel"
+        do {
+            try await Self.evaluate(ctx)
+        } catch {
+            lockState = .locked
+            if let la = error as? LAError, [.userCancel, .systemCancel, .appCancel].contains(la.code) { return false }
+            errorMessage = error.localizedDescription
+            return false
+        }
+        // From here on the keychain must never show its own prompt.
+        ctx.interactionNotAllowed = true
+        context = ctx
+        lockState = .unlocked
+        reloadAccounts()
+        armLockTimerIfIdle()
+        return true
+    }
+
+    private nonisolated static func evaluate(_ ctx: LAContext) async throws {
+        let box = UncheckedBox(ctx)
+        try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in
+            box.value.evaluatePolicy(.deviceOwnerAuthentication,
+                                     localizedReason: "unlock your authenticator codes") { ok, error in
+                if ok { cont.resume() } else { cont.resume(throwing: error ?? LAError(.authenticationFailed)) }
+            }
+        }
+    }
+
+    func lock() {
+        guard lockState != .locked else { return }
+        lockTask?.cancel()
+        lockTask = nil
+        context?.invalidate()
+        context = nil
+        codeCache.removeAll()
+        accounts = []
+        searchText = ""
+        copiedAccountID = nil
+        lockState = .locked
+        onLock?()
+        log.info("Locked")
+    }
+
+    /// Call when a panel or window becomes visible / goes away. The auto-lock
+    /// countdown runs only while no AuthBar UI is on screen.
+    func surfaceDidAppear(isPanel: Bool = false) {
+        activeSurfaces += 1
+        if isPanel { panelOpenCount += 1 }
+        lockTask?.cancel()
+        lockTask = nil
+    }
+
+    func surfaceDidDisappear(isPanel: Bool = false) {
+        activeSurfaces = max(0, activeSurfaces - 1)
+        if isPanel {
+            codeCache.removeAll()
+            searchText = ""
+            copiedAccountID = nil
+        }
+        armLockTimerIfIdle()
+    }
+
+    private func armLockTimerIfIdle() {
+        guard isUnlocked, activeSurfaces == 0 else { return }
+        lockTask?.cancel()
+        let timeout = settings.lockTimeout
+        // A single one-shot sleep: no repeating timer while idle.
+        lockTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(timeout))
+            guard !Task.isCancelled else { return }
+            self?.lock()
+        }
+    }
+
+    // MARK: - Codes
+
+    func code(for account: Account, at date: Date) -> String? {
+        guard let context, isUnlocked else { return nil }
+        let counter = TOTP.counter(at: date, period: account.parameters.period)
+        if let cached = codeCache[account.id], cached.counter == counter { return cached.code }
+        do {
+            let secret = try store.secret(for: account.id, context: context)
+            defer { secret.wipe() }
+            let code = TOTP.code(secret: secret, counter: counter, parameters: account.parameters)
+            codeCache[account.id] = (counter, code)
+            return code
+        } catch KeychainError.locked {
+            lock()
+            return nil
+        } catch {
+            errorMessage = error.localizedDescription
+            return nil
+        }
+    }
+
+    @discardableResult
+    func copyCode(for account: Account) -> Bool {
+        guard let code = code(for: account, at: .now) else { return false }
+        clipboard.copy(code)
+        copiedAccountID = account.id
+        return true
+    }
+
+    // MARK: - Account management
+
+    func reloadAccounts() {
+        guard let context else { return }
+        do {
+            accounts = AccountList.sorted(try store.loadAccounts(context: context))
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    func rename(_ account: Account, issuer: String, name: String) {
+        var updated = account
+        updated.issuer = issuer.trimmingCharacters(in: .whitespacesAndNewlines)
+        updated.name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !(updated.issuer.isEmpty && updated.name.isEmpty) else { return }
+        save([updated])
+    }
+
+    func togglePin(_ account: Account) {
+        var updated = account
+        updated.isPinned.toggle()
+        // Land at the end of the destination section.
+        updated.sortIndex = AccountList.nextSortIndex(accounts)
+        save([updated])
+    }
+
+    func move(pinned: Bool, from source: IndexSet, to destination: Int) {
+        save(AccountList.move(in: accounts, pinned: pinned, from: source, to: destination))
+    }
+
+    func delete(_ account: Account) {
+        guard let context else { return }
+        do {
+            try store.delete(id: account.id, context: context)
+            codeCache[account.id] = nil
+            accounts.removeAll { $0.id == account.id }
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    private func save(_ changed: [Account]) {
+        guard let context, !changed.isEmpty else { return }
+        do {
+            for account in changed { try store.update(account, context: context) }
+            var byID = Dictionary(uniqueKeysWithValues: accounts.map { ($0.id, $0) })
+            for account in changed { byID[account.id] = account }
+            accounts = AccountList.sorted(Array(byID.values))
+        } catch {
+            errorMessage = error.localizedDescription
+            reloadAccounts()
+        }
+    }
+
+    // MARK: - Importing
+
+    /// IDs of candidates that already exist (same issuer, name and secret).
+    func existingDuplicates(among candidates: [ImportCandidate]) -> Set<UUID> {
+        guard let context else { return [] }
+        var duplicates = Set<UUID>()
+        for candidate in candidates {
+            for existing in accounts where candidate.hasSameLabel(issuer: existing.issuer, name: existing.name) {
+                guard let secret = try? store.secret(for: existing.id, context: context) else { continue }
+                defer { secret.wipe() }
+                if secret.isEqual(to: candidate.secret) { duplicates.insert(candidate.id); break }
+            }
+        }
+        return duplicates
+    }
+
+    struct ImportResult { var added = 0; var skipped = 0 }
+
+    /// Saves candidates, skipping ones that already exist. Wipes all candidate secrets.
+    func importAccounts(_ candidates: [ImportCandidate]) throws -> ImportResult {
+        defer { candidates.forEach { $0.secret.wipe() } }
+        guard let context else { throw KeychainError.locked }
+        let duplicates = existingDuplicates(among: candidates)
+        var result = ImportResult()
+        var next = AccountList.nextSortIndex(accounts)
+        for candidate in candidates {
+            if duplicates.contains(candidate.id) { result.skipped += 1; continue }
+            let account = Account(issuer: candidate.issuer, name: candidate.name,
+                                  parameters: candidate.parameters, sortIndex: next)
+            try store.add(account, secret: candidate.secret, context: context)
+            next += 1
+            result.added += 1
+        }
+        reloadAccounts()
+        return result
+    }
+}
+
+/// Moves a non-Sendable reference across the callback boundary; the value is
+/// only touched by the single LocalAuthentication call that owns it.
+private struct UncheckedBox<T>: @unchecked Sendable {
+    let value: T
+    init(_ value: T) { self.value = value }
+}
