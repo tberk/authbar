@@ -160,18 +160,22 @@ struct AccountRow: View {
 struct CodeView: View {
     @Environment(AppModel.self) private var model
     let account: Account
+    @State private var now = Date()
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 1)) { timeline in
-            let period = account.parameters.period
-            let remaining = TOTP.secondsRemaining(at: timeline.date, period: period)
-            HStack(spacing: 8) {
-                Text(Self.format(model.code(for: account, at: timeline.date) ?? ""))
-                    .font(Theme.mono(16))
-                    .foregroundStyle(remaining <= 5 ? Theme.warn : Theme.isMatrix ? Theme.accent : Theme.fg)
-                    .themeGlow()
-                CountdownRing(remaining: remaining, period: period)
-            }
+        let period = account.parameters.period
+        let remaining = TOTP.secondsRemaining(at: now, period: period)
+        HStack(spacing: 8) {
+            Text(Self.format(model.code(for: account, at: now) ?? ""))
+                .font(Theme.mono(16))
+                .foregroundStyle(remaining <= 5 ? Theme.warn : Theme.isMatrix ? Theme.accent : Theme.fg)
+                .themeGlow()
+            CountdownRing(remaining: remaining, period: period)
+        }
+        .task(id: model.isPanelVisible) {
+            now = Date()
+            guard model.isPanelVisible else { return }
+            for await _ in MenuProofTicks.every(1) { now = Date() }
         }
     }
 
