@@ -16,13 +16,27 @@ final class AppSettings {
         didSet { defaults.set(lockTimeout, forKey: "lockTimeout") }
     }
 
+    var theme: AppTheme {
+        didSet {
+            defaults.set(theme.rawValue, forKey: "theme")
+            Theme.apply(theme)
+            onThemeChange?()
+        }
+    }
+
+    /// Lets the window owner repaint chrome that SwiftUI doesn't draw.
+    @ObservationIgnored var onThemeChange: (() -> Void)?
+
     private(set) var launchAtLogin: Bool
     private(set) var launchAtLoginError: String?
 
     init() {
         let stored = UserDefaults.standard.integer(forKey: "lockTimeout")
         lockTimeout = stored > 0 ? stored : 60
+        let storedTheme = UserDefaults.standard.string(forKey: "theme").flatMap(AppTheme.init) ?? .system
+        theme = storedTheme
         launchAtLogin = SMAppService.mainApp.status == .enabled
+        Theme.apply(storedTheme)
     }
 
     func setLaunchAtLogin(_ enabled: Bool) {

@@ -10,12 +10,12 @@ struct SettingsView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Toggle(isOn: Binding(get: { settings.launchAtLogin }, set: { settings.setLaunchAtLogin($0) })) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Launch at login").font(.system(size: 13, weight: .semibold))
+                            Text("Launch at login").font(Theme.font(13, weight: .semibold))
                             Text("Keep AuthBar in the menu bar after you restart.").themeNote()
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .toggleStyle(.switch)
+                    .toggleStyle(ThemeSwitchStyle())
                     if let error = settings.launchAtLoginError {
                         Text(error).themeNote().foregroundStyle(Theme.warn)
                     }
@@ -23,9 +23,20 @@ struct SettingsView: View {
                 .padding(.horizontal, 14)
                 .padding(.vertical, 12)
             }
+            section("Appearance") {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Theme").font(Theme.font(13, weight: .semibold))
+                    SegmentedControl(selection: $settings.theme,
+                                     options: AppTheme.allCases.map { ($0, $0.label) }, tone: .accent)
+                        .accessibilityLabel("Theme")
+                    Text("System follows your Mac. Matrix is always dark.").themeNote()
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
+            }
             section("Security") {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("Lock after").font(.system(size: 13, weight: .semibold))
+                    Text("Lock after").font(Theme.font(13, weight: .semibold))
                     SegmentedControl(selection: $settings.lockTimeout,
                                      options: AppSettings.lockTimeoutChoices.map { ($0.seconds, $0.label) },
                                      tone: .accent)
@@ -39,16 +50,16 @@ struct SettingsView: View {
             section("About") {
                 VStack(spacing: 0) {
                     HStack {
-                        Text("Version").font(.system(size: 13, weight: .semibold))
+                        Text("Version").font(Theme.font(13, weight: .semibold))
                         Spacer()
-                        Text(Self.version).font(.system(size: 13).monospacedDigit()).foregroundStyle(Theme.fg2)
+                        Text(Self.version).font(Theme.font(13).monospacedDigit()).foregroundStyle(Theme.fg2)
                     }
                     .padding(.horizontal, 14)
                     .padding(.vertical, 12)
                     ThemeDivider()
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
                         Image(systemName: "checkmark.shield")
-                            .font(.system(size: 13, weight: .medium))
+                            .font(Theme.font(13, weight: .medium))
                             .foregroundStyle(Theme.ok)
                             .accessibilityHidden(true)
                         Text("Secrets stay in this Mac’s Keychain. AuthBar never syncs, exports, or connects to the network.")

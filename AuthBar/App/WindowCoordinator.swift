@@ -34,6 +34,11 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
         present(settingsWindow!)
     }
 
+    /// The title bar shows the window background, which SwiftUI doesn't repaint.
+    func themeDidChange() {
+        for window in [addWindow, settingsWindow] { window?.backgroundColor = Theme.panelNS }
+    }
+
     /// Windows that can show or create secrets close as soon as the app locks.
     func closeSensitiveWindows() {
         addWindow?.close()

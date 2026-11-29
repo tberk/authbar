@@ -24,14 +24,18 @@ enum ScreenshotMode {
         try? FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
         let demo = demoAccounts()
         let hovered = demo.first { $0.0.issuer == "GitHub" }?.0.id
-        let noAction = PanelActions(addAccount: { _ in }, openSettings: {}, lock: {}, quit: {}, close: {})
+        let noAction = PanelActions(addAccount: { _ in }, openSettings: {}, lock: {}, unlock: {}, quit: {}, close: {})
 
         // Codes are live; wait for a fresh window so the countdown rings look calm.
         while !(25...29).contains(TOTP.secondsRemaining(at: .now, period: 30)) {
             try? await Task.sleep(for: .milliseconds(250))
         }
 
-        for (appearance, suffix) in [(NSAppearance.Name.aqua, "light"), (.darkAqua, "dark")] {
+        let savedTheme = model.settings.theme
+        for theme in [AppTheme.light, .dark, .matrix] {
+            model.settings.theme = theme
+            let appearance: NSAppearance.Name = theme == .light ? .aqua : .darkAqua
+            let suffix = theme.rawValue
             model.enterDemoMode(accounts: demo)
             model.setDemoState()
             model.demoHoveredID = hovered
@@ -75,6 +79,7 @@ enum ScreenshotMode {
             await capture(SettingsView(), model: model, appearance: appearance, title: "AuthBar Settings",
                           to: output.appendingPathComponent("settings-\(suffix).png"))
         }
+        model.settings.theme = savedTheme
         print("Wrote screenshots to \(output.path)")
         NSApp.terminate(nil)
     }

@@ -31,6 +31,7 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
                 addAccount: { [weak self] mode in self?.openAddAccount(mode) },
                 openSettings: { [weak self] in self?.openSettings() },
                 lock: { [weak self] in self?.lockNow() },
+                unlock: { [weak self] in Task { await self?.unlockFromPanel() } },
                 quit: { NSApp.terminate(nil) },
                 close: { [weak self] in self?.popover.performClose(nil) }))
             .environment(model))
@@ -61,8 +62,11 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
     /// Paints the popover's frame (including its arrow) in the panel colour,
     /// so the themed content doesn't sit inside a differently tinted bubble.
     private func tintPopoverChrome() {
-        guard let frameView = popover.contentViewController?.view.window?.contentView?.superview,
-              !frameView.subviews.contains(where: { $0 is PopoverBackdrop }) else { return }
+        guard let frameView = popover.contentViewController?.view.window?.contentView?.superview else { return }
+        if let existing = frameView.subviews.first(where: { $0 is PopoverBackdrop }) {
+            existing.needsDisplay = true // the theme may have changed since it was last shown
+            return
+        }
         let backdrop = PopoverBackdrop(frame: frameView.bounds)
         backdrop.autoresizingMask = [.width, .height]
         frameView.addSubview(backdrop, positioned: .below, relativeTo: frameView.subviews.first)
@@ -84,9 +88,16 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
     @objc private func menuSettings() { openSettings() }
     @objc private func menuLock() { lockNow() }
 
+    /// Locks in place: an open panel stays up and switches to its locked screen.
     private func lockNow() {
-        popover.performClose(nil)
         model.lock()
+    }
+
+    /// Unlock from the panel's own button. The system prompt can dismiss the
+    /// transient panel, so bring it back once authentication succeeds.
+    private func unlockFromPanel() async {
+        guard await model.unlock(), !popover.isShown else { return }
+        await openPanel()
     }
 
     private func openAddAccount(_ mode: AddAccountMode) {
@@ -116,6 +127,6 @@ private final class PopoverBackdrop: NSView {
 
     override var wantsUpdateLayer: Bool { true }
 
-    // Called again whenever the appearance flips between light and dark.
+    // Called again whenever the appearance flips between light and dark, and each time the panel opens.
     override func updateLayer() { layer?.backgroundColor = Theme.panelNS.cgColor }
 }

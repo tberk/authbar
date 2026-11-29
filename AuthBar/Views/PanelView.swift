@@ -5,6 +5,7 @@ struct PanelActions {
     var addAccount: (AddAccountMode) -> Void
     var openSettings: () -> Void
     var lock: () -> Void
+    var unlock: () -> Void
     var quit: () -> Void
     var close: () -> Void
 }
@@ -25,13 +26,14 @@ struct PanelView: View {
                 if model.isUnlocked {
                     content
                 } else {
-                    LockedView()
+                    LockedView(unlock: actions.unlock)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             ThemeDivider()
             footer
         }
+        .id(Theme.choice)
         .frame(width: Self.size.width, height: Self.size.height)
         .background(Theme.panel)
         .foregroundStyle(Theme.fg)
@@ -51,12 +53,18 @@ struct PanelView: View {
         @Bindable var model = model
         return HStack(spacing: 4) {
             HStack(spacing: 7) {
-                Image(systemName: "magnifyingglass")
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(Theme.fg3)
-                TextField("Search accounts", text: $model.searchText)
+                if Theme.isMatrix {
+                    // A shell prompt stands in for the magnifier.
+                    Text(">").font(Theme.mono(13)).foregroundStyle(Theme.accent).accessibilityHidden(true)
+                } else {
+                    Image(systemName: "magnifyingglass")
+                        .font(Theme.font(13, weight: .medium))
+                        .foregroundStyle(Theme.fg3)
+                }
+                TextField("Search accounts", text: $model.searchText,
+                          prompt: Text("Search accounts").foregroundStyle(Theme.fg3))
                     .textFieldStyle(.plain)
-                    .font(.system(size: 13))
+                    .font(Theme.font(13))
                     .focused($searchFocused)
                     .disabled(!model.isUnlocked)
                     .onSubmit(copyFirstMatch)
@@ -64,9 +72,13 @@ struct PanelView: View {
             }
             .padding(.horizontal, 9)
             .frame(height: 32)
-            .background(Theme.inset, in: .rect(cornerRadius: 9))
+            .background(Theme.inset, in: .rect(cornerRadius: Theme.radius(9)))
             .overlay {
-                if model.isSearching { RoundedRectangle(cornerRadius: 9).strokeBorder(Theme.accent, lineWidth: 2) }
+                if model.isSearching {
+                    RoundedRectangle(cornerRadius: Theme.radius(9)).strokeBorder(Theme.accent, lineWidth: 2)
+                } else if Theme.isMatrix {
+                    RoundedRectangle(cornerRadius: Theme.radius(9)).strokeBorder(Theme.line)
+                }
             }
             .opacity(model.isUnlocked ? 1 : 0.55)
             .padding(.trailing, 4)
@@ -117,6 +129,8 @@ struct PanelView: View {
             NoMatchesView(query: model.searchText)
         } else {
             AccountListView(accounts: visible, onCopied: copied)
+                // Kept faint so the rows stay easy to read.
+                .background { if Theme.isMatrix { MatrixRain(intensity: 0.3, paused: !model.isPanelVisible) } }
         }
     }
 
@@ -140,11 +154,11 @@ struct PanelView: View {
             } else {
                 Button(action: actions.lock) {
                     Label("Lock now", systemImage: "lock")
-                        .font(.system(size: 11.5, weight: .medium))
+                        .font(Theme.font(11.5, weight: .medium))
                         .foregroundStyle(Theme.fg2)
                         .padding(.horizontal, 6)
                         .frame(height: 24)
-                        .contentShape(.rect(cornerRadius: 6))
+                        .contentShape(.rect(cornerRadius: Theme.radius(6)))
                 }
                 .buttonStyle(.plain)
                 .padding(.leading, -6)
@@ -152,7 +166,7 @@ struct PanelView: View {
                 Text("Click a row to copy")
             }
         }
-        .font(.system(size: 11.5))
+        .font(Theme.font(Theme.isMatrix ? 11 : 11.5)) // monospaced runs wide, so Matrix drops a full point
         .foregroundStyle(Theme.fg3)
         .lineLimit(1)
         .padding(.horizontal, 12)
@@ -174,30 +188,31 @@ struct PanelView: View {
 
 private struct LockedView: View {
     @Environment(AppModel.self) private var model
+    let unlock: () -> Void
 
     var body: some View {
         VStack(spacing: 18) {
             Image(systemName: "lock")
-                .font(.system(size: 26, weight: .medium))
+                .font(Theme.font(26, weight: .medium))
                 .foregroundStyle(Theme.accent)
                 .frame(width: 64, height: 64)
-                .background(Theme.accentSoft, in: .rect(cornerRadius: 20))
+                .background(Theme.accentSoft, in: .rect(cornerRadius: Theme.radius(20)))
                 .accessibilityHidden(true)
             VStack(spacing: 6) {
-                Text("AuthBar is locked").font(.system(size: 16, weight: .semibold))
+                Text("AuthBar is locked").font(Theme.font(16, weight: .semibold))
                 Text("Use Touch ID or your Mac password to see your codes.")
-                    .font(.system(size: 12.5))
+                    .font(Theme.font(12.5))
                     .foregroundStyle(Theme.fg2)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Button { Task { await model.unlock() } } label: {
+            Button(action: unlock) {
                 HStack(spacing: 7) {
                     Text("Unlock")
                     Text("↵")
                         .font(Theme.mono(10.5))
                         .frame(width: 18, height: 18)
-                        .overlay { RoundedRectangle(cornerRadius: 5).strokeBorder(Theme.onAccent.opacity(0.7)) }
+                        .overlay { RoundedRectangle(cornerRadius: Theme.radius(5)).strokeBorder(Theme.onAccent.opacity(0.7)) }
                         .accessibilityHidden(true)
                 }
             }
@@ -205,7 +220,18 @@ private struct LockedView: View {
             .keyboardShortcut(.defaultAction)
             .disabled(model.lockState == .unlocking)
         }
-        .padding(.horizontal, 36)
+        .padding(.horizontal, Theme.isMatrix ? 20 : 36)
+        .padding(.vertical, Theme.isMatrix ? 22 : 0)
+        .background {
+            // Matrix boxes the prompt so it stays readable over the rain.
+            if Theme.isMatrix {
+                RoundedRectangle(cornerRadius: 4).fill(Theme.panel)
+                    .overlay { RoundedRectangle(cornerRadius: 4).strokeBorder(Theme.line) }
+            }
+        }
+        .padding(.horizontal, Theme.isMatrix ? 28 : 0)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background { if Theme.isMatrix { MatrixRain(paused: !model.isPanelVisible) } }
     }
 }
 
@@ -215,13 +241,13 @@ struct NoMatchesView: View {
     var body: some View {
         VStack(spacing: 6) {
             Image(systemName: "magnifyingglass")
-                .font(.system(size: 22, weight: .medium))
+                .font(Theme.font(22, weight: .medium))
                 .foregroundStyle(Theme.fg3)
                 .padding(.bottom, 6)
                 .accessibilityHidden(true)
-            Text("No matches").font(.system(size: 14, weight: .semibold))
+            Text("No matches").font(Theme.font(14, weight: .semibold))
             Text("Nothing matches “\(query.trimmingCharacters(in: .whitespaces))”.")
-                .font(.system(size: 12.5))
+                .font(Theme.font(12.5))
                 .foregroundStyle(Theme.fg2)
                 .multilineTextAlignment(.center)
         }
@@ -235,9 +261,9 @@ struct EmptyStateView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             VStack(alignment: .leading, spacing: 6) {
-                Text("No accounts yet").font(.system(size: 16, weight: .semibold))
+                Text("No accounts yet").font(Theme.font(16, weight: .semibold))
                 Text("Move your accounts over from Google Authenticator, or add one by QR code or setup key.")
-                    .font(.system(size: 12.5))
+                    .font(Theme.font(12.5))
                     .foregroundStyle(Theme.fg2)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -273,27 +299,28 @@ private struct ActionRow: View {
         Button(action: action) {
             HStack(spacing: 10) {
                 Image(systemName: icon)
-                    .font(.system(size: 15, weight: .medium))
+                    .font(Theme.font(15, weight: .medium))
                     .frame(width: 20)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(title).font(.system(size: 13, weight: .semibold))
+                    Text(title).font(Theme.font(13, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.85)
                     Text(subtitle)
-                        .font(.system(size: 11.5))
+                        .font(Theme.font(11.5))
                         .foregroundStyle(prominent ? Theme.onAccent.opacity(0.85) : Theme.fg3)
+                        .lineLimit(Theme.isMatrix ? 2 : 1) // monospaced subtitles wrap
+                        .multilineTextAlignment(.leading)
                 }
-                .lineLimit(1)
                 Spacer(minLength: 0)
             }
             .foregroundStyle(prominent ? Theme.onAccent : Theme.fg)
             .padding(.horizontal, 12)
-            .frame(height: 56)
-            .background(prominent ? Theme.accent : Theme.inset, in: .rect(cornerRadius: 10))
+            .frame(height: Theme.isMatrix ? 64 : 56)
+            .background(prominent ? Theme.accent : Theme.inset, in: .rect(cornerRadius: Theme.radius(10)))
             .overlay {
-                if !prominent { RoundedRectangle(cornerRadius: 10).strokeBorder(Theme.line) }
+                if !prominent { RoundedRectangle(cornerRadius: Theme.radius(10)).strokeBorder(Theme.line) }
             }
             .opacity(isHovered ? 0.88 : 1)
-            .contentShape(.rect(cornerRadius: 10))
+            .contentShape(.rect(cornerRadius: Theme.radius(10)))
         }
         .buttonStyle(.plain)
         .onHover { isHovered = $0 }

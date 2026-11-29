@@ -19,6 +19,8 @@ final class AppModel {
     var errorMessage: String?
     /// Bumped each time the panel opens so the view can refocus search.
     private(set) var panelOpenCount = 0
+    /// True while the menu bar panel is on screen; decorative animation runs only then.
+    private(set) var isPanelVisible = false
     private(set) var copiedAccountID: UUID?
 
     let settings = AppSettings()
@@ -109,7 +111,7 @@ final class AppModel {
     /// countdown runs only while no AuthBar UI is on screen.
     func surfaceDidAppear(isPanel: Bool = false) {
         activeSurfaces += 1
-        if isPanel { panelOpenCount += 1 }
+        if isPanel { panelOpenCount += 1; isPanelVisible = true }
         lockTask?.cancel()
         lockTask = nil
     }
@@ -117,6 +119,7 @@ final class AppModel {
     func surfaceDidDisappear(isPanel: Bool = false) {
         activeSurfaces = max(0, activeSurfaces - 1)
         if isPanel {
+            isPanelVisible = false
             codeCache.removeAll()
             searchText = ""
             copiedAccountID = nil

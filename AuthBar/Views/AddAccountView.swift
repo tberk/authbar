@@ -70,7 +70,7 @@ private struct NoticeText: View {
 
     var body: some View {
         Label(text, systemImage: "exclamationmark.triangle")
-            .font(.system(size: 12, weight: .medium))
+            .font(Theme.font(12, weight: .medium))
             .foregroundStyle(color)
             .fixedSize(horizontal: false, vertical: true)
     }
@@ -89,8 +89,8 @@ struct ScannerSurface: View {
             CameraPreview(session: scanner.session)
             if let error {
                 VStack(spacing: 8) {
-                    Image(systemName: "video.slash").font(.system(size: 28))
-                    Text(error).font(.system(size: 12.5)).multilineTextAlignment(.center)
+                    Image(systemName: "video.slash").font(Theme.font(28))
+                    Text(error).font(Theme.font(12.5)).multilineTextAlignment(.center)
                 }
                 .foregroundStyle(.white)
                 .padding()
@@ -107,7 +107,7 @@ struct ScannerSurface: View {
                     Circle().fill(Color(red: 0.34, green: 0.84, blue: 0.63)).frame(width: 6, height: 6)
                     Text("Looking for a QR code")
                 }
-                .font(.system(size: 11.5, weight: .semibold))
+                .font(Theme.font(11.5, weight: .semibold))
                 .foregroundStyle(.white)
                 .padding(.horizontal, 9)
                 .frame(height: 24)
@@ -115,8 +115,8 @@ struct ScannerSurface: View {
                 .padding(12)
             }
         }
-        .clipShape(.rect(cornerRadius: 12))
-        .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.line) }
+        .clipShape(.rect(cornerRadius: Theme.radius(12)))
+        .overlay { RoundedRectangle(cornerRadius: Theme.radius(12)).strokeBorder(Theme.line) }
         .task {
             do { try await scanner.start(onCode: onCode) } catch { self.error = error.localizedDescription }
         }
@@ -187,7 +187,7 @@ struct GoogleImportView: View {
             let left = session.batchSize - session.scannedCount
             VStack(spacing: 8) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text("Scanned \(session.progressText)").font(.system(size: 13, weight: .semibold).monospacedDigit())
+                    Text("Scanned \(session.progressText)").font(Theme.font(13, weight: .semibold).monospacedDigit())
                     Spacer()
                     Text(left == 1 ? "1 QR code to go" : "\(left) QR codes to go").themeNote()
                 }
@@ -203,7 +203,7 @@ struct GoogleImportView: View {
                 .accessibilityLabel("\(session.progressText) QR codes scanned")
             }
         } else {
-            Text("Waiting for the first QR code…").font(.system(size: 13, weight: .semibold))
+            Text("Waiting for the first QR code…").font(Theme.font(13, weight: .semibold))
         }
     }
 
@@ -215,7 +215,7 @@ struct GoogleImportView: View {
                 .frame(width: 18, height: 18)
                 .background(Theme.panel, in: .circle)
                 .overlay { Circle().strokeBorder(Theme.line) }
-            Text(text).font(.system(size: 12.5)).foregroundStyle(Theme.fg2)
+            Text(text).font(Theme.font(12.5)).foregroundStyle(Theme.fg2)
         }
     }
 
@@ -258,7 +258,7 @@ struct SingleQRView: View {
             StepLayout {
                 ScannerSurface(onCode: handle).frame(height: 320)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Show the setup QR code to the camera").font(.system(size: 13, weight: .semibold))
+                    Text("Show the setup QR code to the camera").font(Theme.font(13, weight: .semibold))
                     Text("You’ll find it in the website’s two-factor settings, usually under “Authenticator app”.")
                         .themeNote()
                 }
@@ -302,7 +302,7 @@ struct ImportPreview: View {
 
     var body: some View {
         StepLayout {
-            Text(result == nil ? "Review accounts" : "Import finished").font(.system(size: 16, weight: .semibold))
+            Text(result == nil ? "Review accounts" : "Import finished").font(Theme.font(16, weight: .semibold))
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     if !candidates.isEmpty {
@@ -318,7 +318,7 @@ struct ImportPreview: View {
         } buttons: {
             if let result {
                 Text("Added \(result.added)" + (result.skipped > 0 ? ", skipped \(result.skipped) duplicate\(result.skipped == 1 ? "" : "s")" : ""))
-                    .font(.system(size: 12.5, weight: .medium))
+                    .font(Theme.font(12.5, weight: .medium))
                     .foregroundStyle(Theme.ok)
                 Spacer()
                 Button("Done", action: close).buttonStyle(.themeProminent).keyboardShortcut(.defaultAction)
@@ -356,8 +356,8 @@ struct ImportPreview: View {
         return HStack(spacing: 10) {
             MonogramTile(title: c.issuer.isEmpty ? c.name : c.issuer)
             VStack(alignment: .leading, spacing: 1) {
-                Text(c.issuer.isEmpty ? c.name : c.issuer).font(.system(size: 13, weight: .semibold))
-                if !c.issuer.isEmpty { Text(c.name).font(.system(size: 11.5)).foregroundStyle(Theme.fg3) }
+                Text(c.issuer.isEmpty ? c.name : c.issuer).font(Theme.font(13, weight: .semibold))
+                if !c.issuer.isEmpty { Text(c.name).font(Theme.font(11.5)).foregroundStyle(Theme.fg3) }
             }
             .lineLimit(1)
             Spacer(minLength: 8)
@@ -374,13 +374,13 @@ struct ImportPreview: View {
     private func issueRow(_ issue: ImportIssue) -> some View {
         HStack(spacing: 10) {
             Image(systemName: "exclamationmark.triangle.fill")
-                .font(.system(size: 13))
+                .font(Theme.font(13))
                 .foregroundStyle(Theme.warn)
                 .frame(width: 30, height: 30)
-                .background(Theme.warnSoft, in: .rect(cornerRadius: 9))
+                .background(Theme.warnSoft, in: .rect(cornerRadius: Theme.radius(9)))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 1) {
-                Text(issue.label).font(.system(size: 13, weight: .semibold)).lineLimit(1)
+                Text(issue.label).font(Theme.font(13, weight: .semibold)).lineLimit(1)
                 Text(issue.reason).themeNote()
             }
             Spacer(minLength: 0)
@@ -412,14 +412,14 @@ struct ManualEntryView: View {
     var body: some View {
         StepLayout {
             LabeledField(label: "Issuer") {
-                TextField("Issuer", text: $issuer, prompt: Text("e.g. GitHub"))
+                TextField("Issuer", text: $issuer, prompt: Text("e.g. GitHub").foregroundStyle(Theme.fg3))
             }
             LabeledField(label: "Account name") {
-                TextField("Account name", text: $name, prompt: Text(verbatim: "e.g. you@example.com"))
+                TextField("Account name", text: $name, prompt: Text(verbatim: "e.g. you@example.com").foregroundStyle(Theme.fg3))
             }
             LabeledField(label: "Secret key", note: "The Base32 setup key the website shows next to its QR code.") {
                 // SecureField: no autocorrect, text services or screen display of the key.
-                SecureField("Secret key", text: $secret, prompt: Text("Base32 setup key"))
+                SecureField("Secret key", text: $secret, prompt: Text("Base32 setup key").foregroundStyle(Theme.fg3))
             }
             VStack(spacing: 0) {
                 optionRow("Algorithm") {
@@ -438,7 +438,7 @@ struct ManualEntryView: View {
                 ThemeDivider()
                 optionRow("Period") {
                     Text("\(parameters.period) seconds")
-                        .font(.system(size: 13).monospacedDigit())
+                        .font(Theme.font(13).monospacedDigit())
                         .foregroundStyle(Theme.fg2)
                     Stepper("Period", value: $parameters.period, in: OTPParameters.allowedPeriods, step: 5)
                         .labelsHidden()
@@ -459,7 +459,7 @@ struct ManualEntryView: View {
 
     private func optionRow(_ label: String, @ViewBuilder control: () -> some View) -> some View {
         HStack(spacing: 8) {
-            Text(label).font(.system(size: 12, weight: .semibold))
+            Text(label).font(Theme.font(12, weight: .semibold))
             Spacer()
             control()
         }

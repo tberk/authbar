@@ -31,6 +31,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusController = StatusItemController(model: model, windows: windows)
         lockObserver = SystemLockObserver { [weak model] in model?.lock() }
         model.onLock = { [weak windows] in windows?.closeSensitiveWindows() }
+        model.settings.onThemeChange = { [weak windows] in windows?.themeDidChange() }
     }
 
     func applicationWillTerminate(_ notification: Notification) {

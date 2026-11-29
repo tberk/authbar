@@ -106,23 +106,23 @@ struct AccountRow: View {
         HStack(spacing: 10) {
             if isCopied {
                 Image(systemName: "checkmark")
-                    .font(.system(size: 13, weight: .bold))
+                    .font(Theme.font(13, weight: .bold))
                     .foregroundStyle(Theme.ok)
                     .frame(width: 30, height: 30)
-                    .background(Theme.okSoft, in: .rect(cornerRadius: 9))
+                    .background(Theme.okSoft, in: .rect(cornerRadius: Theme.radius(9)))
                     .accessibilityHidden(true)
             } else {
                 MonogramTile(title: account.displayTitle)
             }
             VStack(alignment: .leading, spacing: 1) {
-                Text(account.displayTitle).font(.system(size: 13, weight: .semibold)).lineLimit(1)
+                Text(account.displayTitle).font(Theme.font(13, weight: .semibold)).lineLimit(1)
                 if !account.displaySubtitle.isEmpty {
-                    Text(account.displaySubtitle).font(.system(size: 11.5)).foregroundStyle(Theme.fg3).lineLimit(1)
+                    Text(account.displaySubtitle).font(Theme.font(11.5)).foregroundStyle(Theme.fg3).lineLimit(1)
                 }
             }
             Spacer(minLength: 4)
             if isCopied {
-                Text("Copied").font(.system(size: 12.5, weight: .semibold)).foregroundStyle(Theme.ok)
+                Text("Copied").font(Theme.font(12.5, weight: .semibold)).foregroundStyle(Theme.ok)
             } else if showsHover || isTopMatch {
                 // Only the hovered row (or the top search match) computes a code and ticks once a second.
                 CodeView(account: account)
@@ -130,10 +130,10 @@ struct AccountRow: View {
         }
         .padding(.horizontal, 8)
         .frame(height: 46)
-        .background(rowBackground, in: .rect(cornerRadius: 10))
+        .background(rowBackground, in: .rect(cornerRadius: Theme.radius(10)))
         .overlay {
             if isTopMatch && !isCopied {
-                RoundedRectangle(cornerRadius: 10).strokeBorder(Theme.accent.opacity(0.45))
+                RoundedRectangle(cornerRadius: Theme.radius(10)).strokeBorder(Theme.accent.opacity(0.45))
             }
         }
         // The 2 pt gap between rows belongs to the hit area, so hover never drops out between them.
@@ -168,7 +168,8 @@ struct CodeView: View {
             HStack(spacing: 8) {
                 Text(Self.format(model.code(for: account, at: timeline.date) ?? ""))
                     .font(Theme.mono(16))
-                    .foregroundStyle(remaining <= 5 ? Theme.warn : Theme.fg)
+                    .foregroundStyle(remaining <= 5 ? Theme.warn : Theme.isMatrix ? Theme.accent : Theme.fg)
+                    .themeGlow()
                 CountdownRing(remaining: remaining, period: period)
             }
         }
@@ -195,7 +196,7 @@ struct CountdownRing: View {
                 .stroke(color, style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
                 .rotationEffect(.degrees(-90))
             Text("\(remaining)")
-                .font(.system(size: 8.5, weight: .semibold).monospacedDigit())
+                .font(Theme.font(8.5, weight: .semibold).monospacedDigit())
                 .foregroundStyle(color)
         }
         .frame(width: 20, height: 20)
