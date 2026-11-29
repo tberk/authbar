@@ -7,12 +7,13 @@ Security comes first, then performance.
 - Stored **only** in the local Keychain, one generic-password item per account.
   Items are `kSecAttrSynchronizable = false` and `…ThisDeviceOnly`, so they never
   sync to iCloud Keychain and are excluded from backups restored to other Macs.
-- Distribution builds (App Store and Developer ID) use the **data-protection
+- Distribution builds (App Store and Developer ID), and local builds on a Mac
+  registered in the team, use the **data-protection
   keychain** with an app-private access group and bind each secret to
   `.userPresence`. A secret can only be read through the `LAContext` that passed
   Touch ID or the Mac password; AuthBar invalidates that context when it locks and
   sets `interactionNotAllowed` so the Keychain never prompts on its own.
-- Local builds without a provisioning profile fall back to the app's sandboxed,
+- Local builds without a provisioning profile (unregistered Mac or no team) fall back to the app's sandboxed,
   login-keychain items (same non-sync, device-only flags; the Touch ID gate is
   enforced by the app). Items made by one kind of build aren't visible to the other.
 - Account names, issuers, pin state and order are stored as metadata on the same

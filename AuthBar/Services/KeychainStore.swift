@@ -32,7 +32,7 @@ final class KeychainStore {
     /// Ad-hoc signed local builds lack the entitlement the data-protection
     /// keychain needs; they fall back to the (still sandbox-scoped, local-only)
     /// file-based keychain. Signed builds always use data protection.
-    private var useDataProtection = true
+    private(set) var useDataProtection = true
 
     init(service: String = (Bundle.main.bundleIdentifier ?? "AuthBar") + ".totp") {
         self.service = service

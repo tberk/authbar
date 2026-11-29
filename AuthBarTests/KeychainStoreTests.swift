@@ -7,6 +7,11 @@ import Testing
 /// Exercises the real Keychain in an isolated service name, then cleans up.
 @MainActor
 struct KeychainStoreTests {
+    static var hasKeychainAccessGroups: Bool {
+        guard let task = SecTaskCreateFromSelf(nil) else { return false }
+        return SecTaskCopyValueForEntitlement(task, "keychain-access-groups" as CFString, nil) != nil
+    }
+
     @Test func roundTripUpdateDelete() throws {
         let store = KeychainStore(service: "AuthBarTests.\(UUID().uuidString)")
         let context = LAContext()
@@ -18,7 +23,24 @@ struct KeychainStoreTests {
         defer { try? store.delete(id: account.id, context: context) }
 
         #expect(try store.loadAccounts(context: context) == [account])
+        // A build signed with keychain-access-groups must never fall back.
+        #expect(store.useDataProtection == Self.hasKeychainAccessGroups)
 
+        if store.useDataProtection {
+            // The secret is behind .userPresence: without authentication and
+            // with prompts disallowed, the Keychain must refuse to release it.
+            let locked = LAContext()
+            locked.interactionNotAllowed = true
+            let error = #expect(throws: KeychainError.self) {
+                try store.secret(for: account.id, context: locked)
+            }
+            guard case .locked? = error else {
+                Issue.record("expected .locked, got \(String(describing: error))")
+                return
+            }
+        }
+
+        // Shows the system Touch ID / password prompt on data-protection builds.
         let secret = try store.secret(for: account.id, context: context)
         #expect(secret.isEqual(to: key))
         #expect(TOTP.code(secret: secret, at: Date(timeIntervalSince1970: 59), parameters: account.parameters) == "94287082")

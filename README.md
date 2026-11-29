@@ -33,17 +33,23 @@ open AuthBar.xcodeproj                                    # then Run
 Or from the command line:
 
 ```bash
-xcodegen generate && xcodebuild -scheme AuthBar -derivedDataPath build/DerivedData build
+xcodegen generate && xcodebuild -scheme AuthBar -derivedDataPath build/DerivedData -allowProvisioningUpdates build
 open build/DerivedData/Build/Products/Debug/AuthBar.app
 ```
 
 Without a team, the app is ad-hoc signed ("Sign to Run Locally").
 
+If this Mac is registered as a device in your team, also set
+`AUTHBAR_ENTITLEMENTS = AuthBar/AuthBar.Distribution.entitlements` in
+`Config/Local.xcconfig` and add `-allowProvisioningUpdates` to `xcodebuild`, so
+local builds use the data-protection keychain with per-secret Touch ID, like
+release builds. The hosted Keychain test then asks for Touch ID once.
+
 ## Tests
 
 ```bash
 swift test --package-path Packages/AuthBarCore          # TOTP (RFC 6238/4226 vectors), parsers, list logic
-xcodebuild -scheme AuthBar -derivedDataPath build/DerivedData test   # Keychain + clipboard (hosted)
+xcodebuild -scheme AuthBar -derivedDataPath build/DerivedData -allowProvisioningUpdates test   # Keychain + clipboard (hosted)
 ```
 
 ## Project layout
