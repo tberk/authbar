@@ -16,4 +16,8 @@ AUTHBAR_ENTITLEMENTS = AuthBar/AuthBar.entitlements
 CODE_SIGN_IDENTITY = -
 DEVELOPMENT_TEAM =
 
+// Provisioning profile name for manual signing (set by scripts/release.sh when
+// DEVELOPER_ID_PROFILE is given). Empty means automatic signing picks one.
+AUTHBAR_PROFILE =
+
 #include? "Local.xcconfig"

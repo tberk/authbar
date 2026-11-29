@@ -5,18 +5,26 @@ name: Release
 #   TEAM_ID                        Apple Developer team ID
 #   DEVELOPER_ID_P12_BASE64        Developer ID Application certificate + key (.p12, base64)
 #   DEVELOPER_ID_P12_PASSWORD      password for that .p12
-#   ASC_KEY_P8_BASE64              App Store Connect API key (.p8, base64)
+#   DEVELOPER_ID_PROFILE_BASE64    Developer ID provisioning profile for the app (base64)
+#   ASC_KEY_P8_BASE64              App Store Connect API key (.p8, base64), for notarization
 #   ASC_KEY_ID, ASC_ISSUER_ID      App Store Connect API key identifiers
+# Signing is manual (certificate + profile): Apple doesn't allow Developer ID
+# cloud signing with a team API key.
+# Run it by hand (Actions > Release > Run workflow) for a dry run that builds and
+# notarizes but publishes nothing.
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
   release:
-    runs-on: macos-latest
+    runs-on: xcode-27
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
       - uses: actions/checkout@v5
       - name: Install tools
@@ -36,6 +44,19 @@ jobs:
           security set-key-partition-list -S apple-tool:,apple: -s -k "$KC_PASS" "$KEYCHAIN"
           security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
           rm "$RUNNER_TEMP/cert.p12"
+      - name: Install Developer ID provisioning profile
+        env:
+          PROFILE: ${{ secrets.DEVELOPER_ID_PROFILE_BASE64 }}
+        run: |
+          DIR="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
+          mkdir -p "$DIR"
+          echo "$PROFILE" | base64 --decode > "$RUNNER_TEMP/profile.provisionprofile"
+          security cms -D -i "$RUNNER_TEMP/profile.provisionprofile" > "$RUNNER_TEMP/profile.plist"
+          UUID="$(plutil -extract UUID raw -o - "$RUNNER_TEMP/profile.plist")"
+          NAME="$(plutil -extract Name raw -o - "$RUNNER_TEMP/profile.plist")"
+          mv "$RUNNER_TEMP/profile.provisionprofile" "$DIR/$UUID.provisionprofile"
+          rm "$RUNNER_TEMP/profile.plist"
+          echo "DEVELOPER_ID_PROFILE=$NAME" >> "$GITHUB_ENV"
       - name: Write App Store Connect key
         env:
           P8: ${{ secrets.ASC_KEY_P8_BASE64 }}
@@ -47,9 +68,12 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
-          test "v$(sed -n 's/^MARKETING_VERSION *= *//p' Config/Base.xcconfig)" = "$GITHUB_REF_NAME"
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            test "v$(sed -n 's/^MARKETING_VERSION *= *//p' Config/Base.xcconfig)" = "$GITHUB_REF_NAME"
+          fi
           scripts/release.sh developer-id
       - name: Publish GitHub Release
+        if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
         run: scripts/publish-github-release.sh
@@ -57,4 +81,5 @@ jobs:
         if: always()
         run: |
           rm -f "$RUNNER_TEMP/asc.p8"
+          rm -f "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/"*.provisionprofile
           security delete-keychain "$RUNNER_TEMP/signing.keychain-db" || true

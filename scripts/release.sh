@@ -10,6 +10,9 @@
 #   NOTARY_PROFILE          name of a `xcrun notarytool store-credentials` keychain profile
 #   ASC_KEY_PATH, ASC_KEY_ID, ASC_ISSUER_ID   App Store Connect API key (.p8 path, outside the repo)
 # App Store upload / automatic provisioning in CI also uses the ASC_* key if set.
+# Manual Developer ID signing (used in CI, where cloud signing is unavailable):
+#   DEVELOPER_ID_PROFILE    name of an installed Developer ID provisioning profile;
+#                           signs with the local "Developer ID Application" identity
 set -euo pipefail
 
 MODE="${1:-}"
@@ -25,9 +28,20 @@ EXPORT="$DIST/export-$MODE"
 mkdir -p "$DIST"
 rm -rf "$ARCHIVE" "$EXPORT"
 
-AUTH_ARGS=(-allowProvisioningUpdates)
-if [[ -n "${ASC_KEY_PATH:-}" ]]; then
-  AUTH_ARGS+=(-authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+BUNDLE_ID="$(sed -n 's/^AUTHBAR_BUNDLE_ID *= *//p' Config/Base.xcconfig)"
+MANUAL=0
+[[ "$MODE" == "developer-id" && -n "${DEVELOPER_ID_PROFILE:-}" ]] && MANUAL=1
+
+if [[ "$MANUAL" == 1 ]]; then
+  # No Apple account access needed: local identity + installed profile.
+  AUTH_ARGS=()
+  SIGN_ARGS=(CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="Developer ID Application" AUTHBAR_PROFILE="$DEVELOPER_ID_PROFILE")
+else
+  AUTH_ARGS=(-allowProvisioningUpdates)
+  if [[ -n "${ASC_KEY_PATH:-}" ]]; then
+    AUTH_ARGS+=(-authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+  fi
+  SIGN_ARGS=(CODE_SIGN_STYLE=Automatic CODE_SIGN_IDENTITY="Apple Development")
 fi
 
 echo "==> Generating project"
@@ -40,9 +54,9 @@ echo "==> Archiving AuthBar $VERSION ($MODE)"
 xcodebuild archive \
   -project AuthBar.xcodeproj -scheme AuthBar -configuration Release \
   -archivePath "$ARCHIVE" -destination 'generic/platform=macOS' \
-  DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic CODE_SIGN_IDENTITY="Apple Development" \
+  DEVELOPMENT_TEAM="$TEAM_ID" "${SIGN_ARGS[@]}" \
   AUTHBAR_ENTITLEMENTS=AuthBar/AuthBar.Distribution.entitlements \
-  "${AUTH_ARGS[@]}"
+  ${AUTH_ARGS[@]+"${AUTH_ARGS[@]}"}
 [[ -d "$ARCHIVE" ]] || { echo "Archive failed"; exit 1; }
 
 OPTIONS="$(mktemp -t authbar-export).plist"
@@ -54,13 +68,20 @@ else
 fi
 /usr/libexec/PlistBuddy -c "Add :method string $METHOD" \
   -c "Add :teamID string $TEAM_ID" \
-  -c "Add :signingStyle string automatic" \
   -c "Add :destination string $DESTINATION" \
   -c "Add :manageAppVersionAndBuildNumber bool false" "$OPTIONS" >/dev/null
+if [[ "$MANUAL" == 1 ]]; then
+  /usr/libexec/PlistBuddy -c "Add :signingStyle string manual" \
+    -c "Add :signingCertificate string Developer ID Application" \
+    -c "Add :provisioningProfiles dict" \
+    -c "Add :provisioningProfiles:$BUNDLE_ID string $DEVELOPER_ID_PROFILE" "$OPTIONS" >/dev/null
+else
+  /usr/libexec/PlistBuddy -c "Add :signingStyle string automatic" "$OPTIONS" >/dev/null
+fi
 
 echo "==> Exporting ($METHOD, $DESTINATION)"
 xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportPath "$EXPORT" \
-  -exportOptionsPlist "$OPTIONS" "${AUTH_ARGS[@]}"
+  -exportOptionsPlist "$OPTIONS" ${AUTH_ARGS[@]+"${AUTH_ARGS[@]}"}
 
 if [[ "$MODE" == "app-store" ]]; then
   echo "==> Done. $([[ "$DESTINATION" == upload ]] && echo 'Uploaded to App Store Connect.' || echo "Exported to $EXPORT")"

@@ -22,20 +22,42 @@ Each release:
 ```bash
 TEAM_ID=XXXXXXXXXX NOTARY_PROFILE=authbar-notary scripts/release.sh developer-id
 scripts/publish-github-release.sh
-scripts/update-cask.sh ~/src/homebrew-tap   # then commit + push the tap
+scripts/update-cask.sh ~/Projects/homebrew-tap   # then commit + push the tap
 ```
+
+The cask's `sha256` must match the zip on the GitHub release. If the release was
+built in CI, download its zip first so `update-cask.sh` hashes the published file:
+
+```bash
+gh release download v<version> -p '*.zip' -D dist --clobber
+```
+
+Locally `release.sh` uses automatic signing through your Xcode account. To sign
+the way CI does, pass `DEVELOPER_ID_PROFILE="AuthBar Developer ID"` (an installed
+Developer ID provisioning profile).
 
 `release.sh` runs the core tests, archives, exports with Developer ID, checks the
 entitlements, notarizes and staples both the app and the `.dmg`, runs a Gatekeeper
 assessment, and writes `dist/AuthBar-<version>.zip`, `.dmg` and `SHA256SUMS`.
 
 In CI, pushing a `v*` tag runs `.github/workflows/release.yml` with the secrets
-listed at the top of that file.
+listed at the top of that file, on the `xcode-27` runner with Xcode 27.2. CI signs
+manually with the Developer ID certificate and provisioning profile, because Apple
+doesn't allow Developer ID cloud signing with a team API key. The API key is only
+used for notarization. Running the workflow by hand (Actions > Release > Run
+workflow) does a dry run that builds and notarizes but doesn't publish.
+
+The provisioning profile is created once at developer.apple.com > Profiles >
+Developer ID (macOS), for the `dev.tberk.AuthBar` App ID and the Developer ID
+Application certificate. Renew it when the certificate is renewed, then update the
+`DEVELOPER_ID_PROFILE_BASE64` secret.
 
 Users install with:
 
 ```bash
-brew install --cask <you>/tap/authbar
+brew tap tberk/tap
+brew trust --cask tberk/tap/authbar
+brew install --cask authbar
 ```
 
 Updates arrive through `brew upgrade`. There is no auto-updater (it would need
