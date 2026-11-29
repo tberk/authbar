@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+AuthBar.xcodeproj/
+
+# SwiftPM
+.build/
+.swiftpm/
+
+# Local signing config and release output (never commit identities/credentials)
+Config/Local.xcconfig
+dist/
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+.env
