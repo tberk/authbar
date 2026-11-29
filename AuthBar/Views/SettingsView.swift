@@ -5,35 +5,80 @@ struct SettingsView: View {
 
     var body: some View {
         @Bindable var settings = model.settings
-        Form {
-            Section {
-                Toggle("Launch at login", isOn: Binding(
-                    get: { settings.launchAtLogin }, set: { settings.setLaunchAtLogin($0) }))
-                if let error = settings.launchAtLoginError {
-                    Text(error).font(.caption).foregroundStyle(.secondary)
-                }
-            }
-            Section {
-                Picker("Lock after", selection: $settings.lockTimeout) {
-                    ForEach(AppSettings.lockTimeoutChoices, id: \.seconds) { choice in
-                        Text(choice.label).tag(choice.seconds)
+        VStack(alignment: .leading, spacing: 18) {
+            section("General") {
+                VStack(alignment: .leading, spacing: 8) {
+                    Toggle(isOn: Binding(get: { settings.launchAtLogin }, set: { settings.setLaunchAtLogin($0) })) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Launch at login").font(.system(size: 13, weight: .semibold))
+                            Text("Keep AuthBar in the menu bar after you restart.").themeNote()
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .toggleStyle(.switch)
+                    if let error = settings.launchAtLoginError {
+                        Text(error).themeNote().foregroundStyle(Theme.warn)
                     }
                 }
-                Text("AuthBar also locks right away when your Mac sleeps, the screen locks, or you switch users.")
-                    .font(.caption).foregroundStyle(.secondary)
-            } header: {
-                Text("Security")
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
             }
-            Section {
-                LabeledContent("Version", value: Self.version)
-                Text("Secrets stay in this Mac’s Keychain. AuthBar never syncs, exports, or connects to the network.")
-                    .font(.caption).foregroundStyle(.secondary)
+            section("Security") {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Lock after").font(.system(size: 13, weight: .semibold))
+                    SegmentedControl(selection: $settings.lockTimeout,
+                                     options: AppSettings.lockTimeoutChoices.map { ($0.seconds, $0.label) },
+                                     tone: .accent)
+                        .accessibilityLabel("Lock after")
+                    Text("AuthBar also locks right away when your Mac sleeps, the screen locks, or you switch users.")
+                        .themeNote()
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
+            }
+            section("About") {
+                VStack(spacing: 0) {
+                    HStack {
+                        Text("Version").font(.system(size: 13, weight: .semibold))
+                        Spacer()
+                        Text(Self.version).font(.system(size: 13).monospacedDigit()).foregroundStyle(Theme.fg2)
+                    }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 12)
+                    ThemeDivider()
+                    HStack(alignment: .firstTextBaseline, spacing: 10) {
+                        Image(systemName: "checkmark.shield")
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundStyle(Theme.ok)
+                            .accessibilityHidden(true)
+                        Text("Secrets stay in this Mac’s Keychain. AuthBar never syncs, exports, or connects to the network.")
+                            .themeNote()
+                            .foregroundStyle(Theme.fg2)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 12)
+                }
             }
         }
-        .formStyle(.grouped)
-        .frame(width: 380)
+        .padding(.horizontal, 20)
+        .padding(.top, 14)
+        .padding(.bottom, 20)
+        .frame(width: 420)
         .fixedSize(horizontal: false, vertical: true)
+        .background(Theme.panel)
+        .foregroundStyle(Theme.fg)
+        .tint(Theme.accent)
         .onAppear { settings.refreshLaunchAtLogin() }
+    }
+
+    private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            SectionLabel(title).padding(.horizontal, 2)
+            content()
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .themeGroup()
+        }
     }
 
     static var version: String {

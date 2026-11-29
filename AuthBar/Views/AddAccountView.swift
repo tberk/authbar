@@ -6,9 +6,9 @@ enum AddAccountMode: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .googleImport: "Google Authenticator"
-        case .scanQR: "Setup QR Code"
-        case .manual: "Setup Key"
+        case .googleImport: "Google import"
+        case .scanQR: "Scan QR code"
+        case .manual: "Setup key"
         }
     }
 }
@@ -24,13 +24,11 @@ struct AddAccountView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Picker("", selection: $mode) {
-                ForEach(AddAccountMode.allCases) { Text($0.title).tag($0) }
-            }
-            .pickerStyle(.segmented)
-            .labelsHidden()
-            .padding(16)
-            Divider()
+            SegmentedControl(selection: $mode, options: AddAccountMode.allCases.map { ($0, $0.title) })
+                .accessibilityLabel("How to add")
+                .padding(.horizontal, 20)
+                .padding(.top, 6)
+                .padding(.bottom, 16)
             Group {
                 switch mode {
                 case .googleImport: GoogleImportView(close: close)
@@ -39,8 +37,42 @@ struct AddAccountView: View {
                 }
             }
             .id(mode) // fresh state (and camera session) per mode
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
-        .frame(width: 460, height: 560)
+        .frame(width: 460, height: 600)
+        .background(Theme.panel)
+        .foregroundStyle(Theme.fg)
+        .tint(Theme.accent)
+    }
+}
+
+/// Content above a right-aligned row of buttons, the layout every add-account step shares.
+private struct StepLayout<Content: View, Buttons: View>: View {
+    @ViewBuilder var content: () -> Content
+    @ViewBuilder var buttons: () -> Buttons
+
+    var body: some View {
+        VStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: 16, content: content)
+                .padding(.horizontal, 20)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            HStack(spacing: 8, content: buttons)
+                .padding(.horizontal, 20)
+                .padding(.top, 14)
+                .padding(.bottom, 18)
+        }
+    }
+}
+
+private struct NoticeText: View {
+    let text: String
+    var color = Theme.warn
+
+    var body: some View {
+        Label(text, systemImage: "exclamationmark.triangle")
+            .font(.system(size: 12, weight: .medium))
+            .foregroundStyle(color)
+            .fixedSize(horizontal: false, vertical: true)
     }
 }
 
@@ -53,25 +85,62 @@ struct ScannerSurface: View {
 
     var body: some View {
         ZStack {
-            Color.black
+            Theme.camera
             CameraPreview(session: scanner.session)
-            RoundedRectangle(cornerRadius: 12)
-                .strokeBorder(.white.opacity(0.8), style: StrokeStyle(lineWidth: 2, dash: [10, 6]))
-                .padding(40)
             if let error {
                 VStack(spacing: 8) {
-                    Image(systemName: "video.slash").font(.largeTitle)
-                    Text(error).multilineTextAlignment(.center)
+                    Image(systemName: "video.slash").font(.system(size: 28))
+                    Text(error).font(.system(size: 12.5)).multilineTextAlignment(.center)
                 }
                 .foregroundStyle(.white)
                 .padding()
+            } else {
+                ViewfinderCorners()
+                    .stroke(Theme.viewfinder, style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
+                    .frame(width: 150, height: 150)
+                    .accessibilityHidden(true)
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .overlay(alignment: .bottomLeading) {
+            if error == nil {
+                HStack(spacing: 6) {
+                    Circle().fill(Color(red: 0.34, green: 0.84, blue: 0.63)).frame(width: 6, height: 6)
+                    Text("Looking for a QR code")
+                }
+                .font(.system(size: 11.5, weight: .semibold))
+                .foregroundStyle(.white)
+                .padding(.horizontal, 9)
+                .frame(height: 24)
+                .background(.black.opacity(0.45), in: .capsule)
+                .padding(12)
+            }
+        }
+        .clipShape(.rect(cornerRadius: 12))
+        .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.line) }
         .task {
             do { try await scanner.start(onCode: onCode) } catch { self.error = error.localizedDescription }
         }
         .onDisappear { scanner.stop() }
+    }
+}
+
+/// Four rounded corner brackets marking where to hold the QR code.
+private struct ViewfinderCorners: Shape {
+    func path(in rect: CGRect) -> Path {
+        let arm: CGFloat = 20, radius: CGFloat = 12
+        var path = Path()
+        // (corner, direction towards the inside along x, along y)
+        let corners: [(CGPoint, CGFloat, CGFloat)] = [
+            (CGPoint(x: rect.minX, y: rect.minY), 1, 1), (CGPoint(x: rect.maxX, y: rect.minY), -1, 1),
+            (CGPoint(x: rect.maxX, y: rect.maxY), -1, -1), (CGPoint(x: rect.minX, y: rect.maxY), 1, -1),
+        ]
+        for (corner, dx, dy) in corners {
+            path.move(to: CGPoint(x: corner.x, y: corner.y + dy * (radius + arm)))
+            path.addLine(to: CGPoint(x: corner.x, y: corner.y + dy * radius))
+            path.addQuadCurve(to: CGPoint(x: corner.x + dx * radius, y: corner.y), control: corner)
+            path.addLine(to: CGPoint(x: corner.x + dx * (radius + arm), y: corner.y))
+        }
+        return path
     }
 }
 
@@ -86,41 +155,75 @@ struct GoogleImportView: View {
     @State private var notice: String?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            if reviewing {
-                ImportPreview(candidates: session.candidates, issues: session.issues,
-                              onBack: session.isComplete ? nil : { reviewing = false }, close: close)
-            } else {
-                Text("On your phone, open Google Authenticator › Transfer accounts › Export accounts, then hold each QR code up to the camera.")
-                    .font(.callout).foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                ScannerSurface(onCode: handle)
-                HStack {
-                    if session.hasStarted {
-                        ProgressView(value: Double(session.scannedCount), total: Double(session.batchSize))
-                            .frame(width: 120)
-                        Text("Scanned \(session.progressText)").monospacedDigit()
-                    } else {
-                        Text("Waiting for the first QR code…").foregroundStyle(.secondary)
-                    }
-                    Spacer()
-                    if session.hasStarted && !session.isComplete {
-                        Button("Review Now") { reviewing = true }
-                    }
+        if reviewing {
+            ImportPreview(candidates: session.candidates, issues: session.issues,
+                          onBack: session.isComplete ? nil : { reviewing = false }, close: close)
+        } else {
+            StepLayout {
+                ScannerSurface(onCode: handle).frame(height: 250)
+                progress
+                if let notice { NoticeText(text: notice) }
+                VStack(alignment: .leading, spacing: 9) {
+                    step(1, "On your phone, open **Google Authenticator**")
+                    step(2, "Choose **Transfer accounts › Export accounts**")
+                    step(3, "Hold each QR code up to the camera")
                 }
-                if let notice {
-                    Text(notice).font(.caption).foregroundStyle(.orange)
-                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .themeGroup()
+            } buttons: {
+                Spacer()
+                Button("Cancel", action: close).buttonStyle(.theme).keyboardShortcut(.cancelAction)
+                Button("Review Now") { reviewing = true }
+                    .buttonStyle(.themeProminent)
+                    .disabled(!session.hasStarted || session.isComplete)
             }
         }
-        .padding(16)
+    }
+
+    @ViewBuilder private var progress: some View {
+        if session.hasStarted {
+            let left = session.batchSize - session.scannedCount
+            VStack(spacing: 8) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Scanned \(session.progressText)").font(.system(size: 13, weight: .semibold).monospacedDigit())
+                    Spacer()
+                    Text(left == 1 ? "1 QR code to go" : "\(left) QR codes to go").themeNote()
+                }
+                HStack(spacing: 4) {
+                    ForEach(0..<session.batchSize, id: \.self) { index in
+                        Capsule()
+                            .fill(index < session.scannedCount ? Theme.accent : Theme.tile)
+                            .overlay { if index >= session.scannedCount { Capsule().strokeBorder(Theme.line) } }
+                            .frame(height: 6)
+                    }
+                }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(session.progressText) QR codes scanned")
+            }
+        } else {
+            Text("Waiting for the first QR code…").font(.system(size: 13, weight: .semibold))
+        }
+    }
+
+    private func step(_ number: Int, _ text: LocalizedStringKey) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Text("\(number)")
+                .font(Theme.mono(10.5))
+                .foregroundStyle(Theme.fg2)
+                .frame(width: 18, height: 18)
+                .background(Theme.panel, in: .circle)
+                .overlay { Circle().strokeBorder(Theme.line) }
+            Text(text).font(.system(size: 12.5)).foregroundStyle(Theme.fg2)
+        }
     }
 
     private func handle(_ payload: String) {
         guard !reviewing else { return }
         guard GoogleMigration.isMigrationURI(payload) else {
             notice = payload.lowercased().hasPrefix("otpauth://")
-                ? "That’s a single-account code. Use the “Setup QR Code” tab for it."
+                ? "That’s a single-account code. Use the “\(AddAccountMode.scanQR.title)” tab for it."
                 : "That QR code isn’t a Google Authenticator export."
             return
         }
@@ -149,25 +252,28 @@ struct SingleQRView: View {
     @State private var notice: String?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            if let candidate {
-                ImportPreview(candidates: [candidate], issues: [], onBack: { self.candidate = nil }, close: close)
-            } else {
-                Text("Show the setup QR code from the website’s two-factor settings to the camera.")
-                    .font(.callout).foregroundStyle(.secondary)
-                ScannerSurface(onCode: handle)
-                if let notice {
-                    Text(notice).font(.caption).foregroundStyle(.orange)
+        if let candidate {
+            ImportPreview(candidates: [candidate], issues: [], onBack: { self.candidate = nil }, close: close)
+        } else {
+            StepLayout {
+                ScannerSurface(onCode: handle).frame(height: 320)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Show the setup QR code to the camera").font(.system(size: 13, weight: .semibold))
+                    Text("You’ll find it in the website’s two-factor settings, usually under “Authenticator app”.")
+                        .themeNote()
                 }
+                if let notice { NoticeText(text: notice) }
+            } buttons: {
+                Spacer()
+                Button("Cancel", action: close).buttonStyle(.theme).keyboardShortcut(.cancelAction)
             }
         }
-        .padding(16)
     }
 
     private func handle(_ payload: String) {
         guard candidate == nil else { return }
         if GoogleMigration.isMigrationURI(payload) {
-            notice = "That’s a Google Authenticator export. Use the “Google Authenticator” tab for it."
+            notice = "That’s a Google Authenticator export. Use the “\(AddAccountMode.googleImport.title)” tab for it."
             return
         }
         do {
@@ -195,63 +301,91 @@ struct ImportPreview: View {
     private var newCount: Int { candidates.count - duplicates.count }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(result == nil ? "Review accounts" : "Import finished").font(.headline)
-            List {
-                if !candidates.isEmpty {
-                    Section("Found \(candidates.count)") {
-                        ForEach(candidates) { c in
-                            HStack {
-                                VStack(alignment: .leading) {
-                                    Text(c.issuer.isEmpty ? c.name : c.issuer).fontWeight(.medium)
-                                    if !c.issuer.isEmpty { Text(c.name).font(.caption).foregroundStyle(.secondary) }
-                                }
-                                Spacer()
-                                if duplicates.contains(c.id) {
-                                    Text("Already added – will skip").font(.caption).foregroundStyle(.secondary)
-                                } else if c.parameters != .standard {
-                                    Text("\(c.parameters.algorithm.displayName) · \(c.parameters.digits) digits · \(c.parameters.period)s")
-                                        .font(.caption).foregroundStyle(.secondary)
-                                }
-                            }
-                        }
+        StepLayout {
+            Text(result == nil ? "Review accounts" : "Import finished").font(.system(size: 16, weight: .semibold))
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    if !candidates.isEmpty {
+                        group("Found \(candidates.count)", items: candidates) { candidateRow($0) }
+                    }
+                    if !issues.isEmpty {
+                        group("Can’t import \(issues.count)", items: issues) { issueRow($0) }
                     }
                 }
-                if !issues.isEmpty {
-                    Section("Can’t import \(issues.count)") {
-                        ForEach(issues) { issue in
-                            Label {
-                                VStack(alignment: .leading) {
-                                    Text(issue.label).fontWeight(.medium)
-                                    Text(issue.reason).font(.caption).foregroundStyle(.secondary)
-                                }
-                            } icon: {
-                                Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-                            }
-                        }
-                    }
-                }
+                .padding(1) // keeps the group outlines from clipping
             }
-            .listStyle(.inset)
-
-            if let error { Text(error).font(.caption).foregroundStyle(.red) }
-
-            HStack {
-                if let result {
-                    Text("Added \(result.added)" + (result.skipped > 0 ? ", skipped \(result.skipped) duplicate\(result.skipped == 1 ? "" : "s")" : ""))
-                    Spacer()
-                    Button("Done", action: close).keyboardShortcut(.defaultAction)
-                } else {
-                    if let onBack { Button("Keep Scanning", action: onBack) }
-                    Spacer()
-                    Button("Cancel", action: close).keyboardShortcut(.cancelAction)
-                    Button(newCount == 1 ? "Add Account" : "Add \(newCount) Accounts", action: save)
-                        .keyboardShortcut(.defaultAction)
-                        .disabled(newCount == 0)
-                }
+            if let error { NoticeText(text: error, color: Theme.danger) }
+        } buttons: {
+            if let result {
+                Text("Added \(result.added)" + (result.skipped > 0 ? ", skipped \(result.skipped) duplicate\(result.skipped == 1 ? "" : "s")" : ""))
+                    .font(.system(size: 12.5, weight: .medium))
+                    .foregroundStyle(Theme.ok)
+                Spacer()
+                Button("Done", action: close).buttonStyle(.themeProminent).keyboardShortcut(.defaultAction)
+            } else {
+                if let onBack { Button("Keep Scanning", action: onBack).buttonStyle(.theme) }
+                Spacer()
+                Button("Cancel", action: close).buttonStyle(.theme).keyboardShortcut(.cancelAction)
+                Button(newCount == 1 ? "Add Account" : "Add \(newCount) Accounts", action: save)
+                    .buttonStyle(.themeProminent)
+                    .keyboardShortcut(.defaultAction)
+                    .disabled(newCount == 0)
             }
         }
         .onAppear { duplicates = model.existingDuplicates(among: candidates) }
+    }
+
+    private func group<Item: Identifiable>(_ title: String, items: [Item],
+                                           @ViewBuilder row: @escaping (Item) -> some View) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            SectionLabel(title).padding(.horizontal, 2)
+            VStack(spacing: 0) {
+                ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                    if index > 0 { ThemeDivider() }
+                    row(item)
+                        .padding(.horizontal, 12)
+                        .frame(minHeight: 48)
+                }
+            }
+            .themeGroup()
+        }
+    }
+
+    private func candidateRow(_ c: ImportCandidate) -> some View {
+        let isDuplicate = duplicates.contains(c.id)
+        return HStack(spacing: 10) {
+            MonogramTile(title: c.issuer.isEmpty ? c.name : c.issuer)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(c.issuer.isEmpty ? c.name : c.issuer).font(.system(size: 13, weight: .semibold))
+                if !c.issuer.isEmpty { Text(c.name).font(.system(size: 11.5)).foregroundStyle(Theme.fg3) }
+            }
+            .lineLimit(1)
+            Spacer(minLength: 8)
+            if isDuplicate {
+                Text("Already added – will skip").themeNote()
+            } else if c.parameters != .standard {
+                Text("\(c.parameters.algorithm.displayName) · \(c.parameters.digits) digits · \(c.parameters.period)s")
+                    .themeNote()
+            }
+        }
+        .opacity(isDuplicate ? 0.6 : 1)
+    }
+
+    private func issueRow(_ issue: ImportIssue) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .font(.system(size: 13))
+                .foregroundStyle(Theme.warn)
+                .frame(width: 30, height: 30)
+                .background(Theme.warnSoft, in: .rect(cornerRadius: 9))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(issue.label).font(.system(size: 13, weight: .semibold)).lineLimit(1)
+                Text(issue.reason).themeNote()
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.vertical, 8)
     }
 
     private func save() {
@@ -273,42 +407,64 @@ struct ManualEntryView: View {
     @State private var name = ""
     @State private var secret = ""
     @State private var parameters = OTPParameters.standard
-    @State private var showAdvanced = false
     @State private var error: String?
 
     var body: some View {
-        VStack(spacing: 0) {
-            Form {
+        StepLayout {
+            LabeledField(label: "Issuer") {
                 TextField("Issuer", text: $issuer, prompt: Text("e.g. GitHub"))
-                TextField("Account name", text: $name, prompt: Text("e.g. you@example.com"))
+            }
+            LabeledField(label: "Account name") {
+                TextField("Account name", text: $name, prompt: Text(verbatim: "e.g. you@example.com"))
+            }
+            LabeledField(label: "Secret key", note: "The Base32 setup key the website shows next to its QR code.") {
                 // SecureField: no autocorrect, text services or screen display of the key.
                 SecureField("Secret key", text: $secret, prompt: Text("Base32 setup key"))
-                DisclosureGroup("Advanced", isExpanded: $showAdvanced) {
-                    Picker("Algorithm", selection: $parameters.algorithm) {
-                        ForEach(OTPAlgorithm.allCases) { Text($0.displayName).tag($0) }
-                    }
-                    Picker("Digits", selection: $parameters.digits) {
-                        ForEach(OTPParameters.allowedDigits, id: \.self) { Text("\($0)").tag($0) }
-                    }
-                    Stepper(value: $parameters.period, in: OTPParameters.allowedPeriods, step: 5) {
-                        LabeledContent("Period", value: "\(parameters.period) seconds")
-                    }
+            }
+            VStack(spacing: 0) {
+                optionRow("Algorithm") {
+                    SegmentedControl(selection: $parameters.algorithm,
+                                     options: OTPAlgorithm.allCases.map { ($0, $0.displayName) }, tone: .accent)
+                        .frame(width: 232)
+                        .accessibilityLabel("Algorithm")
                 }
-                if let error {
-                    Text(error).foregroundStyle(.red).font(.caption)
+                ThemeDivider()
+                optionRow("Digits") {
+                    SegmentedControl(selection: $parameters.digits,
+                                     options: OTPParameters.allowedDigits.map { ($0, "\($0)") }, tone: .accent)
+                        .frame(width: 108)
+                        .accessibilityLabel("Digits")
+                }
+                ThemeDivider()
+                optionRow("Period") {
+                    Text("\(parameters.period) seconds")
+                        .font(.system(size: 13).monospacedDigit())
+                        .foregroundStyle(Theme.fg2)
+                    Stepper("Period", value: $parameters.period, in: OTPParameters.allowedPeriods, step: 5)
+                        .labelsHidden()
                 }
             }
-            .formStyle(.grouped)
-            HStack {
-                Spacer()
-                Button("Cancel", action: close).keyboardShortcut(.cancelAction)
-                Button("Add Account", action: save)
-                    .keyboardShortcut(.defaultAction)
-                    .disabled(secret.isEmpty || (issuer.isEmpty && name.isEmpty))
-            }
-            .padding(16)
+            .themeGroup()
+            if let error { NoticeText(text: error, color: Theme.danger) }
+        } buttons: {
+            Spacer()
+            Button("Cancel", action: close).buttonStyle(.theme).keyboardShortcut(.cancelAction)
+            Button("Add Account", action: save)
+                .buttonStyle(.themeProminent)
+                .keyboardShortcut(.defaultAction)
+                .disabled(secret.isEmpty || (issuer.isEmpty && name.isEmpty))
         }
         .onDisappear { secret = "" }
+    }
+
+    private func optionRow(_ label: String, @ViewBuilder control: () -> some View) -> some View {
+        HStack(spacing: 8) {
+            Text(label).font(.system(size: 12, weight: .semibold))
+            Spacer()
+            control()
+        }
+        .padding(.horizontal, 14)
+        .frame(height: 48)
     }
 
     private func save() {

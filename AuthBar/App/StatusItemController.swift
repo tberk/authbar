@@ -25,7 +25,7 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
         popover.behavior = .transient
         popover.animates = false // opens instantly
         popover.delegate = self
-        popover.contentSize = NSSize(width: 320, height: 420)
+        popover.contentSize = PanelView.size
         popover.contentViewController = NSHostingController(
             rootView: PanelView(actions: .init(
                 addAccount: { [weak self] mode in self?.openAddAccount(mode) },
@@ -53,8 +53,19 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
         guard await model.unlock(), let button = statusItem.button else { return }
         NSApp.activate()
         popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+        tintPopoverChrome()
         popover.contentViewController?.view.window?.sharingType = .none // keep codes out of screen capture
         popover.contentViewController?.view.window?.makeKey()
+    }
+
+    /// Paints the popover's frame (including its arrow) in the panel colour,
+    /// so the themed content doesn't sit inside a differently tinted bubble.
+    private func tintPopoverChrome() {
+        guard let frameView = popover.contentViewController?.view.window?.contentView?.superview,
+              !frameView.subviews.contains(where: { $0 is PopoverBackdrop }) else { return }
+        let backdrop = PopoverBackdrop(frame: frameView.bounds)
+        backdrop.autoresizingMask = [.width, .height]
+        frameView.addSubview(backdrop, positioned: .below, relativeTo: frameView.subviews.first)
     }
 
     private func showMenu() {
@@ -92,4 +103,19 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
 
     func popoverWillShow(_ notification: Notification) { model.surfaceDidAppear(isPanel: true) }
     func popoverDidClose(_ notification: Notification) { model.surfaceDidDisappear(isPanel: true) }
+}
+
+private final class PopoverBackdrop: NSView {
+    override init(frame: NSRect) {
+        super.init(frame: frame)
+        wantsLayer = true
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    override var wantsUpdateLayer: Bool { true }
+
+    // Called again whenever the appearance flips between light and dark.
+    override func updateLayer() { layer?.backgroundColor = Theme.panelNS.cgColor }
 }

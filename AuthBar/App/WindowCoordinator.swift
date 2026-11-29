@@ -43,6 +43,9 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
         let window = NSWindow(contentViewController: NSHostingController(rootView: content))
         window.title = title
         window.styleMask = [.titled, .closable]
+        // The title bar blends into the themed content below it.
+        window.titlebarAppearsTransparent = true
+        window.backgroundColor = Theme.panelNS
         window.isReleasedWhenClosed = false
         window.sharingType = .none
         window.delegate = self

@@ -14,14 +14,24 @@ struct AccountListView: View {
     var body: some View {
         let pinned = accounts.filter(\.isPinned)
         let others = accounts.filter { !$0.isPinned }
+        // Headers are plain rows: List section headers bring their own separator and inset.
         List {
-            if !pinned.isEmpty {
-                Section("Pinned") { rows(pinned, pinned: true) }
+            if model.isSearching {
+                // One flat list while searching: the first row is what Return copies.
+                header(accounts.count == 1 ? "1 match" : "\(accounts.count) matches")
+                rows(accounts, pinned: false)
+            } else {
+                if !pinned.isEmpty {
+                    header("Pinned")
+                    rows(pinned, pinned: true)
+                    if !others.isEmpty { header("Accounts") }
+                }
+                rows(others, pinned: false)
             }
-            Section(pinned.isEmpty ? "" : "Accounts") { rows(others, pinned: false) }
         }
-        .listStyle(.sidebar)
+        .listStyle(.plain)
         .scrollContentBackground(.hidden)
+        .environment(\.defaultMinListRowHeight, 30)
         .alert("Rename Account", isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
             TextField("Issuer", text: $renameIssuer)
             TextField("Account name", text: $renameName)
@@ -41,10 +51,25 @@ struct AccountListView: View {
         }
     }
 
+    private func header(_ title: String) -> some View {
+        SectionLabel(title)
+            .padding(.horizontal, 8)
+            .padding(.top, 8)
+            .padding(.bottom, 5)
+            .frame(maxWidth: .infinity, minHeight: 34, alignment: .bottomLeading)
+            .listRowInsets(EdgeInsets())
+            .listRowSeparator(.hidden)
+            .listRowBackground(Color.clear)
+    }
+
     @ViewBuilder
     private func rows(_ list: [Account], pinned: Bool) -> some View {
         ForEach(list) { account in
-            AccountRow(account: account, onCopied: onCopied)
+            AccountRow(account: account, isTopMatch: model.isSearching && account.id == accounts.first?.id,
+                       onCopied: onCopied)
+                .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+                .listRowSeparator(.hidden)
+                .listRowBackground(Color.clear)
                 .contextMenu {
                     Button(account.isPinned ? "Unpin" : "Pin to Top") { model.togglePin(account) }
                     Button("Rename…") {
@@ -64,35 +89,64 @@ struct AccountListView: View {
 struct AccountRow: View {
     @Environment(AppModel.self) private var model
     let account: Account
+    var isTopMatch = false
     let onCopied: () -> Void
     @State private var isHovered = false
 
+    private var isCopied: Bool { model.copiedAccountID == account.id }
+
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 10) {
+            if isCopied {
+                Image(systemName: "checkmark")
+                    .font(.system(size: 13, weight: .bold))
+                    .foregroundStyle(Theme.ok)
+                    .frame(width: 30, height: 30)
+                    .background(Theme.okSoft, in: .rect(cornerRadius: 9))
+                    .accessibilityHidden(true)
+            } else {
+                MonogramTile(title: account.displayTitle)
+            }
             VStack(alignment: .leading, spacing: 1) {
-                Text(account.displayTitle).font(.body.weight(.medium)).lineLimit(1)
+                Text(account.displayTitle).font(.system(size: 13, weight: .semibold)).lineLimit(1)
                 if !account.displaySubtitle.isEmpty {
-                    Text(account.displaySubtitle).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    Text(account.displaySubtitle).font(.system(size: 11.5)).foregroundStyle(Theme.fg3).lineLimit(1)
                 }
             }
             Spacer(minLength: 4)
-            if model.copiedAccountID == account.id {
-                Label("Copied", systemImage: "checkmark").font(.caption.weight(.semibold))
-                    .foregroundStyle(.green)
-            } else if isHovered {
-                // Only the hovered row computes a code and ticks once a second.
+            if isCopied {
+                Text("Copied").font(.system(size: 12.5, weight: .semibold)).foregroundStyle(Theme.ok)
+            } else if isHovered || isTopMatch {
+                // Only the hovered row (or the top search match) computes a code and ticks once a second.
                 CodeView(account: account)
             }
         }
-        .padding(.vertical, 3)
-        .contentShape(Rectangle())
+        .padding(.horizontal, 8)
+        .frame(height: 46)
+        .background(rowBackground, in: .rect(cornerRadius: 10))
+        .overlay {
+            if isTopMatch && !isCopied {
+                RoundedRectangle(cornerRadius: 10).strokeBorder(Theme.accent.opacity(0.45))
+            }
+        }
+        // The 2 pt gap between rows belongs to the hit area, so hover never drops out between them.
+        .padding(.vertical, 1)
+        .contentShape(.rect)
         .onHover { isHovered = $0 }
         .onTapGesture {
             if model.copyCode(for: account) { onCopied() }
         }
         .help("Click to copy the code")
+        .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
         .accessibilityAction { if model.copyCode(for: account) { onCopied() } }
+    }
+
+    private var rowBackground: Color {
+        if isCopied { return Theme.okSoft }
+        // The top match is a selection (what Return copies), so it must not look like a second hover.
+        if isTopMatch { return Theme.accentSoft }
+        return isHovered ? Theme.hover : .clear
     }
 }
 
@@ -104,10 +158,10 @@ struct CodeView: View {
         TimelineView(.periodic(from: .now, by: 1)) { timeline in
             let period = account.parameters.period
             let remaining = TOTP.secondsRemaining(at: timeline.date, period: period)
-            HStack(spacing: 6) {
+            HStack(spacing: 8) {
                 Text(Self.format(model.code(for: account, at: timeline.date) ?? ""))
-                    .font(.system(.body, design: .monospaced).weight(.semibold))
-                    .foregroundStyle(remaining <= 5 ? .orange : .primary)
+                    .font(Theme.mono(16))
+                    .foregroundStyle(remaining <= 5 ? Theme.warn : Theme.fg)
                 CountdownRing(remaining: remaining, period: period)
             }
         }
@@ -126,16 +180,20 @@ struct CountdownRing: View {
     let period: Int
 
     var body: some View {
+        let color = remaining <= 5 ? Theme.warn : Theme.accent
         ZStack {
-            Circle().stroke(.quaternary, lineWidth: 2.5)
+            Circle().stroke(Theme.line, lineWidth: 2.5)
             Circle()
                 .trim(from: 0, to: CGFloat(remaining) / CGFloat(period))
-                .stroke(remaining <= 5 ? Color.orange : Color.accentColor,
-                        style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+                .stroke(color, style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
                 .rotationEffect(.degrees(-90))
-            Text("\(remaining)").font(.system(size: 8, weight: .medium).monospacedDigit())
+            Text("\(remaining)")
+                .font(.system(size: 8.5, weight: .semibold).monospacedDigit())
+                .foregroundStyle(color)
         }
         .frame(width: 20, height: 20)
+        .padding(1)
+        .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(remaining) seconds left")
     }
 }
