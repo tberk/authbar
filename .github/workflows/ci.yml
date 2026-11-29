@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Core tests (RFC 6238 vectors, parsers)
+        run: swift test --package-path Packages/AuthBarCore
+      - name: Build app (unsigned)
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -project AuthBar.xcodeproj -scheme AuthBar -configuration Release \
+            -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO build
+      - name: Assert no network entitlement
+        run: |
+          ! grep -i network AuthBar/*.entitlements

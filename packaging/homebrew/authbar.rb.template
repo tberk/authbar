@@ -1,0 +1,28 @@
+cask "authbar" do
+  version "@VERSION@"
+  sha256 "@SHA256@"
+
+  url "https://github.com/@REPO@/releases/download/v#{version}/AuthBar-#{version}.zip"
+  name "AuthBar"
+  desc "Menu bar TOTP authenticator with Touch ID and Google Authenticator import"
+  homepage "https://github.com/@REPO@"
+
+  # Updates come through `brew upgrade`; the app has no network access.
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  # The app targets macOS 27+. Add `depends_on macos: ">= :<macOS 27 symbol>"`
+  # once Homebrew's symbol for macOS 27 is confirmed.
+
+  app "AuthBar.app"
+
+  uninstall quit: "dev.tberk.AuthBar"
+
+  # Secrets are in the Keychain and are intentionally not removed by zap.
+  zap trash: [
+    "~/Library/Containers/dev.tberk.AuthBar",
+    "~/Library/Application Scripts/dev.tberk.AuthBar",
+  ]
+end
