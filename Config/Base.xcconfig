@@ -1,7 +1,7 @@
 // Shared build settings. Signing identity and team live in Local.xcconfig,
 // which is git-ignored. Copy Local.xcconfig.example to Local.xcconfig.
 
-MARKETING_VERSION = 0.1.0
+MARKETING_VERSION = 1.0.0
 CURRENT_PROJECT_VERSION = 1
 AUTHBAR_BUNDLE_ID = dev.tberk.AuthBar
 
