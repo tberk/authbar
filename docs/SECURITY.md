@@ -57,3 +57,13 @@ Security comes first, then performance.
 
 TOTP per RFC 6238 (HMAC-SHA1/256/512, 6/8 digits, configurable period), tested
 against the RFC 6238 Appendix B and RFC 4226 Appendix D vectors.
+
+## Reporting a vulnerability
+
+Please report security issues privately through GitHub:
+[Report a vulnerability](https://github.com/tberk/authbar/security/advisories/new)
+(Security tab › Report a vulnerability). Don't open a public issue.
+
+Include what you found, how to reproduce it and the AuthBar and macOS versions.
+You'll get a reply as soon as possible, and fixes are released before the issue
+is disclosed. Only the latest release receives security fixes.

@@ -34,6 +34,13 @@ See [docs/SECURITY.md](docs/SECURITY.md) for the security model.
   <img src="docs/images/windows-light.png" alt="Reviewing accounts found in a Google Authenticator export, and the Settings window">
 </picture>
 
+## Install
+
+Signed and notarized builds are published on the
+[Releases](https://github.com/tberk/authbar/releases) page: download the `.dmg`,
+drag AuthBar to Applications and open it. Each release lists SHA-256 checksums.
+You can also build it yourself (below).
+
 ## Requirements
 
 - macOS 27 or later, Xcode 27
@@ -95,3 +102,12 @@ social preview (Settings › General › Social preview).
 ## Releasing
 
 See [docs/RELEASING.md](docs/RELEASING.md).
+
+## Security
+
+To report a vulnerability, see [docs/SECURITY.md](docs/SECURITY.md#reporting-a-vulnerability).
+Please don't open a public issue for it.
+
+## License
+
+[MIT](LICENSE)
