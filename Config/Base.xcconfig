@@ -5,6 +5,13 @@ MARKETING_VERSION = 0.1.0
 CURRENT_PROJECT_VERSION = 1
 AUTHBAR_BUNDLE_ID = dev.tberk.AuthBar
 
+// Local builds: sandbox + camera, no provisioning profile needed. Secrets go to
+// the app's sandboxed login-keychain items.
+// Distribution builds (and local builds with a registered device) use
+// AuthBar.Distribution.entitlements, which adds an app-private keychain group
+// so secrets live in the data-protection keychain bound to Touch ID/password.
+AUTHBAR_ENTITLEMENTS = AuthBar/AuthBar.entitlements
+
 // Ad-hoc "Sign to Run Locally" by default when no team is configured.
 CODE_SIGN_IDENTITY = -
 DEVELOPMENT_TEAM =
