@@ -45,6 +45,18 @@ face and digital rain behind the list.
 
 <img src="docs/images/matrix.png" alt="The Matrix theme: green monospaced codes over falling digital rain, and the lock screen">
 
+## No cloud sync: back up your accounts
+
+AuthBar is offline by design. It has no network access, no iCloud or other cloud
+sync, and no account. Your secrets live only in this Mac's Keychain, marked
+device-only, so they don't sync to iCloud Keychain and aren't restored to another
+Mac from a Time Machine or migration backup.
+
+**If AuthBar is the only place your codes live, make a backup.** Use an encrypted
+`.authbar` backup, or move them into Google Authenticator on your phone. Keep the
+backup somewhere safe, along with your services' recovery codes. If you lose this
+Mac or reset it without a backup, you won't be able to get the accounts back.
+
 ## Install
 
 Signed and notarized builds are published on the
