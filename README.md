@@ -59,8 +59,19 @@ Mac or reset it without a backup, you won't be able to get the accounts back.
 
 ## Install
 
-Signed and notarized builds are published on the
-[Releases](https://github.com/tberk/authbar/releases) page: download the `.dmg`,
+With [Homebrew](https://brew.sh):
+
+```sh
+brew tap tberk/tap
+brew trust --cask tberk/tap/authbar
+brew install --cask authbar
+```
+
+Homebrew asks you to trust casks from third-party taps before it installs them.
+Later releases arrive with `brew upgrade`.
+
+Or download it yourself: signed and notarized builds are published on the
+[Releases](https://github.com/tberk/authbar/releases) page. Download the `.dmg`,
 drag AuthBar to Applications and open it. Each release lists SHA-256 checksums.
 You can also build it yourself (below).
 

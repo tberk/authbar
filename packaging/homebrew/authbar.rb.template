@@ -13,8 +13,7 @@ cask "authbar" do
     strategy :github_latest
   end
 
-  # The app targets macOS 27+. Add `depends_on macos: ">= :<macOS 27 symbol>"`
-  # once Homebrew's symbol for macOS 27 is confirmed.
+  depends_on macos: :golden_gate
 
   app "AuthBar.app"
 
@@ -22,7 +21,7 @@ cask "authbar" do
 
   # Secrets are in the Keychain and are intentionally not removed by zap.
   zap trash: [
-    "~/Library/Containers/dev.tberk.AuthBar",
     "~/Library/Application Scripts/dev.tberk.AuthBar",
+    "~/Library/Containers/dev.tberk.AuthBar",
   ]
 end
