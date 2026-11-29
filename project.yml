@@ -19,8 +19,6 @@ targets:
       - path: AuthBar
     dependencies:
       - package: AuthBarCore
-    entitlements:
-      path: AuthBar/AuthBar.entitlements
     info:
       path: AuthBar/Resources/Info.plist
       properties:
@@ -36,9 +34,13 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(AUTHBAR_BUNDLE_ID)
         PRODUCT_NAME: AuthBar
+        CODE_SIGN_ENTITLEMENTS: $(AUTHBAR_ENTITLEMENTS)
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: YES
+        ENABLE_RESOURCE_ACCESS_CAMERA: YES
+        ENABLE_OUTGOING_NETWORK_CONNECTIONS: NO
+        ENABLE_INCOMING_NETWORK_CONNECTIONS: NO
         ENABLE_USER_SELECTED_FILES: ""
         CODE_SIGN_STYLE: Automatic
         SWIFT_VERSION: "6.0"
@@ -47,11 +49,27 @@ targets:
         ENABLE_PREVIEWS: NO
         GENERATE_INFOPLIST_FILE: NO
         COMBINE_HIDPI_IMAGES: YES
+  AuthBarTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [AuthBarTests]
+    dependencies:
+      - target: AuthBar
+      - package: AuthBarCore
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/AuthBar.app/Contents/MacOS/AuthBar
+        BUNDLE_LOADER: $(TEST_HOST)
+        CODE_SIGN_ENTITLEMENTS: ""
 schemes:
   AuthBar:
     build:
       targets:
         AuthBar: all
+    test:
+      targets: [AuthBarTests]
     run:
       config: Debug
     archive:
