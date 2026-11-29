@@ -1,0 +1,138 @@
+import Foundation
+import Testing
+@testable import AuthBarCore
+
+/// Tiny protobuf encoder used to build Google migration payloads for tests.
+private struct PB {
+    var bytes: [UInt8] = []
+    mutating func varint(_ v: UInt64) {
+        var v = v
+        while v >= 0x80 { bytes.append(UInt8(v & 0x7F) | 0x80); v >>= 7 }
+        bytes.append(UInt8(v))
+    }
+    mutating func field(_ n: UInt64, _ v: UInt64) { varint(n << 3); varint(v) }
+    mutating func field(_ n: UInt64, _ b: [UInt8]) { varint(n << 3 | 2); varint(UInt64(b.count)); bytes += b }
+    mutating func field(_ n: UInt64, _ s: String) { field(n, Array(s.utf8)) }
+}
+
+private func otp(secret: [UInt8], name: String, issuer: String, algorithm: UInt64 = 1, digits: UInt64 = 1, type: UInt64 = 2) -> [UInt8] {
+    var p = PB()
+    p.field(1, secret); p.field(2, name); p.field(3, issuer)
+    p.field(4, algorithm); p.field(5, digits); p.field(6, type)
+    return p.bytes
+}
+
+private func migrationURI(_ otps: [[UInt8]], index: UInt64 = 0, size: UInt64 = 1, id: UInt64 = 42) -> String {
+    var p = PB()
+    for o in otps { p.field(1, o) }
+    p.field(2, 1); p.field(3, size); p.field(4, index); p.field(5, id)
+    let b64 = Data(p.bytes).base64EncodedString()
+    var allowed = CharacterSet.alphanumerics
+    allowed.insert(charactersIn: "-._~")
+    return "otpauth-migration://offline?data=" + b64.addingPercentEncoding(withAllowedCharacters: allowed)!
+}
+
+private let key = Array("12345678901234567890".utf8)
+
+struct OTPAuthURITests {
+    @Test func parsesFullURI() throws {
+        let uri = "otpauth://totp/ACME%20Co:john@example.com?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=ACME%20Co&algorithm=SHA256&digits=8&period=60"
+        let c = try OTPAuthURI.parse(uri)
+        #expect(c.issuer == "ACME Co")
+        #expect(c.name == "john@example.com")
+        #expect(c.parameters == OTPParameters(algorithm: .sha256, digits: 8, period: 60))
+        c.secret.withUnsafeBytes { #expect(Array($0) == key) }
+    }
+
+    @Test func defaultsAndLabelIssuer() throws {
+        let c = try OTPAuthURI.parse("otpauth://totp/GitHub:me?secret=GEZDGNBV")
+        #expect(c.issuer == "GitHub")
+        #expect(c.name == "me")
+        #expect(c.parameters == .standard)
+    }
+
+    @Test func rejectsHOTPAndBadInput() {
+        #expect(throws: OTPAuthURI.Error.unsupportedType("hotp")) { try OTPAuthURI.parse("otpauth://hotp/x?secret=GEZDGNBV&counter=1") }
+        #expect(throws: OTPAuthURI.Error.missingSecret) { try OTPAuthURI.parse("otpauth://totp/x") }
+        #expect(throws: OTPAuthURI.Error.invalidSecret) { try OTPAuthURI.parse("otpauth://totp/x?secret=1111") }
+        #expect(throws: OTPAuthURI.Error.invalidDigits) { try OTPAuthURI.parse("otpauth://totp/x?secret=GEZDGNBV&digits=7") }
+        #expect(throws: OTPAuthURI.Error.notOTPAuth) { try OTPAuthURI.parse("https://example.com") }
+    }
+}
+
+struct GoogleMigrationTests {
+    @Test func parsesAccountsAndReportsUnsupported() throws {
+        let uri = migrationURI([
+            otp(secret: key, name: "alice@example.com", issuer: "Example"),
+            otp(secret: key, name: "Google:bob@gmail.com", issuer: "", algorithm: 3, digits: 2),
+            otp(secret: key, name: "counter", issuer: "Bank", type: 1),
+            otp(secret: key, name: "old", issuer: "Legacy", algorithm: 4),
+        ])
+        let batch = try GoogleMigration.parse(uri)
+        #expect(batch.batchID == 42)
+        #expect(batch.candidates.count == 2)
+        #expect(batch.candidates[0].issuer == "Example")
+        #expect(batch.candidates[1].issuer == "Google")
+        #expect(batch.candidates[1].name == "bob@gmail.com")
+        #expect(batch.candidates[1].parameters == OTPParameters(algorithm: .sha512, digits: 8, period: 30))
+        #expect(batch.issues.count == 2)
+        #expect(batch.issues[0].reason.contains("HOTP"))
+        #expect(batch.issues[0].label == "Bank (counter)")
+    }
+
+    @Test func importedSecretGeneratesRFCCode() throws {
+        let batch = try GoogleMigration.parse(migrationURI([otp(secret: key, name: "a", issuer: "b", digits: 2)]))
+        let code = TOTP.code(secret: batch.candidates[0].secret, at: Date(timeIntervalSince1970: 59), parameters: batch.candidates[0].parameters)
+        #expect(code == "94287082")
+    }
+
+    @Test func rejectsGarbage() {
+        #expect(throws: GoogleMigration.Error.invalidPayload) { try GoogleMigration.parse("otpauth-migration://offline?data=%2F%2F%2F%2F") }
+        #expect(throws: GoogleMigration.Error.notMigrationURI) { try GoogleMigration.parse("otpauth://totp/x?secret=A") }
+    }
+
+    @Test func multiPartSession() throws {
+        var session = MigrationSession()
+        let a = try GoogleMigration.parse(migrationURI([otp(secret: key, name: "a", issuer: "A")], index: 0, size: 3))
+        let b = try GoogleMigration.parse(migrationURI([otp(secret: key, name: "b", issuer: "B")], index: 1, size: 3))
+        let other = try GoogleMigration.parse(migrationURI([], index: 2, size: 3, id: 7))
+        let dup = try GoogleMigration.parse(migrationURI([otp(secret: key, name: "a", issuer: "a")], index: 2, size: 3))
+
+        #expect(session.add(a) == .added)
+        #expect(session.progressText == "1 of 3")
+        #expect(session.add(a) == .alreadyScanned)
+        #expect(session.add(other) == .differentExport)
+        #expect(session.add(b) == .added)
+        #expect(!session.isComplete)
+        #expect(session.add(dup) == .added)
+        #expect(session.isComplete)
+        #expect(session.progressText == "3 of 3")
+        #expect(session.candidates.count == 2) // duplicate "a" skipped
+    }
+}
+
+struct AccountListTests {
+    let accounts = [
+        Account(issuer: "GitHub", name: "me", sortIndex: 0),
+        Account(issuer: "Google", name: "work@corp.com", isPinned: true, sortIndex: 1),
+        Account(issuer: "Café", name: "x", sortIndex: 2),
+        Account(issuer: "AWS", name: "root", sortIndex: 3),
+    ]
+
+    @Test func pinnedFirst() {
+        #expect(AccountList.sorted(accounts).map(\.issuer) == ["Google", "GitHub", "Café", "AWS"])
+    }
+
+    @Test func search() {
+        #expect(AccountList.filter(accounts, query: "cafe").map(\.issuer) == ["Café"])
+        #expect(AccountList.filter(accounts, query: "CORP").map(\.issuer) == ["Google"])
+        #expect(AccountList.filter(accounts, query: " ").count == 4)
+    }
+
+    @Test func moveWithinSection() {
+        let changed = AccountList.move(in: accounts, pinned: false, from: [2], to: 0)
+        var merged = Dictionary(uniqueKeysWithValues: accounts.map { ($0.id, $0) })
+        for c in changed { merged[c.id] = c }
+        #expect(AccountList.sorted(Array(merged.values)).map(\.issuer) == ["Google", "AWS", "GitHub", "Café"])
+    }
+}
