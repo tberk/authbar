@@ -222,7 +222,7 @@ struct Cover: View {
     }
 
     // A slice of the macOS menu bar, with AuthBar's item selected.
-    static let iconX: CGFloat = 952
+    static let iconX: CGFloat = 985
 
     private var menuBar: some View {
         ZStack(alignment: .leading) {
@@ -245,7 +245,7 @@ struct Cover: View {
                 Image(systemName: "cloud").frame(width: 34)
                 Image(systemName: "speaker.wave.2").frame(width: 34)
             }
-            .offset(x: Self.iconX - 80)
+            .offset(x: Self.iconX - 85)
             Image(systemName: "lock.shield")
                 .font(.system(size: 15, weight: .medium))
                 .frame(width: 38, height: 24)
