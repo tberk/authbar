@@ -57,3 +57,38 @@ struct ProtobufReader {
         }
     }
 }
+
+/// Minimal protobuf wire-format writer. The buffer may hold secrets, so the
+/// owner must call `wipe()` once the bytes have been used.
+struct ProtobufWriter {
+    private(set) var bytes: [UInt8] = []
+
+    /// Reserving up front avoids reallocations that would leave unwiped copies behind.
+    mutating func reserve(_ capacity: Int) { bytes.reserveCapacity(capacity) }
+
+    mutating func varint(_ v: UInt64) {
+        var v = v
+        while v >= 0x80 { bytes.append(UInt8(v & 0x7F) | 0x80); v >>= 7 }
+        bytes.append(UInt8(v))
+    }
+
+    mutating func field(_ number: UInt64, varint value: UInt64) {
+        varint(number << 3)
+        varint(value)
+    }
+
+    mutating func field(_ number: UInt64, bytes value: some Collection<UInt8>) {
+        varint(number << 3 | 2)
+        varint(UInt64(value.count))
+        bytes.append(contentsOf: value)
+    }
+
+    mutating func field(_ number: UInt64, string value: String) {
+        field(number, bytes: Array(value.utf8))
+    }
+
+    mutating func wipe() {
+        bytes.withUnsafeMutableBytes { _ = memset_s($0.baseAddress, $0.count, 0, $0.count) }
+        bytes = []
+    }
+}

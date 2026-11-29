@@ -24,7 +24,7 @@ enum ScreenshotMode {
         try? FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
         let demo = demoAccounts()
         let hovered = demo.first { $0.0.issuer == "GitHub" }?.0.id
-        let noAction = PanelActions(addAccount: { _ in }, openSettings: {}, lock: {}, unlock: {}, quit: {}, close: {})
+        let noAction = PanelActions(addAccount: { _ in }, openSettings: {}, exportAccounts: {}, lock: {}, unlock: {}, quit: {}, close: {})
 
         // Codes are live; wait for a fresh window so the countdown rings look calm.
         while !(25...29).contains(TOTP.secondsRemaining(at: .now, period: 30)) {

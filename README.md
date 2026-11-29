@@ -17,6 +17,9 @@ setup key, then copy a code with one click.
 - **Import** Google Authenticator exports (multi-QR, with progress and a preview),
   scan single `otpauth://` QR codes, or enter a setup key manually
   (SHA-1/256/512, 6 or 8 digits, custom period).
+- **Back up** to an encrypted `.authbar` file (passphrase, AES-256-GCM) and restore
+  it on this Mac or a new one, or **move accounts to your phone** with Google
+  Authenticator transfer QR codes. Every export asks for Touch ID again.
 - Copied codes are marked concealed/transient for clipboard managers, kept off
   Universal Clipboard, and cleared after 30 s if still on the clipboard.
 

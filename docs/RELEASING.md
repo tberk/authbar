@@ -52,5 +52,6 @@ notability requirements.
    ```
 
    `UPLOAD=0` exports locally instead of uploading.
-3. App Review notes: camera is used only to scan QR codes. No network, no data
-   collection (see `AuthBar/Resources/PrivacyInfo.xcprivacy`).
+3. App Review notes: camera is used only to scan QR codes. User-selected file
+   access is used only to save and open encrypted backups the user picks in an
+   Open/Save panel. No network, no data collection (see `AuthBar/Resources/PrivacyInfo.xcprivacy`).

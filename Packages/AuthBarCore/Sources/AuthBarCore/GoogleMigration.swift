@@ -134,6 +134,108 @@ public enum GoogleMigration {
     }
 }
 
+// MARK: - Exporting
+
+extension GoogleMigration {
+    /// Most accounts per QR code. Google Authenticator itself uses 10, and phone
+    /// cameras read codes of this size reliably.
+    static let maxEntriesPerCode = 10
+    /// Rough payload cap per code (before base64), so long names still fit a readable QR code.
+    static let maxPayloadBytes = 900
+
+    public struct Export: Sendable {
+        /// ASCII `otpauth-migration://` URIs, one per QR code. They contain
+        /// secrets: render them and wipe them; never turn them into `String`s.
+        public var codes: [Data]
+        /// Accounts that the Google format can't describe.
+        public var skipped: [ImportIssue]
+    }
+
+    /// Encodes accounts as a Google Authenticator "Transfer accounts" export.
+    /// Does not wipe the entries' secrets.
+    public static func export(_ entries: [ExportEntry], batchID: Int32 = .random(in: 1...Int32.max)) -> Export {
+        var skipped: [ImportIssue] = []
+        var encoded: [ProtobufWriter] = []
+        defer { for i in encoded.indices { encoded[i].wipe() } }
+
+        for entry in entries {
+            let account = entry.account
+            guard account.parameters.period == 30 else {
+                skipped.append(ImportIssue(label: label(account),
+                                           reason: "Uses a \(account.parameters.period)-second period, which Google Authenticator exports can’t carry."))
+                continue
+            }
+            var otp = ProtobufWriter()
+            otp.reserve(entry.secret.count + account.issuer.utf8.count + account.name.utf8.count + 24)
+            entry.secret.withUnsafeBytes { otp.field(1, bytes: $0) }
+            otp.field(2, string: account.name)
+            otp.field(3, string: account.issuer)
+            otp.field(4, varint: Backup.algorithmCode(account.parameters.algorithm))
+            otp.field(5, varint: account.parameters.digits == 8 ? 2 : 1)
+            otp.field(6, varint: 2) // TOTP
+            encoded.append(otp)
+        }
+
+        // Group into batches by count and size.
+        var batches: [[Int]] = []
+        var current: [Int] = []
+        var currentSize = 0
+        for (i, otp) in encoded.enumerated() {
+            let size = otp.bytes.count + 4
+            if !current.isEmpty, current.count == maxEntriesPerCode || currentSize + size > maxPayloadBytes {
+                batches.append(current)
+                current = []
+                currentSize = 0
+            }
+            current.append(i)
+            currentSize += size
+        }
+        if !current.isEmpty { batches.append(current) }
+
+        var codes: [Data] = []
+        for (index, batch) in batches.enumerated() {
+            var payload = ProtobufWriter()
+            defer { payload.wipe() }
+            payload.reserve(batch.reduce(0) { $0 + encoded[$1].bytes.count + 4 } + 32)
+            for i in batch { payload.field(1, bytes: encoded[i].bytes) }
+            payload.field(2, varint: 1) // version
+            payload.field(3, varint: UInt64(batches.count))
+            payload.field(4, varint: UInt64(index))
+            payload.field(5, varint: UInt64(UInt32(bitPattern: batchID)))
+            codes.append(uri(for: payload.bytes))
+        }
+        return Export(codes: codes, skipped: skipped)
+    }
+
+    /// `otpauth-migration://offline?data=` + percent-encoded base64, built byte by byte.
+    static func uri(for payload: [UInt8]) -> Data {
+        var raw = Data(payload)
+        var base64 = raw.base64EncodedData()
+        raw.wipe()
+        defer { base64.wipe() }
+        var out = Data()
+        out.reserveCapacity(40 + base64.count * 3 / 2)
+        out.append(contentsOf: Array("otpauth-migration://offline?data=".utf8))
+        let hex = Array("0123456789ABCDEF".utf8)
+        for b in base64 {
+            switch b {
+            case UInt8(ascii: "+"), UInt8(ascii: "/"), UInt8(ascii: "="):
+                out.append(UInt8(ascii: "%"))
+                out.append(hex[Int(b >> 4)])
+                out.append(hex[Int(b & 0xF)])
+            default:
+                out.append(b)
+            }
+        }
+        return out
+    }
+
+    private static func label(_ account: Account) -> String {
+        let label = account.issuer.isEmpty ? account.name : (account.name.isEmpty ? account.issuer : "\(account.issuer) (\(account.name))")
+        return label.isEmpty ? "Unnamed account" : label
+    }
+}
+
 /// Collects the QR codes of a multi-part export scanned one after another.
 public struct MigrationSession: Sendable {
     public enum AddResult: Equatable, Sendable {

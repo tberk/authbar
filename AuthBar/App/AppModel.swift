@@ -82,11 +82,11 @@ final class AppModel {
         return true
     }
 
-    private nonisolated static func evaluate(_ ctx: LAContext) async throws {
+    private nonisolated static func evaluate(_ ctx: LAContext,
+                                             reason: String = "unlock your authenticator codes") async throws {
         let box = UncheckedBox(ctx)
         try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in
-            box.value.evaluatePolicy(.deviceOwnerAuthentication,
-                                     localizedReason: "unlock your authenticator codes") { ok, error in
+            box.value.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason) { ok, error in
                 if ok { cont.resume() } else { cont.resume(throwing: error ?? LAError(.authenticationFailed)) }
             }
         }
@@ -256,13 +256,64 @@ final class AppModel {
         for candidate in candidates {
             if duplicates.contains(candidate.id) { result.skipped += 1; continue }
             let account = Account(issuer: candidate.issuer, name: candidate.name,
-                                  parameters: candidate.parameters, sortIndex: next)
+                                  parameters: candidate.parameters, isPinned: candidate.isPinned, sortIndex: next)
             try store.add(account, secret: candidate.secret, context: context)
             next += 1
             result.added += 1
         }
         reloadAccounts()
         return result
+    }
+
+    // MARK: - Exporting
+
+    /// Asks for Touch ID / the password again, even while unlocked, and reads
+    /// every secret through that fresh context. Returns nil if the user cancels.
+    /// The caller must wipe every returned secret.
+    private func authorizedExportEntries() async throws -> [ExportEntry]? {
+        guard isUnlocked else { throw KeychainError.locked }
+        let ctx = LAContext()
+        ctx.localizedCancelTitle = "Cancel"
+        do {
+            try await Self.evaluate(ctx, reason: "export your authenticator accounts")
+        } catch {
+            if let la = error as? LAError, [.userCancel, .systemCancel, .appCancel].contains(la.code) { return nil }
+            throw error
+        }
+        ctx.interactionNotAllowed = true
+        defer { ctx.invalidate() }
+        // The app may have locked while the prompt was up.
+        guard isUnlocked else { throw KeychainError.locked }
+
+        var entries: [ExportEntry] = []
+        do {
+            for account in accounts {
+                entries.append(ExportEntry(account: account, secret: try store.secret(for: account.id, context: ctx)))
+            }
+        } catch {
+            entries.forEach { $0.secret.wipe() }
+            throw error
+        }
+        log.info("Exported \(entries.count, privacy: .public) accounts")
+        return entries
+    }
+
+    /// Encrypted backup file contents, or nil if the user cancelled authentication.
+    func makeBackup(passphrase: String) async throws -> Data? {
+        // Check before prompting, so a bad passphrase doesn't cost a Touch ID.
+        guard passphrase.count >= Backup.minimumPassphraseLength else { throw Backup.Error.passphraseTooShort }
+        guard let entries = try await authorizedExportEntries() else { return nil }
+        defer { entries.forEach { $0.secret.wipe() } }
+        return try await Task.detached(priority: .userInitiated) {
+            try Backup.encrypt(entries, passphrase: passphrase)
+        }.value
+    }
+
+    /// Google Authenticator transfer QR payloads, or nil if the user cancelled authentication.
+    func makeGoogleExport() async throws -> GoogleMigration.Export? {
+        guard let entries = try await authorizedExportEntries() else { return nil }
+        defer { entries.forEach { $0.secret.wipe() } }
+        return GoogleMigration.export(entries)
     }
 }
 

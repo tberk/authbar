@@ -18,7 +18,8 @@ Security comes first, then performance.
   enforced by the app). Items made by one kind of build aren't visible to the other.
 - Account names, issuers, pin state and order are stored as metadata on the same
   Keychain item, not in UserDefaults or files.
-- There is no export feature and no API that returns secrets as text.
+- Secrets never leave the Keychain except through an export the user starts
+  (below). There is no API that returns secrets as text.
 - Secrets are fetched for a single code computation and wiped right away
   (`SensitiveBytes` zeroes with `memset_s`; HMAC keys go through CryptoKit's
   `SymmetricKey`). Swift `String`s from QR payloads and the manual-entry field
@@ -26,18 +27,43 @@ Security comes first, then performance.
 - Secrets are never logged, written to files, UserDefaults, analytics or crash
   reports. AuthBar has no analytics or crash reporting.
 
+## Backup and export
+
+Accounts are device-only, so Time Machine and Migration Assistant don't carry
+them to another Mac. Export is the only way out, and it is deliberately narrow:
+
+- Every export asks for Touch ID or the Mac password **again**, even while
+  AuthBar is unlocked, and reads the secrets through that fresh `LAContext`,
+  which is invalidated right after.
+- **Encrypted backup** (`.authbar`): a JSON envelope around an AES-256-GCM
+  sealed box. The key comes from the passphrase via PBKDF2-HMAC-SHA256
+  (1,000,000 iterations, random 16-byte salt per export). The envelope fields
+  (format, version, KDF, iterations, cipher, salt) are authenticated as GCM
+  associated data, and import refuses iteration counts below 100,000. The
+  plaintext is a protobuf built in a wipeable byte buffer, never a `String`.
+  Passphrases must be at least 10 characters; a forgotten one can't be recovered.
+  The format is versioned and version 1 stays importable in later releases.
+- **QR codes**: Google Authenticator `otpauth-migration://` transfer codes, shown
+  in a window with `sharingType = .none` and generated from raw bytes. They are
+  dropped when you press Done, switch tabs, close the window or AuthBar locks.
+  Accounts with a period other than 30 s are left out (the format can't carry it).
+- There is **no plaintext export** (no `otpauth://` list, CSV or unencrypted JSON).
+- Files are read and written only where the user picks in an Open or Save panel
+  (`files.user-selected.read-write`). Backup files over 4 MB are refused unread.
+
 ## Locking
 
 - Touch ID / password is required before the panel opens.
 - Auto-lock after the chosen timeout once no AuthBar window is on screen
   (a single one-shot timer, not a repeating one).
 - Immediate lock on system sleep, display sleep, screen lock, screensaver and
-  fast user switching. Locking also closes the Add Account window.
+  fast user switching. Locking also closes the Add Account and Export windows.
 
 ## Sandboxing and permissions
 
-- App Sandbox with exactly two entitlements: `app-sandbox` and `device.camera`
-  (plus `keychain-access-groups` in distribution builds). **No network
+- App Sandbox with exactly three entitlements: `app-sandbox`, `device.camera`
+  and `files.user-selected.read-write` for backup files the user picks (plus
+  `keychain-access-groups` in distribution builds). **No network
   entitlement**; the app makes no network connections. The release script refuses
   to ship a build with a network entitlement or `get-task-allow`.
 - Hardened Runtime on. No private APIs.

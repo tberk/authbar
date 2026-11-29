@@ -39,8 +39,7 @@ public enum Base32 {
 
     static let alphabet = Array("ABCDEFGHIJKLMNOPQRSTUVWXYZ234567".utf8)
 
-    /// Encoding is only used by tests and for building otpauth URIs in tests;
-    /// the app never displays or exports secrets.
+    /// Only used by tests; the app never shows secrets as text.
     public static func encode(_ bytes: some Collection<UInt8>) -> String {
         var result: [UInt8] = []
         var buffer: UInt32 = 0

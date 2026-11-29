@@ -30,6 +30,12 @@ targets:
         NSCameraUsageDescription: AuthBar uses the camera only while you scan a setup or Google Authenticator export QR code. Frames are processed in memory and never saved.
         NSHumanReadableCopyright: "Copyright © 2026 Tugberk Kilic"
         ITSAppUsesNonExemptEncryption: false
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: dev.tberk.authbar.backup
+            UTTypeDescription: AuthBar Backup
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [authbar]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(AUTHBAR_BUNDLE_ID)
@@ -41,7 +47,7 @@ targets:
         ENABLE_RESOURCE_ACCESS_CAMERA: YES
         ENABLE_OUTGOING_NETWORK_CONNECTIONS: NO
         ENABLE_INCOMING_NETWORK_CONNECTIONS: NO
-        ENABLE_USER_SELECTED_FILES: ""
+        ENABLE_USER_SELECTED_FILES: readwrite
         CODE_SIGN_STYLE: Automatic
         SWIFT_VERSION: "6.0"
         SWIFT_STRICT_CONCURRENCY: complete

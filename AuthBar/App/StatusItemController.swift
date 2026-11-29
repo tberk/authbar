@@ -30,6 +30,7 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
             rootView: PanelView(actions: .init(
                 addAccount: { [weak self] mode in self?.openAddAccount(mode) },
                 openSettings: { [weak self] in self?.openSettings() },
+                exportAccounts: { [weak self] in self?.openExport() },
                 lock: { [weak self] in self?.lockNow() },
                 unlock: { [weak self] in Task { await self?.unlockFromPanel() } },
                 quit: { NSApp.terminate(nil) },
@@ -103,6 +104,11 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
     private func openAddAccount(_ mode: AddAccountMode) {
         popover.performClose(nil)
         windows.showAddAccount(mode: mode)
+    }
+
+    private func openExport() {
+        popover.performClose(nil)
+        windows.showExport()
     }
 
     private func openSettings() {

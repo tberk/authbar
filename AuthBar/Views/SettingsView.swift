@@ -1,7 +1,16 @@
 import SwiftUI
 
+@MainActor
+struct SettingsActions {
+    var exportAccounts: () -> Void
+    var importBackup: () -> Void
+
+    static let none = SettingsActions(exportAccounts: {}, importBackup: {})
+}
+
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
+    var actions = SettingsActions.none
 
     var body: some View {
         @Bindable var settings = model.settings
@@ -47,6 +56,18 @@ struct SettingsView: View {
                 .padding(.horizontal, 14)
                 .padding(.vertical, 12)
             }
+            section("Backup") {
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(spacing: 8) {
+                        Button("Export Accounts…", action: actions.exportAccounts).buttonStyle(.theme)
+                        Button("Import Backup…", action: actions.importBackup).buttonStyle(.theme)
+                    }
+                    Text("Accounts stay on this Mac and don’t move with Time Machine or Migration Assistant. Keep an encrypted backup, or move them to your phone with QR codes.")
+                        .themeNote()
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
+            }
             section("About") {
                 VStack(spacing: 0) {
                     HStack {
@@ -62,7 +83,7 @@ struct SettingsView: View {
                             .font(Theme.font(13, weight: .medium))
                             .foregroundStyle(Theme.ok)
                             .accessibilityHidden(true)
-                        Text("Secrets stay in this Mac’s Keychain. AuthBar never syncs, exports, or connects to the network.")
+                        Text("Secrets stay in this Mac’s Keychain. AuthBar never syncs or connects to the network, and only exports when you ask, with Touch ID.")
                             .themeNote()
                             .foregroundStyle(Theme.fg2)
                     }

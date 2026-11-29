@@ -30,12 +30,16 @@ public struct ImportCandidate: Identifiable, Sendable {
     public var issuer: String
     public var name: String
     public var parameters: OTPParameters
+    /// Only AuthBar backups carry pin state; other sources import unpinned.
+    public var isPinned: Bool
     public let secret: SensitiveBytes
 
-    public init(issuer: String, name: String, parameters: OTPParameters, secret: SensitiveBytes) {
+    public init(issuer: String, name: String, parameters: OTPParameters, secret: SensitiveBytes,
+                isPinned: Bool = false) {
         self.issuer = issuer.trimmingCharacters(in: .whitespacesAndNewlines)
         self.name = name.trimmingCharacters(in: .whitespacesAndNewlines)
         self.parameters = parameters
+        self.isPinned = isPinned
         self.secret = secret
     }
 
@@ -47,6 +51,18 @@ public struct ImportCandidate: Identifiable, Sendable {
     public func hasSameLabel(issuer: String, name: String) -> Bool {
         self.issuer.caseInsensitiveCompare(issuer) == .orderedSame
             && self.name.caseInsensitiveCompare(name) == .orderedSame
+    }
+}
+
+/// A saved account together with its secret, assembled only while exporting.
+/// The exporter wipes the secret when it is done.
+public struct ExportEntry: Sendable {
+    public let account: Account
+    public let secret: SensitiveBytes
+
+    public init(account: Account, secret: SensitiveBytes) {
+        self.account = account
+        self.secret = secret
     }
 }
 

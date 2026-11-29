@@ -1,14 +1,17 @@
+import AppKit
 import AuthBarCore
 import SwiftUI
+import UniformTypeIdentifiers
 
 enum AddAccountMode: String, CaseIterable, Identifiable {
-    case googleImport, scanQR, manual
+    case googleImport, scanQR, manual, backup
     var id: String { rawValue }
     var title: String {
         switch self {
         case .googleImport: "Google import"
         case .scanQR: "Scan QR code"
         case .manual: "Setup key"
+        case .backup: "Backup file"
         }
     }
 }
@@ -34,6 +37,7 @@ struct AddAccountView: View {
                 case .googleImport: GoogleImportView(close: close)
                 case .scanQR: SingleQRView(close: close)
                 case .manual: ManualEntryView(close: close)
+                case .backup: BackupImportView(close: close)
                 }
             }
             .id(mode) // fresh state (and camera session) per mode
@@ -47,7 +51,7 @@ struct AddAccountView: View {
 }
 
 /// Content above a right-aligned row of buttons, the layout every add-account step shares.
-private struct StepLayout<Content: View, Buttons: View>: View {
+struct StepLayout<Content: View, Buttons: View>: View {
     @ViewBuilder var content: () -> Content
     @ViewBuilder var buttons: () -> Buttons
 
@@ -64,7 +68,7 @@ private struct StepLayout<Content: View, Buttons: View>: View {
     }
 }
 
-private struct NoticeText: View {
+struct NoticeText: View {
     let text: String
     var color = Theme.warn
 
@@ -393,6 +397,106 @@ struct ImportPreview: View {
             result = try model.importAccounts(candidates)
         } catch {
             self.error = error.localizedDescription
+        }
+    }
+}
+
+// MARK: - AuthBar backup file
+
+struct BackupImportView: View {
+    let close: () -> Void
+
+    /// A hostile or wrong file shouldn't be read into memory whole.
+    private static let maxFileSize = 4 * 1024 * 1024
+
+    @State private var file: (name: String, data: Data)?
+    @State private var passphrase = ""
+    @State private var decrypting = false
+    @State private var result: (candidates: [ImportCandidate], issues: [ImportIssue])?
+    @State private var notice: String?
+
+    var body: some View {
+        if let result {
+            ImportPreview(candidates: result.candidates, issues: result.issues, onBack: nil, close: close)
+        } else {
+            StepLayout {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Restore an AuthBar backup").font(Theme.font(13, weight: .semibold))
+                    Text("Choose a .\(Backup.fileExtension) file you exported from AuthBar, then enter its passphrase. Accounts you already have are skipped.")
+                        .themeNote()
+                }
+                HStack(spacing: 10) {
+                    Image(systemName: file == nil ? "doc" : "doc.badge.lock")
+                        .font(Theme.font(15))
+                        .foregroundStyle(file == nil ? Theme.fg3 : Theme.accent)
+                        .frame(width: 30, height: 30)
+                        .accessibilityHidden(true)
+                    Text(file?.name ?? "No file chosen")
+                        .font(Theme.font(13, weight: file == nil ? .regular : .semibold))
+                        .foregroundStyle(file == nil ? Theme.fg3 : Theme.fg)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                    Spacer(minLength: 8)
+                    Button(file == nil ? "Choose File…" : "Change…", action: chooseFile).buttonStyle(.theme)
+                }
+                .padding(.horizontal, 12)
+                .frame(minHeight: 52)
+                .themeGroup()
+                if file != nil {
+                    LabeledField(label: "Passphrase") {
+                        SecureField("Passphrase", text: $passphrase,
+                                    prompt: Text("The passphrase you set when exporting").foregroundStyle(Theme.fg3))
+                            .onSubmit(decrypt)
+                    }
+                }
+                if let notice { NoticeText(text: notice, color: Theme.danger) }
+            } buttons: {
+                Spacer()
+                Button("Cancel", action: close).buttonStyle(.theme).keyboardShortcut(.cancelAction)
+                Button(decrypting ? "Opening…" : "Open Backup", action: decrypt)
+                    .buttonStyle(.themeProminent)
+                    .keyboardShortcut(.defaultAction)
+                    .disabled(file == nil || passphrase.isEmpty || decrypting)
+            }
+            .onDisappear { passphrase = "" }
+        }
+    }
+
+    private func chooseFile() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.authBarBackup]
+        panel.allowsMultipleSelection = false
+        panel.canChooseDirectories = false
+        panel.message = "Choose an AuthBar backup"
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do {
+            let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
+            guard size <= Self.maxFileSize else { throw Backup.Error.notABackup }
+            let data = try Data(contentsOf: url)
+            try Backup.validateHeader(data)
+            file = (url.lastPathComponent, data)
+            notice = nil
+        } catch {
+            file = nil
+            notice = error.localizedDescription
+        }
+    }
+
+    private func decrypt() {
+        guard let data = file?.data, !passphrase.isEmpty, !decrypting else { return }
+        decrypting = true
+        let passphrase = passphrase
+        Task {
+            defer { decrypting = false }
+            do {
+                result = try await Task.detached(priority: .userInitiated) {
+                    try Backup.decrypt(data, passphrase: passphrase)
+                }.value
+                self.passphrase = ""
+                notice = nil
+            } catch {
+                notice = error.localizedDescription
+            }
         }
     }
 }

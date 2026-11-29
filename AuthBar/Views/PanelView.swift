@@ -4,6 +4,7 @@ import SwiftUI
 struct PanelActions {
     var addAccount: (AddAccountMode) -> Void
     var openSettings: () -> Void
+    var exportAccounts: () -> Void
     var lock: () -> Void
     var unlock: () -> Void
     var quit: () -> Void
@@ -88,6 +89,8 @@ struct PanelView: View {
                     Button("Import from Google Authenticator…") { actions.addAccount(.googleImport) }
                     Button("Scan Setup QR Code…") { actions.addAccount(.scanQR) }
                     Button("Enter Setup Key…") { actions.addAccount(.manual) }
+                    Divider()
+                    Button("Restore AuthBar Backup…") { actions.addAccount(.backup) }
                 } label: {
                     Image(systemName: "plus").iconButtonChrome()
                 }
@@ -100,6 +103,8 @@ struct PanelView: View {
             }
             Menu {
                 Button("Settings…", action: actions.openSettings)
+                Button("Export Accounts…", action: actions.exportAccounts)
+                    .disabled(!model.isUnlocked || model.accounts.isEmpty)
                 Button("Lock Now", action: actions.lock).disabled(!model.isUnlocked)
                 Divider()
                 Button("Quit AuthBar", action: actions.quit)
@@ -280,6 +285,10 @@ struct EmptyStateView: View {
                 ActionRow(icon: "key", title: "Enter a setup key",
                           subtitle: "Type the Base32 key by hand") {
                     addAccount(.manual)
+                }
+                ActionRow(icon: "doc.badge.arrow.up", title: "Restore an AuthBar backup",
+                          subtitle: "Open a .authbar file you exported") {
+                    addAccount(.backup)
                 }
             }
         }

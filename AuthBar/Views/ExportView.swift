@@ -1,0 +1,311 @@
+import AppKit
+import AuthBarCore
+import CoreImage
+import CoreImage.CIFilterBuiltins
+import SwiftUI
+import UniformTypeIdentifiers
+
+enum ExportMode: String, CaseIterable, Identifiable {
+    case backup, qrCodes
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .backup: "Backup file"
+        case .qrCodes: "QR codes"
+        }
+    }
+}
+
+struct ExportView: View {
+    @State private var mode: ExportMode = .backup
+    let close: () -> Void
+
+    var body: some View {
+        VStack(spacing: 0) {
+            SegmentedControl(selection: $mode, options: ExportMode.allCases.map { ($0, $0.title) })
+                .accessibilityLabel("How to export")
+                .padding(.horizontal, 20)
+                .padding(.top, 6)
+                .padding(.bottom, 16)
+            Group {
+                switch mode {
+                case .backup: BackupExportView(close: close)
+                case .qrCodes: QRExportView(close: close)
+                }
+            }
+            .id(mode) // fresh state per mode; leaving the QR tab drops its codes
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        }
+        .frame(width: 460, height: 600)
+        .background(Theme.panel)
+        .foregroundStyle(Theme.fg)
+        .tint(Theme.accent)
+    }
+}
+
+// MARK: - Encrypted backup file
+
+private struct BackupExportView: View {
+    @Environment(AppModel.self) private var model
+    let close: () -> Void
+
+    @State private var passphrase = ""
+    @State private var confirmation = ""
+    @State private var working = false
+    @State private var notice: String?
+    @State private var savedName: String?
+
+    private var isTooShort: Bool { passphrase.count < Backup.minimumPassphraseLength }
+    private var mismatch: Bool { !confirmation.isEmpty && confirmation != passphrase }
+
+    var body: some View {
+        StepLayout {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Export an encrypted backup").font(Theme.font(13, weight: .semibold))
+                Text("Saves all \(model.accounts.count) accounts, with their names, pins and order, to a file encrypted with your passphrase. Restore it with Add Account › Backup file, on this Mac or another one.")
+                    .themeNote()
+            }
+            LabeledField(label: "Passphrase",
+                         note: "At least \(Backup.minimumPassphraseLength) characters. A few unrelated words work well.") {
+                SecureField("Passphrase", text: $passphrase, prompt: Text("Passphrase").foregroundStyle(Theme.fg3))
+            }
+            LabeledField(label: "Confirm passphrase") {
+                SecureField("Confirm passphrase", text: $confirmation,
+                            prompt: Text("Type it again").foregroundStyle(Theme.fg3))
+                    .onSubmit(export)
+            }
+            if mismatch {
+                NoticeText(text: "The passphrases don’t match.")
+            }
+            NoticeText(text: "AuthBar can’t recover a forgotten passphrase. Without it, the backup can’t be opened.",
+                       color: Theme.fg3)
+            if let notice { NoticeText(text: notice, color: Theme.danger) }
+        } buttons: {
+            if let savedName {
+                Label("Saved “\(savedName)”", systemImage: "checkmark.circle")
+                    .font(Theme.font(12.5, weight: .medium))
+                    .foregroundStyle(Theme.ok)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+            }
+            Spacer()
+            Button(savedName == nil ? "Cancel" : "Done", action: close)
+                .buttonStyle(.theme)
+                .keyboardShortcut(.cancelAction)
+            Button(working ? "Exporting…" : "Export…", action: export)
+                .buttonStyle(.themeProminent)
+                .keyboardShortcut(.defaultAction)
+                .disabled(isTooShort || confirmation != passphrase || working || model.accounts.isEmpty)
+        }
+        .onDisappear { passphrase = ""; confirmation = "" }
+    }
+
+    private func export() {
+        guard !isTooShort, confirmation == passphrase, !working else { return }
+        working = true
+        notice = nil
+        Task {
+            defer { working = false }
+            do {
+                guard var data = try await model.makeBackup(passphrase: passphrase) else { return }
+                defer { data.wipe() }
+                guard let url = chooseDestination() else { return }
+                try data.write(to: url, options: [.atomic])
+                passphrase = ""
+                confirmation = ""
+                savedName = url.lastPathComponent
+            } catch {
+                notice = error.localizedDescription
+            }
+        }
+    }
+
+    private func chooseDestination() -> URL? {
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [.authBarBackup]
+        panel.canCreateDirectories = true
+        panel.isExtensionHidden = false
+        panel.nameFieldStringValue = "AuthBar Backup \(Date.now.formatted(.iso8601.year().month().day())).\(Backup.fileExtension)"
+        panel.message = "Keep the backup somewhere safe, like an external drive or your password manager."
+        return panel.runModal() == .OK ? panel.url : nil
+    }
+}
+
+// MARK: - Google Authenticator transfer QR codes
+
+private struct QRExportView: View {
+    @Environment(AppModel.self) private var model
+    let close: () -> Void
+
+    @State private var export: GoogleMigration.Export?
+    @State private var page = 0
+    @State private var working = false
+    @State private var notice: String?
+
+    var body: some View {
+        if let export, !export.codes.isEmpty {
+            codes(export)
+        } else {
+            intro
+        }
+    }
+
+    private var intro: some View {
+        StepLayout {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Move accounts to your phone").font(Theme.font(13, weight: .semibold))
+                Text("Shows your accounts as Google Authenticator transfer QR codes. Most authenticator apps can scan them, including Google Authenticator.")
+                    .themeNote()
+            }
+            VStack(alignment: .leading, spacing: 9) {
+                step(1, "On your phone, open your authenticator app")
+                step(2, "Choose to import or **transfer accounts** and scan a QR code")
+                step(3, "Scan each code AuthBar shows")
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .themeGroup()
+            NoticeText(text: "Anyone who sees or photographs these codes can copy your accounts. Show them only to your own phone.")
+            if let export, export.codes.isEmpty {
+                NoticeText(text: "None of your accounts can be shown as QR codes.", color: Theme.danger)
+                skippedList(export.skipped)
+            }
+            if let notice { NoticeText(text: notice, color: Theme.danger) }
+        } buttons: {
+            Spacer()
+            Button("Cancel", action: close).buttonStyle(.theme).keyboardShortcut(.cancelAction)
+            Button(working ? "Preparing…" : "Show QR Codes", action: show)
+                .buttonStyle(.themeProminent)
+                .keyboardShortcut(.defaultAction)
+                .disabled(working || model.accounts.isEmpty)
+        }
+    }
+
+    private func codes(_ export: GoogleMigration.Export) -> some View {
+        StepLayout {
+            HStack(alignment: .firstTextBaseline) {
+                Text(export.codes.count == 1 ? "Scan this code" : "Code \(page + 1) of \(export.codes.count)")
+                    .font(Theme.font(13, weight: .semibold).monospacedDigit())
+                Spacer()
+                if export.codes.count > 1 {
+                    Text(page + 1 < export.codes.count ? "Scan, then show the next one" : "Last code").themeNote()
+                }
+            }
+            QRCodeImage(payload: export.codes[page])
+                .frame(maxWidth: .infinity)
+            if !export.skipped.isEmpty {
+                NoticeText(text: export.skipped.count == 1
+                           ? "1 account isn’t included. Add it on your phone by hand."
+                           : "\(export.skipped.count) accounts aren’t included. Add them on your phone by hand.")
+                skippedList(export.skipped)
+            }
+        } buttons: {
+            if export.codes.count > 1 {
+                Button("Previous") { page -= 1 }.buttonStyle(.theme).disabled(page == 0)
+                Button("Next") { page += 1 }
+                    .buttonStyle(.theme)
+                    .disabled(page + 1 >= export.codes.count)
+            }
+            Spacer()
+            Button("Done", action: finish).buttonStyle(.themeProminent).keyboardShortcut(.defaultAction)
+        }
+        .onDisappear(perform: wipe)
+    }
+
+    private func skippedList(_ issues: [ImportIssue]) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach(issues) { issue in
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(issue.label).font(Theme.font(12, weight: .semibold)).lineLimit(1)
+                        Text(issue.reason).themeNote()
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+        }
+        .frame(maxHeight: 110)
+        .themeGroup()
+    }
+
+    private func step(_ number: Int, _ text: LocalizedStringKey) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Text("\(number)")
+                .font(Theme.mono(10.5))
+                .foregroundStyle(Theme.fg2)
+                .frame(width: 18, height: 18)
+                .background(Theme.panel, in: .circle)
+                .overlay { Circle().strokeBorder(Theme.line) }
+            Text(text).font(Theme.font(12.5)).foregroundStyle(Theme.fg2)
+        }
+    }
+
+    private func show() {
+        guard !working else { return }
+        working = true
+        notice = nil
+        Task {
+            defer { working = false }
+            do {
+                guard let result = try await model.makeGoogleExport() else { return }
+                page = 0
+                export = result
+            } catch {
+                notice = error.localizedDescription
+            }
+        }
+    }
+
+    private func finish() {
+        wipe()
+        close()
+    }
+
+    /// Best effort, like the rest of AuthBar's secret handling: zero the
+    /// payloads in place, then drop them.
+    private func wipe() {
+        guard let count = export?.codes.count else { return }
+        for i in 0..<count { export?.codes[i].wipe() }
+        export = nil
+    }
+}
+
+/// Renders a QR code from raw payload bytes, without going through a `String`.
+private struct QRCodeImage: View {
+    let payload: Data
+    @State private var image: CGImage?
+
+    var body: some View {
+        Group {
+            if let image {
+                Image(decorative: image, scale: 1)
+                    .interpolation(.none)
+                    .resizable()
+                    .scaledToFit()
+            } else {
+                Color.clear
+            }
+        }
+        .frame(width: 280, height: 280)
+        .padding(14)
+        // Phone cameras need dark modules on a light background, whatever the theme.
+        .background(.white, in: .rect(cornerRadius: Theme.radius(12)))
+        .accessibilityLabel("Transfer QR code")
+        .task(id: payload) { image = Self.render(payload) }
+        .onDisappear { image = nil }
+    }
+
+    private static func render(_ payload: Data) -> CGImage? {
+        let filter = CIFilter.qrCodeGenerator()
+        filter.message = payload
+        filter.correctionLevel = "M"
+        guard let output = filter.outputImage else { return nil }
+        // Scale by a whole number so every module stays sharp.
+        let scale = max(1, (560 / output.extent.width).rounded(.down))
+        let scaled = output.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
+        return CIContext(options: [.cacheIntermediates: false]).createCGImage(scaled, from: scaled.extent)
+    }
+}
