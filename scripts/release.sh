@@ -109,5 +109,5 @@ echo "==> Gatekeeper assessment"
 spctl --assess --type execute --verbose "$APP"
 spctl --assess --type open --context context:primary-signature --verbose "$DMG"
 
-shasum -a 256 "$ZIP" "$DMG" | tee "$DIST/SHA256SUMS-$VERSION.txt"
+(cd "$DIST" && shasum -a 256 "$(basename "$ZIP")" "$(basename "$DMG")") | tee "$DIST/SHA256SUMS-$VERSION.txt"
 echo "==> Done: $ZIP, $DMG"
