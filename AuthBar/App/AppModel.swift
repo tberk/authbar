@@ -32,6 +32,23 @@ final class AppModel {
     @ObservationIgnored private var codeCache: [UUID: (counter: UInt64, code: String)] = [:]
     @ObservationIgnored var onLock: (() -> Void)?
 
+    #if DEBUG
+    /// Screenshot mode only: in-memory demo secrets and a row drawn as hovered.
+    @ObservationIgnored private var demoSecrets: [UUID: Data] = [:]
+    var demoHoveredID: UUID?
+
+    func enterDemoMode(accounts: [(Account, secret: Data)]) {
+        demoSecrets = Dictionary(uniqueKeysWithValues: accounts.map { ($0.0.id, $0.secret) })
+        self.accounts = AccountList.sorted(accounts.map(\.0))
+        lockState = .unlocked
+    }
+
+    func setDemoState(searchText: String = "", copiedAccountID: UUID? = nil) {
+        self.searchText = searchText
+        self.copiedAccountID = copiedAccountID
+    }
+    #endif
+
     var isUnlocked: Bool { lockState == .unlocked }
     var isSearching: Bool { !searchText.trimmingCharacters(in: .whitespaces).isEmpty }
     var visibleAccounts: [Account] { AccountList.filter(accounts, query: searchText) }
@@ -122,6 +139,11 @@ final class AppModel {
     // MARK: - Codes
 
     func code(for account: Account, at date: Date) -> String? {
+        #if DEBUG
+        if let demo = demoSecrets[account.id] {
+            return TOTP.code(secret: SensitiveBytes(bytes: demo), at: date, parameters: account.parameters)
+        }
+        #endif
         guard let context, isUnlocked else { return nil }
         let counter = TOTP.counter(at: date, period: account.parameters.period)
         if let cached = codeCache[account.id], cached.counter == counter { return cached.code }

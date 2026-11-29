@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/cover.png" alt="AuthBar: two-factor codes, one click away, in your Mac's menu bar" width="100%">
+</p>
+
 # AuthBar
 
 A macOS menu bar authenticator for two-factor (TOTP) codes. Add accounts by
@@ -17,6 +21,18 @@ setup key, then copy a code with one click.
   Universal Clipboard, and cleared after 30 s if still on the clipboard.
 
 See [docs/SECURITY.md](docs/SECURITY.md) for the security model.
+
+## Screenshots
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/panel-dark.png">
+  <img src="docs/images/panel-light.png" alt="The AuthBar panel: a hovered account showing its code and countdown, a search with the top match selected, and a copied code">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/windows-dark.png">
+  <img src="docs/images/windows-light.png" alt="Reviewing accounts found in a Google Authenticator export, and the Settings window">
+</picture>
 
 ## Requirements
 
@@ -53,6 +69,19 @@ swift test --package-path Packages/AuthBarCore          # TOTP (RFC 6238/4226 ve
 xcodebuild -scheme AuthBar -derivedDataPath build/DerivedData -allowProvisioningUpdates test   # Keychain + clipboard (hosted)
 ```
 
+## Screenshots and cover image
+
+The README images are rendered from the real views with made-up demo accounts
+(Debug builds only, no Keychain access):
+
+```bash
+scripts/screenshots.sh                 # raw captures -> docs/images/screenshots/
+swift scripts/make-readme-images.swift # cover, social preview and framed sets -> docs/images/
+```
+
+`docs/images/social-preview.png` (1280×640) is sized for the repository's
+social preview (Settings › General › Social preview).
+
 ## Project layout
 
 | Path | Contents |
@@ -61,7 +90,7 @@ xcodebuild -scheme AuthBar -derivedDataPath build/DerivedData -allowProvisioning
 | `AuthBar/App` | App entry, menu bar item, windows, app state and locking. |
 | `AuthBar/Services` | Keychain store, clipboard, camera QR scanner, settings. |
 | `AuthBar/Views` | SwiftUI panel, account rows, add-account flows, settings. |
-| `scripts/` | Release, GitHub publish and Homebrew cask scripts. |
+| `scripts/` | Release, GitHub publish, Homebrew cask and README image scripts. |
 
 ## Releasing
 

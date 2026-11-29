@@ -20,6 +20,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var lockObserver: SystemLockObserver?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        #if DEBUG
+        if let output = ScreenshotMode.outputDirectory {
+            Task { await ScreenshotMode.run(model: model, output: output) }
+            return
+        }
+        #endif
         let windows = WindowCoordinator(model: model)
         self.windows = windows
         statusController = StatusItemController(model: model, windows: windows)

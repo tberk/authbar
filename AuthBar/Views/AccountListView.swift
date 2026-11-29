@@ -95,6 +95,13 @@ struct AccountRow: View {
 
     private var isCopied: Bool { model.copiedAccountID == account.id }
 
+    private var showsHover: Bool {
+        #if DEBUG
+        if model.demoHoveredID == account.id { return true }
+        #endif
+        return isHovered
+    }
+
     var body: some View {
         HStack(spacing: 10) {
             if isCopied {
@@ -116,7 +123,7 @@ struct AccountRow: View {
             Spacer(minLength: 4)
             if isCopied {
                 Text("Copied").font(.system(size: 12.5, weight: .semibold)).foregroundStyle(Theme.ok)
-            } else if isHovered || isTopMatch {
+            } else if showsHover || isTopMatch {
                 // Only the hovered row (or the top search match) computes a code and ticks once a second.
                 CodeView(account: account)
             }
@@ -146,7 +153,7 @@ struct AccountRow: View {
         if isCopied { return Theme.okSoft }
         // The top match is a selection (what Return copies), so it must not look like a second hover.
         if isTopMatch { return Theme.accentSoft }
-        return isHovered ? Theme.hover : .clear
+        return showsHover ? Theme.hover : .clear
     }
 }
 
