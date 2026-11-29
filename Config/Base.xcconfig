@@ -1,0 +1,12 @@
+// Shared build settings. Signing identity and team live in Local.xcconfig,
+// which is git-ignored. Copy Local.xcconfig.example to Local.xcconfig.
+
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+AUTHBAR_BUNDLE_ID = dev.tberk.AuthBar
+
+// Ad-hoc "Sign to Run Locally" by default when no team is configured.
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"

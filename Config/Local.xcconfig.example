@@ -1,0 +1,6 @@
+// Copy to Config/Local.xcconfig (git-ignored) and fill in your team.
+// Never commit this file.
+DEVELOPMENT_TEAM = YOURTEAMID
+CODE_SIGN_IDENTITY = Apple Development
+// Optional: override the bundle identifier for your own builds.
+// AUTHBAR_BUNDLE_ID = com.example.AuthBar

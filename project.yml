@@ -1,0 +1,58 @@
+name: AuthBar
+options:
+  bundleIdPrefix: dev.tberk
+  deploymentTarget:
+    macOS: "27.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+packages:
+  AuthBarCore:
+    path: Packages/AuthBarCore
+targets:
+  AuthBar:
+    type: application
+    platform: macOS
+    sources:
+      - path: AuthBar
+    dependencies:
+      - package: AuthBarCore
+    entitlements:
+      path: AuthBar/AuthBar.entitlements
+    info:
+      path: AuthBar/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: AuthBar
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.utilities
+        NSCameraUsageDescription: AuthBar uses the camera only while you scan a setup or Google Authenticator export QR code. Frames are processed in memory and never saved.
+        NSHumanReadableCopyright: "Copyright © 2026 Tugberk Kilic"
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(AUTHBAR_BUNDLE_ID)
+        PRODUCT_NAME: AuthBar
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_USER_SELECTED_FILES: ""
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        DEAD_CODE_STRIPPING: YES
+        ENABLE_PREVIEWS: NO
+        GENERATE_INFOPLIST_FILE: NO
+        COMBINE_HIDPI_IMAGES: YES
+schemes:
+  AuthBar:
+    build:
+      targets:
+        AuthBar: all
+    run:
+      config: Debug
+    archive:
+      config: Release
