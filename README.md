@@ -1,7 +1,8 @@
 # AuthBar
 
-A macOS menu bar app that generates TOTP codes for accounts moved over from
-Google Authenticator. It lives in the menu bar and copies a code with one click.
+A macOS menu bar authenticator for two-factor (TOTP) codes. Add accounts by
+importing from Google Authenticator, scanning a setup QR code or entering a
+setup key, then copy a code with one click.
 
 - **Menu bar only.** No Dock icon, no main window. Click the icon for a compact panel.
 - **Touch ID** (or your Mac password) to open. Stays unlocked for a short timeout
