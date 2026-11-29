@@ -67,6 +67,10 @@ notability requirements.
 ## Mac App Store
 
 1. Create the app record in App Store Connect with the bundle ID from `Config/Base.xcconfig`.
+   The name, subtitle, description, keywords, URLs, privacy answers and review
+   notes are in [app-store/listing.md](app-store/listing.md). The screenshots are in
+   `docs/app-store/screenshots/` and are rendered with the README images by
+   `swift scripts/make-readme-images.swift`.
 2. Build and upload:
 
    ```bash
@@ -74,6 +78,8 @@ notability requirements.
    ```
 
    `UPLOAD=0` exports locally instead of uploading.
-3. App Review notes: camera is used only to scan QR codes. User-selected file
-   access is used only to save and open encrypted backups the user picks in an
-   Open/Save panel. No network, no data collection (see `AuthBar/Resources/PrivacyInfo.xcprivacy`).
+3. In App Store Connect, pick the uploaded build for the version, paste the
+   review notes from [app-store/listing.md](app-store/listing.md) and submit for review.
+
+The privacy policy URL points at [PRIVACY.md](PRIVACY.md). Keep it in step with
+`AuthBar/Resources/PrivacyInfo.xcprivacy` if the app ever starts handling data.

@@ -24,7 +24,8 @@ setup key, then copy a code with one click.
 - Copied codes are marked concealed/transient for clipboard managers, kept off
   Universal Clipboard, and cleared after 30 s if still on the clipboard.
 
-See [docs/SECURITY.md](docs/SECURITY.md) for the security model.
+See [docs/SECURITY.md](docs/SECURITY.md) for the security model and
+[docs/PRIVACY.md](docs/PRIVACY.md) for the privacy policy.
 
 ## Screenshots
 
@@ -117,7 +118,8 @@ The README images are rendered from the real views with made-up demo accounts
 
 ```bash
 scripts/screenshots.sh                 # raw captures -> docs/images/screenshots/
-swift scripts/make-readme-images.swift # cover, social preview, framed sets and Matrix teaser -> docs/images/
+swift scripts/make-readme-images.swift # cover, social preview, framed sets, Matrix teaser -> docs/images/
+                                       # and App Store screenshots -> docs/app-store/screenshots/
 ```
 
 `docs/images/social-preview.png` (1280×640) is sized for the repository's
