@@ -6,6 +6,7 @@
 //   social-preview.png             1280×640 for GitHub's social preview setting
 //   panel-{light,dark}.png         the menu bar panel in three states
 //   windows-{light,dark}.png       Google import review and Settings
+//   matrix.png                     Matrix theme teaser: codes and lock screen
 import AppKit
 import SwiftUI
 
@@ -137,6 +138,44 @@ struct WindowSet: View {
         .padding(.horizontal, 56)
         .padding(.top, 40)
         .padding(.bottom, 56)
+    }
+}
+
+/// Matrix is always dark, so it gets one image on its own backdrop.
+struct MatrixSet: View {
+    private static let green = Color(hex: 0x00FF66)
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 44) {
+            item("panel-matrix.png", "Wake up, Neo", "Your codes, in falling green rain")
+            item("locked-matrix.png", "Follow the white rabbit", "Touch ID to jack back in")
+        }
+        .padding(.horizontal, 56)
+        .padding(.top, 40)
+        .padding(.bottom, 56)
+        .background {
+            ZStack {
+                Color(hex: 0x020A05)
+                RadialGradient(colors: [Self.green.opacity(0.16), .clear],
+                               center: .top, startRadius: 0, endRadius: 520)
+                DotGrid().opacity(0.05)
+            }
+        }
+        .environment(\.colorScheme, .dark)
+    }
+
+    private func item(_ file: String, _ title: String, _ detail: String) -> some View {
+        VStack(spacing: 26) {
+            Framed(image: shot(file), dark: true)
+                .shadow(color: Self.green.opacity(0.18), radius: 40)
+            VStack(spacing: 4) {
+                Text(title).font(.system(size: 15, weight: .semibold, design: .monospaced))
+                    .foregroundStyle(Self.green)
+                Text(detail).font(.system(size: 13, design: .monospaced))
+                    .foregroundStyle(Self.green.opacity(0.6))
+            }
+            .multilineTextAlignment(.center)
+        }
     }
 }
 
@@ -313,4 +352,5 @@ MainActor.assumeIsolated {
         render(PanelSet(dark: dark), to: "panel-\(suffix).png")
         render(WindowSet(dark: dark), to: "windows-\(suffix).png")
     }
+    render(MatrixSet(), to: "matrix.png")
 }

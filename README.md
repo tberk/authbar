@@ -20,6 +20,7 @@ setup key, then copy a code with one click.
 - **Back up** to an encrypted `.authbar` file (passphrase, AES-256-GCM) and restore
   it on this Mac or a new one, or **move accounts to your phone** with Google
   Authenticator transfer QR codes. Every export asks for Touch ID again.
+- **Themes:** follow the system, Light, Dark, or **Matrix**.
 - Copied codes are marked concealed/transient for clipboard managers, kept off
   Universal Clipboard, and cleared after 30 s if still on the clipboard.
 
@@ -36,6 +37,13 @@ See [docs/SECURITY.md](docs/SECURITY.md) for the security model.
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/windows-dark.png">
   <img src="docs/images/windows-light.png" alt="Reviewing accounts found in a Google Authenticator export, and the Settings window">
 </picture>
+
+### Matrix theme
+
+Pick **Matrix** in Settings › Appearance for green-on-black codes, a monospaced
+face and digital rain behind the list.
+
+<img src="docs/images/matrix.png" alt="The Matrix theme: green monospaced codes over falling digital rain, and the lock screen">
 
 ## Install
 
@@ -86,7 +94,7 @@ The README images are rendered from the real views with made-up demo accounts
 
 ```bash
 scripts/screenshots.sh                 # raw captures -> docs/images/screenshots/
-swift scripts/make-readme-images.swift # cover, social preview and framed sets -> docs/images/
+swift scripts/make-readme-images.swift # cover, social preview, framed sets and Matrix teaser -> docs/images/
 ```
 
 `docs/images/social-preview.png` (1280×640) is sized for the repository's
