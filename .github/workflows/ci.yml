@@ -23,4 +23,4 @@ jobs:
             -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO build
       - name: Assert no network entitlement
         run: |
-          ! grep -i network AuthBar/*.entitlements
+          ! grep -E 'com\.apple\.security\.network\.(client|server)' AuthBar/*.entitlements
