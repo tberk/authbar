@@ -16,8 +16,8 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
             present(addWindow)
             return
         }
-        Task { [weak self] in
-            guard let self, await model.unlock() else { return }
+        afterUnlock { [weak self] in
+            guard let self else { return }
             let view = AddAccountView(initialMode: mode, close: { [weak self] in self?.addWindow?.close() })
                 .environment(model)
             let window = makeWindow(title: "Add Account", content: view)
@@ -32,8 +32,8 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
             present(exportWindow)
             return
         }
-        Task { [weak self] in
-            guard let self, await model.unlock() else { return }
+        afterUnlock { [weak self] in
+            guard let self else { return }
             let view = ExportView(close: { [weak self] in self?.exportWindow?.close() }).environment(model)
             let window = makeWindow(title: "Export Accounts", content: view)
             exportWindow = window
@@ -78,9 +78,27 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
         return window
     }
 
+    /// Runs `body` right away when already unlocked, so the window opens in the
+    /// same turn as the click (while AuthBar is still the active app); otherwise
+    /// after authentication succeeds.
+    private func afterUnlock(_ body: @escaping @MainActor () -> Void) {
+        if model.isUnlocked {
+            body()
+            return
+        }
+        Task {
+            guard await model.unlock() else { return }
+            body()
+        }
+    }
+
     private func present(_ window: NSWindow) {
         NSApp.activate()
         window.makeKeyAndOrderFront(nil)
+        // `activate()` is only a request: if another app became active meanwhile
+        // (the panel closing, a Touch ID prompt), the window would open behind it.
+        // Bring it up regardless so the scanner is never running out of sight.
+        window.orderFrontRegardless()
     }
 
     func windowWillClose(_ notification: Notification) {
