@@ -32,7 +32,8 @@ Choose **"No, we do not collect data from this app."** The result is
 
 ## Pricing
 
-Your choice. A paid price needs the Paid Apps agreement (Business section).
+Free (price tier 0), in all regions. AuthBar is open source, so there are no
+In-App Purchases or subscriptions, and no Paid Apps agreement is needed.
 
 ## Version 1.0
 
@@ -99,16 +100,39 @@ demo captures made by `scripts/screenshots.sh`.
 
 **Sign-in required:** No.
 
-**Notes:**
+**Notes** (keep it under 4000 characters):
 
 ```
-AuthBar is a menu bar app (LSUIElement): it has no Dock icon or main window. Click the shield icon in the menu bar to open it, then unlock with Touch ID or the Mac password.
+AuthBar has no user accounts, no login, no user-generated content shared with others, and no paid content or In-App Purchases. It is free and open source: github.com/tberk/authbar
 
-To try it without a real account, click + > Setup key, enter any issuer and account name and the key JBSWY3DPEHPK3PXP, then click Add Account. Hover the row to see the code and click to copy.
+PURPOSE AND AUDIENCE
+AuthBar is a two-factor authenticator (TOTP, RFC 6238) for the Mac menu bar. It is for anyone who signs in to websites with two-factor codes on their Mac, such as developers, IT staff and everyday users who use an authenticator app. Normally they have to find their phone and type the code over. AuthBar shows the codes in the menu bar behind Touch ID, so a code is one click away and copied to the clipboard. Secrets stay in this Mac's Keychain, device-only, and the app never connects to the network.
 
-Camera: used only while the user scans a setup QR code or a Google Authenticator export QR code. Frames are processed in memory with Vision and never saved or sent.
+HOW TO USE IT (no login, no demo account needed)
+- AuthBar is a menu bar app (LSUIElement): there is no Dock icon or main window. After launching, click the shield icon in the menu bar.
+- Click Unlock and use Touch ID or the Mac password.
+- Click + > Enter Setup Key. Enter any Issuer (e.g. Example) and Account name (e.g. reviewer@example.com), Secret key JBSWY3DPEHPK3PXP, then click Add Account.
+- Hover the row to see the 6-digit code and the 30 s countdown. Click it to copy. Type in the search field and press Return to copy the top match.
+- Right-click a row to pin, rename or delete it. Drag rows to reorder.
+- + > Scan Setup QR Code uses the Mac camera to read an otpauth:// QR code from any website's two-factor setup page. + > Import from Google Authenticator reads the transfer QR codes from Google Authenticator's Transfer accounts > Export screen.
+- ... (More) > Export Accounts saves an encrypted .authbar backup (asks for Touch ID and a passphrase) or shows transfer QR codes for a phone. + > Restore AuthBar Backup opens that file again.
+- ... > Settings: launch at login, theme (System, Light, Dark, Matrix) and lock timeout. The app also locks when the Mac sleeps or the screen locks.
+No sample files are needed; the setup key above is enough to try every feature.
 
-User-selected files: used only to save and open encrypted backup files the user picks in an Open or Save panel.
+EXTERNAL SERVICES
+None. AuthBar uses no external services, servers, SDKs, analytics, authentication, payment or AI services. It has no network entitlement. It uses only Apple system frameworks on the device: Keychain and LocalAuthentication (Touch ID), AVFoundation and Vision (reading QR codes in memory), CryptoKit (backup encryption) and ServiceManagement (launch at login).
 
-The app has no network entitlement and collects no data.
+REGIONAL DIFFERENCES
+None. The app works the same in all regions. The interface is in English.
+
+REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+Not applicable. AuthBar is not in a regulated industry and contains no third-party content. It implements the open TOTP/HOTP standards (RFC 6238/4226) and the publicly documented otpauth:// URI format. It is not affiliated with Google; "Google Authenticator" is named only to describe import and export compatibility.
+
+PERMISSIONS
+Camera: used only while scanning a QR code. Frames are processed in memory and never saved or sent.
+User-selected files: used only for backup files the user picks in an Open or Save panel.
+The app collects no data.
+
+SCREEN CAPTURE
+AuthBar's panel and windows are excluded from screen capture (NSWindow.sharingType = .none) so two-factor codes never appear in screenshots, screen recordings or screen sharing. Screenshots or recordings taken during review will show the app as blank. This is intended.
 ```
