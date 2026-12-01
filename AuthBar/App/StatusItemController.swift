@@ -56,8 +56,11 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
         NSApp.activate()
         popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
         tintPopoverChrome()
-        popover.contentViewController?.view.window?.sharingType = .none // keep codes out of screen capture
-        popover.contentViewController?.view.window?.makeKey()
+        guard let window = popover.contentViewController?.view.window else { return }
+        window.sharingType = .none // keep codes out of screen capture
+        // After a Touch ID prompt focus may have gone back to the previous app;
+        // take it back so search gets typing right away.
+        window.bringToFront()
     }
 
     /// Paints the popover's frame (including its arrow) in the panel colour,

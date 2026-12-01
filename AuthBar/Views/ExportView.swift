@@ -54,6 +54,7 @@ private struct BackupExportView: View {
     @State private var working = false
     @State private var notice: String?
     @State private var savedName: String?
+    @State private var host = HostWindow()
 
     private var isTooShort: Bool { passphrase.count < Backup.minimumPassphraseLength }
     private var mismatch: Bool { !confirmation.isEmpty && confirmation != passphrase }
@@ -97,6 +98,7 @@ private struct BackupExportView: View {
                 .keyboardShortcut(.defaultAction)
                 .disabled(isTooShort || confirmation != passphrase || working || model.accounts.isEmpty)
         }
+        .hostWindow(host)
         .onDisappear { passphrase = ""; confirmation = "" }
     }
 
@@ -107,7 +109,11 @@ private struct BackupExportView: View {
         Task {
             defer { working = false }
             do {
-                guard var data = try await model.makeBackup(passphrase: passphrase) else { return }
+                let result = try await model.makeBackup(passphrase: passphrase)
+                // The Touch ID prompt hands focus to the previous app; come back
+                // so the save panel and this window aren't left behind it.
+                host.bringToFront()
+                guard var data = result else { return }
                 defer { data.wipe() }
                 guard let url = chooseDestination() else { return }
                 try data.write(to: url, options: [.atomic])
@@ -115,6 +121,7 @@ private struct BackupExportView: View {
                 confirmation = ""
                 savedName = url.lastPathComponent
             } catch {
+                host.bringToFront()
                 notice = error.localizedDescription
             }
         }
@@ -141,13 +148,17 @@ private struct QRExportView: View {
     @State private var page = 0
     @State private var working = false
     @State private var notice: String?
+    @State private var host = HostWindow()
 
     var body: some View {
-        if let export, !export.codes.isEmpty {
-            codes(export)
-        } else {
-            intro
+        Group {
+            if let export, !export.codes.isEmpty {
+                codes(export)
+            } else {
+                intro
+            }
         }
+        .hostWindow(host)
     }
 
     private var intro: some View {
@@ -250,10 +261,15 @@ private struct QRExportView: View {
         Task {
             defer { working = false }
             do {
-                guard let result = try await model.makeGoogleExport() else { return }
+                let made = try await model.makeGoogleExport()
+                // The Touch ID prompt hands focus to the previous app; come back
+                // so the codes aren't shown in a window hidden behind it.
+                host.bringToFront()
+                guard let result = made else { return }
                 page = 0
                 export = result
             } catch {
+                host.bringToFront()
                 notice = error.localizedDescription
             }
         }
