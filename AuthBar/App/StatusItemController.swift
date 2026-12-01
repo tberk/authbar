@@ -101,19 +101,22 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
         await openPanel()
     }
 
+    // Open the window before closing the panel: closing it first leaves the
+    // agent app with no window, macOS hands focus back to the previous app,
+    // and the new window can end up behind it.
     private func openAddAccount(_ mode: AddAccountMode) {
-        popover.performClose(nil)
         windows.showAddAccount(mode: mode)
+        popover.performClose(nil)
     }
 
     private func openExport() {
-        popover.performClose(nil)
         windows.showExport()
+        popover.performClose(nil)
     }
 
     private func openSettings() {
-        popover.performClose(nil)
         windows.showSettings()
+        popover.performClose(nil)
     }
 
     // MARK: NSPopoverDelegate
