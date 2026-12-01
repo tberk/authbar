@@ -90,6 +90,19 @@ AuthBar is open source: github.com/tberk/authbar
 First release.
 ```
 
+## Version 1.0.1
+
+Promotional text, keywords and description are unchanged from 1.0.
+
+### What's New (4000)
+
+```
+Fixes windows that could open behind other apps:
+• Importing accounts from another authenticator app: the scanner window now always opens in front, including right after you allow camera access. Before, the camera could turn on while the window stayed hidden behind another app.
+• Export: after Touch ID, the Export window comes back to the front, so transfer QR codes and the save panel are no longer hidden.
+• Unlocking from the menu bar icon now lets you start typing in search right away.
+```
+
 ## Screenshots
 
 Upload `docs/app-store/screenshots/01-…05-*.png` in order (2880×1800, accepted
