@@ -92,13 +92,10 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
         }
     }
 
+    /// Brought up even if activation is refused (the panel just closed, or a
+    /// Touch ID prompt took focus), so a window never opens behind another app.
     private func present(_ window: NSWindow) {
-        NSApp.activate()
-        window.makeKeyAndOrderFront(nil)
-        // `activate()` is only a request: if another app became active meanwhile
-        // (the panel closing, a Touch ID prompt), the window would open behind it.
-        // Bring it up regardless so the scanner is never running out of sight.
-        window.orderFrontRegardless()
+        window.bringToFront()
     }
 
     func windowWillClose(_ notification: Notification) {

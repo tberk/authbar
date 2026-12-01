@@ -123,49 +123,16 @@ struct ScannerSurface: View {
         }
         .clipShape(.rect(cornerRadius: Theme.radius(12)))
         .overlay { RoundedRectangle(cornerRadius: Theme.radius(12)).strokeBorder(Theme.line) }
-        .background(HostWindowReader(host: host))
+        .hostWindow(host)
         .task {
             // The first time, macOS shows its camera permission prompt. Whichever
             // button is clicked, focus goes back to the previously active app and
             // this window drops behind it, so bring it back to the front.
             let willPrompt = AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined
             do { try await scanner.start(onCode: onCode) } catch { self.error = error.localizedDescription }
-            if willPrompt, let window = host.window {
-                NSApp.activate()
-                window.makeKeyAndOrderFront(nil)
-                window.orderFrontRegardless()
-            }
+            if willPrompt { host.bringToFront() }
         }
         .onDisappear { scanner.stop() }
-    }
-}
-
-/// Holds the window a SwiftUI view is in, without making SwiftUI observe it.
-private final class HostWindow {
-    weak var window: NSWindow?
-}
-
-/// Records the hosting window into `host` once the view is placed in one.
-private struct HostWindowReader: NSViewRepresentable {
-    let host: HostWindow
-
-    func makeNSView(context: Context) -> NSView { Reader(host: host) }
-    func updateNSView(_ nsView: NSView, context: Context) {}
-
-    private final class Reader: NSView {
-        let host: HostWindow
-        init(host: HostWindow) {
-            self.host = host
-            super.init(frame: .zero)
-        }
-
-        @available(*, unavailable)
-        required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
-
-        override func viewDidMoveToWindow() {
-            super.viewDidMoveToWindow()
-            host.window = window
-        }
     }
 }
 
