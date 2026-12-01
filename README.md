@@ -92,8 +92,8 @@ open AuthBar.xcodeproj                                    # then Run
 Or from the command line:
 
 ```bash
-xcodegen generate && xcodebuild -scheme AuthBar -derivedDataPath build/DerivedData -allowProvisioningUpdates build
-open build/DerivedData/Build/Products/Debug/AuthBar.app
+xcodegen generate && xcodebuild -scheme AuthBar -derivedDataPath build.noindex/DerivedData -allowProvisioningUpdates build
+open build.noindex/DerivedData/Build/Products/Debug/AuthBar.app
 ```
 
 Without a team, the app is ad-hoc signed ("Sign to Run Locally").
@@ -108,7 +108,7 @@ release builds. The hosted Keychain test then asks for Touch ID once.
 
 ```bash
 swift test --package-path Packages/AuthBarCore          # TOTP (RFC 6238/4226 vectors), parsers, list logic
-xcodebuild -scheme AuthBar -derivedDataPath build/DerivedData -allowProvisioningUpdates test   # Keychain + clipboard (hosted)
+xcodebuild -scheme AuthBar -derivedDataPath build.noindex/DerivedData -allowProvisioningUpdates test   # Keychain + clipboard (hosted)
 ```
 
 ## Screenshots and cover image
