@@ -52,11 +52,11 @@ struct AccountListView: View {
     }
 
     private func header(_ title: String) -> some View {
-        SectionLabel(title)
+        SectionLabel(title, size: 11)
             .padding(.horizontal, 8)
             .padding(.top, 8)
             .padding(.bottom, 5)
-            .frame(maxWidth: .infinity, minHeight: 34, alignment: .bottomLeading)
+            .frame(maxWidth: .infinity, minHeight: 32, alignment: .bottomLeading)
             .listRowInsets(EdgeInsets())
             .listRowSeparator(.hidden)
             .listRowBackground(Color.clear)
@@ -102,42 +102,51 @@ struct AccountRow: View {
         return isHovered
     }
 
+    /// The accent-filled row, like the highlighted item of a menu. While
+    /// searching that is the top match (what Return copies), so a hovered row
+    /// only gets a wash and never looks like a second selection.
+    private var isSelected: Bool {
+        guard !isCopied else { return false }
+        return model.isSearching ? isTopMatch : showsHover
+    }
+
     var body: some View {
         HStack(spacing: 10) {
             if isCopied {
                 Image(systemName: "checkmark")
                     .font(Theme.font(13, weight: .bold))
-                    .foregroundStyle(Theme.ok)
+                    .foregroundStyle(Theme.okSoft)
                     .frame(width: 30, height: 30)
-                    .background(Theme.okSoft, in: .rect(cornerRadius: Theme.radius(9)))
+                    .background(Theme.ok, in: .rect(cornerRadius: Theme.radius(8)))
                     .accessibilityHidden(true)
             } else {
-                MonogramTile(title: account.displayTitle)
+                MonogramTile(title: account.displayTitle, onAccent: isSelected)
             }
             VStack(alignment: .leading, spacing: 1) {
-                Text(account.displayTitle).font(Theme.font(13, weight: .semibold)).lineLimit(1)
+                Text(account.displayTitle)
+                    .font(Theme.font(13, weight: .semibold))
+                    .foregroundStyle(isSelected ? Theme.onAccent : Theme.fg)
+                    .lineLimit(1)
                 if !account.displaySubtitle.isEmpty {
-                    Text(account.displaySubtitle).font(Theme.font(11.5)).foregroundStyle(Theme.fg3).lineLimit(1)
+                    Text(account.displaySubtitle)
+                        .font(Theme.font(11.5))
+                        .foregroundStyle(isSelected ? Theme.onAccent2 : Theme.fg2)
+                        .lineLimit(1)
                 }
             }
             Spacer(minLength: 4)
             if isCopied {
-                Text("Copied").font(Theme.font(12.5, weight: .semibold)).foregroundStyle(Theme.ok)
+                Text("Copied").font(Theme.font(12, weight: .semibold)).foregroundStyle(Theme.ok)
             } else if showsHover || isTopMatch {
                 // Only the hovered row (or the top search match) computes a code and ticks once a second.
-                CodeView(account: account)
+                CodeView(account: account, onAccent: isSelected)
             }
         }
         .padding(.horizontal, 8)
         .frame(height: 46)
-        .background(rowBackground, in: .rect(cornerRadius: Theme.radius(10)))
-        .overlay {
-            if isTopMatch && !isCopied {
-                RoundedRectangle(cornerRadius: Theme.radius(10)).strokeBorder(Theme.accent.opacity(0.45))
-            }
-        }
-        // The 2 pt gap between rows belongs to the hit area, so hover never drops out between them.
-        .padding(.vertical, 1)
+        .background(rowBackground, in: .rect(cornerRadius: Theme.radius(8)))
+        // The gap between rows belongs to the hit area, so hover never drops out between them.
+        .padding(.vertical, 0.5)
         .contentShape(.rect)
         .onHover { isHovered = $0 }
         .onTapGesture {
@@ -151,8 +160,7 @@ struct AccountRow: View {
 
     private var rowBackground: Color {
         if isCopied { return Theme.okSoft }
-        // The top match is a selection (what Return copies), so it must not look like a second hover.
-        if isTopMatch { return Theme.accentSoft }
+        if isSelected { return Theme.accent }
         return showsHover ? Theme.hover : .clear
     }
 }
@@ -160,17 +168,18 @@ struct AccountRow: View {
 struct CodeView: View {
     @Environment(AppModel.self) private var model
     let account: Account
+    /// Drawn on an accent-filled row.
+    var onAccent = false
     @State private var now = Date()
 
     var body: some View {
         let period = account.parameters.period
         let remaining = TOTP.secondsRemaining(at: now, period: period)
-        HStack(spacing: 8) {
+        HStack(spacing: 9) {
             Text(Self.format(model.code(for: account, at: now) ?? ""))
                 .font(Theme.mono(16))
-                .foregroundStyle(remaining <= 5 ? Theme.warn : Theme.isMatrix ? Theme.accent : Theme.fg)
-                .themeGlow()
-            CountdownRing(remaining: remaining, period: period)
+                .foregroundStyle(onAccent ? Theme.onAccent : remaining <= 5 ? Theme.warn : Theme.fg)
+            CountdownRing(remaining: remaining, period: period, onAccent: onAccent)
         }
         .task(id: model.isPanelVisible) {
             now = Date()
@@ -190,20 +199,21 @@ struct CodeView: View {
 struct CountdownRing: View {
     let remaining: Int
     let period: Int
+    var onAccent = false
 
     var body: some View {
-        let color = remaining <= 5 ? Theme.warn : Theme.accent
+        let color = onAccent ? Theme.onAccent : remaining <= 5 ? Theme.warn : Theme.accentText
         ZStack {
-            Circle().stroke(Theme.line, lineWidth: 2.5)
+            Circle().stroke(onAccent ? Theme.onAccentTrack : Theme.edge, lineWidth: 2.2)
             Circle()
                 .trim(from: 0, to: CGFloat(remaining) / CGFloat(period))
-                .stroke(color, style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+                .stroke(color, style: StrokeStyle(lineWidth: 2.2, lineCap: .round))
                 .rotationEffect(.degrees(-90))
             Text("\(remaining)")
-                .font(Theme.font(8.5, weight: .semibold).monospacedDigit())
+                .font(.system(size: 9.5, weight: .bold).monospacedDigit())
                 .foregroundStyle(color)
         }
-        .frame(width: 20, height: 20)
+        .frame(width: 22, height: 22)
         .padding(1)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(remaining) seconds left")

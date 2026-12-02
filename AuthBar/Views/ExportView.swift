@@ -25,7 +25,7 @@ struct ExportView: View {
             SegmentedControl(selection: $mode, options: ExportMode.allCases.map { ($0, $0.title) })
                 .accessibilityLabel("How to export")
                 .padding(.horizontal, 20)
-                .padding(.top, 6)
+                .padding(.top, 8)
                 .padding(.bottom, 16)
             Group {
                 switch mode {
@@ -36,8 +36,8 @@ struct ExportView: View {
             .id(mode) // fresh state per mode; leaving the QR tab drops its codes
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
-        .frame(width: 460, height: 600)
-        .background(Theme.panel)
+        .frame(width: 480, height: 600)
+        .background(Theme.window)
         .foregroundStyle(Theme.fg)
         .tint(Theme.accent)
     }
@@ -61,25 +61,25 @@ private struct BackupExportView: View {
 
     var body: some View {
         StepLayout {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Export an encrypted backup").font(Theme.font(13, weight: .semibold))
-                Text("Saves all \(model.accounts.count) accounts, with their names, pins and order, to a file encrypted with your passphrase. Restore it with Add Account › Backup file, on this Mac or another one.")
+            StepHeading(title: "Export an encrypted backup",
+                        detail: "Saves all \(model.accounts.count) accounts, with their names, pins and order, to a file encrypted with your passphrase. Restore it with Add Account › Backup file, on this Mac or another one.")
+            VStack(alignment: .leading, spacing: 6) {
+                VStack(spacing: 0) {
+                    FieldRow(label: "Passphrase", text: $passphrase, placeholder: "Required", isSecure: true)
+                    ThemeDivider()
+                    FieldRow(label: "Confirm", text: $confirmation, placeholder: "Type it again", isSecure: true,
+                             accessibilityName: "Confirm passphrase", onSubmit: export)
+                }
+                .themeGroup()
+                Text("At least \(Backup.minimumPassphraseLength) characters. A few unrelated words work well.")
                     .themeNote()
-            }
-            LabeledField(label: "Passphrase",
-                         note: "At least \(Backup.minimumPassphraseLength) characters. A few unrelated words work well.") {
-                SecureField("Passphrase", text: $passphrase, prompt: Text("Passphrase").foregroundStyle(Theme.fg3))
-            }
-            LabeledField(label: "Confirm passphrase") {
-                SecureField("Confirm passphrase", text: $confirmation,
-                            prompt: Text("Type it again").foregroundStyle(Theme.fg3))
-                    .onSubmit(export)
+                    .padding(.horizontal, 4)
             }
             if mismatch {
                 NoticeText(text: "The passphrases don’t match.")
             }
             NoticeText(text: "AuthBar can’t recover a forgotten passphrase. Without it, the backup can’t be opened.",
-                       color: Theme.fg3)
+                       color: Theme.fg2)
             if let notice { NoticeText(text: notice, color: Theme.danger) }
         } buttons: {
             if let savedName {
@@ -163,17 +163,14 @@ private struct QRExportView: View {
 
     private var intro: some View {
         StepLayout {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Move accounts to your phone").font(Theme.font(13, weight: .semibold))
-                Text("Shows your accounts as Google Authenticator transfer QR codes. Most authenticator apps can scan them, including Google Authenticator.")
-                    .themeNote()
-            }
+            StepHeading(title: "Move accounts to your phone",
+                        detail: "Shows your accounts as Google Authenticator transfer QR codes. Most authenticator apps can scan them, including Google Authenticator.")
             VStack(alignment: .leading, spacing: 9) {
                 step(1, "On your phone, open your authenticator app")
                 step(2, "Choose to import or **transfer accounts** and scan a QR code")
                 step(3, "Scan each code AuthBar shows")
             }
-            .padding(.horizontal, 14)
+            .padding(.horizontal, 12)
             .padding(.vertical, 12)
             .frame(maxWidth: .infinity, alignment: .leading)
             .themeGroup()
@@ -245,12 +242,12 @@ private struct QRExportView: View {
     private func step(_ number: Int, _ text: LocalizedStringKey) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
             Text("\(number)")
-                .font(Theme.mono(10.5))
+                .font(Theme.font(10.5, weight: .semibold).monospacedDigit())
                 .foregroundStyle(Theme.fg2)
                 .frame(width: 18, height: 18)
-                .background(Theme.panel, in: .circle)
-                .overlay { Circle().strokeBorder(Theme.line) }
-            Text(text).font(Theme.font(12.5)).foregroundStyle(Theme.fg2)
+                .background(Theme.field, in: .circle)
+                .overlay { Circle().strokeBorder(Theme.fieldEdge) }
+            Text(text).font(Theme.font(12.5)).foregroundStyle(Theme.fg)
         }
     }
 
@@ -308,7 +305,7 @@ private struct QRCodeImage: View {
         .frame(width: 280, height: 280)
         .padding(14)
         // Phone cameras need dark modules on a light background, whatever the theme.
-        .background(.white, in: .rect(cornerRadius: Theme.radius(12)))
+        .background(.white, in: .rect(cornerRadius: Theme.radius(10)))
         .accessibilityLabel("Transfer QR code")
         .task(id: payload) { image = Self.render(payload) }
         .onDisappear { image = nil }

@@ -44,33 +44,93 @@ enum Theme {
         }
     }
 
+    /// The menu bar panel.
     static var panelNS: NSColor {
-        isMatrix ? rgb(0x050B07) : dynamic(light: rgb(0xFCFCFE), dark: rgb(0x17181E))
+        isMatrix ? rgb(0x040A06) : dynamic(light: rgb(0xF5F5F7), dark: rgb(0x252527))
+    }
+
+    /// The Add Account, Export and Settings windows, a shade deeper than the panel.
+    static var windowNS: NSColor {
+        isMatrix ? rgb(0x040A06) : dynamic(light: rgb(0xF0F0F2), dark: rgb(0x1E1E20))
     }
 
     static var panel: Color { Color(nsColor: panelNS) }
-    static var inset: Color { color(light: rgb(0xEFF0F5), dark: rgb(0x22242C), matrix: rgb(0x0B150F)) }
-    static var tile: Color { color(light: rgb(0xE7E8F0), dark: rgb(0x272A33), matrix: rgb(0x0E2015)) }
-    static var line: Color { color(light: rgb(0x121428, 0.10), dark: rgb(0xFFFFFF, 0.10), matrix: rgb(0x00FF66, 0.18)) }
-    static var hover: Color { color(light: rgb(0x121428, 0.055), dark: rgb(0xFFFFFF, 0.07), matrix: rgb(0x00FF66, 0.08)) }
+    static var window: Color { Color(nsColor: windowNS) }
+    /// Grouped cards that sit on the panel or a window.
+    static var surface: Color { color(light: rgb(0xFFFFFF), dark: rgb(0x2C2C2F), matrix: rgb(0x08130C)) }
+    /// Search field, segmented control track and other recessed controls.
+    static var field: Color { color(light: rgb(0x000000, 0.06), dark: rgb(0xFFFFFF, 0.08), matrix: rgb(0x0A160E)) }
+    /// Track of a switch that is off.
+    static var switchOff: Color { color(light: rgb(0x000000, 0.16), dark: rgb(0xFFFFFF, 0.2), matrix: rgb(0x0A160E)) }
+    static var fieldEdge: Color { color(light: rgb(0x000000, 0), dark: rgb(0x000000, 0), matrix: rgb(0x17522D)) }
+    /// Hairlines between rows and around cards.
+    static var line: Color { color(light: rgb(0x000000, 0.09), dark: rgb(0xFFFFFF, 0.10), matrix: rgb(0x12381F)) }
+    /// A slightly stronger outline for tiles and key caps.
+    static var edge: Color { color(light: rgb(0x000000, 0.12), dark: rgb(0xFFFFFF, 0.14), matrix: rgb(0x17522D)) }
+    static var hover: Color { color(light: rgb(0x000000, 0.055), dark: rgb(0xFFFFFF, 0.07), matrix: rgb(0x00E65C, 0.10)) }
 
-    static var fg: Color { color(light: rgb(0x14151B), dark: rgb(0xF1F2F6), matrix: rgb(0xCFFFDD)) }
-    static var fg2: Color { color(light: rgb(0x4F5364), dark: rgb(0xB1B5C3), matrix: rgb(0x86E0A2)) }
-    static var fg3: Color { color(light: rgb(0x676C7C), dark: rgb(0x9196A6), matrix: rgb(0x62B77E)) }
+    static var fg: Color { Color(nsColor: fgNS) }
+    static var fgNS: NSColor { isMatrix ? rgb(0xD2FFE0) : dynamic(light: rgb(0x1D1D1F), dark: rgb(0xF5F5F7)) }
+    static var fg2: Color { color(light: rgb(0x636366), dark: rgb(0xA8A8AD), matrix: rgb(0x56C47E)) }
 
-    static var accent: Color { color(light: rgb(0x4747E0), dark: rgb(0xA0A2FF), matrix: rgb(0x00FF66)) }
-    static var onAccent: Color { color(light: rgb(0xFFFFFF), dark: rgb(0x101127), matrix: rgb(0x02140A)) }
-    static var accentSoft: Color { color(light: rgb(0x4747E0, 0.10), dark: rgb(0xA0A2FF, 0.16), matrix: rgb(0x00FF66, 0.14)) }
+    /// Accent as a fill: the selected row and the default button.
+    static var accent: Color { color(light: rgb(0x0064E1), dark: rgb(0x0A64DC), matrix: rgb(0x00E65C)) }
+    static var onAccent: Color { color(light: rgb(0xFFFFFF), dark: rgb(0xFFFFFF), matrix: rgb(0x021A0A)) }
+    static var onAccent2: Color { color(light: rgb(0xFFFFFF, 0.88), dark: rgb(0xFFFFFF, 0.88), matrix: rgb(0x053D18)) }
+    /// Tile and countdown track on an accent-filled row.
+    static var onAccentWash: Color { color(light: rgb(0xFFFFFF, 0.22), dark: rgb(0xFFFFFF, 0.22), matrix: rgb(0x000000, 0.16)) }
+    static var onAccentTrack: Color { color(light: rgb(0xFFFFFF, 0.30), dark: rgb(0xFFFFFF, 0.30), matrix: rgb(0x000000, 0.20)) }
+    /// Accent as text or an icon on the panel background.
+    static var accentText: Color { color(light: rgb(0x0058C8), dark: rgb(0x6CB4FF), matrix: rgb(0x2BFF7E)) }
+    static var focus: Color { color(light: rgb(0x0064E1, 0.28), dark: rgb(0x6CB4FF, 0.30), matrix: rgb(0x00E65C, 0.25)) }
 
-    static var warn: Color { color(light: rgb(0xA84D08), dark: rgb(0xF6A94E), matrix: rgb(0xFFB84A)) }
-    static var warnSoft: Color { color(light: rgb(0xBE5A0A, 0.12), dark: rgb(0xF6A94E, 0.15), matrix: rgb(0xFFB84A, 0.14)) }
-    static var ok: Color { color(light: rgb(0x0C7548), dark: rgb(0x56D6A0), matrix: rgb(0x9DFFC4)) }
-    static var okSoft: Color { color(light: rgb(0x0C7548, 0.11), dark: rgb(0x56D6A0, 0.14), matrix: rgb(0x9DFFC4, 0.13)) }
+    static var segOn: Color { color(light: rgb(0xFFFFFF), dark: rgb(0x5E5E63), matrix: rgb(0x00E65C)) }
+    static var segOnFg: Color { color(light: rgb(0x1D1D1F), dark: rgb(0xFFFFFF), matrix: rgb(0x021A0A)) }
+    static var button: Color { color(light: rgb(0xFFFFFF), dark: rgb(0xFFFFFF, 0.10), matrix: rgb(0x000000, 0)) }
+    static var buttonEdge: Color { color(light: rgb(0x000000, 0.14), dark: rgb(0xFFFFFF, 0.08), matrix: rgb(0x1F7A40)) }
+
+    static var warn: Color { color(light: rgb(0x8F4300), dark: rgb(0xFFC266), matrix: rgb(0xFFD24A)) }
+    static var warnSoft: Color { color(light: rgb(0xFBEBD8), dark: rgb(0x3D2E14), matrix: rgb(0x2A2408)) }
+    static var ok: Color { color(light: rgb(0x1B6B30), dark: rgb(0x6FDD8B), matrix: rgb(0x2BFF7E)) }
+    static var okSoft: Color { color(light: rgb(0xDDF3E2), dark: rgb(0x1C3A26), matrix: rgb(0x0D2B18)) }
     static var danger: Color { color(light: rgb(0xB8262B), dark: rgb(0xFF8585), matrix: rgb(0xFF7A7A)) }
 
     /// The camera surface stays dark in every appearance.
     static var camera: Color { color(light: rgb(0x1B1C22), dark: rgb(0x0C0D11), matrix: rgb(0x000000)) }
-    static var viewfinder: Color { Color(nsColor: rgb(isMatrix ? 0x00FF66 : 0xA0A2FF)) }
+    static var viewfinder: Color { Color(nsColor: rgb(isMatrix ? 0x00E65C : 0x6CB4FF)) }
+
+    /// Background and letter colours (light, then dark) for the account tiles.
+    private static let tileHues: [(UInt32, UInt32, UInt32, UInt32)] = [
+        (0xE3E3E8, 0x3A3A3C, 0x3A3A3E, 0xE5E5EA), // grey
+        (0xDCEAFE, 0x0B4FB3, 0x1C3558, 0x9CC7FF), // blue
+        (0xFDE8D3, 0x8F4300, 0x4A2F14, 0xFFC08A), // orange
+        (0xD8F1EE, 0x0B5F58, 0x173F3B, 0x8FE3DA), // teal
+        (0xEFE2FB, 0x6B2BA8, 0x3A2553, 0xD9B3FF), // purple
+        (0xE2E4FC, 0x3A3FB0, 0x272A5C, 0xB4B8FF), // indigo
+        (0xFCE1E0, 0xA3211B, 0x4F2120, 0xFFAAA5), // red
+    ]
+
+    /// A tint for an account's tile. The same title always gets the same hue,
+    /// so accounts are easy to tell apart at a glance. Matrix keeps them all green.
+    static func tileColors(for title: String) -> (background: Color, foreground: Color) {
+        if isMatrix { return (surface, accentText) }
+        // `hashValue` changes on every launch, so use a fixed hash.
+        let hash = title.lowercased().unicodeScalars.reduce(UInt32(5381)) { ($0 &* 33) &+ $1.value }
+        let hue = tileHues[Int(hash % UInt32(tileHues.count))]
+        return (Color(nsColor: dynamic(light: rgb(hue.0), dark: rgb(hue.2))),
+                Color(nsColor: dynamic(light: rgb(hue.1), dark: rgb(hue.3))))
+    }
+
+    /// The fixed colours of a theme's thumbnail in Settings, whatever theme is active.
+    static func preview(of theme: AppTheme) -> (left: Color, right: Color, selection: Color, bar: Color) {
+        func c(_ hex: UInt32) -> Color { Color(nsColor: rgb(hex)) }
+        return switch theme {
+        case .system: (c(0xF5F5F7), c(0x252527), c(0x0064E1), c(0x9A9AA0))
+        case .light: (c(0xF5F5F7), c(0xF5F5F7), c(0x0064E1), c(0xC4C4CA))
+        case .dark: (c(0x252527), c(0x252527), c(0x0A64DC), c(0x5A5A60))
+        case .matrix: (c(0x040A06), c(0x040A06), c(0x00E65C), c(0x17522D))
+        }
+    }
 
     /// Text font. Matrix sets everything in the system monospaced face, half a point smaller.
     static func font(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
@@ -81,8 +141,8 @@ enum Theme {
         .system(size: size, weight: weight, design: .monospaced)
     }
 
-    /// Corner radius. Matrix caps every corner at 4 pt.
-    static func radius(_ value: CGFloat) -> CGFloat { isMatrix ? min(value, 4) : value }
+    /// Corner radius. Matrix caps every corner at 3 pt.
+    static func radius(_ value: CGFloat) -> CGFloat { isMatrix ? min(value, 3) : value }
 
     private static func rgb(_ hex: UInt32, _ alpha: CGFloat = 1) -> NSColor {
         NSColor(srgbRed: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
@@ -102,33 +162,35 @@ enum Theme {
 
 // MARK: - Buttons
 
-/// The 30 pt rounded button. `prominent` is the accent-filled default action.
+/// The 28 pt push button. `prominent` is the accent-filled default action.
 struct ThemeButtonStyle: ButtonStyle {
     var prominent = false
-    var height: CGFloat = 30
+    var height: CGFloat = 28
     @Environment(\.isEnabled) private var isEnabled
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(Theme.font(13, weight: .semibold))
+            .font(Theme.font(13, weight: prominent ? .semibold : .regular))
             .foregroundStyle(prominent ? Theme.onAccent : Theme.fg)
-            .padding(.horizontal, 14)
+            .padding(.horizontal, prominent ? 14 : 12)
             .frame(height: height)
-            .background(prominent ? Theme.accent : Theme.inset, in: .rect(cornerRadius: Theme.radius(8)))
+            .background(prominent ? Theme.accent : Theme.button, in: .rect(cornerRadius: Theme.radius(7)))
             .overlay {
-                if !prominent { RoundedRectangle(cornerRadius: Theme.radius(8)).strokeBorder(Theme.line) }
+                if !prominent { RoundedRectangle(cornerRadius: Theme.radius(7)).strokeBorder(Theme.buttonEdge) }
             }
             .opacity(isEnabled ? (configuration.isPressed ? 0.75 : 1) : 0.4)
-            .contentShape(.rect(cornerRadius: Theme.radius(8)))
+            .contentShape(.rect(cornerRadius: Theme.radius(7)))
     }
 }
 
 extension ButtonStyle where Self == ThemeButtonStyle {
     static var theme: ThemeButtonStyle { ThemeButtonStyle() }
     static var themeProminent: ThemeButtonStyle { ThemeButtonStyle(prominent: true) }
+    /// The smaller button at the end of a form row.
+    static var themeRow: ThemeButtonStyle { ThemeButtonStyle(height: 26) }
 }
 
-/// 28 pt square hit area for a header icon, with a hover wash.
+/// 30 pt square hit area for a header icon, with a hover wash.
 struct IconButtonChrome: ViewModifier {
     @State private var isHovered = false
 
@@ -136,7 +198,7 @@ struct IconButtonChrome: ViewModifier {
         content
             .font(Theme.font(14, weight: .medium))
             .foregroundStyle(Theme.fg2)
-            .frame(width: 28, height: 28)
+            .frame(width: 30, height: 30)
             .background(isHovered ? Theme.hover : .clear, in: .rect(cornerRadius: Theme.radius(8)))
             .contentShape(.rect(cornerRadius: Theme.radius(8)))
             .onHover { isHovered = $0 }
@@ -146,107 +208,146 @@ struct IconButtonChrome: ViewModifier {
 // MARK: - Segmented control
 
 struct SegmentedControl<Value: Hashable>: View {
-    enum Tone { case neutral, accent }
-
     @Binding var selection: Value
     let options: [(value: Value, label: String)]
-    var tone: Tone = .neutral
+    /// Compact hugs its labels to sit at the end of a form row; otherwise the
+    /// segments share the full width, as tabs.
+    var compact = false
 
     var body: some View {
+        let height: CGFloat = compact ? 22 : 26
         HStack(spacing: 2) {
             ForEach(options, id: \.value) { option in
                 let isSelected = option.value == selection
                 Button { selection = option.value } label: {
+                    // Sized by the semibold label, so selecting a segment never shifts the others.
                     Text(option.label)
-                        .font(Theme.font(12, weight: .semibold))
+                        .font(Theme.font(compact ? 12 : 12.5, weight: .semibold))
+                        .hidden()
+                        .overlay {
+                            Text(option.label)
+                                .font(Theme.font(compact ? 12 : 12.5, weight: isSelected ? .semibold : .regular))
+                                .foregroundStyle(isSelected ? Theme.segOnFg : Theme.fg)
+                        }
                         .lineLimit(1)
                         .fixedSize() // wider labels take more of the row instead of truncating
-                        .foregroundStyle(foreground(isSelected))
-                        .padding(.horizontal, 6)
-                        .frame(maxWidth: .infinity, minHeight: 26, maxHeight: 26)
-                        .background { if isSelected { selectedBackground } }
-                        .contentShape(.rect(cornerRadius: Theme.radius(7)))
+                        .padding(.horizontal, compact ? 10 : 6)
+                        .frame(maxWidth: compact ? nil : .infinity, minHeight: height, maxHeight: height)
+                        .background {
+                            if isSelected {
+                                RoundedRectangle(cornerRadius: Theme.radius(5)).fill(Theme.segOn)
+                                    .shadow(color: .black.opacity(Theme.isMatrix ? 0 : 0.18), radius: 1, y: 1)
+                            }
+                        }
+                        .contentShape(.rect(cornerRadius: Theme.radius(5)))
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(option.label)
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
         }
         .padding(2)
-        .background(tone == .neutral ? Theme.inset : Theme.panel, in: .rect(cornerRadius: Theme.radius(9)))
-        .overlay { RoundedRectangle(cornerRadius: Theme.radius(9)).strokeBorder(Theme.line) }
-    }
-
-    private func foreground(_ isSelected: Bool) -> Color {
-        guard isSelected else { return Theme.fg2 }
-        if Theme.isMatrix { return Theme.onAccent }
-        return tone == .accent ? Theme.accent : Theme.fg
-    }
-
-    @ViewBuilder private var selectedBackground: some View {
-        switch tone {
-        case _ where Theme.isMatrix:
-            RoundedRectangle(cornerRadius: Theme.radius(7)).fill(Theme.accent)
-        case .neutral:
-            RoundedRectangle(cornerRadius: Theme.radius(7)).fill(Theme.panel)
-                .overlay { RoundedRectangle(cornerRadius: Theme.radius(7)).strokeBorder(Theme.line) }
-                .shadow(color: .black.opacity(0.12), radius: 1, y: 1)
-        case .accent:
-            RoundedRectangle(cornerRadius: Theme.radius(7)).fill(Theme.accentSoft)
-                .overlay { RoundedRectangle(cornerRadius: Theme.radius(7)).strokeBorder(Theme.accent) }
-        }
+        .background(Theme.field, in: .rect(cornerRadius: Theme.radius(7)))
+        .overlay { RoundedRectangle(cornerRadius: Theme.radius(7)).strokeBorder(Theme.fieldEdge) }
     }
 }
 
-// MARK: - Fields, groups and labels
+// MARK: - Forms, groups and labels
 
-/// Inset rounded field background with an accent ring while focused.
-struct FieldChrome: ViewModifier {
-    var isFocused: Bool
-    var height: CGFloat = 34
-    var fill: Color = Theme.inset
-
-    func body(content: Content) -> some View {
-        content
-            .textFieldStyle(.plain)
-            .font(Theme.font(13))
-            .foregroundStyle(Theme.fg)
-            .padding(.horizontal, 10)
-            .frame(height: height)
-            .background(fill, in: .rect(cornerRadius: Theme.radius(8)))
-            .overlay {
-                RoundedRectangle(cornerRadius: Theme.radius(8))
-                    .strokeBorder(isFocused ? Theme.accent : Theme.line, lineWidth: isFocused ? 2 : 1)
-            }
-    }
-}
-
-/// A caption above a themed text field.
-struct LabeledField<Field: View>: View {
+/// One row of a grouped form: the label (and an optional note) on the left, its control on the right.
+struct FormRow<Control: View>: View {
     let label: String
     var note: String?
-    @ViewBuilder var field: () -> Field
-    @FocusState private var isFocused: Bool
+    @ViewBuilder var control: () -> Control
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(label).font(Theme.font(12, weight: .semibold)).foregroundStyle(Theme.fg2)
-            field()
-                .focused($isFocused)
-                .modifier(FieldChrome(isFocused: isFocused))
-            if let note { Text(note).themeNote() }
+        HStack(spacing: 16) {
+            VStack(alignment: .leading, spacing: 1) {
+                Text(label).font(Theme.font(13))
+                if let note { Text(note).themeNote() }
+            }
+            Spacer(minLength: 0)
+            control()
         }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .frame(minHeight: note == nil ? 44 : 52)
     }
 }
 
-struct SectionLabel: View {
-    let text: String
-    init(_ text: String) { self.text = text }
+/// A form row whose control is a text field: label on the left, the value
+/// (or its placeholder) right-aligned against the row's trailing edge.
+struct FieldRow: View {
+    let label: String
+    @Binding var text: String
+    var placeholder = ""
+    var isSecure = false
+    var isMono = false
+    /// VoiceOver name when it should say more than the visible label.
+    var accessibilityName: String?
+    var onSubmit: () -> Void = {}
 
     var body: some View {
-        Text(text.uppercased())
-            .font(Theme.font(11, weight: .semibold))
-            .tracking(0.5)
-            .foregroundStyle(Theme.fg3)
+        let font = isMono ? Theme.mono(13, weight: .regular) : Theme.font(13)
+        HStack(spacing: 12) {
+            Text(label).font(Theme.font(13)).fixedSize()
+            // The system prompt ignores the trailing alignment, so it is blanked
+            // and the placeholder is drawn as an overlay.
+            let prompt = Text(verbatim: " ")
+            Group {
+                if isSecure {
+                    SecureField(accessibilityName ?? label, text: $text, prompt: prompt)
+                } else {
+                    TextField(accessibilityName ?? label, text: $text, prompt: prompt)
+                }
+            }
+            .labelsHidden()
+            .textFieldStyle(.plain)
+            .multilineTextAlignment(.trailing)
+            .font(font)
+            .foregroundStyle(Theme.fg)
+            .onSubmit(onSubmit)
+            .frame(maxWidth: .infinity)
+            .overlay(alignment: .trailing) {
+                if text.isEmpty {
+                    Text(verbatim: placeholder).font(font).foregroundStyle(Theme.fg2).lineLimit(1)
+                        .allowsHitTesting(false).accessibilityHidden(true)
+                }
+            }
+        }
+        .padding(.horizontal, 12)
+        .frame(height: 44)
+    }
+}
+
+/// The heading and one-line explanation at the top of a step.
+struct StepHeading: View {
+    let title: String
+    var detail: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(title).font(Theme.font(17, weight: .semibold)).accessibilityAddTraits(.isHeader)
+            if let detail { Text(detail).font(Theme.font(12.5)).foregroundStyle(Theme.fg2).fixedSize(horizontal: false, vertical: true) }
+        }
+        .padding(.horizontal, 4)
+    }
+}
+
+/// The small heading above a group. Matrix sets it in tracked capitals.
+struct SectionLabel: View {
+    let text: String
+    var size: CGFloat = 12
+    init(_ text: String, size: CGFloat = 12) {
+        self.text = text
+        self.size = size
+    }
+
+    var body: some View {
+        Text(Theme.isMatrix ? text.uppercased() : text)
+            .font(Theme.font(size, weight: .semibold))
+            .tracking(Theme.isMatrix ? 0.9 : 0)
+            .foregroundStyle(Theme.fg2)
             .accessibilityAddTraits(.isHeader)
     }
 }
@@ -258,76 +359,74 @@ struct KeyCap: View {
 
     var body: some View {
         Text(text)
-            .font(Theme.mono(10.5))
+            .font(Theme.font(10.5, weight: .medium))
             .foregroundStyle(Theme.fg2)
             .padding(.horizontal, 5)
             .frame(minWidth: 18, minHeight: 18, maxHeight: 18)
-            .background(Theme.inset, in: .rect(cornerRadius: Theme.radius(5)))
-            .overlay { RoundedRectangle(cornerRadius: Theme.radius(5)).strokeBorder(Theme.line) }
+            .overlay { RoundedRectangle(cornerRadius: Theme.radius(4)).strokeBorder(Theme.edge) }
     }
 }
 
-/// The neutral square with an account's initial.
+/// The tinted square with an account's initial.
 struct MonogramTile: View {
     let title: String
+    var size: CGFloat = 30
+    /// On an accent-filled row the tile becomes a translucent chip.
+    var onAccent = false
 
     var body: some View {
+        let colors = Theme.tileColors(for: title)
         Text(title.trimmingCharacters(in: .whitespaces).prefix(1).uppercased())
             .font(Theme.font(13, weight: .semibold))
-            .foregroundStyle(Theme.fg2)
-            .frame(width: 30, height: 30)
-            .background(Theme.isMatrix ? .clear : Theme.tile, in: .rect(cornerRadius: Theme.radius(9)))
+            .foregroundStyle(onAccent ? Theme.onAccent : colors.foreground)
+            .frame(width: size, height: size)
+            .background(onAccent ? Theme.onAccentWash : colors.background, in: .rect(cornerRadius: Theme.radius(8)))
             .overlay {
-                // Matrix draws the tile as an outline.
-                if Theme.isMatrix { RoundedRectangle(cornerRadius: Theme.radius(9)).strokeBorder(Theme.line) }
+                // Matrix outlines the tile.
+                if Theme.isMatrix && !onAccent { RoundedRectangle(cornerRadius: Theme.radius(8)).strokeBorder(Theme.edge) }
             }
             .accessibilityHidden(true)
     }
 }
 
 extension View {
-    /// Inset rounded card used to group related rows.
+    /// Rounded card used to group related rows.
     func themeGroup() -> some View {
-        background(Theme.inset, in: .rect(cornerRadius: Theme.radius(10)))
+        background(Theme.surface, in: .rect(cornerRadius: Theme.radius(10)))
             .overlay { RoundedRectangle(cornerRadius: Theme.radius(10)).strokeBorder(Theme.line) }
     }
 
     func themeNote() -> some View {
         font(Theme.font(11.5))
-            .foregroundStyle(Theme.fg3)
+            .foregroundStyle(Theme.fg2)
             .fixedSize(horizontal: false, vertical: true)
     }
 
     func iconButtonChrome() -> some View { modifier(IconButtonChrome()) }
-
-    /// Phosphor glow, Matrix only. Kept to the codes so the rest stays readable.
-    func themeGlow() -> some View {
-        shadow(color: Theme.isMatrix ? Theme.accent.opacity(0.55) : .clear, radius: Theme.isMatrix ? 5 : 0)
-    }
 }
 
-/// The system switch, or a squared one in Matrix.
+/// A 38×22 switch: accent track with a round white knob, squared in Matrix.
 struct ThemeSwitchStyle: ToggleStyle {
     func makeBody(configuration: Configuration) -> some View {
-        if Theme.isMatrix {
-            HStack(spacing: 12) {
-                configuration.label
-                RoundedRectangle(cornerRadius: 3)
-                    .fill(configuration.isOn ? Theme.onAccent : Theme.fg3)
-                    .frame(width: 18, height: 18)
-                    .padding(2)
-                    .frame(width: 38, height: 22, alignment: configuration.isOn ? .trailing : .leading)
-                    .background(configuration.isOn ? Theme.accent : Theme.tile, in: .rect(cornerRadius: 4))
-                    .overlay {
-                        if !configuration.isOn { RoundedRectangle(cornerRadius: 4).strokeBorder(Theme.line) }
-                    }
-            }
-            .contentShape(.rect)
-            .onTapGesture { configuration.isOn.toggle() }
-            .accessibilityRepresentation { Toggle(configuration).toggleStyle(.switch) }
-        } else {
-            Toggle(configuration).toggleStyle(.switch)
+        let isOn = configuration.isOn
+        let knob: Color = Theme.isMatrix ? (isOn ? Theme.onAccent : Theme.fg2) : .white
+        HStack(spacing: 16) {
+            configuration.label
+            RoundedRectangle(cornerRadius: Theme.isMatrix ? 2 : 9)
+                .fill(knob)
+                .shadow(color: .black.opacity(Theme.isMatrix ? 0 : 0.25), radius: 1, y: 1)
+                .frame(width: 18, height: 18)
+                .padding(2)
+                .frame(width: 38, height: 22, alignment: isOn ? .trailing : .leading)
+                .background(isOn ? Theme.accent : Theme.switchOff, in: .rect(cornerRadius: Theme.isMatrix ? 3 : 11))
+                .overlay {
+                    if Theme.isMatrix, !isOn { RoundedRectangle(cornerRadius: 3).strokeBorder(Theme.edge) }
+                }
+                .animation(.easeOut(duration: 0.15), value: isOn)
         }
+        .contentShape(.rect)
+        .onTapGesture { configuration.isOn.toggle() }
+        .accessibilityRepresentation { Toggle(configuration).toggleStyle(.switch) }
     }
 }
 
@@ -350,7 +449,7 @@ enum MenuProofTicks {
     }
 }
 
-/// Fading columns of katakana behind the Matrix locked screen. Static and decorative.
+/// Falling columns of katakana behind the Matrix panel. Decorative.
 struct MatrixRain: View {
     /// Scales every glyph's opacity; lower it when the rain sits behind content.
     var intensity: Double = 1
@@ -366,7 +465,7 @@ struct MatrixRain: View {
     var body: some View {
         Canvas { context, size in
             let glyphs = Self.glyphs.map {
-                context.resolve(Text(String($0)).font(Theme.mono(12, weight: .regular)).foregroundStyle(Theme.accent))
+                context.resolve(Text(String($0)).font(Theme.mono(12, weight: .regular)).foregroundStyle(Theme.accentText))
             }
             let columns = Int(size.width / Self.pitch) + 1
             let maxRows = Int(size.height / Self.rowHeight) + 1

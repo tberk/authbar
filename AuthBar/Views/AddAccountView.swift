@@ -31,7 +31,7 @@ struct AddAccountView: View {
             SegmentedControl(selection: $mode, options: AddAccountMode.allCases.map { ($0, $0.title) })
                 .accessibilityLabel("How to add")
                 .padding(.horizontal, 20)
-                .padding(.top, 6)
+                .padding(.top, 8)
                 .padding(.bottom, 16)
             Group {
                 switch mode {
@@ -44,8 +44,8 @@ struct AddAccountView: View {
             .id(mode) // fresh state (and camera session) per mode
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
-        .frame(width: 460, height: 600)
-        .background(Theme.panel)
+        .frame(width: 480, height: 600)
+        .background(Theme.window)
         .foregroundStyle(Theme.fg)
         .tint(Theme.accent)
     }
@@ -64,7 +64,7 @@ struct StepLayout<Content: View, Buttons: View>: View {
             HStack(spacing: 8, content: buttons)
                 .padding(.horizontal, 20)
                 .padding(.top, 14)
-                .padding(.bottom, 18)
+                .padding(.bottom, 20)
         }
     }
 }
@@ -121,8 +121,8 @@ struct ScannerSurface: View {
                 .padding(12)
             }
         }
-        .clipShape(.rect(cornerRadius: Theme.radius(12)))
-        .overlay { RoundedRectangle(cornerRadius: Theme.radius(12)).strokeBorder(Theme.line) }
+        .clipShape(.rect(cornerRadius: Theme.radius(10)))
+        .overlay { RoundedRectangle(cornerRadius: Theme.radius(10)).strokeBorder(Theme.line) }
         .hostWindow(host)
         .task {
             // The first time, macOS shows its camera permission prompt. Whichever
@@ -180,7 +180,7 @@ struct GoogleImportView: View {
                     step(2, "Choose **Transfer accounts › Export accounts**")
                     step(3, "Hold each QR code up to the camera")
                 }
-                .padding(.horizontal, 14)
+                .padding(.horizontal, 12)
                 .padding(.vertical, 12)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .themeGroup()
@@ -206,8 +206,8 @@ struct GoogleImportView: View {
                 HStack(spacing: 4) {
                     ForEach(0..<session.batchSize, id: \.self) { index in
                         Capsule()
-                            .fill(index < session.scannedCount ? Theme.accent : Theme.tile)
-                            .overlay { if index >= session.scannedCount { Capsule().strokeBorder(Theme.line) } }
+                            .fill(index < session.scannedCount ? Theme.accent : Theme.field)
+                            .overlay { if index >= session.scannedCount { Capsule().strokeBorder(Theme.fieldEdge) } }
                             .frame(height: 6)
                     }
                 }
@@ -222,12 +222,12 @@ struct GoogleImportView: View {
     private func step(_ number: Int, _ text: LocalizedStringKey) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
             Text("\(number)")
-                .font(Theme.mono(10.5))
+                .font(Theme.font(10.5, weight: .semibold).monospacedDigit())
                 .foregroundStyle(Theme.fg2)
                 .frame(width: 18, height: 18)
-                .background(Theme.panel, in: .circle)
-                .overlay { Circle().strokeBorder(Theme.line) }
-            Text(text).font(Theme.font(12.5)).foregroundStyle(Theme.fg2)
+                .background(Theme.field, in: .circle)
+                .overlay { Circle().strokeBorder(Theme.fieldEdge) }
+            Text(text).font(Theme.font(12.5)).foregroundStyle(Theme.fg)
         }
     }
 
@@ -268,12 +268,9 @@ struct SingleQRView: View {
             ImportPreview(candidates: [candidate], issues: [], onBack: { self.candidate = nil }, close: close)
         } else {
             StepLayout {
-                ScannerSurface(onCode: handle).frame(height: 320)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Show the setup QR code to the camera").font(Theme.font(13, weight: .semibold))
-                    Text("You’ll find it in the website’s two-factor settings, usually under “Authenticator app”.")
-                        .themeNote()
-                }
+                ScannerSurface(onCode: handle).frame(height: 300)
+                StepHeading(title: "Show the setup QR code to the camera",
+                            detail: "You’ll find it in the website’s two-factor settings, usually under “Authenticator app”.")
                 if let notice { NoticeText(text: notice) }
             } buttons: {
                 Spacer()
@@ -314,14 +311,15 @@ struct ImportPreview: View {
 
     var body: some View {
         StepLayout {
-            Text(result == nil ? "Review accounts" : "Import finished").font(Theme.font(16, weight: .semibold))
+            StepHeading(title: result == nil ? "Review accounts" : "Import finished")
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     if !candidates.isEmpty {
-                        group("Found \(candidates.count)", items: candidates) { candidateRow($0) }
+                        group(duplicates.isEmpty ? "\(candidates.count) ready to add" : "Found \(candidates.count)",
+                              items: candidates) { candidateRow($0) }
                     }
                     if !issues.isEmpty {
-                        group("Can’t import \(issues.count)", items: issues) { issueRow($0) }
+                        group("\(issues.count) can’t be imported", items: issues) { issueRow($0) }
                     }
                 }
                 .padding(1) // keeps the group outlines from clipping
@@ -349,8 +347,8 @@ struct ImportPreview: View {
 
     private func group<Item: Identifiable>(_ title: String, items: [Item],
                                            @ViewBuilder row: @escaping (Item) -> some View) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            SectionLabel(title).padding(.horizontal, 2)
+        VStack(alignment: .leading, spacing: 6) {
+            SectionLabel(title).padding(.horizontal, 4)
             VStack(spacing: 0) {
                 ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
                     if index > 0 { ThemeDivider() }
@@ -366,18 +364,24 @@ struct ImportPreview: View {
     private func candidateRow(_ c: ImportCandidate) -> some View {
         let isDuplicate = duplicates.contains(c.id)
         return HStack(spacing: 10) {
-            MonogramTile(title: c.issuer.isEmpty ? c.name : c.issuer)
+            MonogramTile(title: c.issuer.isEmpty ? c.name : c.issuer, size: 28)
             VStack(alignment: .leading, spacing: 1) {
                 Text(c.issuer.isEmpty ? c.name : c.issuer).font(Theme.font(13, weight: .semibold))
-                if !c.issuer.isEmpty { Text(c.name).font(Theme.font(11.5)).foregroundStyle(Theme.fg3) }
+                if !c.issuer.isEmpty { Text(c.name).font(Theme.font(11.5)).foregroundStyle(Theme.fg2) }
             }
             .lineLimit(1)
             Spacer(minLength: 8)
             if isDuplicate {
                 Text("Already added – will skip").themeNote()
-            } else if c.parameters != .standard {
-                Text("\(c.parameters.algorithm.displayName) · \(c.parameters.digits) digits · \(c.parameters.period)s")
-                    .themeNote()
+            } else {
+                if c.parameters != .standard {
+                    Text("\(c.parameters.algorithm.displayName) · \(c.parameters.digits) digits · \(c.parameters.period)s")
+                        .themeNote()
+                }
+                Image(systemName: "checkmark")
+                    .font(Theme.font(12, weight: .bold))
+                    .foregroundStyle(Theme.accentText)
+                    .accessibilityLabel("Ready")
             }
         }
         .opacity(isDuplicate ? 0.6 : 1)
@@ -385,11 +389,11 @@ struct ImportPreview: View {
 
     private func issueRow(_ issue: ImportIssue) -> some View {
         HStack(spacing: 10) {
-            Image(systemName: "exclamationmark.triangle.fill")
-                .font(Theme.font(13))
+            Image(systemName: "exclamationmark.triangle")
+                .font(Theme.font(13, weight: .medium))
                 .foregroundStyle(Theme.warn)
-                .frame(width: 30, height: 30)
-                .background(Theme.warnSoft, in: .rect(cornerRadius: Theme.radius(9)))
+                .frame(width: 28, height: 28)
+                .background(Theme.warnSoft, in: .rect(cornerRadius: Theme.radius(8)))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 1) {
                 Text(issue.label).font(Theme.font(13, weight: .semibold)).lineLimit(1)
@@ -428,35 +432,32 @@ struct BackupImportView: View {
             ImportPreview(candidates: result.candidates, issues: result.issues, onBack: nil, close: close)
         } else {
             StepLayout {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Restore an AuthBar backup").font(Theme.font(13, weight: .semibold))
-                    Text("Choose a .\(Backup.fileExtension) file you exported from AuthBar, then enter its passphrase. Accounts you already have are skipped.")
-                        .themeNote()
-                }
-                HStack(spacing: 10) {
-                    Image(systemName: file == nil ? "doc" : "doc.badge.lock")
-                        .font(Theme.font(15))
-                        .foregroundStyle(file == nil ? Theme.fg3 : Theme.accent)
-                        .frame(width: 30, height: 30)
-                        .accessibilityHidden(true)
-                    Text(file?.name ?? "No file chosen")
-                        .font(Theme.font(13, weight: file == nil ? .regular : .semibold))
-                        .foregroundStyle(file == nil ? Theme.fg3 : Theme.fg)
-                        .lineLimit(1)
-                        .truncationMode(.middle)
-                    Spacer(minLength: 8)
-                    Button(file == nil ? "Choose File…" : "Change…", action: chooseFile).buttonStyle(.theme)
-                }
-                .padding(.horizontal, 12)
-                .frame(minHeight: 52)
-                .themeGroup()
-                if file != nil {
-                    LabeledField(label: "Passphrase") {
-                        SecureField("Passphrase", text: $passphrase,
-                                    prompt: Text("The passphrase you set when exporting").foregroundStyle(Theme.fg3))
-                            .onSubmit(decrypt)
+                StepHeading(title: "Restore an AuthBar backup",
+                            detail: "Choose a .\(Backup.fileExtension) file you exported from AuthBar, then enter its passphrase. Accounts you already have are skipped.")
+                VStack(spacing: 0) {
+                    HStack(spacing: 10) {
+                        Image(systemName: file == nil ? "doc" : "doc.badge.lock")
+                            .font(Theme.font(15))
+                            .foregroundStyle(file == nil ? Theme.fg2 : Theme.accentText)
+                            .frame(width: 28, height: 28)
+                            .accessibilityHidden(true)
+                        Text(file?.name ?? "No file chosen")
+                            .font(Theme.font(13, weight: file == nil ? .regular : .semibold))
+                            .foregroundStyle(file == nil ? Theme.fg2 : Theme.fg)
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                        Spacer(minLength: 8)
+                        Button(file == nil ? "Choose File…" : "Change…", action: chooseFile).buttonStyle(.themeRow)
+                    }
+                    .padding(.horizontal, 12)
+                    .frame(minHeight: 52)
+                    if file != nil {
+                        ThemeDivider()
+                        FieldRow(label: "Passphrase", text: $passphrase, placeholder: "The one you set when exporting",
+                                 isSecure: true, onSubmit: decrypt)
                     }
                 }
+                .themeGroup()
                 if let notice { NoticeText(text: notice, color: Theme.danger) }
             } buttons: {
                 Spacer()
@@ -523,40 +524,45 @@ struct ManualEntryView: View {
 
     var body: some View {
         StepLayout {
-            LabeledField(label: "Issuer") {
-                TextField("Issuer", text: $issuer, prompt: Text("e.g. GitHub").foregroundStyle(Theme.fg3))
-            }
-            LabeledField(label: "Account name") {
-                TextField("Account name", text: $name, prompt: Text(verbatim: "e.g. you@example.com").foregroundStyle(Theme.fg3))
-            }
-            LabeledField(label: "Secret key", note: "The Base32 setup key the website shows next to its QR code.") {
-                // SecureField: no autocorrect, text services or screen display of the key.
-                SecureField("Secret key", text: $secret, prompt: Text("Base32 setup key").foregroundStyle(Theme.fg3))
-            }
+            StepHeading(title: "Enter a setup key",
+                        detail: "The key is the text a service shows next to its QR code, sometimes called a secret key.")
             VStack(spacing: 0) {
-                optionRow("Algorithm") {
-                    SegmentedControl(selection: $parameters.algorithm,
-                                     options: OTPAlgorithm.allCases.map { ($0, $0.displayName) }, tone: .accent)
-                        .frame(width: 232)
-                        .accessibilityLabel("Algorithm")
-                }
+                FieldRow(label: "Service", text: $issuer, placeholder: "GitHub")
                 ThemeDivider()
-                optionRow("Digits") {
-                    SegmentedControl(selection: $parameters.digits,
-                                     options: OTPParameters.allowedDigits.map { ($0, "\($0)") }, tone: .accent)
-                        .frame(width: 108)
-                        .accessibilityLabel("Digits")
-                }
+                FieldRow(label: "Account", text: $name, placeholder: "alex@example.com")
                 ThemeDivider()
-                optionRow("Period") {
-                    Text("\(parameters.period) seconds")
-                        .font(Theme.font(13).monospacedDigit())
-                        .foregroundStyle(Theme.fg2)
-                    Stepper("Period", value: $parameters.period, in: OTPParameters.allowedPeriods, step: 5)
-                        .labelsHidden()
-                }
+                // Secure: no autocorrect, text services or screen display of the key.
+                FieldRow(label: "Setup key", text: $secret, placeholder: "JBSW Y3DP EHPK 3PXP", isSecure: true, isMono: true)
             }
             .themeGroup()
+            VStack(alignment: .leading, spacing: 6) {
+                SectionLabel("Advanced").padding(.horizontal, 4)
+                VStack(spacing: 0) {
+                    FormRow(label: "Algorithm") {
+                        SegmentedControl(selection: $parameters.algorithm,
+                                         options: OTPAlgorithm.allCases.map { ($0, $0.displayName) }, compact: true)
+                            .accessibilityLabel("Algorithm")
+                    }
+                    ThemeDivider()
+                    FormRow(label: "Digits") {
+                        SegmentedControl(selection: $parameters.digits,
+                                         options: OTPParameters.allowedDigits.map { ($0, "\($0)") }, compact: true)
+                            .accessibilityLabel("Digits")
+                    }
+                    ThemeDivider()
+                    FormRow(label: "Period") {
+                        Text("\(parameters.period) seconds")
+                            .font(Theme.font(13).monospacedDigit())
+                            .foregroundStyle(Theme.fg2)
+                        Stepper("Period", value: $parameters.period, in: OTPParameters.allowedPeriods, step: 5)
+                            .labelsHidden()
+                    }
+                }
+                .themeGroup()
+                Text("Most services use SHA-1, 6 digits and 30 seconds. Change these only if the service says so.")
+                    .themeNote()
+                    .padding(.horizontal, 4)
+            }
             if let error { NoticeText(text: error, color: Theme.danger) }
         } buttons: {
             Spacer()
@@ -567,16 +573,6 @@ struct ManualEntryView: View {
                 .disabled(secret.isEmpty || (issuer.isEmpty && name.isEmpty))
         }
         .onDisappear { secret = "" }
-    }
-
-    private func optionRow(_ label: String, @ViewBuilder control: () -> some View) -> some View {
-        HStack(spacing: 8) {
-            Text(label).font(Theme.font(12, weight: .semibold))
-            Spacer()
-            control()
-        }
-        .padding(.horizontal, 14)
-        .frame(height: 48)
     }
 
     private func save() {
@@ -591,7 +587,7 @@ struct ManualEntryView: View {
                 close()
             }
         } catch is Base32.Error {
-            error = "The secret key isn’t valid. It should contain only letters A–Z and digits 2–7."
+            error = "The setup key isn’t valid. It should contain only letters A–Z and digits 2–7."
         } catch {
             self.error = error.localizedDescription
         }
