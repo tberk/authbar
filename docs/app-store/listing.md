@@ -103,6 +103,26 @@ Fixes windows that could open behind other apps:
 • Unlocking from the menu bar icon now lets you start typing in search right away.
 ```
 
+## Version 1.1.0
+
+Promotional text, keywords and description are unchanged from 1.0.
+
+### What's New (4000)
+
+```
+A new look, and more ways to make AuthBar yours.
+
+New design
+• The menu bar panel and the Add Account, Export and Settings windows are redesigned in all three themes: Light, Dark and Matrix.
+• The selected account is highlighted in your accent colour, and each account gets its own colour tile so it's easier to spot.
+• The Light theme now applies to the panel even when your menu bar is dark.
+
+New in Settings › Appearance
+• Accent colour: pick one of six colours, or match your macOS accent. Matrix keeps its green.
+• Account list: choose comfortable or compact rows.
+• Menu bar icon: choose from five icons.
+```
+
 ## Screenshots
 
 Upload `docs/app-store/screenshots/01-…05-*.png` in order (2880×1800, accepted
