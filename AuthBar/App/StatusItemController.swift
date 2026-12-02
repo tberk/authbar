@@ -15,8 +15,7 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
         super.init()
 
         if let button = statusItem.button {
-            button.image = NSImage(systemSymbolName: "lock.shield", accessibilityDescription: "AuthBar")
-            button.image?.isTemplate = true
+            updateIcon()
             button.target = self
             button.action = #selector(statusItemClicked(_:))
             button.sendAction(on: [.leftMouseUp, .rightMouseUp])
@@ -36,6 +35,13 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
                 quit: { NSApp.terminate(nil) },
                 close: { [weak self] in self?.popover.performClose(nil) }))
             .environment(model))
+        model.settings.onMenuBarIconChange = { [weak self] in self?.updateIcon() }
+    }
+
+    private func updateIcon() {
+        let image = NSImage(systemSymbolName: model.settings.menuBarIcon.symbolName, accessibilityDescription: "AuthBar")
+        image?.isTemplate = true
+        statusItem.button?.image = image
     }
 
     @objc private func statusItemClicked(_ sender: NSStatusBarButton) {
