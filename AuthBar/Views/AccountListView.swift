@@ -56,7 +56,7 @@ struct AccountListView: View {
             .padding(.horizontal, 8)
             .padding(.top, 8)
             .padding(.bottom, 5)
-            .frame(maxWidth: .infinity, minHeight: 32, alignment: .bottomLeading)
+            .frame(maxWidth: .infinity, minHeight: Theme.density.headerHeight, alignment: .bottomLeading)
             .listRowInsets(EdgeInsets())
             .listRowSeparator(.hidden)
             .listRowBackground(Color.clear)
@@ -111,22 +111,29 @@ struct AccountRow: View {
     }
 
     var body: some View {
-        HStack(spacing: 10) {
+        let density = Theme.density
+        let isCompact = density == .compact
+        return HStack(spacing: isCompact ? 8 : 10) {
             if isCopied {
                 Image(systemName: "checkmark")
-                    .font(Theme.font(13, weight: .bold))
+                    .font(Theme.font(density.tileFontSize, weight: .bold))
                     .foregroundStyle(Theme.okSoft)
-                    .frame(width: 30, height: 30)
-                    .background(Theme.ok, in: .rect(cornerRadius: Theme.radius(8)))
+                    .frame(width: density.tileSize, height: density.tileSize)
+                    .background(Theme.ok, in: .rect(cornerRadius: Theme.radius(density.tileRadius)))
                     .accessibilityHidden(true)
             } else {
-                MonogramTile(title: account.displayTitle, onAccent: isSelected)
+                MonogramTile(title: account.displayTitle, size: density.tileSize, cornerRadius: density.tileRadius,
+                             fontSize: density.tileFontSize, onAccent: isSelected)
             }
-            VStack(alignment: .leading, spacing: 1) {
+            // Compact sets the subtitle beside the title; it gives way first when space runs out.
+            let labels = isCompact ? AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 6))
+                                   : AnyLayout(VStackLayout(alignment: .leading, spacing: 1))
+            labels {
                 Text(account.displayTitle)
                     .font(Theme.font(13, weight: .semibold))
                     .foregroundStyle(isSelected ? Theme.onAccent : Theme.fg)
                     .lineLimit(1)
+                    .layoutPriority(1)
                 if !account.displaySubtitle.isEmpty {
                     Text(account.displaySubtitle)
                         .font(Theme.font(11.5))
@@ -142,8 +149,8 @@ struct AccountRow: View {
                 CodeView(account: account, onAccent: isSelected)
             }
         }
-        .padding(.horizontal, 8)
-        .frame(height: 46)
+        .padding(.horizontal, isCompact ? 6 : 8)
+        .frame(height: density.rowHeight)
         .background(rowBackground, in: .rect(cornerRadius: Theme.radius(8)))
         // The gap between rows belongs to the hit area, so hover never drops out between them.
         .padding(.vertical, 0.5)
@@ -177,8 +184,8 @@ struct CodeView: View {
         let remaining = TOTP.secondsRemaining(at: now, period: period)
         HStack(spacing: 9) {
             Text(Self.format(model.code(for: account, at: now) ?? ""))
-                .font(Theme.mono(16))
-                .foregroundStyle(onAccent ? Theme.onAccent : remaining <= 5 ? Theme.warn : Theme.fg)
+                .font(Theme.mono(Theme.density.codeFontSize))
+                .foregroundStyle(onAccent ? Theme.onAccent : remaining <= 5 ? Theme.expiring : Theme.fg)
             CountdownRing(remaining: remaining, period: period, onAccent: onAccent)
         }
         .task(id: model.isPanelVisible) {
@@ -202,7 +209,7 @@ struct CountdownRing: View {
     var onAccent = false
 
     var body: some View {
-        let color = onAccent ? Theme.onAccent : remaining <= 5 ? Theme.warn : Theme.accentText
+        let color = onAccent ? Theme.onAccent : remaining <= 5 ? Theme.expiring : Theme.accentText
         ZStack {
             Circle().stroke(onAccent ? Theme.onAccentTrack : Theme.edge, lineWidth: 2.2)
             Circle()

@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import Observation
 import ServiceManagement
@@ -24,8 +25,30 @@ final class AppSettings {
         }
     }
 
+    var accent: AppAccent {
+        didSet {
+            defaults.set(accent.rawValue, forKey: "accent")
+            Theme.apply(accent: accent)
+        }
+    }
+
+    var density: AppDensity {
+        didSet {
+            defaults.set(density.rawValue, forKey: "density")
+            Theme.apply(density: density)
+        }
+    }
+
+    var menuBarIcon: MenuBarIcon {
+        didSet {
+            defaults.set(menuBarIcon.rawValue, forKey: "menuBarIcon")
+            onMenuBarIconChange?()
+        }
+    }
+
     /// Lets the window owner repaint chrome that SwiftUI doesn't draw.
     @ObservationIgnored var onThemeChange: (() -> Void)?
+    @ObservationIgnored var onMenuBarIconChange: (() -> Void)?
 
     private(set) var launchAtLogin: Bool
     private(set) var launchAtLoginError: String?
@@ -35,8 +58,20 @@ final class AppSettings {
         lockTimeout = stored > 0 ? stored : 60
         let storedTheme = UserDefaults.standard.string(forKey: "theme").flatMap(AppTheme.init) ?? .system
         theme = storedTheme
+        let storedAccent = UserDefaults.standard.string(forKey: "accent").flatMap(AppAccent.init) ?? .blue
+        accent = storedAccent
+        let storedDensity = UserDefaults.standard.string(forKey: "density").flatMap(AppDensity.init) ?? .comfortable
+        density = storedDensity
+        menuBarIcon = UserDefaults.standard.string(forKey: "menuBarIcon").flatMap(MenuBarIcon.init) ?? .shield
         launchAtLogin = SMAppService.mainApp.status == .enabled
         Theme.apply(storedTheme)
+        Theme.apply(accent: storedAccent)
+        Theme.apply(density: storedDensity)
+        // Match macOS follows the accent in System Settings as it changes.
+        NotificationCenter.default.addObserver(forName: NSColor.systemColorsDidChangeNotification, object: nil,
+                                               queue: .main) { _ in
+            MainActor.assumeIsolated { Theme.refreshSystemAccent() }
+        }
     }
 
     func setLaunchAtLogin(_ enabled: Bool) {

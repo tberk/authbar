@@ -18,18 +18,136 @@ enum AppTheme: String, CaseIterable, Sendable {
     }
 }
 
-/// Observable holder for the current theme, so every view that reads a token
-/// is redrawn when the theme changes.
+/// The accent colour the user picked in Settings. `system` follows the Mac's own
+/// accent, mapped to the closest of these. Matrix ignores it and stays green.
+enum AppAccent: String, CaseIterable, Sendable {
+    case system, blue, purple, pink, orange, green, graphite
+
+    var label: String {
+        switch self {
+        case .system: "Match macOS"
+        case .blue: "Blue"
+        case .purple: "Purple"
+        case .pink: "Pink"
+        case .orange: "Orange"
+        case .green: "Green"
+        case .graphite: "Graphite"
+        }
+    }
+
+    /// Hand-tuned so white text on the fill, and the text colour on every
+    /// background of its appearance, keep a contrast of at least 4.5:1.
+    fileprivate var palette: (fillLight: UInt32, fillDark: UInt32, textLight: UInt32, textDark: UInt32) {
+        switch self {
+        case .system, .blue: (0x0064E1, 0x0A64DC, 0x0058C8, 0x6CB4FF)
+        case .purple: (0x8944C6, 0x8A48C8, 0x7A36B5, 0xCDA4FF)
+        case .pink: (0xCF2A75, 0xCB2D74, 0xB61F65, 0xFF8FC1)
+        case .orange: (0xB85000, 0xBA5200, 0x994300, 0xFFA85C)
+        case .green: (0x1F7A38, 0x218039, 0x1B6B30, 0x6FDD8B)
+        case .graphite: (0x62626A, 0x6A6A72, 0x56565D, 0xC4C4CB)
+        }
+    }
+
+    /// The preset closest to the accent set in System Settings › Appearance.
+    @MainActor
+    static func closestToSystem() -> AppAccent {
+        guard let color = NSColor.controlAccentColor.usingColorSpace(.sRGB) else { return .blue }
+        if color.saturationComponent < 0.15 { return .graphite }
+        switch color.hueComponent * 360 {
+        case 15..<70: return .orange // orange and yellow
+        case 70..<170: return .green
+        case 170..<260: return .blue
+        case 260..<315: return .purple
+        default: return .pink // pink and red
+        }
+    }
+}
+
+/// How much room each account takes in the panel's list.
+enum AppDensity: String, CaseIterable, Sendable {
+    case comfortable, compact
+
+    var label: String {
+        switch self {
+        case .comfortable: "Comfortable"
+        case .compact: "Compact"
+        }
+    }
+
+    /// Compact puts the account name beside the issuer instead of under it.
+    var rowHeight: CGFloat { self == .compact ? 34 : 46 }
+    var tileSize: CGFloat { self == .compact ? 22 : 30 }
+    var tileRadius: CGFloat { self == .compact ? 6 : 8 }
+    var tileFontSize: CGFloat { self == .compact ? 11 : 13 }
+    var codeFontSize: CGFloat { self == .compact ? 14.5 : 16 }
+    var headerHeight: CGFloat { self == .compact ? 27 : 32 }
+}
+
+/// The symbol shown in the menu bar.
+enum MenuBarIcon: String, CaseIterable, Sendable {
+    case shield, lock, key, halfShield, code
+
+    var label: String {
+        switch self {
+        case .shield: "Shield with lock"
+        case .lock: "Lock"
+        case .key: "Key"
+        case .halfShield: "Shield"
+        case .code: "Code"
+        }
+    }
+
+    var symbolName: String {
+        switch self {
+        case .shield: "lock.shield"
+        case .lock: "lock"
+        case .key: "key"
+        case .halfShield: "shield.lefthalf.filled"
+        case .code: "ellipsis.rectangle"
+        }
+    }
+}
+
+/// Observable holder for the current look, so every view that reads a token
+/// is redrawn when it changes.
 @MainActor
 @Observable
 final class ThemeState {
     static let shared = ThemeState()
     var choice: AppTheme = .system
+    var accent: AppAccent = .blue
+    /// What `AppAccent.system` currently stands for.
+    var systemAccent: AppAccent = .blue
+    var density: AppDensity = .comfortable
 }
 
 @MainActor
 enum Theme {
     static var choice: AppTheme { ThemeState.shared.choice }
+
+    /// The accent in use, with `system` already resolved to a preset.
+    static var accentChoice: AppAccent {
+        let state = ThemeState.shared
+        return state.accent == .system ? state.systemAccent : state.accent
+    }
+
+    static var density: AppDensity { ThemeState.shared.density }
+
+    /// Changes whenever the panel has to be rebuilt from scratch.
+    static var identity: String { "\(choice.rawValue).\(accentChoice.rawValue).\(density.rawValue)" }
+
+    static func apply(accent: AppAccent) {
+        ThemeState.shared.accent = accent
+        refreshSystemAccent()
+    }
+
+    /// Re-reads the Mac's accent colour, for the Match macOS choice.
+    static func refreshSystemAccent() {
+        let closest = AppAccent.closestToSystem()
+        if ThemeState.shared.systemAccent != closest { ThemeState.shared.systemAccent = closest }
+    }
+
+    static func apply(density: AppDensity) { ThemeState.shared.density = density }
 
     /// Matrix: phosphor green on near-black, monospaced, squarer corners. Always dark.
     static var isMatrix: Bool { choice == .matrix }
@@ -74,15 +192,25 @@ enum Theme {
     static var fg2: Color { color(light: rgb(0x636366), dark: rgb(0xA8A8AD), matrix: rgb(0x56C47E)) }
 
     /// Accent as a fill: the selected row and the default button.
-    static var accent: Color { color(light: rgb(0x0064E1), dark: rgb(0x0A64DC), matrix: rgb(0x00E65C)) }
+    static var accent: Color {
+        let p = accentChoice.palette
+        return color(light: rgb(p.fillLight), dark: rgb(p.fillDark), matrix: rgb(0x00E65C))
+    }
     static var onAccent: Color { color(light: rgb(0xFFFFFF), dark: rgb(0xFFFFFF), matrix: rgb(0x021A0A)) }
     static var onAccent2: Color { color(light: rgb(0xFFFFFF, 0.88), dark: rgb(0xFFFFFF, 0.88), matrix: rgb(0x053D18)) }
     /// Tile and countdown track on an accent-filled row.
     static var onAccentWash: Color { color(light: rgb(0xFFFFFF, 0.22), dark: rgb(0xFFFFFF, 0.22), matrix: rgb(0x000000, 0.16)) }
     static var onAccentTrack: Color { color(light: rgb(0xFFFFFF, 0.30), dark: rgb(0xFFFFFF, 0.30), matrix: rgb(0x000000, 0.20)) }
     /// Accent as text or an icon on the panel background.
-    static var accentText: Color { color(light: rgb(0x0058C8), dark: rgb(0x6CB4FF), matrix: rgb(0x2BFF7E)) }
-    static var focus: Color { color(light: rgb(0x0064E1, 0.28), dark: rgb(0x6CB4FF, 0.30), matrix: rgb(0x00E65C, 0.25)) }
+    static var accentText: Color {
+        let p = accentChoice.palette
+        return color(light: rgb(p.textLight), dark: rgb(p.textDark), matrix: rgb(0x2BFF7E))
+    }
+
+    static var focus: Color {
+        let p = accentChoice.palette
+        return color(light: rgb(p.fillLight, 0.28), dark: rgb(p.textDark, 0.30), matrix: rgb(0x00E65C, 0.25))
+    }
 
     static var segOn: Color { color(light: rgb(0xFFFFFF), dark: rgb(0x5E5E63), matrix: rgb(0x00E65C)) }
     static var segOnFg: Color { color(light: rgb(0x1D1D1F), dark: rgb(0xFFFFFF), matrix: rgb(0x021A0A)) }
@@ -93,11 +221,13 @@ enum Theme {
     static var warnSoft: Color { color(light: rgb(0xFBEBD8), dark: rgb(0x3D2E14), matrix: rgb(0x2A2408)) }
     static var ok: Color { color(light: rgb(0x1B6B30), dark: rgb(0x6FDD8B), matrix: rgb(0x2BFF7E)) }
     static var okSoft: Color { color(light: rgb(0xDDF3E2), dark: rgb(0x1C3A26), matrix: rgb(0x0D2B18)) }
+    /// A code in its last seconds. Amber would vanish next to an orange accent, so that one turns red.
+    static var expiring: Color { !isMatrix && accentChoice == .orange ? danger : warn }
     static var danger: Color { color(light: rgb(0xB8262B), dark: rgb(0xFF8585), matrix: rgb(0xFF7A7A)) }
 
     /// The camera surface stays dark in every appearance.
     static var camera: Color { color(light: rgb(0x1B1C22), dark: rgb(0x0C0D11), matrix: rgb(0x000000)) }
-    static var viewfinder: Color { Color(nsColor: rgb(isMatrix ? 0x00E65C : 0x6CB4FF)) }
+    static var viewfinder: Color { Color(nsColor: rgb(isMatrix ? 0x00E65C : accentChoice.palette.textDark)) }
 
     /// Background and letter colours (light, then dark) for the account tiles.
     private static let tileHues: [(UInt32, UInt32, UInt32, UInt32)] = [
@@ -121,15 +251,23 @@ enum Theme {
                 Color(nsColor: dynamic(light: rgb(hue.1), dark: rgb(hue.3))))
     }
 
-    /// The fixed colours of a theme's thumbnail in Settings, whatever theme is active.
+    /// The colours of a theme's thumbnail in Settings, whatever theme is active.
+    /// Only the selection bar follows the accent.
     static func preview(of theme: AppTheme) -> (left: Color, right: Color, selection: Color, bar: Color) {
         func c(_ hex: UInt32) -> Color { Color(nsColor: rgb(hex)) }
+        let p = accentChoice.palette
         return switch theme {
-        case .system: (c(0xF5F5F7), c(0x252527), c(0x0064E1), c(0x9A9AA0))
-        case .light: (c(0xF5F5F7), c(0xF5F5F7), c(0x0064E1), c(0xC4C4CA))
-        case .dark: (c(0x252527), c(0x252527), c(0x0A64DC), c(0x5A5A60))
+        case .system: (c(0xF5F5F7), c(0x252527), c(p.fillLight), c(0x9A9AA0))
+        case .light: (c(0xF5F5F7), c(0xF5F5F7), c(p.fillLight), c(0xC4C4CA))
+        case .dark: (c(0x252527), c(0x252527), c(p.fillDark), c(0x5A5A60))
         case .matrix: (c(0x040A06), c(0x040A06), c(0x00E65C), c(0x17522D))
         }
+    }
+
+    /// An accent's swatch in Settings: its fill in the current appearance.
+    static func swatch(of accent: AppAccent) -> Color {
+        let p = accent.palette
+        return Color(nsColor: dynamic(light: rgb(p.fillLight), dark: rgb(p.fillDark)))
     }
 
     /// Text font. Matrix sets everything in the system monospaced face, half a point smaller.
@@ -371,19 +509,22 @@ struct KeyCap: View {
 struct MonogramTile: View {
     let title: String
     var size: CGFloat = 30
+    var cornerRadius: CGFloat = 8
+    var fontSize: CGFloat = 13
     /// On an accent-filled row the tile becomes a translucent chip.
     var onAccent = false
 
     var body: some View {
         let colors = Theme.tileColors(for: title)
+        let radius = Theme.radius(cornerRadius)
         Text(title.trimmingCharacters(in: .whitespaces).prefix(1).uppercased())
-            .font(Theme.font(13, weight: .semibold))
+            .font(Theme.font(fontSize, weight: .semibold))
             .foregroundStyle(onAccent ? Theme.onAccent : colors.foreground)
             .frame(width: size, height: size)
-            .background(onAccent ? Theme.onAccentWash : colors.background, in: .rect(cornerRadius: Theme.radius(8)))
+            .background(onAccent ? Theme.onAccentWash : colors.background, in: .rect(cornerRadius: radius))
             .overlay {
                 // Matrix outlines the tile.
-                if Theme.isMatrix && !onAccent { RoundedRectangle(cornerRadius: Theme.radius(8)).strokeBorder(Theme.edge) }
+                if Theme.isMatrix && !onAccent { RoundedRectangle(cornerRadius: radius).strokeBorder(Theme.edge) }
             }
             .accessibilityHidden(true)
     }

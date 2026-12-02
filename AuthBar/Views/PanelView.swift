@@ -34,7 +34,7 @@ struct PanelView: View {
             ThemeDivider()
             footer
         }
-        .id(Theme.choice)
+        .id(Theme.identity)
         .frame(width: Self.size.width, height: Self.size.height)
         .background(Theme.panel)
         .foregroundStyle(Theme.fg)

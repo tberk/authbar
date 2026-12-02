@@ -33,18 +33,42 @@ struct SettingsView: View {
                 .padding(.vertical, 8)
                 .frame(minHeight: 52)
             }
-            section("Appearance", note: "System follows your Mac. Matrix is always dark.") {
-                HStack(alignment: .top, spacing: 10) {
-                    ForEach(AppTheme.allCases, id: \.self) { theme in
-                        ThemeThumbnail(theme: theme, isSelected: settings.theme == theme) { settings.theme = theme }
-                            .frame(maxWidth: .infinity)
+            section("Appearance", note: "System follows your Mac. Matrix is always dark and keeps its green accent.") {
+                VStack(spacing: 0) {
+                    HStack(alignment: .top, spacing: 10) {
+                        ForEach(AppTheme.allCases, id: \.self) { theme in
+                            ThemeThumbnail(theme: theme, isSelected: settings.theme == theme) { settings.theme = theme }
+                                .frame(maxWidth: .infinity)
+                        }
+                    }
+                    .padding(.horizontal, 12)
+                    .padding(.top, 14)
+                    .padding(.bottom, 10)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityLabel("Theme")
+                    ThemeDivider()
+                    FormRow(label: "Accent colour") {
+                        HStack(spacing: 7) {
+                            ForEach(AppAccent.allCases, id: \.self) { accent in
+                                AccentSwatch(accent: accent, isSelected: settings.accent == accent) { settings.accent = accent }
+                            }
+                        }
+                        .disabled(Theme.isMatrix)
+                        .opacity(Theme.isMatrix ? 0.35 : 1)
+                        .accessibilityElement(children: .contain)
+                        .accessibilityLabel("Accent colour")
+                    }
+                    ThemeDivider()
+                    FormRow(label: "Account list") {
+                        SegmentedControl(selection: $settings.density,
+                                         options: AppDensity.allCases.map { ($0, $0.label) }, compact: true)
+                            .accessibilityLabel("Account list density")
+                    }
+                    ThemeDivider()
+                    FormRow(label: "Menu bar icon") {
+                        MenuBarIconPicker(selection: $settings.menuBarIcon)
                     }
                 }
-                .padding(.horizontal, 12)
-                .padding(.top, 14)
-                .padding(.bottom, 10)
-                .accessibilityElement(children: .contain)
-                .accessibilityLabel("Theme")
             }
             section("Security", note: "AuthBar also locks right away when your Mac sleeps, the screen locks or you switch users.") {
                 FormRow(label: "Lock after") {
@@ -165,5 +189,69 @@ private struct ThemeThumbnail: View {
         .buttonStyle(.plain)
         .accessibilityLabel(theme.label)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+/// A round swatch of an accent colour. Match macOS shows every preset at once.
+private struct AccentSwatch: View {
+    let accent: AppAccent
+    let isSelected: Bool
+    let select: () -> Void
+
+    var body: some View {
+        Button(action: select) {
+            Group {
+                if accent == .system {
+                    let presets = AppAccent.allCases.filter { $0 != .system && $0 != .graphite }.map(Theme.swatch(of:))
+                    Circle().fill(AngularGradient(colors: presets + presets.prefix(1), center: .center))
+                } else {
+                    Circle().fill(Theme.swatch(of: accent))
+                }
+            }
+            .frame(width: 18, height: 18)
+            .overlay { if isSelected { Circle().fill(.white).frame(width: 6, height: 6) } }
+            .padding(3)
+            .overlay { if isSelected { Circle().strokeBorder(Theme.fg2, lineWidth: 1.5) } }
+            .contentShape(.circle)
+        }
+        .buttonStyle(.plain)
+        .help(accent.label)
+        .accessibilityLabel(accent.label)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+/// The menu bar symbols, laid out like a segmented control.
+private struct MenuBarIconPicker: View {
+    @Binding var selection: MenuBarIcon
+
+    var body: some View {
+        HStack(spacing: 2) {
+            ForEach(MenuBarIcon.allCases, id: \.self) { icon in
+                let isSelected = icon == selection
+                Button { selection = icon } label: {
+                    Image(systemName: icon.symbolName)
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(isSelected ? Theme.segOnFg : Theme.fg)
+                        .frame(width: 32, height: 22)
+                        .background {
+                            if isSelected {
+                                RoundedRectangle(cornerRadius: Theme.radius(5)).fill(Theme.segOn)
+                                    .shadow(color: .black.opacity(Theme.isMatrix ? 0 : 0.18), radius: 1, y: 1)
+                            }
+                        }
+                        .contentShape(.rect(cornerRadius: Theme.radius(5)))
+                }
+                .buttonStyle(.plain)
+                .help(icon.label)
+                .accessibilityLabel(icon.label)
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
+            }
+        }
+        .padding(2)
+        .background(Theme.field, in: .rect(cornerRadius: Theme.radius(7)))
+        .overlay { RoundedRectangle(cornerRadius: Theme.radius(7)).strokeBorder(Theme.fieldEdge) }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Menu bar icon")
     }
 }
