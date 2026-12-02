@@ -61,13 +61,13 @@ enum ScreenshotMode {
                               SegmentedControl(selection: .constant(AddAccountMode.googleImport),
                                                options: AddAccountMode.allCases.map { ($0, $0.title) })
                                   .padding(.horizontal, 20)
-                                  .padding(.top, 6)
+                                  .padding(.top, 4)
                                   .padding(.bottom, 16)
                               ImportPreview(candidates: importCandidates(), issues: importIssues(),
                                             onBack: {}, close: {})
                           }
-                              .frame(width: 460, height: 600)
-                              .background(Theme.panel)
+                              .frame(width: 480, height: 600)
+                              .background(Theme.window)
                               .foregroundStyle(Theme.fg)
                               .tint(Theme.accent),
                           model: model, appearance: appearance, title: "Add Account",
@@ -93,8 +93,9 @@ enum ScreenshotMode {
         window.styleMask = title == nil ? [.borderless] : [.titled, .closable]
         window.title = title ?? ""
         window.titlebarAppearsTransparent = true
-        window.backgroundColor = Theme.panelNS
+        window.backgroundColor = (title == nil ? Theme.panelNS : Theme.windowNS)
         window.appearance = NSAppearance(named: appearance)
+        if title != nil { window.showCenteredTitle() }
         window.isReleasedWhenClosed = false
         window.setFrameOrigin(NSPoint(x: -20_000, y: -20_000))
         window.orderFrontRegardless()

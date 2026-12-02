@@ -55,7 +55,10 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
 
     /// The title bar shows the window background, which SwiftUI doesn't repaint.
     func themeDidChange() {
-        for window in [addWindow, exportWindow, settingsWindow] { window?.backgroundColor = Theme.panelNS }
+        for window in [addWindow, exportWindow, settingsWindow] {
+            window?.backgroundColor = Theme.windowNS
+            window?.restyleCenteredTitle()
+        }
     }
 
     /// Windows that can show or create secrets close as soon as the app locks.
@@ -70,7 +73,8 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
         window.styleMask = [.titled, .closable]
         // The title bar blends into the themed content below it.
         window.titlebarAppearsTransparent = true
-        window.backgroundColor = Theme.panelNS
+        window.backgroundColor = Theme.windowNS
+        window.showCenteredTitle()
         window.isReleasedWhenClosed = false
         window.sharingType = .none
         window.delegate = self
@@ -104,5 +108,39 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
         if window === exportWindow { exportWindow = nil }
         if window === settingsWindow { settingsWindow = nil }
         model.surfaceDidDisappear()
+    }
+}
+
+extension NSWindow {
+    private static let centeredTitleID = NSUserInterfaceItemIdentifier("AuthBar.centeredTitle")
+
+    /// Replaces the system title (leading-aligned, system font) with a centred
+    /// one in the theme's type. `title` stays set for VoiceOver and Mission Control.
+    func showCenteredTitle() {
+        guard let titlebar = standardWindowButton(.closeButton)?.superview else { return }
+        titleVisibility = .hidden
+        // An empty compact toolbar is what makes the title bar taller.
+        toolbar = NSToolbar()
+        toolbarStyle = .unifiedCompact
+        let label = NSTextField(labelWithString: title)
+        label.identifier = Self.centeredTitleID
+        label.setAccessibilityElement(false)
+        label.translatesAutoresizingMaskIntoConstraints = false
+        titlebar.addSubview(label)
+        NSLayoutConstraint.activate([
+            label.centerXAnchor.constraint(equalTo: titlebar.centerXAnchor),
+            label.centerYAnchor.constraint(equalTo: titlebar.centerYAnchor),
+        ])
+        restyleCenteredTitle()
+    }
+
+    /// The label is AppKit, so it doesn't follow SwiftUI's theme redraws.
+    func restyleCenteredTitle() {
+        guard let titlebar = standardWindowButton(.closeButton)?.superview,
+              let label = titlebar.subviews.first(where: { $0.identifier == Self.centeredTitleID }) as? NSTextField
+        else { return }
+        label.font = Theme.isMatrix ? .monospacedSystemFont(ofSize: 12.5, weight: .semibold)
+                                    : .systemFont(ofSize: 13, weight: .semibold)
+        label.textColor = Theme.fgNS
     }
 }

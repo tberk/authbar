@@ -54,6 +54,9 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
         // Authenticate before showing, so the system prompt never dismisses the panel.
         guard await model.unlock(), let button = statusItem.button else { return }
         NSApp.activate()
+        // A popover on a status item otherwise takes the menu bar's appearance
+        // (dark over most wallpapers), which overrides a Light theme.
+        popover.appearance = NSApp.effectiveAppearance
         popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
         tintPopoverChrome()
         guard let window = popover.contentViewController?.view.window else { return }

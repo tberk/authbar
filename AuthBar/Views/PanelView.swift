@@ -12,7 +12,7 @@ struct PanelActions {
 }
 
 struct PanelView: View {
-    static let size = CGSize(width: 340, height: 468)
+    static let size = CGSize(width: 340, height: 520)
 
     @Environment(AppModel.self) private var model
     let actions: PanelActions
@@ -56,14 +56,14 @@ struct PanelView: View {
             HStack(spacing: 7) {
                 if Theme.isMatrix {
                     // A shell prompt stands in for the magnifier.
-                    Text(">").font(Theme.mono(13)).foregroundStyle(Theme.accent).accessibilityHidden(true)
+                    Text(">").font(Theme.mono(13, weight: .bold)).foregroundStyle(Theme.accentText).accessibilityHidden(true)
                 } else {
                     Image(systemName: "magnifyingglass")
                         .font(Theme.font(13, weight: .medium))
-                        .foregroundStyle(Theme.fg3)
+                        .foregroundStyle(Theme.fg2)
                 }
                 TextField("Search accounts", text: $model.searchText,
-                          prompt: Text("Search accounts").foregroundStyle(Theme.fg3))
+                          prompt: Text("Search accounts").foregroundStyle(Theme.fg2))
                     .textFieldStyle(.plain)
                     .font(Theme.font(13))
                     .focused($searchFocused)
@@ -73,12 +73,15 @@ struct PanelView: View {
             }
             .padding(.horizontal, 9)
             .frame(height: 32)
-            .background(Theme.inset, in: .rect(cornerRadius: Theme.radius(9)))
+            .background(Theme.field, in: .rect(cornerRadius: Theme.radius(8)))
             .overlay {
                 if model.isSearching {
-                    RoundedRectangle(cornerRadius: Theme.radius(9)).strokeBorder(Theme.accent, lineWidth: 2)
-                } else if Theme.isMatrix {
-                    RoundedRectangle(cornerRadius: Theme.radius(9)).strokeBorder(Theme.line)
+                    // A hairline in the accent colour with the soft focus halo around it.
+                    RoundedRectangle(cornerRadius: Theme.radius(8) + 3).strokeBorder(Theme.focus, lineWidth: 3)
+                        .padding(-3)
+                    RoundedRectangle(cornerRadius: Theme.radius(8)).strokeBorder(Theme.accentText)
+                } else {
+                    RoundedRectangle(cornerRadius: Theme.radius(8)).strokeBorder(Theme.fieldEdge)
                 }
             }
             .opacity(model.isUnlocked ? 1 : 0.55)
@@ -120,7 +123,8 @@ struct PanelView: View {
         }
         .padding(.leading, 10)
         .padding(.trailing, 8)
-        .padding(.vertical, 10)
+        .padding(.top, 10)
+        .padding(.bottom, 8)
     }
 
     // MARK: Content
@@ -159,8 +163,8 @@ struct PanelView: View {
             } else {
                 Button(action: actions.lock) {
                     Label("Lock now", systemImage: "lock")
-                        .font(Theme.font(11.5, weight: .medium))
-                        .foregroundStyle(Theme.fg2)
+                        .font(Theme.font(11.5, weight: .semibold))
+                        .foregroundStyle(Theme.fg)
                         .padding(.horizontal, 6)
                         .frame(height: 24)
                         .contentShape(.rect(cornerRadius: Theme.radius(6)))
@@ -172,7 +176,7 @@ struct PanelView: View {
             }
         }
         .font(Theme.font(Theme.isMatrix ? 11 : 11.5)) // monospaced runs wide, so Matrix drops a full point
-        .foregroundStyle(Theme.fg3)
+        .foregroundStyle(Theme.fg2)
         .lineLimit(1)
         .padding(.horizontal, 12)
         .frame(height: 36)
@@ -196,15 +200,16 @@ private struct LockedView: View {
     let unlock: () -> Void
 
     var body: some View {
-        VStack(spacing: 18) {
+        VStack(spacing: 14) {
             Image(systemName: "lock")
-                .font(Theme.font(26, weight: .medium))
-                .foregroundStyle(Theme.accent)
-                .frame(width: 64, height: 64)
-                .background(Theme.accentSoft, in: .rect(cornerRadius: Theme.radius(20)))
+                .font(Theme.font(23, weight: .medium))
+                .foregroundStyle(Theme.accentText)
+                .frame(width: 56, height: 56)
+                .background(Theme.surface, in: .rect(cornerRadius: Theme.radius(14)))
+                .overlay { RoundedRectangle(cornerRadius: Theme.radius(14)).strokeBorder(Theme.edge) }
                 .accessibilityHidden(true)
-            VStack(spacing: 6) {
-                Text("AuthBar is locked").font(Theme.font(16, weight: .semibold))
+            VStack(spacing: 5) {
+                Text("AuthBar is locked").font(Theme.font(15, weight: .semibold))
                 Text("Use Touch ID or your Mac password to see your codes.")
                     .font(Theme.font(12.5))
                     .foregroundStyle(Theme.fg2)
@@ -215,13 +220,13 @@ private struct LockedView: View {
                 HStack(spacing: 7) {
                     Text("Unlock")
                     Text("↵")
-                        .font(Theme.mono(10.5))
-                        .frame(width: 18, height: 18)
-                        .overlay { RoundedRectangle(cornerRadius: Theme.radius(5)).strokeBorder(Theme.onAccent.opacity(0.7)) }
+                        .font(Theme.font(11, weight: .medium))
+                        .frame(width: 18, height: 16)
+                        .overlay { RoundedRectangle(cornerRadius: Theme.radius(4)).strokeBorder(Theme.onAccent2) }
                         .accessibilityHidden(true)
                 }
             }
-            .buttonStyle(ThemeButtonStyle(prominent: true, height: 34))
+            .buttonStyle(ThemeButtonStyle(prominent: true, height: 30))
             .keyboardShortcut(.defaultAction)
             .disabled(model.lockState == .unlocking)
         }
@@ -230,8 +235,8 @@ private struct LockedView: View {
         .background {
             // Matrix boxes the prompt so it stays readable over the rain.
             if Theme.isMatrix {
-                RoundedRectangle(cornerRadius: 4).fill(Theme.panel)
-                    .overlay { RoundedRectangle(cornerRadius: 4).strokeBorder(Theme.line) }
+                RoundedRectangle(cornerRadius: 3).fill(Theme.panel)
+                    .overlay { RoundedRectangle(cornerRadius: 3).strokeBorder(Theme.edge) }
             }
         }
         .padding(.horizontal, Theme.isMatrix ? 28 : 0)
@@ -247,7 +252,7 @@ struct NoMatchesView: View {
         VStack(spacing: 6) {
             Image(systemName: "magnifyingglass")
                 .font(Theme.font(22, weight: .medium))
-                .foregroundStyle(Theme.fg3)
+                .foregroundStyle(Theme.fg2)
                 .padding(.bottom, 6)
                 .accessibilityHidden(true)
             Text("No matches").font(Theme.font(14, weight: .semibold))
@@ -266,7 +271,7 @@ struct EmptyStateView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             VStack(alignment: .leading, spacing: 6) {
-                Text("No accounts yet").font(Theme.font(16, weight: .semibold))
+                Text("No accounts yet").font(Theme.font(15, weight: .semibold))
                 Text("Move your accounts over from Google Authenticator, or add one by QR code or setup key.")
                     .font(Theme.font(12.5))
                     .foregroundStyle(Theme.fg2)
@@ -315,7 +320,7 @@ private struct ActionRow: View {
                     Text(title).font(Theme.font(13, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.85)
                     Text(subtitle)
                         .font(Theme.font(11.5))
-                        .foregroundStyle(prominent ? Theme.onAccent.opacity(0.85) : Theme.fg3)
+                        .foregroundStyle(prominent ? Theme.onAccent2 : Theme.fg2)
                         .lineLimit(Theme.isMatrix ? 2 : 1) // monospaced subtitles wrap
                         .multilineTextAlignment(.leading)
                 }
@@ -324,7 +329,7 @@ private struct ActionRow: View {
             .foregroundStyle(prominent ? Theme.onAccent : Theme.fg)
             .padding(.horizontal, 12)
             .frame(height: Theme.isMatrix ? 64 : 56)
-            .background(prominent ? Theme.accent : Theme.inset, in: .rect(cornerRadius: Theme.radius(10)))
+            .background(prominent ? Theme.accent : Theme.surface, in: .rect(cornerRadius: Theme.radius(10)))
             .overlay {
                 if !prominent { RoundedRectangle(cornerRadius: Theme.radius(10)).strokeBorder(Theme.line) }
             }

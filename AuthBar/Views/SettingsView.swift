@@ -16,10 +16,10 @@ struct SettingsView: View {
         @Bindable var settings = model.settings
         VStack(alignment: .leading, spacing: 18) {
             section("General") {
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: 6) {
                     Toggle(isOn: Binding(get: { settings.launchAtLogin }, set: { settings.setLaunchAtLogin($0) })) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Launch at login").font(Theme.font(13, weight: .semibold))
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text("Launch at login").font(Theme.font(13))
                             Text("Keep AuthBar in the menu bar after you restart.").themeNote()
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -29,92 +29,141 @@ struct SettingsView: View {
                         Text(error).themeNote().foregroundStyle(Theme.warn)
                     }
                 }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 12)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .frame(minHeight: 52)
             }
-            section("Appearance") {
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("Theme").font(Theme.font(13, weight: .semibold))
-                    SegmentedControl(selection: $settings.theme,
-                                     options: AppTheme.allCases.map { ($0, $0.label) }, tone: .accent)
-                        .accessibilityLabel("Theme")
-                    Text("System follows your Mac. Matrix is always dark.").themeNote()
-                }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 12)
-            }
-            section("Security") {
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("Lock after").font(Theme.font(13, weight: .semibold))
-                    SegmentedControl(selection: $settings.lockTimeout,
-                                     options: AppSettings.lockTimeoutChoices.map { ($0.seconds, $0.label) },
-                                     tone: .accent)
-                        .accessibilityLabel("Lock after")
-                    Text("AuthBar also locks right away when your Mac sleeps, the screen locks, or you switch users.")
-                        .themeNote()
-                }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 12)
-            }
-            section("Backup") {
-                VStack(alignment: .leading, spacing: 10) {
-                    HStack(spacing: 8) {
-                        Button("Export Accounts…", action: actions.exportAccounts).buttonStyle(.theme)
-                        Button("Import Backup…", action: actions.importBackup).buttonStyle(.theme)
+            section("Appearance", note: "System follows your Mac. Matrix is always dark.") {
+                HStack(alignment: .top, spacing: 10) {
+                    ForEach(AppTheme.allCases, id: \.self) { theme in
+                        ThemeThumbnail(theme: theme, isSelected: settings.theme == theme) { settings.theme = theme }
+                            .frame(maxWidth: .infinity)
                     }
-                    Text("Accounts stay on this Mac and don’t move with Time Machine or Migration Assistant. Keep an encrypted backup, or move them to your phone with QR codes.")
-                        .themeNote()
                 }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 12)
+                .padding(.horizontal, 12)
+                .padding(.top, 14)
+                .padding(.bottom, 10)
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel("Theme")
+            }
+            section("Security", note: "AuthBar also locks right away when your Mac sleeps, the screen locks or you switch users.") {
+                FormRow(label: "Lock after") {
+                    SegmentedControl(selection: $settings.lockTimeout,
+                                     options: AppSettings.lockTimeoutChoices.map { ($0.seconds, Self.short($0.seconds)) },
+                                     compact: true)
+                        .accessibilityLabel("Lock after")
+                }
+            }
+            section("Backup", note: "Accounts stay on this Mac and don’t move with Time Machine or Migration Assistant.") {
+                VStack(spacing: 0) {
+                    FormRow(label: "Export accounts", note: "Encrypted file, or QR codes for your phone.") {
+                        Button("Export…", action: actions.exportAccounts)
+                            .buttonStyle(.themeRow)
+                            .accessibilityLabel("Export accounts")
+                    }
+                    ThemeDivider()
+                    FormRow(label: "Import backup", note: "Restore from an .authbar file.") {
+                        Button("Import…", action: actions.importBackup)
+                            .buttonStyle(.themeRow)
+                            .accessibilityLabel("Import backup")
+                    }
+                }
             }
             section("About") {
                 VStack(spacing: 0) {
                     HStack {
-                        Text("Version").font(Theme.font(13, weight: .semibold))
+                        Text("Version").font(Theme.font(13))
                         Spacer()
                         Text(Self.version).font(Theme.font(13).monospacedDigit()).foregroundStyle(Theme.fg2)
                     }
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 12)
+                    .padding(.horizontal, 12)
+                    .frame(height: 40)
                     ThemeDivider()
-                    HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    HStack(alignment: .firstTextBaseline, spacing: 9) {
                         Image(systemName: "checkmark.shield")
                             .font(Theme.font(13, weight: .medium))
                             .foregroundStyle(Theme.ok)
                             .accessibilityHidden(true)
                         Text("Secrets stay in this Mac’s Keychain. AuthBar never syncs or connects to the network, and only exports when you ask, with Touch ID.")
                             .themeNote()
-                            .foregroundStyle(Theme.fg2)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 12)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 10)
                 }
             }
         }
         .padding(.horizontal, 20)
-        .padding(.top, 14)
+        .padding(.top, 8)
         .padding(.bottom, 20)
-        .frame(width: 420)
+        .frame(width: 480)
         .fixedSize(horizontal: false, vertical: true)
-        .background(Theme.panel)
+        .background(Theme.window)
         .foregroundStyle(Theme.fg)
         .tint(Theme.accent)
         .onAppear { settings.refreshLaunchAtLogin() }
     }
 
-    private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            SectionLabel(title).padding(.horizontal, 2)
+    private func section(_ title: String, note: String? = nil, @ViewBuilder content: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            SectionLabel(title).padding(.horizontal, 4)
             content()
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .themeGroup()
+            if let note { Text(note).themeNote().padding(.horizontal, 4) }
         }
+    }
+
+    /// "30 s", "2 min": short enough for the choices to sit on the row.
+    private static func short(_ seconds: Int) -> String {
+        seconds < 60 ? "\(seconds) s" : "\(seconds / 60) min"
     }
 
     static var version: String {
         let info = Bundle.main.infoDictionary
         return info?["CFBundleShortVersionString"] as? String ?? "?"
+    }
+}
+
+/// A small picture of a theme: its background, two text bars and the selection colour.
+/// System is split down the middle, light on the left and dark on the right.
+private struct ThemeThumbnail: View {
+    let theme: AppTheme
+    let isSelected: Bool
+    let select: () -> Void
+
+    var body: some View {
+        let preview = Theme.preview(of: theme)
+        Button(action: select) {
+            VStack(spacing: 7) {
+                HStack(spacing: 0) {
+                    preview.left
+                    preview.right
+                }
+                .overlay(alignment: .topLeading) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Capsule().fill(preview.bar).frame(height: 6)
+                        RoundedRectangle(cornerRadius: 3).fill(preview.selection).frame(height: 9)
+                        Capsule().fill(preview.bar).frame(height: 6).padding(.trailing, 16)
+                    }
+                    .padding(.horizontal, 10)
+                    .padding(.top, 11)
+                }
+                .frame(width: 84, height: 54)
+                .clipShape(.rect(cornerRadius: 7))
+                .overlay { RoundedRectangle(cornerRadius: 7).strokeBorder(Theme.edge) }
+                .padding(3)
+                .overlay {
+                    if isSelected { RoundedRectangle(cornerRadius: 10).strokeBorder(Theme.accent, lineWidth: 2) }
+                }
+                Text(theme.label)
+                    .font(Theme.font(12, weight: isSelected ? .semibold : .regular))
+                    .foregroundStyle(isSelected ? Theme.fg : Theme.fg2)
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(theme.label)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
