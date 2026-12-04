@@ -123,6 +123,20 @@ New in Settings › Appearance
 • Menu bar icon: choose from five icons.
 ```
 
+## Version 1.1.1
+
+Promotional text, keywords and description are unchanged from 1.0.
+
+### What's New (4000)
+
+```
+Security and reliability fixes:
+• Auto-lock now also runs while the Settings window is open. Before, leaving Settings open kept AuthBar unlocked.
+• If your Mac locks or goes to sleep while AuthBar is asking for Touch ID, AuthBar now stays locked.
+• Importing accounts: if saving fails part-way, trying again now saves the remaining accounts correctly. Before, a second try could add accounts that showed wrong codes.
+• Importing from Google Authenticator: a damaged or invalid transfer QR code can no longer make AuthBar stop responding.
+```
+
 ## Screenshots
 
 Upload `docs/app-store/screenshots/01-…05-*.png` in order (2880×1800, accepted
