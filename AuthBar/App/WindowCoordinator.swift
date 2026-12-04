@@ -47,8 +47,8 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
             let view = SettingsView(actions: .init(
                 exportAccounts: { [weak self] in self?.showExport() },
                 importBackup: { [weak self] in self?.showAddAccount(mode: .backup) }))
+            // Settings shows no secrets, so it doesn't hold off the auto-lock countdown.
             settingsWindow = makeWindow(title: "AuthBar Settings", content: view.environment(model))
-            model.surfaceDidAppear()
         }
         present(settingsWindow!)
     }
@@ -106,7 +106,10 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
         guard let window = notification.object as? NSWindow else { return }
         if window === addWindow { addWindow = nil }
         if window === exportWindow { exportWindow = nil }
-        if window === settingsWindow { settingsWindow = nil }
+        if window === settingsWindow {
+            settingsWindow = nil
+            return // never counted as a surface
+        }
         model.surfaceDidDisappear()
     }
 }

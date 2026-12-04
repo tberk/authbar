@@ -54,8 +54,9 @@ them to another Mac. Export is the only way out, and it is deliberately narrow:
 ## Locking
 
 - Touch ID / password is required before the panel opens.
-- Auto-lock after the chosen timeout once no AuthBar window is on screen
-  (a single one-shot timer, not a repeating one).
+- Auto-lock after the chosen timeout once the panel and the Add Account and
+  Export windows are closed (a single one-shot timer, not a repeating one).
+  The Settings window shows no secrets and does not hold the timer off.
 - Immediate lock on system sleep, display sleep, screen lock, screensaver and
   fast user switching. Locking also closes the Add Account and Export windows.
 
