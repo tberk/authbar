@@ -260,21 +260,30 @@ final class AppModel {
 
     struct ImportResult { var added = 0; var skipped = 0 }
 
-    /// Saves candidates, skipping ones that already exist. Wipes all candidate secrets.
+    /// Saves candidates, skipping ones that already exist, and wipes their
+    /// secrets once all are saved. If it throws, the secrets are left intact so
+    /// the caller can retry: accounts saved before the failure are then skipped
+    /// as duplicates. A candidate wipes itself when it is released.
     func importAccounts(_ candidates: [ImportCandidate]) throws -> ImportResult {
-        defer { candidates.forEach { $0.secret.wipe() } }
         guard let context else { throw KeychainError.locked }
         let duplicates = existingDuplicates(among: candidates)
         var result = ImportResult()
         var next = AccountList.nextSortIndex(accounts)
-        for candidate in candidates {
-            if duplicates.contains(candidate.id) { result.skipped += 1; continue }
-            let account = Account(issuer: candidate.issuer, name: candidate.name,
-                                  parameters: candidate.parameters, isPinned: candidate.isPinned, sortIndex: next)
-            try store.add(account, secret: candidate.secret, context: context)
-            next += 1
-            result.added += 1
+        do {
+            for candidate in candidates {
+                if duplicates.contains(candidate.id) { result.skipped += 1; continue }
+                let account = Account(issuer: candidate.issuer, name: candidate.name,
+                                      parameters: candidate.parameters, isPinned: candidate.isPinned, sortIndex: next)
+                try store.add(account, secret: candidate.secret, context: context)
+                next += 1
+                result.added += 1
+            }
+        } catch {
+            // Show what did get saved, and let a retry see it as existing.
+            reloadAccounts()
+            throw error
         }
+        candidates.forEach { $0.secret.wipe() }
         reloadAccounts()
         return result
     }
