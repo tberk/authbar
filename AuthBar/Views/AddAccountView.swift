@@ -407,8 +407,11 @@ struct ImportPreview: View {
     private func save() {
         do {
             result = try model.importAccounts(candidates)
+            error = nil
         } catch {
             self.error = error.localizedDescription
+            // Accounts saved before the failure now count as already added.
+            duplicates = model.existingDuplicates(among: candidates)
         }
     }
 }
