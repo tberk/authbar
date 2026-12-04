@@ -107,8 +107,9 @@ final class AppModel {
         log.info("Locked")
     }
 
-    /// Call when a panel or window becomes visible / goes away. The auto-lock
-    /// countdown runs only while no AuthBar UI is on screen.
+    /// Call when the panel or a window that shows secrets (Add Account, Export)
+    /// becomes visible / goes away. The auto-lock countdown runs only while none
+    /// of them is on screen; the Settings window doesn't count.
     func surfaceDidAppear(isPanel: Bool = false) {
         activeSurfaces += 1
         if isPanel { panelOpenCount += 1; isPanelVisible = true }
