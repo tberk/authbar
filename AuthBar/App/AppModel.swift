@@ -29,6 +29,9 @@ final class AppModel {
     @ObservationIgnored private var context: LAContext?
     @ObservationIgnored private var lockTask: Task<Void, Never>?
     @ObservationIgnored private var activeSurfaces = 0
+    /// Bumped by every `lock()`, so an unlock prompt that was already up when
+    /// the app locked can't unlock it once it finishes.
+    @ObservationIgnored private var lockGeneration = 0
     /// One code per account for the current window; not secret material,
     /// but still dropped on lock and when the panel closes.
     @ObservationIgnored private var codeCache: [UUID: (counter: UInt64, code: String)] = [:]
@@ -62,15 +65,24 @@ final class AppModel {
         if lockState == .unlocked { return true }
         guard lockState == .locked else { return false }
         lockState = .unlocking
+        let generation = lockGeneration
 
         let ctx = LAContext()
         ctx.localizedCancelTitle = "Cancel"
         do {
             try await Self.evaluate(ctx)
         } catch {
+            // Locked meanwhile: the state belongs to `lock()` or a newer attempt.
+            guard generation == lockGeneration else { return false }
             lockState = .locked
             if let la = error as? LAError, [.userCancel, .systemCancel, .appCancel].contains(la.code) { return false }
             errorMessage = error.localizedDescription
+            return false
+        }
+        // The app locked while the prompt was up (sleep, screen lock, Lock Now):
+        // that lock wins, and this authentication is thrown away.
+        guard generation == lockGeneration else {
+            ctx.invalidate()
             return false
         }
         // From here on the keychain must never show its own prompt.
@@ -94,6 +106,7 @@ final class AppModel {
 
     func lock() {
         guard lockState != .locked else { return }
+        lockGeneration += 1
         lockTask?.cancel()
         lockTask = nil
         context?.invalidate()
