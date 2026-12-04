@@ -91,6 +91,15 @@ struct GoogleMigrationTests {
         #expect(throws: GoogleMigration.Error.notMigrationURI) { try GoogleMigration.parse("otpauth://totp/x?secret=A") }
     }
 
+    @Test func rejectsOversizedBatchCount() throws {
+        let entry = otp(secret: key, name: "a", issuer: "b")
+        #expect(try GoogleMigration.parse(migrationURI([entry], size: 100)).batchSize == 100)
+        #expect(throws: GoogleMigration.Error.invalidPayload) { try GoogleMigration.parse(migrationURI([entry], size: 101)) }
+        #expect(throws: GoogleMigration.Error.invalidPayload) {
+            try GoogleMigration.parse(migrationURI([entry], size: UInt64(Int32.max)))
+        }
+    }
+
     @Test func multiPartSession() throws {
         var session = MigrationSession()
         let a = try GoogleMigration.parse(migrationURI([otp(secret: key, name: "a", issuer: "A")], index: 0, size: 3))

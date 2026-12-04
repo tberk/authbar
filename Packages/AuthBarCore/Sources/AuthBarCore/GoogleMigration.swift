@@ -50,6 +50,11 @@ public enum GoogleMigration {
         }
     }
 
+    /// Most QR codes one export may claim to span. Google Authenticator puts
+    /// about ten accounts in each, so this is far above any real export; it
+    /// keeps a crafted code from making the scan progress row unbounded.
+    static let maxBatchSize = 100
+
     // MigrationPayload { repeated OtpParameters otp_parameters = 1; int32 version = 2;
     //   int32 batch_size = 3; int32 batch_index = 4; int32 batch_id = 5; }
     static func decodePayload(_ bytes: ArraySlice<UInt8>) throws -> MigrationBatch {
@@ -69,7 +74,7 @@ public enum GoogleMigration {
             default: continue
             }
         }
-        guard batch.batchIndex < batch.batchSize else { throw Error.invalidPayload }
+        guard batch.batchIndex < batch.batchSize, batch.batchSize <= maxBatchSize else { throw Error.invalidPayload }
         return batch
     }
 
