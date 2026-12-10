@@ -57,8 +57,13 @@ them to another Mac. Export is the only way out, and it is deliberately narrow:
 - Auto-lock after the chosen timeout once the panel and the Add Account and
   Export windows are closed (a single one-shot timer, not a repeating one).
   The Settings window shows no secrets and does not hold the timer off.
+- "Keep open for 24 hours" (Settings › Security) pauses that timeout for one
+  day. It is off by default, asks for a confirmation and then Touch ID / the
+  password even while unlocked, and is held only in memory: quitting ends it,
+  and so do Lock Now and fast user switching. While it runs, sleep, display
+  sleep, screen lock and the screensaver do not lock AuthBar.
 - Immediate lock on system sleep, display sleep, screen lock, screensaver and
-  fast user switching. Locking also closes the Add Account and Export windows.
+  fast user switching (the last one only, while kept open for 24 hours). Locking also closes the Add Account and Export windows.
 
 ## Sandboxing and permissions
 

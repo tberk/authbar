@@ -1,24 +1,32 @@
 import AppKit
 
-/// Locks immediately on sleep, display sleep, screen lock/screensaver and
-/// fast user switching.
+/// Reports sleep, display sleep, screen lock/screensaver and fast user
+/// switching, each of which locks the app immediately.
 @MainActor
 final class SystemLockObserver {
+    enum Event: Sendable {
+        /// Sleep, display sleep, screen lock or screensaver: the same person comes back.
+        case away
+        /// Fast user switching: someone else is at the Mac.
+        case userSwitch
+    }
+
     private var tokens: [(NotificationCenter, NSObjectProtocol)] = []
 
-    init(onLock: @escaping @MainActor () -> Void) {
+    init(onLock: @escaping @MainActor (Event) -> Void) {
         let workspace = NSWorkspace.shared.notificationCenter
         let distributed = DistributedNotificationCenter.default()
-        let handler: @Sendable (Notification) -> Void = { _ in
-            MainActor.assumeIsolated { onLock() }
+        func handler(_ event: Event) -> @Sendable (Notification) -> Void {
+            { _ in MainActor.assumeIsolated { onLock(event) } }
         }
-        for name in [NSWorkspace.willSleepNotification,
-                     NSWorkspace.screensDidSleepNotification,
-                     NSWorkspace.sessionDidResignActiveNotification] {
-            tokens.append((workspace, workspace.addObserver(forName: name, object: nil, queue: .main, using: handler)))
+        for (name, event) in [(NSWorkspace.willSleepNotification, Event.away),
+                              (NSWorkspace.screensDidSleepNotification, .away),
+                              (NSWorkspace.sessionDidResignActiveNotification, .userSwitch)] {
+            tokens.append((workspace, workspace.addObserver(forName: name, object: nil, queue: .main,
+                                                            using: handler(event))))
         }
         for name in ["com.apple.screenIsLocked", "com.apple.screensaver.didstart"] {
-            let token = distributed.addObserver(forName: .init(name), object: nil, queue: .main, using: handler)
+            let token = distributed.addObserver(forName: .init(name), object: nil, queue: .main, using: handler(.away))
             tokens.append((distributed, token))
         }
     }

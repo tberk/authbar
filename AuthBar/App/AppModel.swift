@@ -22,12 +22,17 @@ final class AppModel {
     /// True while the menu bar panel is on screen; decorative animation runs only then.
     private(set) var isPanelVisible = false
     private(set) var copiedAccountID: UUID?
+    /// Set while "keep open for 24 hours" is running: the auto-lock countdown is
+    /// paused until then, and sleep and screen lock don't lock. Never stored, so
+    /// quitting ends it, and so does any lock.
+    private(set) var keepOpenUntil: Date?
 
     let settings = AppSettings()
     @ObservationIgnored let clipboard = Clipboard()
     @ObservationIgnored private let store = KeychainStore()
     @ObservationIgnored private var context: LAContext?
     @ObservationIgnored private var lockTask: Task<Void, Never>?
+    @ObservationIgnored private var keepOpenTask: Task<Void, Never>?
     @ObservationIgnored private var activeSurfaces = 0
     /// Bumped by every `lock()`, so an unlock prompt that was already up when
     /// the app locked can't unlock it once it finishes.
@@ -61,7 +66,7 @@ final class AppModel {
     // MARK: - Locking
 
     /// Asks for Touch ID (or the Mac password) if locked. Returns true if unlocked.
-    func unlock() async -> Bool {
+    func unlock(reason: String = "unlock your authenticator codes") async -> Bool {
         if lockState == .unlocked { return true }
         guard lockState == .locked else { return false }
         lockState = .unlocking
@@ -70,7 +75,7 @@ final class AppModel {
         let ctx = LAContext()
         ctx.localizedCancelTitle = "Cancel"
         do {
-            try await Self.evaluate(ctx)
+            try await Self.evaluate(ctx, reason: reason)
         } catch {
             // Locked meanwhile: the state belongs to `lock()` or a newer attempt.
             guard generation == lockGeneration else { return false }
@@ -94,8 +99,7 @@ final class AppModel {
         return true
     }
 
-    private nonisolated static func evaluate(_ ctx: LAContext,
-                                             reason: String = "unlock your authenticator codes") async throws {
+    private nonisolated static func evaluate(_ ctx: LAContext, reason: String) async throws {
         let box = UncheckedBox(ctx)
         try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in
             box.value.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason) { ok, error in
@@ -109,6 +113,9 @@ final class AppModel {
         lockGeneration += 1
         lockTask?.cancel()
         lockTask = nil
+        keepOpenTask?.cancel()
+        keepOpenTask = nil
+        keepOpenUntil = nil
         context?.invalidate()
         context = nil
         codeCache.removeAll()
@@ -142,7 +149,7 @@ final class AppModel {
     }
 
     private func armLockTimerIfIdle() {
-        guard isUnlocked, activeSurfaces == 0 else { return }
+        guard isUnlocked, activeSurfaces == 0, keepOpenUntil == nil else { return }
         lockTask?.cancel()
         let timeout = settings.lockTimeout
         // A single one-shot sleep: no repeating timer while idle.
@@ -151,6 +158,56 @@ final class AppModel {
             guard !Task.isCancelled else { return }
             self?.lock()
         }
+    }
+
+    // MARK: - Keep open
+
+    /// Keeps AuthBar unlocked for 24 hours instead of the usual timeout. Always
+    /// asks for Touch ID (or the Mac password) first, even while unlocked, so
+    /// nobody can switch it on at a Mac that was left open for a moment.
+    /// It runs through sleep and screen lock; a user switch and Lock Now still
+    /// lock, and end it.
+    /// Returns false if authentication was cancelled or failed.
+    @discardableResult
+    func startKeepOpen() async -> Bool {
+        let reason = "keep AuthBar open for 24 hours"
+        if isUnlocked {
+            let generation = lockGeneration
+            let ctx = LAContext()
+            ctx.localizedCancelTitle = "Cancel"
+            defer { ctx.invalidate() }
+            do {
+                try await Self.evaluate(ctx, reason: reason)
+            } catch {
+                if let la = error as? LAError, [.userCancel, .systemCancel, .appCancel].contains(la.code) { return false }
+                errorMessage = error.localizedDescription
+                return false
+            }
+            // The app may have locked while the prompt was up.
+            guard generation == lockGeneration, isUnlocked else { return false }
+        } else {
+            guard await unlock(reason: reason) else { return false }
+        }
+        lockTask?.cancel()
+        lockTask = nil
+        keepOpenTask?.cancel()
+        keepOpenUntil = Date.now.addingTimeInterval(KeepOpen.duration)
+        // The continuous clock keeps running through sleep, so this fires on
+        // wake if the deadline passed meanwhile.
+        keepOpenTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(KeepOpen.duration))
+            guard !Task.isCancelled else { return }
+            self?.lock()
+        }
+        log.info("Keeping open for 24 hours")
+        return true
+    }
+
+    /// Sleep, screen lock and user switching lock right away. While keeping
+    /// open, only a user switch does: the rest leave the 24 hours running.
+    func systemDidLock(_ event: SystemLockObserver.Event) {
+        if event == .away, let keepOpenUntil, keepOpenUntil > .now { return }
+        lock()
     }
 
     // MARK: - Codes

@@ -218,6 +218,8 @@ enum Theme {
     static var buttonEdge: Color { color(light: rgb(0x000000, 0.14), dark: rgb(0xFFFFFF, 0.08), matrix: rgb(0x1F7A40)) }
 
     static var warn: Color { color(light: rgb(0x8F4300), dark: rgb(0xFFC266), matrix: rgb(0xFFD24A)) }
+    /// Text on a `warn` fill.
+    static var onWarn: Color { color(light: rgb(0xFFFFFF), dark: rgb(0x2A1D05), matrix: rgb(0x2A2408)) }
     static var warnSoft: Color { color(light: rgb(0xFBEBD8), dark: rgb(0x3D2E14), matrix: rgb(0x2A2408)) }
     static var ok: Color { color(light: rgb(0x1B6B30), dark: rgb(0x6FDD8B), matrix: rgb(0x2BFF7E)) }
     static var okSoft: Color { color(light: rgb(0xDDF3E2), dark: rgb(0x1C3A26), matrix: rgb(0x0D2B18)) }
@@ -303,16 +305,19 @@ enum Theme {
 /// The 28 pt push button. `prominent` is the accent-filled default action.
 struct ThemeButtonStyle: ButtonStyle {
     var prominent = false
+    /// A prominent button for a risky action: filled with the warning colour.
+    var caution = false
     var height: CGFloat = 28
     @Environment(\.isEnabled) private var isEnabled
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(Theme.font(13, weight: prominent ? .semibold : .regular))
-            .foregroundStyle(prominent ? Theme.onAccent : Theme.fg)
+            .foregroundStyle(prominent ? (caution ? Theme.onWarn : Theme.onAccent) : Theme.fg)
             .padding(.horizontal, prominent ? 14 : 12)
             .frame(height: height)
-            .background(prominent ? Theme.accent : Theme.button, in: .rect(cornerRadius: Theme.radius(7)))
+            .background(prominent ? (caution ? Theme.warn : Theme.accent) : Theme.button,
+                        in: .rect(cornerRadius: Theme.radius(7)))
             .overlay {
                 if !prominent { RoundedRectangle(cornerRadius: Theme.radius(7)).strokeBorder(Theme.buttonEdge) }
             }
@@ -324,6 +329,7 @@ struct ThemeButtonStyle: ButtonStyle {
 extension ButtonStyle where Self == ThemeButtonStyle {
     static var theme: ThemeButtonStyle { ThemeButtonStyle() }
     static var themeProminent: ThemeButtonStyle { ThemeButtonStyle(prominent: true) }
+    static var themeCaution: ThemeButtonStyle { ThemeButtonStyle(prominent: true, caution: true) }
     /// The smaller button at the end of a form row.
     static var themeRow: ThemeButtonStyle { ThemeButtonStyle(height: 26) }
 }
