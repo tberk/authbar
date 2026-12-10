@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>AuthBar: 2FA codes in your menu bar</title>
+<meta name="description" content="A two-factor authenticator for the macOS menu bar. Unlock with Touch ID, click to copy. Offline, open source, and free.">
+<meta name="theme-color" content="#141416">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://authbar.tberk.com/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://authbar.tberk.com/">
+<meta property="og:title" content="AuthBar: 2FA codes in your menu bar">
+<meta property="og:description" content="Unlock with Touch ID, click to copy. Offline, open source, and free.">
+<meta property="og:image" content="https://authbar.tberk.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/styles.css">
+<script src="/demo.js" defer></script>
+</head>
+<body>
+
+<header class="wrap site-header">
+  <a class="brand" href="/">
+    <img src="/icon.png" alt="" width="28" height="28">AuthBar
+  </a>
+  <nav class="nav" aria-label="Links">
+    <a href="https://github.com/tberk/authbar/blob/main/docs/SECURITY.md">security</a>
+    <a href="https://github.com/tberk/authbar/blob/main/docs/PRIVACY.md">privacy</a>
+    <a class="repo" href="https://github.com/tberk/authbar">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.14 0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>tberk/authbar
+    </a>
+  </nav>
+</header>
+
+<main class="wrap hero">
+  <div class="pitch">
+    <div class="intro">
+      <h1>2FA codes in your menu bar.</h1>
+      <p class="lead">Click the icon, unlock with Touch ID, copy the code. Offline, open source, and free.</p>
+    </div>
+
+    <div class="actions">
+      <a class="cta" href="https://github.com/tberk/authbar/releases/latest">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Download .dmg
+      </a>
+      <button class="brew" type="button" data-copy-target="brew-cmd" title="Copy the Homebrew command">
+        <span class="sr-only" data-copy-label>Copy the Homebrew command: </span>
+        <code id="brew-cmd">brew install --cask tberk/tap/authbar</code>
+        <span class="brew-icon" aria-hidden="true">
+          <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+          <svg class="icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </span>
+      </button>
+    </div>
+
+    <dl class="spec">
+      <div><dt>open</dt><dd>Touch ID or your Mac password. Locks on sleep.</dd></div>
+      <div><dt>copy</dt><dd>Hover, click. Or type and press Return.</dd></div>
+      <div><dt>import</dt><dd>Google Authenticator export, QR code or setup key.</dd></div>
+      <div><dt>backup</dt><dd>Encrypted .authbar file, AES-256-GCM.</dd></div>
+      <div><dt>storage</dt><dd>This Mac's Keychain, device-only.</dd></div>
+      <div><dt>network</dt><dd>None. No account, no sync, no tracking.</dd></div>
+      <div><dt>themes</dt><dd>System, Light, Dark and Matrix.</dd></div>
+      <div><dt>needs</dt><dd>macOS 27 or later.</dd></div>
+    </dl>
+  </div>
+
+  <div class="demo" data-demo>
+    <div class="menubar" aria-hidden="true">
+      <span class="menubar-icon">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8" fill="currentColor"/><path d="M10.5 11V9.6a1.5 1.5 0 0 1 3 0V11"/></svg>
+      </span>
+      <span>9:41</span>
+    </div>
+    <div class="panel">
+      <div class="panel-search">
+        <input type="search" aria-label="Search accounts" placeholder="Search accounts" autocomplete="off" spellcheck="false" data-demo-search>
+      </div>
+      <div class="rows" data-demo-rows>
+        <button class="row is-active" type="button" data-id="github" data-search="github alex@example.com">
+          <span class="tile t-blue">G</span>
+          <span class="who"><span class="name">GitHub</span><span class="user">alex@example.com</span></span>
+          <span class="code" data-code>482 913</span>
+          <span class="ring" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><circle class="ring-track" cx="12" cy="12" r="10"/><circle class="ring-fill" cx="12" cy="12" r="10" stroke-dasharray="62.83 62.83" data-ring/></svg><span data-secs>30</span></span>
+        </button>
+        <button class="row" type="button" data-id="google" data-search="google alex.morgan@example.com">
+          <span class="tile t-gray">G</span>
+          <span class="who"><span class="name">Google</span><span class="user">alex.morgan@example.com</span></span>
+          <span class="code" data-code>739 204</span>
+          <span class="ring" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><circle class="ring-track" cx="12" cy="12" r="10"/><circle class="ring-fill" cx="12" cy="12" r="10" stroke-dasharray="62.83 62.83" data-ring/></svg><span data-secs>30</span></span>
+        </button>
+        <button class="row" type="button" data-id="aws" data-search="aws root production">
+          <span class="tile t-blue">A</span>
+          <span class="who"><span class="name">AWS</span><span class="user">root · production</span></span>
+          <span class="code" data-code>150 668</span>
+          <span class="ring" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><circle class="ring-track" cx="12" cy="12" r="10"/><circle class="ring-fill" cx="12" cy="12" r="10" stroke-dasharray="62.83 62.83" data-ring/></svg><span data-secs>30</span></span>
+        </button>
+        <button class="row" type="button" data-id="cloudflare" data-search="cloudflare alex@example.com">
+          <span class="tile t-teal">C</span>
+          <span class="who"><span class="name">Cloudflare</span><span class="user">alex@example.com</span></span>
+          <span class="code" data-code>907 331</span>
+          <span class="ring" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><circle class="ring-track" cx="12" cy="12" r="10"/><circle class="ring-fill" cx="12" cy="12" r="10" stroke-dasharray="62.83 62.83" data-ring/></svg><span data-secs>30</span></span>
+        </button>
+        <button class="row" type="button" data-id="figma" data-search="figma alex@studio.example">
+          <span class="tile t-red">F</span>
+          <span class="who"><span class="name">Figma</span><span class="user">alex@studio.example</span></span>
+          <span class="code" data-code>264 815</span>
+          <span class="ring" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><circle class="ring-track" cx="12" cy="12" r="10"/><circle class="ring-fill" cx="12" cy="12" r="10" stroke-dasharray="62.83 62.83" data-ring/></svg><span data-secs>30</span></span>
+        </button>
+        <button class="row" type="button" data-id="proton" data-search="proton alex@proton.example">
+          <span class="tile t-purple">P</span>
+          <span class="who"><span class="name">Proton</span><span class="user">alex@proton.example</span></span>
+          <span class="code" data-code>591 047</span>
+          <span class="ring" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><circle class="ring-track" cx="12" cy="12" r="10"/><circle class="ring-fill" cx="12" cy="12" r="10" stroke-dasharray="62.83 62.83" data-ring/></svg><span data-secs>30</span></span>
+        </button>
+        <p class="empty" data-demo-empty hidden>No accounts match.</p>
+      </div>
+      <p class="panel-note">Live demo with made-up accounts. Hover, click, or type to search.</p>
+    </div>
+    <p class="sr-only" role="status" data-demo-status></p>
+  </div>
+</main>
+
+<footer class="wrap site-footer">
+  <span>No cloud sync by design. Keep an encrypted backup.</span>
+  <span>© 2026 Tugberk Kilic</span>
+</footer>
+
+</body>
+</html>

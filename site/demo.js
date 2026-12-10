@@ -1,0 +1,115 @@
+// AuthBar site: the copy button and the demo panel.
+// The demo's accounts and codes are made up; nothing here is a real secret.
+(function () {
+  'use strict';
+
+  var FLASH_MS = 1600;
+  var RING_LENGTH = 62.83; // circumference of the r=10 countdown ring
+
+  // Copy button for the Homebrew command
+  var copyButton = document.querySelector('[data-copy-target]');
+  if (copyButton) {
+    var source = document.getElementById(copyButton.getAttribute('data-copy-target'));
+    var label = copyButton.querySelector('[data-copy-label]');
+    var idleLabel = label.textContent;
+    var idleTitle = copyButton.title;
+    var copyTimer;
+    copyButton.addEventListener('click', function () {
+      var done = function () {
+        clearTimeout(copyTimer);
+        copyButton.classList.add('is-copied');
+        copyButton.title = 'Copied';
+        label.textContent = 'Copied: ';
+        copyTimer = setTimeout(function () {
+          copyButton.classList.remove('is-copied');
+          copyButton.title = idleTitle;
+          label.textContent = idleLabel;
+        }, FLASH_MS);
+      };
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+      navigator.clipboard.writeText(source.textContent.trim()).then(done, function () {});
+    });
+  }
+
+  // Demo panel
+  var demo = document.querySelector('[data-demo]');
+  if (!demo) return;
+
+  var search = demo.querySelector('[data-demo-search]');
+  var empty = demo.querySelector('[data-demo-empty]');
+  var status = demo.querySelector('[data-demo-status]');
+  var rows = Array.prototype.slice.call(demo.querySelectorAll('.row'));
+
+  var state = { active: rows[0].getAttribute('data-id'), copied: null, query: '' };
+  var flashTimer;
+
+  // A stable fake 6-digit code per account and 30 second window.
+  function codeFor(id, win) {
+    var h = 5381, s = id + ':' + win;
+    for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+    var d = String(h % 1000000);
+    while (d.length < 6) d = '0' + d;
+    return d.slice(0, 3) + ' ' + d.slice(3);
+  }
+
+  function matches(row) {
+    return !state.query || row.getAttribute('data-search').indexOf(state.query) !== -1;
+  }
+
+  function render() {
+    var now = Date.now();
+    var win = Math.floor(now / 30000);
+    var left = 30 - (Math.floor(now / 1000) % 30);
+    var dash = ((left / 30) * RING_LENGTH).toFixed(1) + ' ' + RING_LENGTH;
+    var visible = rows.filter(matches);
+    var active = state.query ? (visible[0] ? visible[0].getAttribute('data-id') : null) : state.active;
+
+    rows.forEach(function (row) {
+      var id = row.getAttribute('data-id');
+      row.hidden = visible.indexOf(row) === -1;
+      row.classList.toggle('is-active', id === active);
+      row.querySelector('[data-code]').textContent = state.copied === id ? 'Copied' : codeFor(id, win);
+      row.querySelector('[data-secs]').textContent = left;
+      row.querySelector('[data-ring]').setAttribute('stroke-dasharray', dash);
+    });
+    empty.hidden = visible.length > 0;
+  }
+
+  function copy(row) {
+    var id = row.getAttribute('data-id');
+    clearTimeout(flashTimer);
+    state.active = id;
+    state.copied = id;
+    status.textContent = row.querySelector('.name').textContent + ' code copied (demo)';
+    flashTimer = setTimeout(function () {
+      state.copied = null;
+      status.textContent = '';
+      render();
+    }, FLASH_MS);
+    render();
+  }
+
+  rows.forEach(function (row) {
+    var select = function () {
+      if (state.query) return;
+      state.active = row.getAttribute('data-id');
+      render();
+    };
+    row.addEventListener('mouseenter', select);
+    row.addEventListener('focus', select);
+    row.addEventListener('click', function () { copy(row); });
+  });
+
+  search.addEventListener('input', function () {
+    state.query = search.value.trim().toLowerCase();
+    render();
+  });
+  search.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    var first = rows.filter(matches)[0];
+    if (first) copy(first);
+  });
+
+  render();
+  setInterval(render, 1000);
+})();
