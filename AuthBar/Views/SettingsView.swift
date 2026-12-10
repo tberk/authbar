@@ -1,3 +1,4 @@
+import AuthBarCore
 import SwiftUI
 
 @MainActor
@@ -70,13 +71,14 @@ struct SettingsView: View {
                     }
                 }
             }
-            section("Security", note: "AuthBar also locks right away when your Mac sleeps, the screen locks or you switch users.") {
-                FormRow(label: "Lock after") {
-                    SegmentedControl(selection: $settings.lockTimeout,
-                                     options: AppSettings.lockTimeoutChoices.map { ($0.seconds, Self.short($0.seconds)) },
-                                     compact: true)
-                        .accessibilityLabel("Lock after")
-                }
+            section("Security",
+                    warning: model.keepOpenUntil == nil
+                        ? "Risky. While AuthBar is kept open, anyone who can use this Mac can read your codes, even after it sleeps. Only turn it on somewhere you trust."
+                        : "Risky. Anyone who can use this Mac can read your codes until the timer ends. Lock now if you step away.",
+                    note: model.keepOpenUntil == nil
+                        ? "AuthBar also locks right away when your Mac sleeps, the screen locks or you switch users."
+                        : "AuthBar stays open through sleep and screen lock until then. It still locks when you switch users or quit.") {
+                SecurityGroup()
             }
             section("Backup", note: "Accounts stay on this Mac and don’t move with Time Machine or Migration Assistant.") {
                 VStack(spacing: 0) {
@@ -128,24 +130,161 @@ struct SettingsView: View {
         .onAppear { settings.refreshLaunchAtLogin() }
     }
 
-    private func section(_ title: String, note: String? = nil, @ViewBuilder content: () -> some View) -> some View {
+    private func section(_ title: String, warning: String? = nil, note: String? = nil,
+                         @ViewBuilder content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             SectionLabel(title).padding(.horizontal, 4)
             content()
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .themeGroup()
+            if let warning {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Image(systemName: "exclamationmark.triangle")
+                        .font(Theme.font(11, weight: .medium))
+                        .accessibilityHidden(true)
+                    Text(warning)
+                        .font(Theme.font(11.5))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .foregroundStyle(Theme.warn)
+                .padding(.horizontal, 4)
+            }
             if let note { Text(note).themeNote().padding(.horizontal, 4) }
         }
     }
 
     /// "30 s", "2 min": short enough for the choices to sit on the row.
-    private static func short(_ seconds: Int) -> String {
+    fileprivate static func short(_ seconds: Int) -> String {
         seconds < 60 ? "\(seconds) s" : "\(seconds / 60) min"
     }
 
     static var version: String {
         let info = Bundle.main.infoDictionary
         return info?["CFBundleShortVersionString"] as? String ?? "?"
+    }
+}
+
+/// The Security group: the lock timeout, then "keep open for 24 hours" as a row,
+/// its inline confirmation, or its countdown while it runs.
+private struct SecurityGroup: View {
+    @Environment(AppModel.self) private var model
+    @State private var isConfirming = false
+    @State private var isStarting = false
+
+    var body: some View {
+        @Bindable var settings = model.settings
+        VStack(spacing: 0) {
+            FormRow(label: "Lock after") {
+                if model.keepOpenUntil != nil {
+                    Text("Paused · back to \(SettingsView.short(settings.lockTimeout)) after")
+                        .font(Theme.font(12))
+                        .foregroundStyle(Theme.fg2)
+                } else {
+                    SegmentedControl(selection: $settings.lockTimeout,
+                                     options: AppSettings.lockTimeoutChoices.map { ($0.seconds, SettingsView.short($0.seconds)) },
+                                     compact: true)
+                        .accessibilityLabel("Lock after")
+                }
+            }
+            ThemeDivider()
+            if let deadline = model.keepOpenUntil {
+                KeepOpenCountdown(deadline: deadline, lock: model.lock)
+            } else if isConfirming {
+                confirmation
+            } else {
+                FormRow(label: "Keep open for 24 hours") {
+                    Button("Turn on…") { isConfirming = true }
+                        .buttonStyle(.themeRow)
+                        .accessibilityLabel("Keep open for 24 hours")
+                }
+            }
+        }
+    }
+
+    private var confirmation: some View {
+        VStack(alignment: .trailing, spacing: 10) {
+            VStack(alignment: .leading, spacing: 5) {
+                Text("Keep AuthBar open until \(KeepOpen.deadlineLabel(.now.addingTimeInterval(KeepOpen.duration), now: .now))?")
+                    .font(Theme.font(13, weight: .semibold))
+                    .foregroundStyle(Theme.warn)
+                Text("Your codes stay visible without Touch ID for the next 24 hours, even after your Mac sleeps or the screen locks. Anyone who can use this Mac can read them.")
+                    .font(Theme.font(12))
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(12)
+            .background(Theme.warnSoft, in: .rect(cornerRadius: Theme.radius(8)))
+            HStack(spacing: 8) {
+                Button("Cancel") { isConfirming = false }
+                    .buttonStyle(.theme)
+                    .keyboardShortcut(.cancelAction)
+                Button("Keep open for 24h", action: start)
+                    .buttonStyle(.themeCaution)
+            }
+            .disabled(isStarting)
+        }
+        .padding(12)
+    }
+
+    /// Asks for Touch ID first; the confirmation stays up if that is cancelled.
+    private func start() {
+        isStarting = true
+        Task {
+            let started = await model.startKeepOpen()
+            isStarting = false
+            if started { isConfirming = false }
+        }
+    }
+}
+
+/// Hours, minutes and seconds left, each on its own tile, ticking once a second
+/// while the Settings window is on screen.
+private struct KeepOpenCountdown: View {
+    let deadline: Date
+    let lock: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        // Starting the schedule at the window's start keeps ticks on its whole seconds.
+        TimelineView(.periodic(from: deadline.addingTimeInterval(-KeepOpen.duration), by: 1)) { timeline in
+            let left = KeepOpen.remaining(until: deadline, now: timeline.date)
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Open without Touch ID for")
+                    .font(Theme.font(12, weight: .semibold))
+                    .foregroundStyle(Theme.warn)
+                HStack(spacing: 8) {
+                    tile(left.hours, "hours")
+                    tile(left.minutes, "minutes")
+                    tile(left.seconds, "seconds")
+                }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(left.hours) hours \(left.minutes) minutes left")
+                HStack {
+                    Text("Locks \(KeepOpen.deadlineLabel(deadline, now: timeline.date))")
+                        .font(Theme.font(12))
+                        .foregroundStyle(Theme.fg2)
+                    Spacer()
+                    Button("Lock now", action: lock).buttonStyle(.themeRow)
+                }
+            }
+            .padding(12)
+        }
+    }
+
+    private func tile(_ value: Int, _ unit: String) -> some View {
+        VStack(spacing: 2) {
+            Text(String(format: "%02d", value))
+                .font(Theme.mono(36))
+                .contentTransition(.numericText(countsDown: true))
+                .animation(reduceMotion ? nil : .snappy(duration: 0.45), value: value)
+            Text(unit)
+                .font(Theme.font(11))
+                .foregroundStyle(Theme.fg2)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 10)
+        .background(Theme.field, in: .rect(cornerRadius: Theme.radius(10)))
+        .overlay { RoundedRectangle(cornerRadius: Theme.radius(10)).strokeBorder(Theme.line) }
     }
 }
 
