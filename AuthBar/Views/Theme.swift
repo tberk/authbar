@@ -63,6 +63,21 @@ enum AppAccent: String, CaseIterable, Sendable {
     }
 }
 
+/// How the panel lays out the accounts. Tiles fit about twice as many as rows.
+enum AppLayout: String, CaseIterable, Sendable {
+    case tiles, list
+
+    var label: String {
+        switch self {
+        case .tiles: "Tiles"
+        case .list: "List"
+        }
+    }
+
+    /// What one account is called in this layout, for hints such as "Click a tile to copy".
+    var itemName: String { self == .tiles ? "tile" : "row" }
+}
+
 /// How much room each account takes in the panel's list.
 enum AppDensity: String, CaseIterable, Sendable {
     case comfortable, compact

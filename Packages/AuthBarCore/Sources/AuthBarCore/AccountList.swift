@@ -32,6 +32,18 @@ public enum AccountList {
         return renumber(pinned ? section + others : others + section, original: all)
     }
 
+    /// Moves one account to the place of another in the same section, as when a
+    /// tile is dropped on another: the target and everything between shift by
+    /// one. Returns only accounts whose index changed; nothing if either id is
+    /// unknown, they are the same account, or they sit in different sections.
+    public static func move(in all: [Account], id: UUID, onto targetID: UUID) -> [Account] {
+        guard id != targetID, let moving = all.first(where: { $0.id == id }) else { return [] }
+        let section = sorted(all).filter { $0.isPinned == moving.isPinned }
+        guard let from = section.firstIndex(where: { $0.id == id }),
+              let target = section.firstIndex(where: { $0.id == targetID }) else { return [] }
+        return move(in: all, pinned: moving.isPinned, from: [from], to: target > from ? target + 1 : target)
+    }
+
     /// Index for an account appended at the end.
     public static func nextSortIndex(_ accounts: [Account]) -> Int {
         (accounts.map(\.sortIndex).max() ?? -1) + 1

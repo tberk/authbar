@@ -12,26 +12,13 @@ struct AccountListView: View {
     @State private var deleting: Account?
 
     var body: some View {
-        let pinned = accounts.filter(\.isPinned)
-        let others = accounts.filter { !$0.isPinned }
-        // Headers are plain rows: List section headers bring their own separator and inset.
-        List {
-            if model.isSearching {
-                // One flat list while searching: the first row is what Return copies.
-                header(accounts.count == 1 ? "1 match" : "\(accounts.count) matches")
-                rows(accounts, pinned: false)
+        Group {
+            if model.settings.layout == .tiles {
+                AccountGridView(accounts: accounts, onCopied: onCopied) { accountMenu(for: $0) }
             } else {
-                if !pinned.isEmpty {
-                    header("Pinned")
-                    rows(pinned, pinned: true)
-                    if !others.isEmpty { header("Accounts") }
-                }
-                rows(others, pinned: false)
+                list
             }
         }
-        .listStyle(.plain)
-        .scrollContentBackground(.hidden)
-        .environment(\.defaultMinListRowHeight, 30)
         .alert("Rename Account", isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
             TextField("Issuer", text: $renameIssuer)
             TextField("Account name", text: $renameName)
@@ -49,6 +36,41 @@ struct AccountListView: View {
         } message: {
             Text("The secret is removed from this Mac permanently. Make sure you can still sign in to this account another way.")
         }
+    }
+
+    private var list: some View {
+        let pinned = accounts.filter(\.isPinned)
+        let others = accounts.filter { !$0.isPinned }
+        // Headers are plain rows: List section headers bring their own separator and inset.
+        return List {
+            if model.isSearching {
+                // One flat list while searching: the first row is what Return copies.
+                header(accounts.count == 1 ? "1 match" : "\(accounts.count) matches")
+                rows(accounts, pinned: false)
+            } else {
+                if !pinned.isEmpty {
+                    header("Pinned")
+                    rows(pinned, pinned: true)
+                    if !others.isEmpty { header("Accounts") }
+                }
+                rows(others, pinned: false)
+            }
+        }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+        .environment(\.defaultMinListRowHeight, 30)
+    }
+
+    @ViewBuilder
+    private func accountMenu(for account: Account) -> some View {
+        Button(account.isPinned ? "Unpin" : "Pin to Top") { model.togglePin(account) }
+        Button("Rename…") {
+            renameIssuer = account.issuer
+            renameName = account.name
+            renaming = account
+        }
+        Divider()
+        Button("Delete…", role: .destructive) { deleting = account }
     }
 
     private func header(_ title: String) -> some View {
@@ -70,16 +92,7 @@ struct AccountListView: View {
                 .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
                 .listRowSeparator(.hidden)
                 .listRowBackground(Color.clear)
-                .contextMenu {
-                    Button(account.isPinned ? "Unpin" : "Pin to Top") { model.togglePin(account) }
-                    Button("Rename…") {
-                        renameIssuer = account.issuer
-                        renameName = account.name
-                        renaming = account
-                    }
-                    Divider()
-                    Button("Delete…", role: .destructive) { deleting = account }
-                }
+                .contextMenu { accountMenu(for: account) }
         }
         // Manual reordering only makes sense on the unfiltered list.
         .onMove(perform: model.isSearching ? nil : { model.move(pinned: pinned, from: $0, to: $1) })
@@ -177,14 +190,20 @@ struct CodeView: View {
     let account: Account
     /// Drawn on an accent-filled row.
     var onAccent = false
+    /// A tile stacks the countdown under a smaller code; a row sets them side by side.
+    var stacked = false
     @State private var now = Date()
 
     var body: some View {
         let period = account.parameters.period
         let remaining = TOTP.secondsRemaining(at: now, period: period)
-        HStack(spacing: 9) {
+        let layout = stacked ? AnyLayout(VStackLayout(spacing: 5)) : AnyLayout(HStackLayout(spacing: 9))
+        layout {
             Text(Self.format(model.code(for: account, at: now) ?? ""))
-                .font(Theme.mono(Theme.density.codeFontSize))
+                .font(Theme.mono(stacked ? 13.5 : Theme.density.codeFontSize))
+                // An 8-digit code is a little wider than a tile.
+                .lineLimit(1)
+                .minimumScaleFactor(stacked ? 0.8 : 1)
                 .foregroundStyle(onAccent ? Theme.onAccent : remaining <= 5 ? Theme.expiring : Theme.fg)
             CountdownRing(remaining: remaining, period: period, onAccent: onAccent)
         }

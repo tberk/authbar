@@ -32,6 +32,11 @@ final class AppSettings {
         }
     }
 
+    /// Square tiles or rows in the panel. Tiles unless the user picked the list.
+    var layout: AppLayout {
+        didSet { defaults.set(layout.rawValue, forKey: "layout") }
+    }
+
     var density: AppDensity {
         didSet {
             defaults.set(density.rawValue, forKey: "density")
@@ -60,6 +65,7 @@ final class AppSettings {
         theme = storedTheme
         let storedAccent = UserDefaults.standard.string(forKey: "accent").flatMap(AppAccent.init) ?? .blue
         accent = storedAccent
+        layout = UserDefaults.standard.string(forKey: "layout").flatMap(AppLayout.init) ?? .tiles
         let storedDensity = UserDefaults.standard.string(forKey: "density").flatMap(AppDensity.init) ?? .comfortable
         density = storedDensity
         menuBarIcon = UserDefaults.standard.string(forKey: "menuBarIcon").flatMap(MenuBarIcon.init) ?? .shield

@@ -174,8 +174,8 @@ HOW TO USE IT (no login, no demo account needed)
 - AuthBar is a menu bar app (LSUIElement): there is no Dock icon or main window. After launching, click the shield icon in the menu bar.
 - Click Unlock and use Touch ID or the Mac password.
 - Click + > Enter Setup Key. Enter any Issuer (e.g. Example) and Account name (e.g. reviewer@example.com), Secret key JBSWY3DPEHPK3PXP, then click Add Account.
-- Hover the row to see the 6-digit code and the 30 s countdown. Click it to copy. Type in the search field and press Return to copy the top match.
-- Right-click a row to pin, rename or delete it. Drag rows to reorder.
+- Hover the account's tile to see the 6-digit code and the 30 s countdown. Click it to copy. Type in the search field and press Return to copy the top match.
+- Right-click a tile to pin, rename or delete it. Drag tiles to reorder. Settings > Appearance > Accounts switches between tiles and a list.
 - + > Scan Setup QR Code uses the Mac camera to read an otpauth:// QR code from any website's two-factor setup page. + > Import from Google Authenticator reads the transfer QR codes from Google Authenticator's Transfer accounts > Export screen.
 - ... (More) > Export Accounts saves an encrypted .authbar backup (asks for Touch ID and a passphrase) or shows transfer QR codes for a phone. + > Restore AuthBar Backup opens that file again.
 - ... > Settings: launch at login, theme (System, Light, Dark, Matrix) and lock timeout. The app also locks when the Mac sleeps or the screen locks.

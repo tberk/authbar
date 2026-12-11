@@ -172,7 +172,7 @@ struct PanelView: View {
                 .buttonStyle(.plain)
                 .padding(.leading, -6)
                 Spacer()
-                Text("Click a row to copy")
+                Text("Click a \(model.settings.layout.itemName) to copy")
             }
         }
         .font(Theme.font(Theme.isMatrix ? 11 : 11.5)) // monospaced runs wide, so Matrix drops a full point
