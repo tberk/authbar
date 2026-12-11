@@ -77,7 +77,7 @@ Because nothing syncs, AuthBar makes backups easy:
 Every export asks for Touch ID again.
 
 MAKE IT YOURS
-Follow the system appearance, or pick Light, Dark or Matrix, with green codes and falling digital rain.
+Follow the system appearance, or pick a theme: Light, Dark, Matrix with green codes and falling digital rain, Amber Terminal with a glowing phosphor screen, or Synthwave with neon codes over a glowing grid.
 
 AuthBar lives only in the menu bar: no Dock icon, no main window. It can start at login so your codes are always one click away.
 
@@ -152,6 +152,26 @@ Keep AuthBar open for 24 hours
 • Switching users, Lock Now and quitting AuthBar still lock it and end the 24 hours.
 ```
 
+## Version 1.3.0
+
+Promotional text and keywords are unchanged from 1.0. The description's "MAKE IT
+YOURS" paragraph now names the two new themes, and screenshot 5 shows them.
+
+### What's New (4000)
+
+```
+Two new themes, and tiles for your accounts
+
+New themes in Settings › Appearance
+• Amber Terminal: glowing amber codes on a phosphor screen with scanlines, and a countdown made of blocks.
+• Synthwave: pink-to-cyan neon codes over a glowing grid and a starry sky.
+• Like Matrix, both are always dark and keep their own colours, so the accent colour doesn't apply to them. Their animated backgrounds pause when Reduce Motion is on.
+
+Tiles
+• Accounts now show as tiles, so more of them fit in the panel. Hover a tile to see its code, click to copy.
+• Prefer the list? Switch back in Settings › Appearance › Accounts.
+```
+
 ## Screenshots
 
 Upload `docs/app-store/screenshots/01-…05-*.png` in order (2880×1800, accepted
@@ -178,7 +198,7 @@ HOW TO USE IT (no login, no demo account needed)
 - Right-click a tile to pin, rename or delete it. Drag tiles to reorder. Settings > Appearance > Accounts switches between tiles and a list.
 - + > Scan Setup QR Code uses the Mac camera to read an otpauth:// QR code from any website's two-factor setup page. + > Import from Google Authenticator reads the transfer QR codes from Google Authenticator's Transfer accounts > Export screen.
 - ... (More) > Export Accounts saves an encrypted .authbar backup (asks for Touch ID and a passphrase) or shows transfer QR codes for a phone. + > Restore AuthBar Backup opens that file again.
-- ... > Settings: launch at login, theme (System, Light, Dark, Matrix) and lock timeout. The app also locks when the Mac sleeps or the screen locks.
+- ... > Settings: launch at login, theme (System, Light, Dark, Matrix, Amber Terminal, Synthwave) and lock timeout. The app also locks when the Mac sleeps or the screen locks.
 No sample files are needed; the setup key above is enough to try every feature.
 
 EXTERNAL SERVICES
