@@ -1,0 +1,69 @@
+import Foundation
+import Testing
+@testable import AuthBar
+
+/// Every custom theme has to stay readable: its text and icon colours keep a
+/// WCAG contrast of at least 4.5:1 on the backgrounds they are drawn on.
+struct CustomThemeTests {
+    private static let themes = AppTheme.allCases.filter { $0.custom != nil }
+
+    /// Foreground and background tokens that meet in the views.
+    private typealias Token = KeyPath<ThemePalette, ThemeColor> & Sendable
+    private static let pairs: [(name: String, text: Token, background: Token)] = [
+        ("fg on panel", \.fg, \.panel),
+        ("fg on window", \.fg, \.window),
+        ("fg on surface", \.fg, \.surface),
+        ("fg2 on panel", \.fg2, \.panel),
+        ("fg2 on window", \.fg2, \.window),
+        ("fg2 on surface", \.fg2, \.surface),
+        ("accentText on panel", \.accentText, \.panel),
+        ("accentText on surface", \.accentText, \.surface),
+        ("onAccent on accent", \.onAccent, \.accent),
+        ("onAccent2 on accent", \.onAccent2, \.accent),
+        ("segOnFg on segOn", \.segOnFg, \.segOn),
+        ("onWarn on warn", \.onWarn, \.warn),
+        ("warn on panel", \.warn, \.panel),
+        ("warn on warnSoft", \.warn, \.warnSoft),
+        ("ok on panel", \.ok, \.panel),
+        ("ok on okSoft", \.ok, \.okSoft),
+        ("expiring on panel", \.expiring, \.panel),
+        ("danger on panel", \.danger, \.panel),
+    ]
+
+    @Test func matrixIsACustomTheme() {
+        #expect(Self.themes.contains(.matrix))
+        #expect([AppTheme.system, .light, .dark].allSatisfy { $0.custom == nil })
+    }
+
+    @Test(arguments: themes)
+    func textIsReadable(theme: AppTheme) throws {
+        let palette = try #require(theme.custom).palette
+        for pair in Self.pairs {
+            let text = palette[keyPath: pair.text], background = palette[keyPath: pair.background]
+            // A translucent colour has no contrast of its own, so these tokens must be opaque.
+            #expect(text.alpha == 1 && background.alpha == 1, "\(theme.label): \(pair.name) must be opaque")
+            let ratio = Self.contrast(text, background)
+            #expect(ratio >= 4.5, "\(theme.label): \(pair.name) is \(ratio):1")
+        }
+    }
+
+    @Test(arguments: themes)
+    func appearanceIsFixed(theme: AppTheme) throws {
+        let custom = try #require(theme.custom)
+        #expect(theme.appearanceName == (custom.isDark ? .darkAqua : .aqua))
+    }
+
+    /// WCAG 2 contrast ratio between two opaque sRGB colours.
+    private static func contrast(_ a: ThemeColor, _ b: ThemeColor) -> Double {
+        let (lighter, darker) = (max(luminance(a), luminance(b)), min(luminance(a), luminance(b)))
+        return (lighter + 0.05) / (darker + 0.05)
+    }
+
+    private static func luminance(_ color: ThemeColor) -> Double {
+        func channel(_ shift: UInt32) -> Double {
+            let value = Double((color.hex >> shift) & 0xFF) / 255
+            return value <= 0.04045 ? value / 12.92 : pow((value + 0.055) / 1.055, 2.4)
+        }
+        return 0.2126 * channel(16) + 0.7152 * channel(8) + 0.0722 * channel(0)
+    }
+}

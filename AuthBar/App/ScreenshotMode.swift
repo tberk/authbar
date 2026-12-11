@@ -32,9 +32,10 @@ enum ScreenshotMode {
         }
 
         let savedTheme = model.settings.theme
-        for theme in [AppTheme.light, .dark, .matrix] {
+        // System would only repeat Light or Dark.
+        for theme in AppTheme.allCases where theme != .system {
             model.settings.theme = theme
-            let appearance: NSAppearance.Name = theme == .light ? .aqua : .darkAqua
+            let appearance = theme.appearanceName ?? .aqua
             let suffix = theme.rawValue
             model.enterDemoMode(accounts: demo)
             model.setDemoState()
