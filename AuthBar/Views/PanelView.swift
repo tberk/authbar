@@ -56,7 +56,8 @@ struct PanelView: View {
             HStack(spacing: 7) {
                 if let prompt = Theme.searchPrompt {
                     // A shell prompt stands in for the magnifier.
-                    Text(prompt).font(Theme.mono(13, weight: .bold)).foregroundStyle(Theme.accentText).accessibilityHidden(true)
+                    Text(prompt).font(Theme.mono(13, weight: .bold)).foregroundStyle(Theme.accentText).themeGlow()
+                        .accessibilityHidden(true)
                 } else {
                     Image(systemName: "magnifyingglass")
                         .font(Theme.font(13, weight: .medium))
@@ -203,7 +204,8 @@ private struct LockedView: View {
         VStack(spacing: 14) {
             Image(systemName: "lock")
                 .font(Theme.font(23, weight: .medium))
-                .foregroundStyle(Theme.accentText)
+                .foregroundStyle(Theme.accentStyle)
+                .themeGlow()
                 .frame(width: 56, height: 56)
                 .background(Theme.surface, in: .rect(cornerRadius: Theme.radius(14)))
                 .overlay { RoundedRectangle(cornerRadius: Theme.radius(14)).strokeBorder(Theme.edge) }

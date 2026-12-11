@@ -26,14 +26,13 @@ enum ScreenshotMode {
         let hovered = demo.first { $0.0.issuer == "GitHub" }?.0.id
         let noAction = PanelActions(addAccount: { _ in }, openSettings: {}, exportAccounts: {}, lock: {}, unlock: {}, quit: {}, close: {})
 
-        // Codes are live; wait for a fresh window so the countdown rings look calm.
-        while !(25...29).contains(TOTP.secondsRemaining(at: .now, period: 30)) {
-            try? await Task.sleep(for: .milliseconds(250))
-        }
-
         let savedTheme = model.settings.theme
         // System would only repeat Light or Dark.
         for theme in AppTheme.allCases where theme != .system {
+            // Codes are live; each theme waits for a fresh window so no countdown is caught expiring.
+            while !(25...29).contains(TOTP.secondsRemaining(at: .now, period: 30)) {
+                try? await Task.sleep(for: .milliseconds(250))
+            }
             model.settings.theme = theme
             let appearance = theme.appearanceName ?? .aqua
             let suffix = theme.rawValue
