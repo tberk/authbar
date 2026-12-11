@@ -17,6 +17,12 @@
             "value" : "AuthBar Backup"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar Yedeği"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -39,6 +45,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AuthBar uses the camera only while you scan a setup or Google Authenticator export QR code. Frames are processed in memory and never saved."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar, kamerayı yalnızca bir kurulum QR kodunu veya Google Authenticator dışa aktarma QR kodunu taradığınız sırada kullanır. Görüntüler bellekte işlenir ve hiçbir zaman kaydedilmez."
           }
         },
         "zh-Hans" : {

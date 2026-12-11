@@ -10,6 +10,12 @@
             "value" : "Noch %@"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kaldı"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -33,6 +39,12 @@
             "value" : "%1$@ · %2$lld digits · %3$llds"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$lld hane · %3$lld sn"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -54,6 +66,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@, %2$@. Click to copy the code"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@. Kodu kopyalamak için tıklayın"
           }
         },
         "zh-Hans" : {
@@ -102,6 +120,12 @@
             }
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld QR kodu kaldı"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -148,6 +172,12 @@
             }
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld hesap dahil değil. Telefonunuza elle ekleyin."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -162,6 +192,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld nicht importierbar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld hesap içe aktarılamıyor"
           }
         },
         "zh-Hans" : {
@@ -198,6 +234,12 @@
             }
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld eşleşme"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -220,6 +262,12 @@
             "value" : "%1$lld of %2$lld QR codes scanned"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$lld QR kodundan %1$lld tanesi tarandı"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -234,6 +282,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld bereit zum Hinzufügen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld hesap eklenmeye hazır"
           }
         },
         "zh-Hans" : {
@@ -251,6 +305,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld Sekunden"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld saniye"
           }
         },
         "zh-Hans" : {
@@ -299,6 +359,12 @@
             }
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld saniye kaldı"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -313,6 +379,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ein gespeichertes Konto konnte nicht gelesen werden."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kayıtlı bir hesap okunamadı."
           }
         },
         "zh-Hans" : {
@@ -331,6 +403,12 @@
             "value" : "Ein Zwei-Faktor-Authenticator für die macOS-Menüleiste. Offline, Open Source und kostenlos."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS menü çubuğu için iki faktörlü kimlik doğrulama uygulaması. Çevrimdışı, açık kaynaklı ve ücretsiz."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -347,6 +425,12 @@
             "value" : "Info"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hakkında"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -361,6 +445,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Akzentfarbe"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vurgu rengi"
           }
         },
         "zh-Hans" : {
@@ -380,6 +470,12 @@
             "value" : "Konto"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesap"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -396,6 +492,12 @@
             "value" : "Kontodarstellung"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesap yerleşimi"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -410,6 +512,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kontoname"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesap adı"
           }
         },
         "zh-Hans" : {
@@ -429,6 +537,12 @@
             "value" : "Konten"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesaplar"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -443,6 +557,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konten bleiben auf diesem Mac und werden weder mit Time Machine noch mit dem Migrationsassistenten übertragen."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesaplar bu Mac’te kalır; Time Machine veya Geçiş Yardımcısı ile taşınmaz."
           }
         },
         "zh-Hans" : {
@@ -491,6 +611,24 @@
             }
           }
         },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Hesap Ekle"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Hesap Ekle"
+                }
+              }
+            }
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -505,6 +643,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konto hinzufügen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesap Ekle"
           }
         },
         "zh-Hans" : {
@@ -523,6 +667,12 @@
             "value" : "Konto hinzufügen"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesap ekle"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -538,6 +688,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld hinzugefügt"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld hesap eklendi"
           }
         },
         "zh-Hans" : {
@@ -606,6 +762,12 @@
             }
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld hesap eklendi, %2$lld yinelenen hesap atlandı"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -620,6 +782,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erweitert"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İleri Düzey"
           }
         },
         "zh-Hans" : {
@@ -638,6 +806,12 @@
             "value" : "Algorithmus"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algoritma"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -652,6 +826,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bereits vorhanden – wird übersprungen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaten ekli – atlanacak"
           }
         },
         "zh-Hans" : {
@@ -670,6 +850,12 @@
             "value" : "Dieser wurde bereits gescannt. Zeige den nächsten QR-Code."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu kod zaten tarandı. Sonraki QR kodunu gösterin."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -682,6 +868,12 @@
       "comment" : "Theme name.",
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amber Terminal"
+          }
+        },
+        "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Amber Terminal"
@@ -703,6 +895,12 @@
             "value" : "Wer diese Codes sieht oder fotografiert, kann deine Konten kopieren. Zeige sie nur deinem eigenen Smartphone."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu kodları gören veya fotoğrafını çeken herkes hesaplarınızı kopyalayabilir. Kodları yalnızca kendi telefonunuza gösterin."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -717,6 +915,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erscheinungsbild"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Görünüm"
           }
         },
         "zh-Hans" : {
@@ -735,6 +939,12 @@
             "value" : "Erlaube AuthBar unter Systemeinstellungen › Allgemein › Anmeldeobjekte."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem Ayarları › Genel › Giriş Öğeleri bölümünde AuthBar’a izin verin."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -749,6 +959,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mindestens %lld Zeichen. Ein paar zusammenhanglose Wörter eignen sich gut."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En az %lld karakter. Birbiriyle ilgisiz birkaç sözcük iyi bir seçimdir."
           }
         },
         "zh-Hans" : {
@@ -768,6 +984,12 @@
             "value" : "AuthBar-Backup %@"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar Yedeği %@"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -782,6 +1004,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AuthBar sperrt außerdem sofort, wenn dein Mac in den Ruhezustand wechselt, der Bildschirm gesperrt wird oder du den Benutzer wechselst."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar ayrıca Mac’iniz uyku durumuna geçtiğinde, ekran kilitlendiğinde veya kullanıcı değiştirdiğinizde hemen kilitlenir."
           }
         },
         "zh-Hans" : {
@@ -800,6 +1028,12 @@
             "value" : "AuthBar kann eine vergessene Passphrase nicht wiederherstellen. Ohne sie lässt sich das Backup nicht öffnen."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar unutulan bir parola ifadesini kurtaramaz. Parola ifadesi olmadan yedek açılamaz."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -814,6 +1048,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AuthBar ist gesperrt"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar kilitli"
           }
         },
         "zh-Hans" : {
@@ -832,6 +1072,12 @@
             "value" : "AuthBar ist gesperrt."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar kilitli."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -846,6 +1092,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bis dahin bleibt AuthBar auch im Ruhezustand und bei gesperrtem Bildschirm geöffnet. Beim Benutzerwechsel oder Beenden sperrt es weiterhin."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar o zamana kadar uyku ve ekran kilidi sırasında da açık kalır. Kullanıcı değiştirdiğinizde veya uygulamadan çıktığınızda yine kilitlenir."
           }
         },
         "zh-Hans" : {
@@ -865,6 +1117,12 @@
             "value" : "Backup"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yedek"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -880,6 +1138,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Backup-Datei"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yedek dosyası"
           }
         },
         "zh-Hans" : {
@@ -898,6 +1162,12 @@
             "value" : "Blau"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mavi"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -912,6 +1182,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Kamerazugriff ist deaktiviert. Erlaube AuthBar unter Systemeinstellungen › Datenschutz & Sicherheit › Kamera."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera erişimi kapalı. Sistem Ayarları › Gizlilik ve Güvenlik › Kamera bölümünde AuthBar’a izin verin."
           }
         },
         "zh-Hans" : {
@@ -930,6 +1206,12 @@
             "value" : "Abbrechen"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vazgeç"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -944,6 +1226,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ändern …"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Değiştir…"
           }
         },
         "zh-Hans" : {
@@ -962,6 +1250,12 @@
             "value" : "Wähle **Konten übertragen › Konten exportieren**"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Hesapları aktar › Hesapları dışa aktar** seçeneğini seçin"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -976,6 +1270,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Datei auswählen …"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dosya Seç…"
           }
         },
         "zh-Hans" : {
@@ -994,6 +1294,12 @@
             "value" : "Wähle eine .authbar-Datei, die du aus AuthBar exportiert hast, und gib ihre Passphrase ein. Bereits vorhandene Konten werden übersprungen."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar’dan dışa aktardığınız bir .authbar dosyası seçin, ardından parola ifadesini girin. Zaten ekli olan hesaplar atlanır."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1010,6 +1316,12 @@
             "value" : "AuthBar-Backup auswählen"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir AuthBar yedeği seçin"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1024,6 +1336,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wähle Importieren oder **Konten übertragen** und scanne einen QR-Code"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İçe aktarmayı veya **hesapları aktarmayı** seçip bir QR kodu tarayın"
           }
         },
         "zh-Hans" : {
@@ -1043,6 +1361,12 @@
             "value" : "Zwischenablage wird in 30 s geleert"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 sn sonra panodan silinir"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1058,6 +1382,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zum Kopieren Zeile anklicken"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopyalamak için satıra tıklayın"
           }
         },
         "zh-Hans" : {
@@ -1077,6 +1407,12 @@
             "value" : "Zum Kopieren Kachel anklicken"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopyalamak için kutuya tıklayın"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1091,6 +1427,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Klicken, um den Code zu kopieren"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodu kopyalamak için tıklayın"
           }
         },
         "zh-Hans" : {
@@ -1110,6 +1452,12 @@
             "value" : "Schließen"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapat"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1125,6 +1473,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Code"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kod"
           }
         },
         "zh-Hans" : {
@@ -1150,6 +1504,12 @@
             "value" : "Code %1$lld of %2$lld"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kod %1$lld/%2$lld"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1164,6 +1524,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Farbiges Symbol"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renkli simge"
           }
         },
         "zh-Hans" : {
@@ -1183,6 +1549,12 @@
             "value" : "Großzügig"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rahat"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1198,6 +1570,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kompakt"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sıkışık"
           }
         },
         "zh-Hans" : {
@@ -1217,6 +1595,12 @@
             "value" : "Bestätigen"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doğrula"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1231,6 +1615,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Passphrase bestätigen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parola ifadesini doğrulayın"
           }
         },
         "zh-Hans" : {
@@ -1250,6 +1640,12 @@
             "value" : "Kopiert"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopyalandı"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1264,6 +1660,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kopiert den Code"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodu kopyalar"
           }
         },
         "zh-Hans" : {
@@ -1282,6 +1684,12 @@
             "value" : "Ersten Treffer kopieren"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İlk eşleşmeyi kopyala"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1296,6 +1704,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zählerbasierte Konten (HOTP) werden nicht unterstützt."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sayaç tabanlı (HOTP) hesaplar desteklenmiyor."
           }
         },
         "zh-Hans" : {
@@ -1315,6 +1729,12 @@
             "value" : "Dunkel"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koyu"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1330,6 +1750,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Löschen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sil"
           }
         },
         "zh-Hans" : {
@@ -1349,6 +1775,12 @@
             "value" : "%@ löschen?"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ silinsin mi?"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1363,6 +1795,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Löschen …"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sil…"
           }
         },
         "zh-Hans" : {
@@ -1382,6 +1820,12 @@
             "value" : "Ziffern"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hane sayısı"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1396,6 +1840,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fertig"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitti"
           }
         },
         "zh-Hans" : {
@@ -1414,6 +1864,12 @@
             "value" : "Verschlüsselte Datei oder QR-Codes für dein Smartphone."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şifrelenmiş dosya veya telefonunuz için QR kodları."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1428,6 +1884,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Einrichtungsschlüssel eingeben …"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurulum Anahtarı Gir…"
           }
         },
         "zh-Hans" : {
@@ -1446,6 +1908,12 @@
             "value" : "Einrichtungsschlüssel eingeben"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurulum anahtarı girin"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1460,6 +1928,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konten exportieren"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesapları Dışa Aktar"
           }
         },
         "zh-Hans" : {
@@ -1478,6 +1952,12 @@
             "value" : "Konten exportieren …"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesapları Dışa Aktar…"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1492,6 +1972,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konten exportieren"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesapları dışa aktar"
           }
         },
         "zh-Hans" : {
@@ -1510,6 +1996,12 @@
             "value" : "Verschlüsseltes Backup exportieren"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şifrelenmiş bir yedek dışa aktarın"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1526,6 +2018,12 @@
             "value" : "Exportieren …"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dışa aktarılıyor…"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1540,6 +2038,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exportieren …"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dışa Aktar…"
           }
         },
         "zh-Hans" : {
@@ -1559,6 +2063,12 @@
             "value" : "%lld gefunden"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld hesap bulundu"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1575,6 +2085,12 @@
             "value" : "Aus den Zwei-Faktor-Einstellungen einer Website"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir web sitesinin iki faktörlü doğrulama ayarlarından"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1589,6 +2105,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Allgemein"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genel"
           }
         },
         "zh-Hans" : {
@@ -1608,6 +2130,12 @@
             "value" : "Google-Import"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google aktarımı"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1622,6 +2150,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Graphit"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grafit"
           }
         },
         "zh-Hans" : {
@@ -1640,6 +2174,12 @@
             "value" : "Grün"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeşil"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1654,6 +2194,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Halte jeden QR-Code vor die Kamera"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her QR kodunu kameraya tutun"
           }
         },
         "zh-Hans" : {
@@ -1672,6 +2218,12 @@
             "value" : "Art des Hinzufügens"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekleme yöntemi"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1686,6 +2238,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Art des Exports"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dışa aktarma yöntemi"
           }
         },
         "zh-Hans" : {
@@ -1705,6 +2263,12 @@
             "value" : "Symbol"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simge"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1719,6 +2283,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Backup importieren"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yedeği içe aktar"
           }
         },
         "zh-Hans" : {
@@ -1737,6 +2307,12 @@
             "value" : "Import abgeschlossen"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İçe aktarma tamamlandı"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1751,6 +2327,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aus Google Authenticator importieren"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google Authenticator’dan içe aktar"
           }
         },
         "zh-Hans" : {
@@ -1769,6 +2351,12 @@
             "value" : "Aus Google Authenticator importieren …"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google Authenticator’dan İçe Aktar…"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1783,6 +2371,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Importieren …"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İçe Aktar…"
           }
         },
         "zh-Hans" : {
@@ -1802,6 +2396,12 @@
             "value" : "Aussteller"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağlayıcı"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1816,6 +2416,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AuthBar bleibt nach einem Neustart in der Menüleiste."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden başlattıktan sonra AuthBar menü çubuğunda kalır."
           }
         },
         "zh-Hans" : {
@@ -1835,6 +2441,12 @@
             "value" : "AuthBar bis morgen um %@ geöffnet lassen?"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar yarın saat %@ olana kadar açık tutulsun mu?"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1851,6 +2463,12 @@
             "value" : "Weiter scannen"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taramayı Sürdür"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1865,6 +2483,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "24 Stunden geöffnet lassen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 saat açık tut"
           }
         },
         "zh-Hans" : {
@@ -1884,6 +2508,12 @@
             "value" : "24 Std. geöffnet lassen"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 Saat Açık Tut"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1898,6 +2528,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bewahre das Backup an einem sicheren Ort auf, etwa auf einem externen Laufwerk oder in deinem Passwortmanager."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yedeği harici bir disk veya parola yöneticiniz gibi güvenli bir yerde saklayın."
           }
         },
         "zh-Hans" : {
@@ -1917,6 +2553,12 @@
             "value" : "Schlüssel"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anahtar"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1932,6 +2574,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schlüsselbundfehler %d."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anahtar Zinciri hatası %d."
           }
         },
         "zh-Hans" : {
@@ -1950,6 +2598,12 @@
             "value" : "Letzter Code"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son kod"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1964,6 +2618,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bei der Anmeldung öffnen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oturum açılırken aç"
           }
         },
         "zh-Hans" : {
@@ -1983,6 +2643,12 @@
             "value" : "Darstellung"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yerleşim"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2000,6 +2666,12 @@
             "value" : "Hell"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Açık"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2012,6 +2684,12 @@
       "comment" : "Layout choice: accounts as rows.",
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liste"
+          }
+        },
+        "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Liste"
@@ -2033,6 +2711,12 @@
             "value" : "Zeilendichte der Liste"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liste satırı yoğunluğu"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2048,6 +2732,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Listenzeilen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liste satırları"
           }
         },
         "zh-Hans" : {
@@ -2067,6 +2757,12 @@
             "value" : "Schloss"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kilit"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2084,6 +2780,12 @@
             "value" : "Jetzt sperren"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şimdi Kilitle"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2098,6 +2800,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sperren nach"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kilitleme süresi"
           }
         },
         "zh-Hans" : {
@@ -2117,6 +2825,12 @@
             "value" : "Jetzt sperren"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şimdi kilitle"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2132,6 +2846,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schloss mit digitalem Regen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dijital yağmurlu kilit"
           }
         },
         "zh-Hans" : {
@@ -2151,6 +2871,12 @@
             "value" : "Schloss mit Sonnenuntergang"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gün batımlı kilit"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2168,6 +2894,12 @@
             "value" : "Schloss mit Terminal-Prompt"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminal istemli kilit"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2182,6 +2914,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sperrt bei Ruhezustand, Bildschirmsperre, Nutzerwechsel"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uykuda, ekran kilidinde, kullanıcı değişince kilitlenir"
           }
         },
         "zh-Hans" : {
@@ -2201,6 +2939,12 @@
             "value" : "Sperrt heute um %@"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bugün saat %@ olunca kilitlenir"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2216,6 +2960,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sperrt morgen um %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yarın saat %@ olunca kilitlenir"
           }
         },
         "zh-Hans" : {
@@ -2234,6 +2984,12 @@
             "value" : "QR-Code wird gesucht"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR kodu aranıyor"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2248,6 +3004,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "MD5-basierte Codes werden nicht unterstützt."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MD5 tabanlı kodlar desteklenmiyor."
           }
         },
         "zh-Hans" : {
@@ -2267,6 +3029,12 @@
             "value" : "Wie macOS"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS ile aynı"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2279,6 +3047,12 @@
       "comment" : "Theme name.",
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matrix"
+          }
+        },
+        "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Matrix"
@@ -2301,6 +3075,12 @@
             "value" : "Menüleiste"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menü çubuğu"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2315,6 +3095,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Symbol in der Menüleiste"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menü çubuğu simgesi"
           }
         },
         "zh-Hans" : {
@@ -2334,6 +3120,12 @@
             "value" : "Mehr"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha Fazla"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2348,6 +3140,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die meisten Dienste verwenden SHA-1, 6 Ziffern und 30 Sekunden. Ändere diese Werte nur, wenn der Dienst es verlangt."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çoğu servis SHA-1, 6 hane ve 30 saniye kullanır. Bunları yalnızca servis öyle belirtiyorsa değiştirin."
           }
         },
         "zh-Hans" : {
@@ -2367,6 +3165,12 @@
             "value" : "Nach vorne bewegen"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öne Taşı"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2382,6 +3186,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nach hinten bewegen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arkaya Taşı"
           }
         },
         "zh-Hans" : {
@@ -2400,6 +3210,12 @@
             "value" : "Konten auf dein Smartphone übertragen"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesapları telefonunuza taşıyın"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2414,6 +3230,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Übertrage deine Konten aus Google Authenticator oder füge eines per QR-Code oder Einrichtungsschlüssel hinzu."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesaplarınızı Google Authenticator’dan taşıyın ya da QR kodu veya kurulum anahtarıyla bir hesap ekleyin."
           }
         },
         "zh-Hans" : {
@@ -2433,6 +3255,12 @@
             "value" : "Weiter"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonraki"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2447,6 +3275,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Noch keine Konten"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Henüz hesap yok"
           }
         },
         "zh-Hans" : {
@@ -2465,6 +3299,12 @@
             "value" : "Es wurde keine Kamera gefunden."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera bulunamadı."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2479,6 +3319,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keine Datei ausgewählt"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dosya seçilmedi"
           }
         },
         "zh-Hans" : {
@@ -2497,6 +3343,12 @@
             "value" : "Keine Treffer"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eşleşme yok"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2511,6 +3363,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keines deiner Konten kann als QR-Code angezeigt werden."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesaplarınızın hiçbiri QR kodu olarak gösterilemiyor."
           }
         },
         "zh-Hans" : {
@@ -2530,6 +3388,12 @@
             "value" : "Keine Treffer für „%@“."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” ile eşleşen hesap yok."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2544,6 +3408,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamam"
           }
         },
         "zh-Hans" : {
@@ -2562,6 +3432,12 @@
             "value" : "Öffne auf deinem Smartphone **Google Authenticator**"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefonunuzda **Google Authenticator**’ı açın"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2576,6 +3452,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Öffne auf deinem Smartphone deine Authenticator-App"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefonunuzda kimlik doğrulama uygulamanızı açın"
           }
         },
         "zh-Hans" : {
@@ -2594,6 +3476,12 @@
             "value" : "Nur 6- oder 8-stellige Codes werden unterstützt."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca 6 veya 8 haneli kodlar desteklenir."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2610,6 +3498,12 @@
             "value" : "Backup öffnen"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yedeği Aç"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2624,6 +3518,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Öffne eine .authbar-Datei, die du exportiert hast"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dışa aktardığınız bir .authbar dosyasını açın"
           }
         },
         "zh-Hans" : {
@@ -2643,6 +3543,12 @@
             "value" : "Ohne Touch ID geöffnet für"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touch ID olmadan açık kalma süresi"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2657,6 +3563,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wird geöffnet …"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Açılıyor…"
           }
         },
         "zh-Hans" : {
@@ -2675,6 +3587,12 @@
             "value" : "Orange"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turuncu"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2691,6 +3609,12 @@
             "value" : "Färbt das Symbol in den Farben des Designs. Hell und Dunkel verwenden deine Akzentfarbe."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simgeyi temanın renkleriyle boyar. Açık ve Koyu temalar vurgu renginizi kullanır."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2705,6 +3629,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Passphrase"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parola ifadesi"
           }
         },
         "zh-Hans" : {
@@ -2724,6 +3654,12 @@
             "value" : "Pausiert · danach wieder %@"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duraklatıldı · sonra yine %@"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2739,6 +3675,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Intervall"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Süre"
           }
         },
         "zh-Hans" : {
@@ -2758,6 +3700,12 @@
             "value" : "Oben anheften"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üste Sabitle"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2772,6 +3720,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pink"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pembe"
           }
         },
         "zh-Hans" : {
@@ -2791,6 +3745,12 @@
             "value" : "Angeheftet"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sabitlenenler"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2805,6 +3765,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wird vorbereitet …"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hazırlanıyor…"
           }
         },
         "zh-Hans" : {
@@ -2824,6 +3790,12 @@
             "value" : "Zurück"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önceki"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2838,6 +3810,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Violett"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mor"
           }
         },
         "zh-Hans" : {
@@ -2857,6 +3835,12 @@
             "value" : "QR-Codes"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR kodları"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2871,6 +3855,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AuthBar beenden"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar’dan Çık"
           }
         },
         "zh-Hans" : {
@@ -2890,6 +3880,12 @@
             "value" : "Bereit"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hazır"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2905,6 +3901,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Umbenennen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden Adlandır"
           }
         },
         "zh-Hans" : {
@@ -2923,6 +3925,12 @@
             "value" : "Konto umbenennen"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesabı Yeniden Adlandır"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2937,6 +3945,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Umbenennen …"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden Adlandır…"
           }
         },
         "zh-Hans" : {
@@ -2956,6 +3970,12 @@
             "value" : "Erforderlich"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerekli"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2970,6 +3990,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AuthBar-Backup wiederherstellen …"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar Yedeğini Geri Yükle…"
           }
         },
         "zh-Hans" : {
@@ -2988,6 +4014,12 @@
             "value" : "AuthBar-Backup wiederherstellen"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir AuthBar yedeğini geri yükleyin"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3002,6 +4034,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aus einer .authbar-Datei wiederherstellen."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir .authbar dosyasından geri yükleyin."
           }
         },
         "zh-Hans" : {
@@ -3020,6 +4058,12 @@
             "value" : "Jetzt prüfen"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şimdi İncele"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3034,6 +4078,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konten prüfen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesapları inceleyin"
           }
         },
         "zh-Hans" : {
@@ -3052,6 +4102,12 @@
             "value" : "Riskant. Wer diesen Mac benutzen kann, kann deine Codes lesen, bis der Timer abläuft. Sperre jetzt, wenn du den Mac verlässt."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riskli. Sayaç bitene kadar bu Mac’i kullanabilen herkes kodlarınızı okuyabilir. Başından ayrılacaksanız şimdi kilitleyin."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3066,6 +4122,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Riskant. Solange AuthBar geöffnet bleibt, kann jeder, der diesen Mac benutzen kann, deine Codes lesen, auch nach dem Ruhezustand. Aktiviere das nur an einem Ort, dem du vertraust."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riskli. AuthBar açık tutulduğu sürece bu Mac’i kullanabilen herkes, Mac uyku durumuna geçtikten sonra bile kodlarınızı okuyabilir. Bunu yalnızca güvendiğiniz bir yerde etkinleştirin."
           }
         },
         "zh-Hans" : {
@@ -3083,6 +4145,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "„%@“ gesichert"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” kaydedildi"
           }
         },
         "zh-Hans" : {
@@ -3131,6 +4199,24 @@
             }
           }
         },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Hesabınızı, adı ve sabitleme durumuyla birlikte parola ifadenizle şifrelenmiş bir dosyaya kaydeder. Bu Mac’te veya başka bir Mac’te Hesap Ekle › Yedek dosyası ile geri yükleyin."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hesabın tümünü; adları, sabitleme durumları ve sırasıyla birlikte parola ifadenizle şifrelenmiş bir dosyaya kaydeder. Bu Mac’te veya başka bir Mac’te Hesap Ekle › Yedek dosyası ile geri yükleyin."
+                }
+              }
+            }
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3146,6 +4232,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "QR-Code scannen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR kodu tara"
           }
         },
         "zh-Hans" : {
@@ -3164,6 +4256,12 @@
             "value" : "Einrichtungs-QR-Code scannen …"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurulum QR Kodunu Tara…"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3178,6 +4276,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Einrichtungs-QR-Code scannen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurulum QR kodunu tarayın"
           }
         },
         "zh-Hans" : {
@@ -3196,6 +4300,12 @@
             "value" : "Scanne jeden Code, den AuthBar anzeigt"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar’ın gösterdiği her kodu tarayın"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3210,6 +4320,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scanne die Export-QR-Codes von deinem Smartphone"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefonunuzdaki dışa aktarma QR kodlarını tarayın"
           }
         },
         "zh-Hans" : {
@@ -3228,6 +4344,12 @@
             "value" : "Scanne diesen Code"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu kodu tarayın"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3242,6 +4364,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scannen, dann den nächsten anzeigen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarayın, ardından sonrakini gösterin"
           }
         },
         "zh-Hans" : {
@@ -3267,6 +4395,12 @@
             "value" : "Scanned %1$lld of %2$lld"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld/%2$lld tarandı"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3281,6 +4415,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konten durchsuchen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesaplarda ara"
           }
         },
         "zh-Hans" : {
@@ -3299,6 +4439,12 @@
             "value" : "Geheimschlüssel bleiben im Schlüsselbund dieses Mac"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gizli anahtarlar bu Mac’in Anahtar Zinciri’nde kalır"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3315,6 +4461,12 @@
             "value" : "Geheimschlüssel bleiben im Schlüsselbund dieses Mac. AuthBar synchronisiert nie, verbindet sich nie mit dem Netzwerk und exportiert nur auf deinen Wunsch, mit Touch ID."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gizli anahtarlar bu Mac’in Anahtar Zinciri’nde kalır. AuthBar hiçbir zaman eşzamanlama yapmaz veya ağa bağlanmaz; yalnızca siz istediğinizde, Touch ID ile dışa aktarır."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3329,6 +4481,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sicherheit"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güvenlik"
           }
         },
         "zh-Hans" : {
@@ -3348,6 +4506,12 @@
             "value" : "Dienst"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servis"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3362,6 +4526,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Einstellungen …"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlar…"
           }
         },
         "zh-Hans" : {
@@ -3381,6 +4551,12 @@
             "value" : "Schlüssel"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anahtar"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3396,6 +4572,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schild"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalkan"
           }
         },
         "zh-Hans" : {
@@ -3415,6 +4597,12 @@
             "value" : "Schild mit Schloss"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kilitli kalkan"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3429,6 +4617,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "QR-Codes anzeigen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR Kodlarını Göster"
           }
         },
         "zh-Hans" : {
@@ -3447,6 +4641,12 @@
             "value" : "Halte den Einrichtungs-QR-Code vor die Kamera"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurulum QR kodunu kameraya gösterin"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3461,6 +4661,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zeigt deine Konten als Übertragungs-QR-Codes von Google Authenticator. Die meisten Authenticator-Apps können sie scannen, auch Google Authenticator."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesaplarınızı Google Authenticator aktarma QR kodları olarak gösterir. Google Authenticator dahil çoğu kimlik doğrulama uygulaması bunları tarayabilir."
           }
         },
         "zh-Hans" : {
@@ -3479,6 +4685,12 @@
             "value" : "Etwas ist schiefgelaufen"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir sorun oluştu"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3495,6 +4707,12 @@
             "value" : "Quellcode"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaynak kodu"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3507,6 +4725,12 @@
       "comment" : "Theme name.",
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synthwave"
+          }
+        },
+        "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Synthwave"
@@ -3529,6 +4753,12 @@
             "value" : "System"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3543,6 +4773,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "„System“ folgt deinem Mac. Matrix, Amber Terminal und Synthwave sind immer dunkel und behalten ihre eigenen Farben."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Sistem”, Mac’inizin görünümünü izler. Matrix, Amber Terminal ve Synthwave her zaman koyudur ve kendi renklerini korur."
           }
         },
         "zh-Hans" : {
@@ -3561,6 +4797,12 @@
             "value" : "Dieser QR-Code stammt aus einem anderen Export. Schließe erst diesen ab oder schließe das Fenster und beginne neu."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu QR kodu başka bir dışa aktarmaya ait. Önce bunu bitirin veya pencereyi kapatıp yeniden başlayın."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3575,6 +4817,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dieser QR-Code ist kein Google Authenticator-Export."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu QR kodu bir Google Authenticator dışa aktarımı değil."
           }
         },
         "zh-Hans" : {
@@ -3593,6 +4841,12 @@
             "value" : "Das ist ein Google Authenticator-Export. Verwende dafür den Tab „%@“."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu bir Google Authenticator dışa aktarımı. Bunun için “%@” sekmesini kullanın."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3607,6 +4861,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Das ist ein Code für ein einzelnes Konto. Verwende dafür den Tab „%@“."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu tek bir hesabın kodu. Bunun için “%@” sekmesini kullanın."
           }
         },
         "zh-Hans" : {
@@ -3625,6 +4885,12 @@
             "value" : "Das Konto hat keinen Geheimschlüssel."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesabın gizli anahtarı yok."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3639,6 +4905,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Das Backup konnte nicht verschlüsselt werden."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yedek şifrelenemedi."
           }
         },
         "zh-Hans" : {
@@ -3657,6 +4929,12 @@
             "value" : "Die Backup-Datei ist beschädigt."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yedek dosyası hasarlı."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3671,6 +4949,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Kamera konnte nicht gestartet werden."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera başlatılamadı."
           }
         },
         "zh-Hans" : {
@@ -3689,6 +4973,12 @@
             "value" : "Das Code-Intervall liegt außerhalb des zulässigen Bereichs."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kod süresi geçerli aralığın dışında."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3703,6 +4993,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Export-QR-Code konnte nicht gelesen werden. Scanne ihn noch einmal."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dışa aktarma QR kodu okunamadı. Yeniden taramayı deneyin."
           }
         },
         "zh-Hans" : {
@@ -3721,6 +5017,12 @@
             "value" : "Der Schlüssel ist der Text, den ein Dienst neben seinem QR-Code anzeigt, manchmal auch Geheimschlüssel genannt."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anahtar, bir servisin QR kodunun yanında gösterdiği metindir; bazen gizli anahtar olarak da adlandırılır."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3735,6 +5037,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die beim Export festgelegte"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dışa aktarırken belirlediğiniz"
           }
         },
         "zh-Hans" : {
@@ -3753,6 +5061,12 @@
             "value" : "Die Passphrase ist falsch oder die Backup-Datei ist beschädigt."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parola ifadesi yanlış veya yedek dosyası hasarlı."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3767,6 +5081,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Passphrasen stimmen nicht überein."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parola ifadeleri eşleşmiyor."
           }
         },
         "zh-Hans" : {
@@ -3785,6 +5105,12 @@
             "value" : "Der Geheimschlüssel wird dauerhaft von diesem Mac entfernt. Stelle sicher, dass du dich bei diesem Konto noch auf anderem Weg anmelden kannst."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gizli anahtar bu Mac’ten kalıcı olarak silinir. Bu hesaba başka bir yolla giriş yapabildiğinizden emin olun."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3799,6 +5125,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Geheimschlüssel ist kein gültiges Base32."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gizli anahtar geçerli bir Base32 değil."
           }
         },
         "zh-Hans" : {
@@ -3817,6 +5149,12 @@
             "value" : "Der Einrichtungscode enthält keinen Geheimschlüssel."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurulum kodunda gizli anahtar yok."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3831,6 +5169,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Einrichtungsschlüssel ist ungültig. Er darf nur die Buchstaben A–Z und die Ziffern 2–7 enthalten."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurulum anahtarı geçerli değil. Yalnızca A–Z harflerini ve 2–7 rakamlarını içermelidir."
           }
         },
         "zh-Hans" : {
@@ -3849,6 +5193,12 @@
             "value" : "Design"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tema"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3863,6 +5213,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dieser QR-Code ist kein Google Authenticator-Export."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu QR kodu bir Google Authenticator dışa aktarımı değil."
           }
         },
         "zh-Hans" : {
@@ -3881,6 +5237,12 @@
             "value" : "Dieser QR-Code ist kein Authenticator-Einrichtungscode."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu QR kodu bir kimlik doğrulama kurulum kodu değil."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3895,6 +5257,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dieses Konto ist bereits in AuthBar."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu hesap zaten AuthBar’da."
           }
         },
         "zh-Hans" : {
@@ -3913,6 +5281,12 @@
             "value" : "Dieses Backup wurde mit einer neueren Version von AuthBar erstellt. Aktualisiere AuthBar, um es zu importieren."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu yedek, AuthBar’ın daha yeni bir sürümüyle oluşturulmuş. İçe aktarmak için AuthBar’ı güncelleyin."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3927,6 +5301,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diese Datei ist kein AuthBar-Backup."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu dosya bir AuthBar yedeği değil."
           }
         },
         "zh-Hans" : {
@@ -3946,6 +5326,12 @@
             "value" : "Kacheln"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kutular"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3960,6 +5346,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Übertragungs-QR-Code"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktarma QR kodu"
           }
         },
         "zh-Hans" : {
@@ -3978,6 +5370,12 @@
             "value" : "Aktivieren …"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etkinleştir…"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3992,6 +5390,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erneut eingeben"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden yazın"
           }
         },
         "zh-Hans" : {
@@ -4010,6 +5414,12 @@
             "value" : "Base32-Schlüssel von Hand eingeben"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Base32 anahtarını elle yazın"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4026,6 +5436,12 @@
             "value" : "Unbekannter OTP-Typ."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilinmeyen OTP türü."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4040,6 +5456,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unbekannter Algorithmus."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilinmeyen algoritma."
           }
         },
         "zh-Hans" : {
@@ -4059,6 +5481,12 @@
             "value" : "Entsperren"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kilidi Aç"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4073,6 +5501,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unbenanntes Konto"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adsız hesap"
           }
         },
         "zh-Hans" : {
@@ -4091,6 +5525,12 @@
             "value" : "Loslösen"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sabitlemeyi Kaldır"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4105,6 +5545,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nicht unterstützter OTP-Typ „%@“."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” OTP türü desteklenmiyor."
           }
         },
         "zh-Hans" : {
@@ -4123,6 +5569,12 @@
             "value" : "Nicht unterstützter Algorithmus „%@“."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” algoritması desteklenmiyor."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4137,6 +5589,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nicht unterstützte Ziffernanzahl oder nicht unterstütztes Code-Intervall."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hane sayısı veya kod süresi desteklenmiyor."
           }
         },
         "zh-Hans" : {
@@ -4155,6 +5613,12 @@
             "value" : "Nicht unterstützte Ziffernanzahl."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hane sayısı desteklenmiyor."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4169,6 +5633,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verwende Touch ID oder dein Mac-Passwort, um deine Codes zu sehen."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodlarınızı görmek için Touch ID’yi veya Mac parolanızı kullanın."
           }
         },
         "zh-Hans" : {
@@ -4187,6 +5657,12 @@
             "value" : "Verwende eine Passphrase mit mindestens %lld Zeichen."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En az %lld karakterlik bir parola ifadesi kullanın."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4201,6 +5677,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verwendet ein Intervall von %lld Sekunden, das Google Authenticator-Exporte nicht übertragen können."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld saniyelik bir süre kullanıyor; Google Authenticator dışa aktarımları bunu taşıyamaz."
           }
         },
         "zh-Hans" : {
@@ -4219,6 +5701,12 @@
             "value" : "Version"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sürüm"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4233,6 +5721,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Warten auf den ersten QR-Code …"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İlk QR kodu bekleniyor…"
           }
         },
         "zh-Hans" : {
@@ -4251,6 +5745,12 @@
             "value" : "Website"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Web sitesi"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4267,6 +5767,12 @@
             "value" : "Deine Codes bleiben die nächsten 24 Stunden ohne Touch ID sichtbar, auch nach dem Ruhezustand deines Mac oder bei gesperrtem Bildschirm. Wer diesen Mac benutzen kann, kann sie lesen."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodlarınız, Mac’iniz uyku durumuna geçtikten veya ekran kilitlendikten sonra bile önümüzdeki 24 saat boyunca Touch ID olmadan görünür kalır. Bu Mac’i kullanabilen herkes kodları okuyabilir."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4281,6 +5787,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Du findest ihn in den Zwei-Faktor-Einstellungen der Website, meist unter „Authenticator-App“."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bunu web sitesinin iki faktörlü doğrulama ayarlarında, genellikle “Kimlik doğrulama uygulaması” başlığı altında bulursunuz."
           }
         },
         "zh-Hans" : {
@@ -4300,6 +5812,12 @@
             "value" : "deine Authenticator-Konten exportieren"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kimlik doğrulama hesaplarınızı dışa aktarma"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4315,6 +5833,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stunden"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "saat"
           }
         },
         "zh-Hans" : {
@@ -4334,6 +5858,12 @@
             "value" : "24 Stunden geöffnet bleiben"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar’ı 24 saat açık tutma"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4349,6 +5879,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Minuten"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dakika"
           }
         },
         "zh-Hans" : {
@@ -4368,6 +5904,12 @@
             "value" : "Sekunden"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "saniye"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4383,6 +5925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "deine Authenticator-Codes entsperren"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "doğrulama kodlarınızın kilidini açma"
           }
         },
         "zh-Hans" : {
