@@ -137,6 +137,21 @@ Security and reliability fixes:
 • Importing from Google Authenticator: a damaged or invalid transfer QR code can no longer make AuthBar stop responding.
 ```
 
+## Version 1.2.0
+
+Promotional text, keywords and description are unchanged from 1.0.
+
+### What's New (4000)
+
+```
+Keep AuthBar open for 24 hours
+
+• New in Settings › Security: keep AuthBar unlocked for 24 hours, for a long session at a Mac you trust.
+• AuthBar asks you to confirm with Touch ID or your password first, then shows a countdown with a Lock Now button.
+• While it runs, auto-lock is paused, and sleep, screen lock and the screensaver no longer lock AuthBar.
+• Switching users, Lock Now and quitting AuthBar still lock it and end the 24 hours.
+```
+
 ## Screenshots
 
 Upload `docs/app-store/screenshots/01-…05-*.png` in order (2880×1800, accepted
