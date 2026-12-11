@@ -197,7 +197,7 @@ enum Theme {
     static var capitalizesHeadings: Bool { custom?.capitalizesHeadings ?? false }
     static var hasUniformTiles: Bool { custom?.hasUniformTiles ?? false }
     static var searchPrompt: String? { custom?.searchPrompt }
-    static var hasDigitalRain: Bool { custom?.hasDigitalRain ?? false }
+    static var backdrop: Backdrop? { custom?.backdrop }
     static var outlinesSelection: Bool { custom?.outlinesSelection ?? false }
     static var countdown: CountdownStyle { custom?.countdown ?? .ring }
     static var glow: Color? { (custom?.glow).map { Color(nsColor: rgb($0)) } }
@@ -675,58 +675,6 @@ enum MenuProofTicks {
             // invalidated on the run loop it was scheduled on.
             continuation.onTermination = { _ in DispatchQueue.main.async { timer.invalidate() } }
         }
-    }
-}
-
-/// Falling columns of katakana behind the panel of a theme with digital rain. Decorative.
-struct MatrixRain: View {
-    /// Scales every glyph's opacity; lower it when the rain sits behind content.
-    var intensity: Double = 1
-    /// Stops the animation, e.g. while the panel is closed.
-    var paused = false
-
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var time = Date.timeIntervalSinceReferenceDate
-
-    private static let glyphs = Array("ヲアウエオカキケコサシスセソタツテナニヌネハヒホマミムメモヤユラリワ")
-    private static let columnWidth: CGFloat = 14, rowHeight: CGFloat = 15, pitch: CGFloat = 28
-
-    var body: some View {
-        Canvas { context, size in
-            let glyphs = Self.glyphs.map {
-                context.resolve(Text(String($0)).font(Theme.mono(12, weight: .regular)).foregroundStyle(Theme.accentText))
-            }
-            let columns = Int(size.width / Self.pitch) + 1
-            let maxRows = Int(size.height / Self.rowHeight) + 1
-            for column in 0..<columns {
-                // Fixed pseudo-random speed, length and phase per column.
-                let seed = (column &* 7919 &+ 13) % 97
-                let trail = max(6, maxRows * (30 + seed % 50) / 100)
-                let speed = 3.5 + Double(seed % 7) * 0.9 // rows per second
-                let strength = (0.24 + Double(seed % 5) * 0.07) * intensity
-                let cycle = Double(maxRows + trail)
-                let head = (time * speed + Double(seed) * 1.7).truncatingRemainder(dividingBy: cycle)
-                for row in 0..<maxRows {
-                    // Brightest at the falling head, fading up the trail behind it.
-                    let distance = head - Double(row)
-                    guard distance >= 0, distance < Double(trail) else { continue }
-                    let fade = 1 - distance / Double(trail)
-                    // Glyphs change now and then, each cell on its own beat.
-                    let beat = Int((time + Double((row * 31 + column * 17) % 23) / 5) / 2.3)
-                    let glyph = glyphs[(seed + row * 3 + column * 5 + beat * 7) % glyphs.count]
-                    var layer = context
-                    layer.opacity = min(1, strength * fade * (distance < 1 ? 1.6 : 1))
-                    layer.draw(glyph, at: CGPoint(x: 10 + CGFloat(column) * Self.pitch + Self.columnWidth / 2,
-                                                  y: CGFloat(row) * Self.rowHeight + Self.rowHeight / 2))
-                }
-            }
-        }
-        .task(id: paused || reduceMotion) {
-            guard !(paused || reduceMotion) else { return }
-            for await _ in MenuProofTicks.every(1.0 / 20) { time = Date.timeIntervalSinceReferenceDate }
-        }
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
     }
 }
 

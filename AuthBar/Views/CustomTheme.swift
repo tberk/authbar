@@ -21,8 +21,8 @@ struct CustomTheme: Sendable {
     var hasUniformTiles = false
     /// Stands in for the magnifier in the search field, e.g. a shell prompt.
     var searchPrompt: String?
-    /// Draws falling glyphs behind the account list and the lock screen.
-    var hasDigitalRain = false
+    /// The moving picture behind the account list and the lock screen.
+    var backdrop: Backdrop?
     /// A soft halo around the codes, the countdown and the selected account, like a lit tube.
     var glow: ThemeColor?
     /// Colours the codes, the countdown and the selection outline with a gradient, leading to trailing.
@@ -104,7 +104,7 @@ extension CustomTheme {
         capitalizesHeadings: true,
         hasUniformTiles: true,
         searchPrompt: ">",
-        hasDigitalRain: true,
+        backdrop: .rain,
         palette: ThemePalette(
             panel: 0x040A06,
             window: 0x040A06,
@@ -151,6 +151,7 @@ extension CustomTheme {
         capitalizesHeadings: true,
         hasUniformTiles: true,
         searchPrompt: "$",
+        backdrop: .scanlines,
         glow: ThemeColor(0xFFB000, 0.55),
         countdown: .segments,
         palette: ThemePalette(
@@ -195,6 +196,7 @@ extension CustomTheme {
         isDark: true,
         capitalizesHeadings: true,
         hasUniformTiles: true,
+        backdrop: .grid,
         glow: ThemeColor(0xFF3CAC, 0.6),
         accentGradient: [0xFF5CB8, 0xB98CFF, 0x4DE8FF],
         outlinesSelection: true,
