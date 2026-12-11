@@ -3,7 +3,7 @@ import Observation
 import SwiftUI
 
 /// Design tokens and the small shared pieces every AuthBar surface is built from.
-/// Each colour resolves for the current theme: light, dark or Matrix.
+/// Each colour resolves for the current theme: light, dark or a custom theme's palette.
 /// The appearance the user picked in Settings. `system` follows the Mac.
 enum AppTheme: String, CaseIterable, Sendable {
     case system, light, dark, matrix
@@ -16,10 +16,28 @@ enum AppTheme: String, CaseIterable, Sendable {
         case .matrix: "Matrix"
         }
     }
+
+    /// The fixed look of a custom theme. `nil` for the themes that follow the accent setting.
+    var custom: CustomTheme? {
+        switch self {
+        case .system, .light, .dark: nil
+        case .matrix: .matrix
+        }
+    }
+
+    /// The AppKit appearance the theme runs in. `nil` follows the Mac.
+    var appearanceName: NSAppearance.Name? {
+        if let custom { return custom.isDark ? .darkAqua : .aqua }
+        return switch self {
+        case .light: .aqua
+        case .dark: .darkAqua
+        default: nil
+        }
+    }
 }
 
 /// The accent colour the user picked in Settings. `system` follows the Mac's own
-/// accent, mapped to the closest of these. Matrix ignores it and stays green.
+/// accent, mapped to the closest of these. Custom themes ignore it.
 enum AppAccent: String, CaseIterable, Sendable {
     case system, blue, purple, pink, orange, green, graphite
 
@@ -164,87 +182,94 @@ enum Theme {
 
     static func apply(density: AppDensity) { ThemeState.shared.density = density }
 
-    /// Matrix: phosphor green on near-black, monospaced, squarer corners. Always dark.
-    static var isMatrix: Bool { choice == .matrix }
+    /// The custom theme in use, or `nil` in Light and Dark.
+    static var custom: CustomTheme? { choice.custom }
+
+    /// Custom themes bring their own accent and ignore the one picked in Settings.
+    static var usesAccent: Bool { custom == nil }
+    static var isMonospaced: Bool { custom?.isMonospaced ?? false }
+    static var isFlat: Bool { custom?.isFlat ?? false }
+    static var cornerCap: CGFloat? { custom?.cornerCap }
+    static var capitalizesHeadings: Bool { custom?.capitalizesHeadings ?? false }
+    static var hasUniformTiles: Bool { custom?.hasUniformTiles ?? false }
+    static var searchPrompt: String? { custom?.searchPrompt }
+    static var hasDigitalRain: Bool { custom?.hasDigitalRain ?? false }
 
     /// Switches the theme and the AppKit appearance behind it (menus, alerts, system controls).
     static func apply(_ theme: AppTheme) {
         ThemeState.shared.choice = theme
-        NSApplication.shared.appearance = switch theme {
-        case .system: nil
-        case .light: NSAppearance(named: .aqua)
-        case .dark, .matrix: NSAppearance(named: .darkAqua)
-        }
+        NSApplication.shared.appearance = theme.appearanceName.flatMap { NSAppearance(named: $0) }
     }
 
     /// The menu bar panel.
-    static var panelNS: NSColor {
-        isMatrix ? rgb(0x040A06) : dynamic(light: rgb(0xF5F5F7), dark: rgb(0x252527))
-    }
+    static var panelNS: NSColor { nsColor(light: rgb(0xF5F5F7), dark: rgb(0x252527), custom: \.panel) }
 
     /// The Add Account, Export and Settings windows, a shade deeper than the panel.
-    static var windowNS: NSColor {
-        isMatrix ? rgb(0x040A06) : dynamic(light: rgb(0xF0F0F2), dark: rgb(0x1E1E20))
-    }
+    static var windowNS: NSColor { nsColor(light: rgb(0xF0F0F2), dark: rgb(0x1E1E20), custom: \.window) }
 
     static var panel: Color { Color(nsColor: panelNS) }
     static var window: Color { Color(nsColor: windowNS) }
     /// Grouped cards that sit on the panel or a window.
-    static var surface: Color { color(light: rgb(0xFFFFFF), dark: rgb(0x2C2C2F), matrix: rgb(0x08130C)) }
+    static var surface: Color { color(light: rgb(0xFFFFFF), dark: rgb(0x2C2C2F), custom: \.surface) }
     /// Search field, segmented control track and other recessed controls.
-    static var field: Color { color(light: rgb(0x000000, 0.06), dark: rgb(0xFFFFFF, 0.08), matrix: rgb(0x0A160E)) }
+    static var field: Color { color(light: rgb(0x000000, 0.06), dark: rgb(0xFFFFFF, 0.08), custom: \.field) }
     /// Track of a switch that is off.
-    static var switchOff: Color { color(light: rgb(0x000000, 0.16), dark: rgb(0xFFFFFF, 0.2), matrix: rgb(0x0A160E)) }
-    static var fieldEdge: Color { color(light: rgb(0x000000, 0), dark: rgb(0x000000, 0), matrix: rgb(0x17522D)) }
+    static var switchOff: Color { color(light: rgb(0x000000, 0.16), dark: rgb(0xFFFFFF, 0.2), custom: \.switchOff) }
+    static var fieldEdge: Color { color(light: rgb(0x000000, 0), dark: rgb(0x000000, 0), custom: \.fieldEdge) }
     /// Hairlines between rows and around cards.
-    static var line: Color { color(light: rgb(0x000000, 0.09), dark: rgb(0xFFFFFF, 0.10), matrix: rgb(0x12381F)) }
+    static var line: Color { color(light: rgb(0x000000, 0.09), dark: rgb(0xFFFFFF, 0.10), custom: \.line) }
     /// A slightly stronger outline for tiles and key caps.
-    static var edge: Color { color(light: rgb(0x000000, 0.12), dark: rgb(0xFFFFFF, 0.14), matrix: rgb(0x17522D)) }
-    static var hover: Color { color(light: rgb(0x000000, 0.055), dark: rgb(0xFFFFFF, 0.07), matrix: rgb(0x00E65C, 0.10)) }
+    static var edge: Color { color(light: rgb(0x000000, 0.12), dark: rgb(0xFFFFFF, 0.14), custom: \.edge) }
+    static var hover: Color { color(light: rgb(0x000000, 0.055), dark: rgb(0xFFFFFF, 0.07), custom: \.hover) }
 
     static var fg: Color { Color(nsColor: fgNS) }
-    static var fgNS: NSColor { isMatrix ? rgb(0xD2FFE0) : dynamic(light: rgb(0x1D1D1F), dark: rgb(0xF5F5F7)) }
-    static var fg2: Color { color(light: rgb(0x636366), dark: rgb(0xA8A8AD), matrix: rgb(0x56C47E)) }
+    static var fgNS: NSColor { nsColor(light: rgb(0x1D1D1F), dark: rgb(0xF5F5F7), custom: \.fg) }
+    static var fg2: Color { color(light: rgb(0x636366), dark: rgb(0xA8A8AD), custom: \.fg2) }
 
     /// Accent as a fill: the selected row and the default button.
     static var accent: Color {
         let p = accentChoice.palette
-        return color(light: rgb(p.fillLight), dark: rgb(p.fillDark), matrix: rgb(0x00E65C))
+        return color(light: rgb(p.fillLight), dark: rgb(p.fillDark), custom: \.accent)
     }
-    static var onAccent: Color { color(light: rgb(0xFFFFFF), dark: rgb(0xFFFFFF), matrix: rgb(0x021A0A)) }
-    static var onAccent2: Color { color(light: rgb(0xFFFFFF, 0.88), dark: rgb(0xFFFFFF, 0.88), matrix: rgb(0x053D18)) }
+    static var onAccent: Color { color(light: rgb(0xFFFFFF), dark: rgb(0xFFFFFF), custom: \.onAccent) }
+    static var onAccent2: Color { color(light: rgb(0xFFFFFF, 0.88), dark: rgb(0xFFFFFF, 0.88), custom: \.onAccent2) }
     /// Tile and countdown track on an accent-filled row.
-    static var onAccentWash: Color { color(light: rgb(0xFFFFFF, 0.22), dark: rgb(0xFFFFFF, 0.22), matrix: rgb(0x000000, 0.16)) }
-    static var onAccentTrack: Color { color(light: rgb(0xFFFFFF, 0.30), dark: rgb(0xFFFFFF, 0.30), matrix: rgb(0x000000, 0.20)) }
+    static var onAccentWash: Color { color(light: rgb(0xFFFFFF, 0.22), dark: rgb(0xFFFFFF, 0.22), custom: \.onAccentWash) }
+    static var onAccentTrack: Color { color(light: rgb(0xFFFFFF, 0.30), dark: rgb(0xFFFFFF, 0.30), custom: \.onAccentTrack) }
     /// Accent as text or an icon on the panel background.
     static var accentText: Color {
         let p = accentChoice.palette
-        return color(light: rgb(p.textLight), dark: rgb(p.textDark), matrix: rgb(0x2BFF7E))
+        return color(light: rgb(p.textLight), dark: rgb(p.textDark), custom: \.accentText)
     }
 
     static var focus: Color {
         let p = accentChoice.palette
-        return color(light: rgb(p.fillLight, 0.28), dark: rgb(p.textDark, 0.30), matrix: rgb(0x00E65C, 0.25))
+        return color(light: rgb(p.fillLight, 0.28), dark: rgb(p.textDark, 0.30), custom: \.focus)
     }
 
-    static var segOn: Color { color(light: rgb(0xFFFFFF), dark: rgb(0x5E5E63), matrix: rgb(0x00E65C)) }
-    static var segOnFg: Color { color(light: rgb(0x1D1D1F), dark: rgb(0xFFFFFF), matrix: rgb(0x021A0A)) }
-    static var button: Color { color(light: rgb(0xFFFFFF), dark: rgb(0xFFFFFF, 0.10), matrix: rgb(0x000000, 0)) }
-    static var buttonEdge: Color { color(light: rgb(0x000000, 0.14), dark: rgb(0xFFFFFF, 0.08), matrix: rgb(0x1F7A40)) }
+    static var segOn: Color { color(light: rgb(0xFFFFFF), dark: rgb(0x5E5E63), custom: \.segOn) }
+    static var segOnFg: Color { color(light: rgb(0x1D1D1F), dark: rgb(0xFFFFFF), custom: \.segOnFg) }
+    static var button: Color { color(light: rgb(0xFFFFFF), dark: rgb(0xFFFFFF, 0.10), custom: \.button) }
+    static var buttonEdge: Color { color(light: rgb(0x000000, 0.14), dark: rgb(0xFFFFFF, 0.08), custom: \.buttonEdge) }
 
-    static var warn: Color { color(light: rgb(0x8F4300), dark: rgb(0xFFC266), matrix: rgb(0xFFD24A)) }
+    static var warn: Color { color(light: rgb(0x8F4300), dark: rgb(0xFFC266), custom: \.warn) }
     /// Text on a `warn` fill.
-    static var onWarn: Color { color(light: rgb(0xFFFFFF), dark: rgb(0x2A1D05), matrix: rgb(0x2A2408)) }
-    static var warnSoft: Color { color(light: rgb(0xFBEBD8), dark: rgb(0x3D2E14), matrix: rgb(0x2A2408)) }
-    static var ok: Color { color(light: rgb(0x1B6B30), dark: rgb(0x6FDD8B), matrix: rgb(0x2BFF7E)) }
-    static var okSoft: Color { color(light: rgb(0xDDF3E2), dark: rgb(0x1C3A26), matrix: rgb(0x0D2B18)) }
+    static var onWarn: Color { color(light: rgb(0xFFFFFF), dark: rgb(0x2A1D05), custom: \.onWarn) }
+    static var warnSoft: Color { color(light: rgb(0xFBEBD8), dark: rgb(0x3D2E14), custom: \.warnSoft) }
+    static var ok: Color { color(light: rgb(0x1B6B30), dark: rgb(0x6FDD8B), custom: \.ok) }
+    static var okSoft: Color { color(light: rgb(0xDDF3E2), dark: rgb(0x1C3A26), custom: \.okSoft) }
     /// A code in its last seconds. Amber would vanish next to an orange accent, so that one turns red.
-    static var expiring: Color { !isMatrix && accentChoice == .orange ? danger : warn }
-    static var danger: Color { color(light: rgb(0xB8262B), dark: rgb(0xFF8585), matrix: rgb(0xFF7A7A)) }
+    static var expiring: Color {
+        if let palette = custom?.palette { return Color(nsColor: rgb(palette.expiring)) }
+        return accentChoice == .orange ? danger : warn
+    }
+    static var danger: Color { color(light: rgb(0xB8262B), dark: rgb(0xFF8585), custom: \.danger) }
 
     /// The camera surface stays dark in every appearance.
-    static var camera: Color { color(light: rgb(0x1B1C22), dark: rgb(0x0C0D11), matrix: rgb(0x000000)) }
-    static var viewfinder: Color { Color(nsColor: rgb(isMatrix ? 0x00E65C : accentChoice.palette.textDark)) }
+    static var camera: Color { color(light: rgb(0x1B1C22), dark: rgb(0x0C0D11), custom: \.camera) }
+    static var viewfinder: Color {
+        Color(nsColor: custom.map { rgb($0.palette.viewfinder) } ?? rgb(accentChoice.palette.textDark))
+    }
 
     /// Background and letter colours (light, then dark) for the account tiles.
     private static let tileHues: [(UInt32, UInt32, UInt32, UInt32)] = [
@@ -258,9 +283,9 @@ enum Theme {
     ]
 
     /// A tint for an account's tile. The same title always gets the same hue,
-    /// so accounts are easy to tell apart at a glance. Matrix keeps them all green.
+    /// so accounts are easy to tell apart at a glance. Some custom themes keep them all alike.
     static func tileColors(for title: String) -> (background: Color, foreground: Color) {
-        if isMatrix { return (surface, accentText) }
+        if hasUniformTiles { return (surface, accentText) }
         // `hashValue` changes on every launch, so use a fixed hash.
         let hash = title.lowercased().unicodeScalars.reduce(UInt32(5381)) { ($0 &* 33) &+ $1.value }
         let hue = tileHues[Int(hash % UInt32(tileHues.count))]
@@ -272,12 +297,15 @@ enum Theme {
     /// Only the selection bar follows the accent.
     static func preview(of theme: AppTheme) -> (left: Color, right: Color, selection: Color, bar: Color) {
         func c(_ hex: UInt32) -> Color { Color(nsColor: rgb(hex)) }
+        if let palette = theme.custom?.palette {
+            let panel = Color(nsColor: rgb(palette.panel))
+            return (panel, panel, Color(nsColor: rgb(palette.accent)), Color(nsColor: rgb(palette.edge)))
+        }
         let p = accentChoice.palette
         return switch theme {
         case .system: (c(0xF5F5F7), c(0x252527), c(p.fillLight), c(0x9A9AA0))
         case .light: (c(0xF5F5F7), c(0xF5F5F7), c(p.fillLight), c(0xC4C4CA))
-        case .dark: (c(0x252527), c(0x252527), c(p.fillDark), c(0x5A5A60))
-        case .matrix: (c(0x040A06), c(0x040A06), c(0x00E65C), c(0x17522D))
+        default: (c(0x252527), c(0x252527), c(p.fillDark), c(0x5A5A60))
         }
     }
 
@@ -287,17 +315,17 @@ enum Theme {
         return Color(nsColor: dynamic(light: rgb(p.fillLight), dark: rgb(p.fillDark)))
     }
 
-    /// Text font. Matrix sets everything in the system monospaced face, half a point smaller.
+    /// Text font. A monospaced theme sets everything in the system monospaced face, half a point smaller.
     static func font(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
-        isMatrix ? .system(size: size - 0.5, weight: weight, design: .monospaced) : .system(size: size, weight: weight)
+        isMonospaced ? .system(size: size - 0.5, weight: weight, design: .monospaced) : .system(size: size, weight: weight)
     }
 
     static func mono(_ size: CGFloat, weight: Font.Weight = .semibold) -> Font {
         .system(size: size, weight: weight, design: .monospaced)
     }
 
-    /// Corner radius. Matrix caps every corner at 3 pt.
-    static func radius(_ value: CGFloat) -> CGFloat { isMatrix ? min(value, 3) : value }
+    /// Corner radius, held to the theme's cap if it has one.
+    static func radius(_ value: CGFloat) -> CGFloat { cornerCap.map { min(value, $0) } ?? value }
 
     private static func rgb(_ hex: UInt32, _ alpha: CGFloat = 1) -> NSColor {
         NSColor(srgbRed: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
@@ -310,8 +338,16 @@ enum Theme {
         }
     }
 
-    private static func color(light: NSColor, dark: NSColor, matrix: NSColor) -> Color {
-        Color(nsColor: isMatrix ? matrix : dynamic(light: light, dark: dark))
+    private static func rgb(_ color: ThemeColor) -> NSColor { rgb(color.hex, color.alpha) }
+
+    /// A custom theme's own colour, or the light and dark pair everywhere else.
+    private static func nsColor(light: NSColor, dark: NSColor, custom: KeyPath<ThemePalette, ThemeColor>) -> NSColor {
+        if let palette = self.custom?.palette { return rgb(palette[keyPath: custom]) }
+        return dynamic(light: light, dark: dark)
+    }
+
+    private static func color(light: NSColor, dark: NSColor, custom: KeyPath<ThemePalette, ThemeColor>) -> Color {
+        Color(nsColor: nsColor(light: light, dark: dark, custom: custom))
     }
 }
 
@@ -395,7 +431,7 @@ struct SegmentedControl<Value: Hashable>: View {
                         .background {
                             if isSelected {
                                 RoundedRectangle(cornerRadius: Theme.radius(5)).fill(Theme.segOn)
-                                    .shadow(color: .black.opacity(Theme.isMatrix ? 0 : 0.18), radius: 1, y: 1)
+                                    .shadow(color: .black.opacity(Theme.isFlat ? 0 : 0.18), radius: 1, y: 1)
                             }
                         }
                         .contentShape(.rect(cornerRadius: Theme.radius(5)))
@@ -493,7 +529,7 @@ struct StepHeading: View {
     }
 }
 
-/// The small heading above a group. Matrix sets it in tracked capitals.
+/// The small heading above a group. Some custom themes set it in tracked capitals.
 struct SectionLabel: View {
     let text: String
     var size: CGFloat = 12
@@ -503,9 +539,9 @@ struct SectionLabel: View {
     }
 
     var body: some View {
-        Text(Theme.isMatrix ? text.uppercased() : text)
+        Text(Theme.capitalizesHeadings ? text.uppercased() : text)
             .font(Theme.font(size, weight: .semibold))
-            .tracking(Theme.isMatrix ? 0.9 : 0)
+            .tracking(Theme.capitalizesHeadings ? 0.9 : 0)
             .foregroundStyle(Theme.fg2)
             .accessibilityAddTraits(.isHeader)
     }
@@ -544,8 +580,8 @@ struct MonogramTile: View {
             .frame(width: size, height: size)
             .background(onAccent ? Theme.onAccentWash : colors.background, in: .rect(cornerRadius: radius))
             .overlay {
-                // Matrix outlines the tile.
-                if Theme.isMatrix && !onAccent { RoundedRectangle(cornerRadius: radius).strokeBorder(Theme.edge) }
+                // Uniform tiles have no tint to set them apart, so they are outlined.
+                if Theme.hasUniformTiles && !onAccent { RoundedRectangle(cornerRadius: radius).strokeBorder(Theme.edge) }
             }
             .accessibilityHidden(true)
     }
@@ -567,22 +603,24 @@ extension View {
     func iconButtonChrome() -> some View { modifier(IconButtonChrome()) }
 }
 
-/// A 38×22 switch: accent track with a round white knob, squared in Matrix.
+/// A 38×22 switch: accent track with a round white knob. Flat themes colour the
+/// knob from the palette and outline the track; a corner cap squares both.
 struct ThemeSwitchStyle: ToggleStyle {
     func makeBody(configuration: Configuration) -> some View {
         let isOn = configuration.isOn
-        let knob: Color = Theme.isMatrix ? (isOn ? Theme.onAccent : Theme.fg2) : .white
+        let knob: Color = Theme.isFlat ? (isOn ? Theme.onAccent : Theme.fg2) : .white
+        let trackRadius = Theme.radius(11)
         HStack(spacing: 16) {
             configuration.label
-            RoundedRectangle(cornerRadius: Theme.isMatrix ? 2 : 9)
+            RoundedRectangle(cornerRadius: Theme.cornerCap == nil ? 9 : max(trackRadius - 1, 0))
                 .fill(knob)
-                .shadow(color: .black.opacity(Theme.isMatrix ? 0 : 0.25), radius: 1, y: 1)
+                .shadow(color: .black.opacity(Theme.isFlat ? 0 : 0.25), radius: 1, y: 1)
                 .frame(width: 18, height: 18)
                 .padding(2)
                 .frame(width: 38, height: 22, alignment: isOn ? .trailing : .leading)
-                .background(isOn ? Theme.accent : Theme.switchOff, in: .rect(cornerRadius: Theme.isMatrix ? 3 : 11))
+                .background(isOn ? Theme.accent : Theme.switchOff, in: .rect(cornerRadius: trackRadius))
                 .overlay {
-                    if Theme.isMatrix, !isOn { RoundedRectangle(cornerRadius: 3).strokeBorder(Theme.edge) }
+                    if Theme.isFlat, !isOn { RoundedRectangle(cornerRadius: trackRadius).strokeBorder(Theme.edge) }
                 }
                 .animation(.easeOut(duration: 0.15), value: isOn)
         }
@@ -611,7 +649,7 @@ enum MenuProofTicks {
     }
 }
 
-/// Falling columns of katakana behind the Matrix panel. Decorative.
+/// Falling columns of katakana behind the panel of a theme with digital rain. Decorative.
 struct MatrixRain: View {
     /// Scales every glyph's opacity; lower it when the rain sits behind content.
     var intensity: Double = 1

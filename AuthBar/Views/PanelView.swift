@@ -54,9 +54,9 @@ struct PanelView: View {
         @Bindable var model = model
         return HStack(spacing: 4) {
             HStack(spacing: 7) {
-                if Theme.isMatrix {
+                if let prompt = Theme.searchPrompt {
                     // A shell prompt stands in for the magnifier.
-                    Text(">").font(Theme.mono(13, weight: .bold)).foregroundStyle(Theme.accentText).accessibilityHidden(true)
+                    Text(prompt).font(Theme.mono(13, weight: .bold)).foregroundStyle(Theme.accentText).accessibilityHidden(true)
                 } else {
                     Image(systemName: "magnifyingglass")
                         .font(Theme.font(13, weight: .medium))
@@ -139,7 +139,7 @@ struct PanelView: View {
         } else {
             AccountListView(accounts: visible, onCopied: copied)
                 // Kept faint so the rows stay easy to read.
-                .background { if Theme.isMatrix { MatrixRain(intensity: 0.3, paused: !model.isPanelVisible) } }
+                .background { if Theme.hasDigitalRain { MatrixRain(intensity: 0.3, paused: !model.isPanelVisible) } }
         }
     }
 
@@ -175,7 +175,7 @@ struct PanelView: View {
                 Text("Click a \(model.settings.layout.itemName) to copy")
             }
         }
-        .font(Theme.font(Theme.isMatrix ? 11 : 11.5)) // monospaced runs wide, so Matrix drops a full point
+        .font(Theme.font(Theme.isMonospaced ? 11 : 11.5)) // monospaced runs wide, so it drops a full point
         .foregroundStyle(Theme.fg2)
         .lineLimit(1)
         .padding(.horizontal, 12)
@@ -230,18 +230,18 @@ private struct LockedView: View {
             .keyboardShortcut(.defaultAction)
             .disabled(model.lockState == .unlocking)
         }
-        .padding(.horizontal, Theme.isMatrix ? 20 : 36)
-        .padding(.vertical, Theme.isMatrix ? 22 : 0)
+        .padding(.horizontal, Theme.hasDigitalRain ? 20 : 36)
+        .padding(.vertical, Theme.hasDigitalRain ? 22 : 0)
         .background {
-            // Matrix boxes the prompt so it stays readable over the rain.
-            if Theme.isMatrix {
-                RoundedRectangle(cornerRadius: 3).fill(Theme.panel)
-                    .overlay { RoundedRectangle(cornerRadius: 3).strokeBorder(Theme.edge) }
+            // The prompt is boxed so it stays readable over the rain.
+            if Theme.hasDigitalRain {
+                RoundedRectangle(cornerRadius: Theme.radius(10)).fill(Theme.panel)
+                    .overlay { RoundedRectangle(cornerRadius: Theme.radius(10)).strokeBorder(Theme.edge) }
             }
         }
-        .padding(.horizontal, Theme.isMatrix ? 28 : 0)
+        .padding(.horizontal, Theme.hasDigitalRain ? 28 : 0)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background { if Theme.isMatrix { MatrixRain(paused: !model.isPanelVisible) } }
+        .background { if Theme.hasDigitalRain { MatrixRain(paused: !model.isPanelVisible) } }
     }
 }
 
@@ -321,14 +321,14 @@ private struct ActionRow: View {
                     Text(subtitle)
                         .font(Theme.font(11.5))
                         .foregroundStyle(prominent ? Theme.onAccent2 : Theme.fg2)
-                        .lineLimit(Theme.isMatrix ? 2 : 1) // monospaced subtitles wrap
+                        .lineLimit(Theme.isMonospaced ? 2 : 1) // monospaced subtitles wrap
                         .multilineTextAlignment(.leading)
                 }
                 Spacer(minLength: 0)
             }
             .foregroundStyle(prominent ? Theme.onAccent : Theme.fg)
             .padding(.horizontal, 12)
-            .frame(height: Theme.isMatrix ? 64 : 56)
+            .frame(height: Theme.isMonospaced ? 64 : 56)
             .background(prominent ? Theme.accent : Theme.surface, in: .rect(cornerRadius: Theme.radius(10)))
             .overlay {
                 if !prominent { RoundedRectangle(cornerRadius: Theme.radius(10)).strokeBorder(Theme.line) }

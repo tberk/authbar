@@ -54,8 +54,8 @@ struct SettingsView: View {
                                 AccentSwatch(accent: accent, isSelected: settings.accent == accent) { settings.accent = accent }
                             }
                         }
-                        .disabled(Theme.isMatrix)
-                        .opacity(Theme.isMatrix ? 0.35 : 1)
+                        .disabled(!Theme.usesAccent)
+                        .opacity(Theme.usesAccent ? 1 : 0.35)
                         .accessibilityElement(children: .contain)
                         .accessibilityLabel("Accent colour")
                     }
@@ -385,7 +385,7 @@ private struct MenuBarIconPicker: View {
                         .background {
                             if isSelected {
                                 RoundedRectangle(cornerRadius: Theme.radius(5)).fill(Theme.segOn)
-                                    .shadow(color: .black.opacity(Theme.isMatrix ? 0 : 0.18), radius: 1, y: 1)
+                                    .shadow(color: .black.opacity(Theme.isFlat ? 0 : 0.18), radius: 1, y: 1)
                             }
                         }
                         .contentShape(.rect(cornerRadius: Theme.radius(5)))
