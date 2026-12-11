@@ -30,6 +30,8 @@ struct CustomTheme: Sendable {
     /// Outlines the selected account instead of filling it with the accent.
     var outlinesSelection = false
     var countdown = CountdownStyle.ring
+    /// The colours of the menu bar icon while "Colour icon" is on.
+    var menuBarTint: MenuBarTint
     let palette: ThemePalette
 }
 
@@ -52,6 +54,11 @@ struct ThemeColor: Sendable, Equatable, ExpressibleByIntegerLiteral {
     }
 
     init(integerLiteral value: UInt32) { self.init(value) }
+
+    var nsColor: NSColor {
+        NSColor(srgbRed: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
+                blue: CGFloat(hex & 0xFF) / 255, alpha: alpha)
+    }
 }
 
 /// A custom theme's value for every colour token in `Theme`, where each is documented.
@@ -109,6 +116,7 @@ extension CustomTheme {
         backdrop: .rain,
         glow: ThemeColor(0x00FF41, 0.45),
         outlinesSelection: true,
+        menuBarTint: MenuBarTint(light: [0x0B7A2C], dark: [0x2EFF62]),
         palette: ThemePalette(
             panel: 0x020703,
             window: 0x020703,
@@ -159,6 +167,7 @@ extension CustomTheme {
         backdrop: .scanlines,
         glow: ThemeColor(0xFFB000, 0.55),
         countdown: .segments,
+        menuBarTint: MenuBarTint(light: [0x8F5300], dark: [0xFFB000]),
         palette: ThemePalette(
             panel: 0x0D0803,
             window: 0x0D0803,
@@ -205,6 +214,8 @@ extension CustomTheme {
         glow: ThemeColor(0xFF3CAC, 0.6),
         accentGradient: [0xFF5CB8, 0xB98CFF, 0x4DE8FF],
         outlinesSelection: true,
+        // The codes' magenta-to-cyan, deepened for a light menu bar.
+        menuBarTint: MenuBarTint(light: [0xC2186F, 0x7136C9, 0x08758F], dark: [0xFF5CB8, 0xB98CFF, 0x4DE8FF]),
         palette: ThemePalette(
             panel: 0x140A26,
             window: 0x110822,

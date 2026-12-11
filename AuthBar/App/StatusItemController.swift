@@ -8,6 +8,7 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
     private let popover = NSPopover()
     private let model: AppModel
     private let windows: WindowCoordinator
+    private var appearanceObservation: NSKeyValueObservation?
 
     init(model: AppModel, windows: WindowCoordinator) {
         self.model = model
@@ -36,13 +37,28 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
                 close: { [weak self] in self?.popover.performClose(nil) }))
             .environment(model))
         model.settings.onMenuBarIconChange = { [weak self] in self?.updateIcon() }
+        // The menu bar turns light or dark with the wallpaper; a coloured icon swaps shades with it.
+        appearanceObservation = statusItem.button?.observe(\.effectiveAppearance) { [weak self] _, _ in
+            MainActor.assumeIsolated { self?.updateIcon() }
+        }
+        NSWorkspace.shared.notificationCenter.addObserver(
+            self, selector: #selector(accessibilityDisplayOptionsChanged),
+            name: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification, object: nil)
     }
 
     private func updateIcon() {
-        let image = NSImage(systemSymbolName: model.settings.menuBarIcon.symbolName, accessibilityDescription: "AuthBar")
-        image?.isTemplate = true
-        statusItem.button?.image = image
+        guard let button = statusItem.button else { return }
+        var colors: [ThemeColor] = []
+        // Increase Contrast asks for the system's own black or white, so colour steps aside.
+        if let tint = model.settings.effectiveMenuBarTint,
+           !NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast {
+            let isDark = button.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+            colors = tint.colors(isDark: isDark)
+        }
+        button.image = model.settings.menuBarIcon.image(accessibilityDescription: "AuthBar", colors: colors)
     }
+
+    @objc private func accessibilityDisplayOptionsChanged() { updateIcon() }
 
     @objc private func statusItemClicked(_ sender: NSStatusBarButton) {
         if NSApp.currentEvent?.type == .rightMouseUp {
