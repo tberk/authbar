@@ -10,9 +10,9 @@ enum KeychainError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .locked: "AuthBar is locked."
-        case .corruptItem: "A stored account could not be read."
-        case .status(let s): (SecCopyErrorMessageString(s, nil) as String?) ?? "Keychain error \(s)."
+        case .locked: String(localized: "AuthBar is locked.")
+        case .corruptItem: String(localized: "A stored account could not be read.")
+        case .status(let s): (SecCopyErrorMessageString(s, nil) as String?) ?? String(localized: "Keychain error \(s).")
         }
     }
 }

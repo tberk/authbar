@@ -9,10 +9,10 @@ enum AddAccountMode: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .googleImport: "Google import"
-        case .scanQR: "Scan QR code"
-        case .manual: "Setup key"
-        case .backup: "Backup file"
+        case .googleImport: String(localized: "Google import", comment: "Tab of the Add Account window.")
+        case .scanQR: String(localized: "Scan QR code", comment: "Tab of the Add Account window.")
+        case .manual: String(localized: "Setup key", comment: "Tab of the Add Account window.")
+        case .backup: String(localized: "Backup file", comment: "Tab of the Add Account and Export windows.")
         }
     }
 }
@@ -70,11 +70,22 @@ struct StepLayout<Content: View, Buttons: View>: View {
 }
 
 struct NoticeText: View {
-    let text: String
-    var color = Theme.warn
+    private let text: Text
+    private let color: Color
+
+    init(_ text: LocalizedStringResource, color: Color = Theme.warn) {
+        self.text = Text(text)
+        self.color = color
+    }
+
+    /// For text that is already in the user's language, such as an error's description.
+    init(verbatim text: String, color: Color = Theme.warn) {
+        self.text = Text(verbatim: text)
+        self.color = color
+    }
 
     var body: some View {
-        Label(text, systemImage: "exclamationmark.triangle")
+        Label { text } icon: { Image(systemName: "exclamationmark.triangle") }
             .font(Theme.font(12, weight: .medium))
             .foregroundStyle(color)
             .fixedSize(horizontal: false, vertical: true)
@@ -174,7 +185,7 @@ struct GoogleImportView: View {
             StepLayout {
                 ScannerSurface(onCode: handle).frame(height: 250)
                 progress
-                if let notice { NoticeText(text: notice) }
+                if let notice { NoticeText(verbatim: notice) }
                 VStack(alignment: .leading, spacing: 9) {
                     step(1, "On your phone, open **Google Authenticator**")
                     step(2, "Choose **Transfer accounts › Export accounts**")
@@ -199,9 +210,9 @@ struct GoogleImportView: View {
             let left = session.batchSize - session.scannedCount
             VStack(spacing: 8) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text("Scanned \(session.progressText)").font(Theme.font(13, weight: .semibold).monospacedDigit())
+                    Text("Scanned \(session.scannedCount) of \(session.batchSize)").font(Theme.font(13, weight: .semibold).monospacedDigit())
                     Spacer()
-                    Text(left == 1 ? "1 QR code to go" : "\(left) QR codes to go").themeNote()
+                    Text("\(left) QR codes to go").themeNote()
                 }
                 HStack(spacing: 4) {
                     ForEach(0..<session.batchSize, id: \.self) { index in
@@ -212,7 +223,7 @@ struct GoogleImportView: View {
                     }
                 }
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(session.progressText) QR codes scanned")
+                .accessibilityLabel("\(session.scannedCount) of \(session.batchSize) QR codes scanned")
             }
         } else {
             Text("Waiting for the first QR code…").font(Theme.font(13, weight: .semibold))
@@ -221,7 +232,7 @@ struct GoogleImportView: View {
 
     private func step(_ number: Int, _ text: LocalizedStringKey) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Text("\(number)")
+            Text(verbatim: "\(number)")
                 .font(Theme.font(10.5, weight: .semibold).monospacedDigit())
                 .foregroundStyle(Theme.fg2)
                 .frame(width: 18, height: 18)
@@ -235,8 +246,8 @@ struct GoogleImportView: View {
         guard !reviewing else { return }
         guard GoogleMigration.isMigrationURI(payload) else {
             notice = payload.lowercased().hasPrefix("otpauth://")
-                ? "That’s a single-account code. Use the “\(AddAccountMode.scanQR.title)” tab for it."
-                : "That QR code isn’t a Google Authenticator export."
+                ? String(localized: "That’s a single-account code. Use the “\(AddAccountMode.scanQR.title)” tab for it.")
+                : String(localized: "That QR code isn’t a Google Authenticator export.")
             return
         }
         do {
@@ -246,9 +257,9 @@ struct GoogleImportView: View {
                 notice = nil
                 if session.isComplete { reviewing = true }
             case .alreadyScanned:
-                if session.batchSize > 1 { notice = "Already scanned that one. Show the next QR code." }
+                if session.batchSize > 1 { notice = String(localized: "Already scanned that one. Show the next QR code.") }
             case .differentExport:
-                notice = "That QR code is from a different export. Finish this one first, or close and start again."
+                notice = String(localized: "That QR code is from a different export. Finish this one first, or close and start again.")
             }
         } catch {
             notice = error.localizedDescription
@@ -271,7 +282,7 @@ struct SingleQRView: View {
                 ScannerSurface(onCode: handle).frame(height: 300)
                 StepHeading(title: "Show the setup QR code to the camera",
                             detail: "You’ll find it in the website’s two-factor settings, usually under “Authenticator app”.")
-                if let notice { NoticeText(text: notice) }
+                if let notice { NoticeText(verbatim: notice) }
             } buttons: {
                 Spacer()
                 Button("Cancel", action: close).buttonStyle(.theme).keyboardShortcut(.cancelAction)
@@ -282,7 +293,7 @@ struct SingleQRView: View {
     private func handle(_ payload: String) {
         guard candidate == nil else { return }
         if GoogleMigration.isMigrationURI(payload) {
-            notice = "That’s a Google Authenticator export. Use the “\(AddAccountMode.googleImport.title)” tab for it."
+            notice = String(localized: "That’s a Google Authenticator export. Use the “\(AddAccountMode.googleImport.title)” tab for it.")
             return
         }
         do {
@@ -324,10 +335,10 @@ struct ImportPreview: View {
                 }
                 .padding(1) // keeps the group outlines from clipping
             }
-            if let error { NoticeText(text: error, color: Theme.danger) }
+            if let error { NoticeText(verbatim: error, color: Theme.danger) }
         } buttons: {
             if let result {
-                Text("Added \(result.added)" + (result.skipped > 0 ? ", skipped \(result.skipped) duplicate\(result.skipped == 1 ? "" : "s")" : ""))
+                Text(result.skipped > 0 ? "Added \(result.added), skipped \(result.skipped) duplicates" : "Added \(result.added)")
                     .font(Theme.font(12.5, weight: .medium))
                     .foregroundStyle(Theme.ok)
                 Spacer()
@@ -336,7 +347,7 @@ struct ImportPreview: View {
                 if let onBack { Button("Keep Scanning", action: onBack).buttonStyle(.theme) }
                 Spacer()
                 Button("Cancel", action: close).buttonStyle(.theme).keyboardShortcut(.cancelAction)
-                Button(newCount == 1 ? "Add Account" : "Add \(newCount) Accounts", action: save)
+                Button("Add \(newCount) Accounts", action: save)
                     .buttonStyle(.themeProminent)
                     .keyboardShortcut(.defaultAction)
                     .disabled(newCount == 0)
@@ -345,7 +356,7 @@ struct ImportPreview: View {
         .onAppear { duplicates = model.existingDuplicates(among: candidates) }
     }
 
-    private func group<Item: Identifiable>(_ title: String, items: [Item],
+    private func group<Item: Identifiable>(_ title: LocalizedStringResource, items: [Item],
                                            @ViewBuilder row: @escaping (Item) -> some View) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             SectionLabel(title).padding(.horizontal, 4)
@@ -375,7 +386,8 @@ struct ImportPreview: View {
                 Text("Already added – will skip").themeNote()
             } else {
                 if c.parameters != .standard {
-                    Text("\(c.parameters.algorithm.displayName) · \(c.parameters.digits) digits · \(c.parameters.period)s")
+                    Text("\(c.parameters.algorithm.displayName) · \(c.parameters.digits) digits · \(c.parameters.period)s",
+                         comment: "An account’s unusual settings, such as “SHA-256 · 8 digits · 60s”: the algorithm, the code length, and the seconds each code lasts.")
                         .themeNote()
                 }
                 Image(systemName: "checkmark")
@@ -396,8 +408,8 @@ struct ImportPreview: View {
                 .background(Theme.warnSoft, in: .rect(cornerRadius: Theme.radius(8)))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 1) {
-                Text(issue.label).font(Theme.font(13, weight: .semibold)).lineLimit(1)
-                Text(issue.reason).themeNote()
+                Text(issue.displayLabel).font(Theme.font(13, weight: .semibold)).lineLimit(1)
+                Text(issue.reason.message).themeNote()
             }
             Spacer(minLength: 0)
         }
@@ -436,7 +448,7 @@ struct BackupImportView: View {
         } else {
             StepLayout {
                 StepHeading(title: "Restore an AuthBar backup",
-                            detail: "Choose a .\(Backup.fileExtension) file you exported from AuthBar, then enter its passphrase. Accounts you already have are skipped.")
+                            detail: "Choose a .authbar file you exported from AuthBar, then enter its passphrase. Accounts you already have are skipped.")
                 VStack(spacing: 0) {
                     HStack(spacing: 10) {
                         Image(systemName: file == nil ? "doc" : "doc.badge.lock")
@@ -444,7 +456,7 @@ struct BackupImportView: View {
                             .foregroundStyle(file == nil ? Theme.fg2 : Theme.accentText)
                             .frame(width: 28, height: 28)
                             .accessibilityHidden(true)
-                        Text(file?.name ?? "No file chosen")
+                        (file.map { Text(verbatim: $0.name) } ?? Text("No file chosen"))
                             .font(Theme.font(13, weight: file == nil ? .regular : .semibold))
                             .foregroundStyle(file == nil ? Theme.fg2 : Theme.fg)
                             .lineLimit(1)
@@ -456,12 +468,13 @@ struct BackupImportView: View {
                     .frame(minHeight: 52)
                     if file != nil {
                         ThemeDivider()
-                        FieldRow(label: "Passphrase", text: $passphrase, placeholder: "The one you set when exporting",
+                        FieldRow(label: "Passphrase", text: $passphrase,
+                                 placeholder: String(localized: "The one you set when exporting"),
                                  isSecure: true, onSubmit: decrypt)
                     }
                 }
                 .themeGroup()
-                if let notice { NoticeText(text: notice, color: Theme.danger) }
+                if let notice { NoticeText(verbatim: notice, color: Theme.danger) }
             } buttons: {
                 Spacer()
                 Button("Cancel", action: close).buttonStyle(.theme).keyboardShortcut(.cancelAction)
@@ -479,7 +492,7 @@ struct BackupImportView: View {
         panel.allowedContentTypes = [.authBarBackup]
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false
-        panel.message = "Choose an AuthBar backup"
+        panel.message = String(localized: "Choose an AuthBar backup")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
             let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
@@ -534,6 +547,7 @@ struct ManualEntryView: View {
                 ThemeDivider()
                 FieldRow(label: "Account", text: $name, placeholder: "alex@example.com")
                 ThemeDivider()
+                // The placeholders are examples that read the same in every language.
                 // Secure: no autocorrect, text services or screen display of the key.
                 FieldRow(label: "Setup key", text: $secret, placeholder: "JBSW Y3DP EHPK 3PXP", isSecure: true, isMono: true)
             }
@@ -554,7 +568,7 @@ struct ManualEntryView: View {
                     }
                     ThemeDivider()
                     FormRow(label: "Period") {
-                        Text("\(parameters.period) seconds")
+                        Text("\(parameters.period) seconds", comment: "How long each code lasts, from 15 to 120 seconds.")
                             .font(Theme.font(13).monospacedDigit())
                             .foregroundStyle(Theme.fg2)
                         Stepper("Period", value: $parameters.period, in: OTPParameters.allowedPeriods, step: 5)
@@ -566,7 +580,7 @@ struct ManualEntryView: View {
                     .themeNote()
                     .padding(.horizontal, 4)
             }
-            if let error { NoticeText(text: error, color: Theme.danger) }
+            if let error { NoticeText(verbatim: error, color: Theme.danger) }
         } buttons: {
             Spacer()
             Button("Cancel", action: close).buttonStyle(.theme).keyboardShortcut(.cancelAction)
@@ -585,12 +599,12 @@ struct ManualEntryView: View {
             let result = try model.importAccounts([candidate])
             secret = ""
             if result.added == 0 {
-                error = "This account is already in AuthBar."
+                error = String(localized: "This account is already in AuthBar.")
             } else {
                 close()
             }
         } catch is Base32.Error {
-            error = "The setup key isn’t valid. It should contain only letters A–Z and digits 2–7."
+            error = String(localized: "The setup key isn’t valid. It should contain only letters A–Z and digits 2–7.")
         } catch {
             self.error = error.localizedDescription
         }

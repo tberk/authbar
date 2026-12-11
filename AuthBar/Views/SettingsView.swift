@@ -98,13 +98,15 @@ struct SettingsView: View {
                     .frame(minHeight: 52)
                 }
             }
-            section("Security",
-                    warning: model.keepOpenUntil == nil
-                        ? "Risky. While AuthBar is kept open, anyone who can use this Mac can read your codes, even after it sleeps. Only turn it on somewhere you trust."
-                        : "Risky. Anyone who can use this Mac can read your codes until the timer ends. Lock now if you step away.",
-                    note: model.keepOpenUntil == nil
-                        ? "AuthBar also locks right away when your Mac sleeps, the screen locks or you switch users."
-                        : "AuthBar stays open through sleep and screen lock until then. It still locks when you switch users or quit.") {
+            // Typed here, not at the call: the compiler lists only the first branch
+            // for translation when a choice like this is passed as an optional argument.
+            let securityWarning: LocalizedStringResource = model.keepOpenUntil == nil
+                ? "Risky. While AuthBar is kept open, anyone who can use this Mac can read your codes, even after it sleeps. Only turn it on somewhere you trust."
+                : "Risky. Anyone who can use this Mac can read your codes until the timer ends. Lock now if you step away."
+            let securityNote: LocalizedStringResource = model.keepOpenUntil == nil
+                ? "AuthBar also locks right away when your Mac sleeps, the screen locks or you switch users."
+                : "AuthBar stays open through sleep and screen lock until then. It still locks when you switch users or quit."
+            section("Security", warning: securityWarning, note: securityNote) {
                 SecurityGroup()
             }
             section("Backup", note: "Accounts stay on this Mac and don’t move with Time Machine or Migration Assistant.") {
@@ -157,7 +159,8 @@ struct SettingsView: View {
         .onAppear { settings.refreshLaunchAtLogin() }
     }
 
-    private func section(_ title: String, warning: String? = nil, note: String? = nil,
+    private func section(_ title: LocalizedStringResource, warning: LocalizedStringResource? = nil,
+                         note: LocalizedStringResource? = nil,
                          @ViewBuilder content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             SectionLabel(title).padding(.horizontal, 4)
@@ -180,9 +183,14 @@ struct SettingsView: View {
         }
     }
 
-    /// "30 s", "2 min": short enough for the choices to sit on the row.
+    /// "30 sec", "2 min" in the user's language: short enough for the choices to sit on the row.
     fileprivate static func short(_ seconds: Int) -> String {
-        seconds < 60 ? "\(seconds) s" : "\(seconds / 60) min"
+        Duration.seconds(seconds).formatted(.units(allowed: [.minutes, .seconds], width: .abbreviated))
+    }
+
+    /// "14:32", or "2:32 PM" where the Mac uses the 12-hour clock.
+    fileprivate static func time(_ date: Date) -> String {
+        date.formatted(date: .omitted, time: .shortened)
     }
 
     static var version: String {
@@ -203,12 +211,13 @@ private struct SecurityGroup: View {
         VStack(spacing: 0) {
             FormRow(label: "Lock after") {
                 if model.keepOpenUntil != nil {
-                    Text("Paused · back to \(SettingsView.short(settings.lockTimeout)) after")
+                    Text("Paused · back to \(SettingsView.short(settings.lockTimeout)) after",
+                         comment: "Beside “Lock after” while AuthBar is kept open for 24 hours. The placeholder is the usual timeout, such as “2 min”.")
                         .font(Theme.font(12))
                         .foregroundStyle(Theme.fg2)
                 } else {
                     SegmentedControl(selection: $settings.lockTimeout,
-                                     options: AppSettings.lockTimeoutChoices.map { ($0.seconds, SettingsView.short($0.seconds)) },
+                                     options: AppSettings.lockTimeoutChoices.map { ($0, SettingsView.short($0)) },
                                      compact: true)
                         .accessibilityLabel("Lock after")
                 }
@@ -231,7 +240,8 @@ private struct SecurityGroup: View {
     private var confirmation: some View {
         VStack(alignment: .trailing, spacing: 10) {
             VStack(alignment: .leading, spacing: 5) {
-                Text("Keep AuthBar open until \(KeepOpen.deadlineLabel(.now.addingTimeInterval(KeepOpen.duration), now: .now))?")
+                // A window that starts now always ends tomorrow.
+                Text("Keep AuthBar open until tomorrow at \(SettingsView.time(.now.addingTimeInterval(KeepOpen.duration)))?")
                     .font(Theme.font(13, weight: .semibold))
                     .foregroundStyle(Theme.warn)
                 Text("Your codes stay visible without Touch ID for the next 24 hours, even after your Mac sleeps or the screen locks. Anyone who can use this Mac can read them.")
@@ -280,14 +290,18 @@ private struct KeepOpenCountdown: View {
                     .font(Theme.font(12, weight: .semibold))
                     .foregroundStyle(Theme.warn)
                 HStack(spacing: 8) {
-                    tile(left.hours, "hours")
-                    tile(left.minutes, "minutes")
-                    tile(left.seconds, "seconds")
+                    tile(left.hours, LocalizedStringResource("hours", comment: "Caption under the hours of a countdown, whatever the number."))
+                    tile(left.minutes, LocalizedStringResource("minutes", comment: "Caption under the minutes of a countdown, whatever the number."))
+                    tile(left.seconds, LocalizedStringResource("seconds", comment: "Caption under the seconds of a countdown, whatever the number."))
                 }
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(left.hours) hours \(left.minutes) minutes left")
+                .accessibilityLabel(Text("\(Self.spoken(left)) left",
+                                         comment: "VoiceOver: the time left, such as “23 hours, 59 minutes left”."))
                 HStack {
-                    Text("Locks \(KeepOpen.deadlineLabel(deadline, now: timeline.date))")
+                    // Whole sentences, so each language can place the day and the time itself.
+                    Text(KeepOpen.endsToday(deadline, now: timeline.date)
+                        ? "Locks today at \(SettingsView.time(deadline))"
+                        : "Locks tomorrow at \(SettingsView.time(deadline))")
                         .font(Theme.font(12))
                         .foregroundStyle(Theme.fg2)
                     Spacer()
@@ -298,7 +312,13 @@ private struct KeepOpenCountdown: View {
         }
     }
 
-    private func tile(_ value: Int, _ unit: String) -> some View {
+    /// "23 hours, 59 minutes", worded by the system for the user's language.
+    private static func spoken(_ left: KeepOpen.Remaining) -> String {
+        Duration.seconds(left.hours * 3600 + left.minutes * 60)
+            .formatted(.units(allowed: [.hours, .minutes], width: .wide))
+    }
+
+    private func tile(_ value: Int, _ unit: LocalizedStringResource) -> some View {
         VStack(spacing: 2) {
             Text(String(format: "%02d", value))
                 .font(Theme.mono(36))

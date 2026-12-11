@@ -11,16 +11,10 @@ public struct MigrationBatch: Sendable {
 }
 
 public enum GoogleMigration {
-    public enum Error: Swift.Error, LocalizedError, Equatable {
+    /// The app gives each case a message in the user's language.
+    public enum Error: Swift.Error, Equatable {
         case notMigrationURI
         case invalidPayload
-
-        public var errorDescription: String? {
-            switch self {
-            case .notMigrationURI: "This QR code is not a Google Authenticator export."
-            case .invalidPayload: "The export QR code could not be read. Try scanning it again."
-            }
-        }
     }
 
     public static func isMigrationURI(_ string: String) -> Bool {
@@ -108,16 +102,16 @@ public enum GoogleMigration {
             if issuer.isEmpty { issuer = split.issuer }
             name = split.name
         }
-        let label = issuer.isEmpty ? name : "\(issuer) (\(name))"
-        func issue(_ reason: String) -> Result<ImportCandidate, ImportIssue> {
+        let label = ImportIssue.label(issuer: issuer, name: name)
+        func issue(_ reason: ImportIssue.Reason) -> Result<ImportCandidate, ImportIssue> {
             secret?.wipe()
-            return .failure(ImportIssue(label: label.isEmpty ? "Unnamed account" : label, reason: reason))
+            return .failure(ImportIssue(label: label, reason: reason))
         }
 
         switch type {
-        case 1: return issue("Counter-based (HOTP) accounts are not supported.")
+        case 1: return issue(.counterBased)
         case 0, 2: break
-        default: return issue("Unknown OTP type.")
+        default: return issue(.unknownType)
         }
 
         var parameters = OTPParameters.standard
@@ -125,16 +119,16 @@ public enum GoogleMigration {
         case 0, 1: parameters.algorithm = .sha1
         case 2: parameters.algorithm = .sha256
         case 3: parameters.algorithm = .sha512
-        case 4: return issue("MD5-based codes are not supported.")
-        default: return issue("Unknown algorithm.")
+        case 4: return issue(.md5Algorithm)
+        default: return issue(.unknownAlgorithm)
         }
         switch digits {
         case 0, 1: parameters.digits = 6
         case 2: parameters.digits = 8
-        default: return issue("Unsupported number of digits.")
+        default: return issue(.unsupportedDigits)
         }
 
-        guard let secret, !secret.isEmpty else { return issue("The account has no secret key.") }
+        guard let secret, !secret.isEmpty else { return issue(.missingSecret) }
         return .success(ImportCandidate(issuer: issuer, name: name, parameters: parameters, secret: secret))
     }
 }
@@ -166,8 +160,8 @@ extension GoogleMigration {
         for entry in entries {
             let account = entry.account
             guard account.parameters.period == 30 else {
-                skipped.append(ImportIssue(label: label(account),
-                                           reason: "Uses a \(account.parameters.period)-second period, which Google Authenticator exports can’t carry."))
+                skipped.append(ImportIssue(label: ImportIssue.label(issuer: account.issuer, name: account.name),
+                                           reason: .periodNotExportable(seconds: account.parameters.period)))
                 continue
             }
             var otp = ProtobufWriter()
@@ -234,11 +228,6 @@ extension GoogleMigration {
         }
         return out
     }
-
-    private static func label(_ account: Account) -> String {
-        let label = account.issuer.isEmpty ? account.name : (account.name.isEmpty ? account.issuer : "\(account.issuer) (\(account.name))")
-        return label.isEmpty ? "Unnamed account" : label
-    }
 }
 
 /// Collects the QR codes of a multi-part export scanned one after another.
@@ -260,9 +249,6 @@ public struct MigrationSession: Sendable {
     public var scannedCount: Int { scannedIndices.count }
     public var isComplete: Bool { batchSize > 0 && scannedIndices.count == batchSize }
     public var hasStarted: Bool { batchID != nil }
-
-    /// e.g. "2 of 3"
-    public var progressText: String { "\(scannedCount) of \(batchSize)" }
 
     public mutating func add(_ batch: MigrationBatch) -> AddResult {
         if let batchID {

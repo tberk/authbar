@@ -70,13 +70,13 @@ enum ScreenshotMode {
                               .background(Theme.window)
                               .foregroundStyle(Theme.fg)
                               .tint(Theme.accent),
-                          model: model, appearance: appearance, title: "Add Account",
+                          model: model, appearance: appearance, title: String(localized: "Add Account"),
                           to: output.appendingPathComponent("import-\(suffix).png"))
 
             await capture(AddAccountView(initialMode: .manual, close: {}), model: model, appearance: appearance,
-                          title: "Add Account", to: output.appendingPathComponent("manual-\(suffix).png"))
+                          title: String(localized: "Add Account"), to: output.appendingPathComponent("manual-\(suffix).png"))
 
-            await capture(SettingsView(), model: model, appearance: appearance, title: "AuthBar Settings",
+            await capture(SettingsView(), model: model, appearance: appearance, title: String(localized: "AuthBar Settings"),
                           to: output.appendingPathComponent("settings-\(suffix).png"))
         }
         model.settings.theme = savedTheme
@@ -156,7 +156,7 @@ enum ScreenshotMode {
     }
 
     private static func importIssues() -> [ImportIssue] {
-        [ImportIssue(label: "Steam", reason: "Counter-based (HOTP) accounts are not supported.")]
+        [ImportIssue(label: "Steam", reason: .counterBased)]
     }
 }
 #endif

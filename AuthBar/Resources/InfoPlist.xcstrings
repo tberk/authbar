@@ -1,0 +1,30 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "AuthBar Backup" : {
+      "comment" : "The kind of an .authbar file, as Finder shows it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar Backup"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription" : {
+      "comment" : "Shown by macOS when AuthBar first asks to use the camera.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar uses the camera only while you scan a setup or Google Authenticator export QR code. Frames are processed in memory and never saved."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -20,7 +20,7 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
             guard let self else { return }
             let view = AddAccountView(initialMode: mode, close: { [weak self] in self?.addWindow?.close() })
                 .environment(model)
-            let window = makeWindow(title: "Add Account", content: view)
+            let window = makeWindow(title: String(localized: "Add Account"), content: view)
             addWindow = window
             model.surfaceDidAppear()
             present(window)
@@ -35,7 +35,7 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
         afterUnlock { [weak self] in
             guard let self else { return }
             let view = ExportView(close: { [weak self] in self?.exportWindow?.close() }).environment(model)
-            let window = makeWindow(title: "Export Accounts", content: view)
+            let window = makeWindow(title: String(localized: "Export Accounts"), content: view)
             exportWindow = window
             model.surfaceDidAppear()
             present(window)
@@ -48,7 +48,7 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
                 exportAccounts: { [weak self] in self?.showExport() },
                 importBackup: { [weak self] in self?.showAddAccount(mode: .backup) }))
             // Settings shows no secrets, so it doesn't hold off the auto-lock countdown.
-            settingsWindow = makeWindow(title: "AuthBar Settings", content: view.environment(model))
+            settingsWindow = makeWindow(title: String(localized: "AuthBar Settings"), content: view.environment(model))
         }
         present(settingsWindow!)
     }

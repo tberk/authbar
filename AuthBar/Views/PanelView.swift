@@ -173,12 +173,13 @@ struct PanelView: View {
                 .buttonStyle(.plain)
                 .padding(.leading, -6)
                 Spacer()
-                Text("Click a \(model.settings.layout.itemName) to copy")
+                Text(model.settings.layout == .tiles ? "Click a tile to copy" : "Click a row to copy")
             }
         }
         .font(Theme.font(Theme.isMonospaced ? 11 : 11.5)) // monospaced runs wide, so it drops a full point
         .foregroundStyle(Theme.fg2)
         .lineLimit(1)
+        .minimumScaleFactor(0.8) // a long translation shrinks a little before it is cut short
         .padding(.horizontal, 12)
         .frame(height: 36)
     }
@@ -224,7 +225,7 @@ private struct LockedView: View {
             Button(action: unlock) {
                 HStack(spacing: 7) {
                     Text("Unlock")
-                    Text("↵")
+                    Text(verbatim: "↵")
                         .font(Theme.font(11, weight: .medium))
                         .frame(width: 18, height: 16)
                         .overlay { RoundedRectangle(cornerRadius: Theme.radius(4)).strokeBorder(Theme.onAccent2) }
@@ -307,8 +308,8 @@ struct EmptyStateView: View {
 
 private struct ActionRow: View {
     let icon: String
-    let title: String
-    let subtitle: String
+    let title: LocalizedStringResource
+    let subtitle: LocalizedStringResource
     var prominent = false
     let action: () -> Void
     @State private var isHovered = false

@@ -9,9 +9,9 @@ final class QRScanner: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, @
 
         var errorDescription: String? {
             switch self {
-            case .denied: "Camera access is off. Allow AuthBar in System Settings › Privacy & Security › Camera."
-            case .noCamera: "No camera was found."
-            case .configuration: "The camera could not be started."
+            case .denied: String(localized: "Camera access is off. Allow AuthBar in System Settings › Privacy & Security › Camera.")
+            case .noCamera: String(localized: "No camera was found.")
+            case .configuration: String(localized: "The camera could not be started.")
             }
         }
     }

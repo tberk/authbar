@@ -8,6 +8,25 @@ private let log = Logger(subsystem: "AuthBar", category: "app")
 
 /// Central state. Secrets are never stored here: they are fetched from the
 /// Keychain for a single code computation and wiped immediately.
+/// Why AuthBar asks for Touch ID or the Mac password. macOS puts each one into
+/// its own sentence: "AuthBar is trying to unlock your authenticator codes."
+enum AuthReason {
+    static var unlock: String {
+        String(localized: "unlock your authenticator codes",
+               comment: "Ends the system's Touch ID prompt, which starts “AuthBar is trying to”. Lowercase, no full stop.")
+    }
+
+    static var keepOpen: String {
+        String(localized: "keep AuthBar open for 24 hours",
+               comment: "Ends the system's Touch ID prompt, which starts “AuthBar is trying to”. Lowercase, no full stop.")
+    }
+
+    static var export: String {
+        String(localized: "export your authenticator accounts",
+               comment: "Ends the system's Touch ID prompt, which starts “AuthBar is trying to”. Lowercase, no full stop.")
+    }
+}
+
 @MainActor
 @Observable
 final class AppModel {
@@ -66,14 +85,14 @@ final class AppModel {
     // MARK: - Locking
 
     /// Asks for Touch ID (or the Mac password) if locked. Returns true if unlocked.
-    func unlock(reason: String = "unlock your authenticator codes") async -> Bool {
+    func unlock(reason: String = AuthReason.unlock) async -> Bool {
         if lockState == .unlocked { return true }
         guard lockState == .locked else { return false }
         lockState = .unlocking
         let generation = lockGeneration
 
         let ctx = LAContext()
-        ctx.localizedCancelTitle = "Cancel"
+        ctx.localizedCancelTitle = String(localized: "Cancel")
         do {
             try await Self.evaluate(ctx, reason: reason)
         } catch {
@@ -170,11 +189,11 @@ final class AppModel {
     /// Returns false if authentication was cancelled or failed.
     @discardableResult
     func startKeepOpen() async -> Bool {
-        let reason = "keep AuthBar open for 24 hours"
+        let reason = AuthReason.keepOpen
         if isUnlocked {
             let generation = lockGeneration
             let ctx = LAContext()
-            ctx.localizedCancelTitle = "Cancel"
+            ctx.localizedCancelTitle = String(localized: "Cancel")
             defer { ctx.invalidate() }
             do {
                 try await Self.evaluate(ctx, reason: reason)
@@ -354,9 +373,9 @@ final class AppModel {
     private func authorizedExportEntries() async throws -> [ExportEntry]? {
         guard isUnlocked else { throw KeychainError.locked }
         let ctx = LAContext()
-        ctx.localizedCancelTitle = "Cancel"
+        ctx.localizedCancelTitle = String(localized: "Cancel")
         do {
-            try await Self.evaluate(ctx, reason: "export your authenticator accounts")
+            try await Self.evaluate(ctx, reason: AuthReason.export)
         } catch {
             if let la = error as? LAError, [.userCancel, .systemCancel, .appCancel].contains(la.code) { return nil }
             throw error

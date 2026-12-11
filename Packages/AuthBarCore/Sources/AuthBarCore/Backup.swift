@@ -29,24 +29,15 @@ public enum Backup {
     static let acceptedIterations = 100_000...10_000_000
     public static let minimumPassphraseLength = 10
 
-    public enum Error: Swift.Error, LocalizedError, Equatable {
+    /// The app gives each case a message in the user's language.
+    public enum Error: Swift.Error, Equatable {
         case notABackup
+        /// Made by a newer AuthBar than this one.
         case unsupportedVersion(Int)
         case wrongPassphraseOrDamaged
         case invalidContents
         case passphraseTooShort
         case keyDerivationFailed
-
-        public var errorDescription: String? {
-            switch self {
-            case .notABackup: "This file isn’t an AuthBar backup."
-            case .unsupportedVersion: "This backup was made by a newer version of AuthBar. Update AuthBar to import it."
-            case .wrongPassphraseOrDamaged: "The passphrase is wrong, or the backup file is damaged."
-            case .invalidContents: "The backup file is damaged."
-            case .passphraseTooShort: "Use a passphrase of at least \(Backup.minimumPassphraseLength) characters."
-            case .keyDerivationFailed: "The backup could not be encrypted."
-            }
-        }
     }
 
     struct Envelope: Codable {
@@ -180,20 +171,20 @@ public enum Backup {
             default: continue
             }
         }
-        let label = issuer.isEmpty ? name : (name.isEmpty ? issuer : "\(issuer) (\(name))")
-        func issue(_ reason: String) -> Result<ImportCandidate, ImportIssue> {
+        let label = ImportIssue.label(issuer: issuer, name: name)
+        func issue(_ reason: ImportIssue.Reason) -> Result<ImportCandidate, ImportIssue> {
             secret?.wipe()
-            return .failure(ImportIssue(label: label.isEmpty ? "Unnamed account" : label, reason: reason))
+            return .failure(ImportIssue(label: label, reason: reason))
         }
         let parameters: OTPParameters
         switch algorithm {
         case 1: parameters = OTPParameters(algorithm: .sha1, digits: Int(clamping: digits), period: Int(clamping: period))
         case 2: parameters = OTPParameters(algorithm: .sha256, digits: Int(clamping: digits), period: Int(clamping: period))
         case 3: parameters = OTPParameters(algorithm: .sha512, digits: Int(clamping: digits), period: Int(clamping: period))
-        default: return issue("Unknown algorithm.")
+        default: return issue(.unknownAlgorithm)
         }
-        guard parameters.isValid else { return issue("Unsupported number of digits or code period.") }
-        guard let secret, !secret.isEmpty else { return issue("The account has no secret key.") }
+        guard parameters.isValid else { return issue(.unsupportedDigitsOrPeriod) }
+        guard let secret, !secret.isEmpty else { return issue(.missingSecret) }
         return .success(ImportCandidate(issuer: issuer, name: name, parameters: parameters, secret: secret,
                                         isPinned: pinned))
     }

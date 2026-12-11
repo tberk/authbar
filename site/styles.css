@@ -209,3 +209,8 @@ h1 {
   .brew { justify-content: space-between; padding-left: 14px; }
   .brew code { font-size: 11.5px; }
 }
+
+/* Language links in the footer, shown once the site has a second language */
+.langs { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.langs a { text-decoration: none; }
+.langs [aria-current] { color: var(--fg); }

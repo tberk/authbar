@@ -72,14 +72,37 @@ public struct ExportEntry: Sendable {
     }
 }
 
-/// An entry that was found but cannot be imported, reported to the user.
+/// An entry that was found but cannot be imported or exported, reported to the user.
 public struct ImportIssue: Identifiable, Hashable, Sendable, Error {
-    public let id = UUID()
-    public let label: String
-    public let reason: String
+    /// Why the entry was left out. The app turns each case into a sentence in
+    /// the user's language; nothing here is shown as it is.
+    public enum Reason: Hashable, Sendable {
+        /// Counter-based (HOTP) rather than time-based.
+        case counterBased
+        case unknownType
+        case md5Algorithm
+        case unknownAlgorithm
+        case unsupportedDigits
+        case unsupportedDigitsOrPeriod
+        case missingSecret
+        /// A Google Authenticator export only carries 30-second codes.
+        case periodNotExportable(seconds: Int)
+    }
 
-    public init(label: String, reason: String) {
+    public let id = UUID()
+    /// "Issuer (name)", or whichever of the two the entry has. Empty for an
+    /// entry with neither.
+    public let label: String
+    public let reason: Reason
+
+    public init(label: String, reason: Reason) {
         self.label = label
         self.reason = reason
+    }
+
+    /// The label for an entry with this issuer and account name.
+    static func label(issuer: String, name: String) -> String {
+        if issuer.isEmpty { return name }
+        return name.isEmpty ? issuer : "\(issuer) (\(name))"
     }
 }
