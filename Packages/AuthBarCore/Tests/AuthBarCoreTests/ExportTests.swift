@@ -111,6 +111,7 @@ struct GoogleExportTests {
     @Test func skipsNonStandardPeriods() {
         let export = GoogleMigration.export([entry("A", "a"), entry("B", "b", parameters: OTPParameters(period: 60))])
         #expect(export.skipped.map(\.label) == ["B (b)"])
+        #expect(export.skipped.map(\.reason) == [.periodNotExportable(seconds: 60)])
     }
 
     @Test func splitsIntoBatchesThatReassemble() throws {

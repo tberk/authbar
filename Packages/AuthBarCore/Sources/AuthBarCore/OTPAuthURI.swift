@@ -3,7 +3,8 @@ import Foundation
 /// Parses standard `otpauth://totp/...` setup URIs
 /// (https://github.com/google/google-authenticator/wiki/Key-Uri-Format).
 public enum OTPAuthURI {
-    public enum Error: Swift.Error, Equatable, LocalizedError {
+    /// The app gives each case a message in the user's language.
+    public enum Error: Swift.Error, Equatable {
         case notOTPAuth
         case unsupportedType(String)
         case missingSecret
@@ -11,20 +12,6 @@ public enum OTPAuthURI {
         case unsupportedAlgorithm(String)
         case invalidDigits
         case invalidPeriod
-
-        public var errorDescription: String? {
-            switch self {
-            case .notOTPAuth: "This QR code is not an authenticator setup code."
-            case .unsupportedType(let t) where t.lowercased() == "hotp":
-                "Counter-based (HOTP) accounts are not supported."
-            case .unsupportedType(let t): "Unsupported OTP type “\(t)”."
-            case .missingSecret: "The setup code has no secret key."
-            case .invalidSecret: "The secret key is not valid Base32."
-            case .unsupportedAlgorithm(let a): "Unsupported algorithm “\(a)”."
-            case .invalidDigits: "Only 6- or 8-digit codes are supported."
-            case .invalidPeriod: "The code period is out of range."
-            }
-        }
     }
 
     public static func parse(_ string: String) throws -> ImportCandidate {

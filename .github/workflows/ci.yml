@@ -24,7 +24,18 @@ jobs:
           brew install xcodegen
           xcodegen generate
           xcodebuild -project AuthBar.xcodeproj -scheme AuthBar -configuration Release \
+            -derivedDataPath build.noindex/DerivedData \
             -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO build
+      # Reuses the build above: its list of strings must match the catalog.
+      - name: String catalog is in sync with the code
+        run: |
+          cp AuthBar/Resources/Localizable.xcstrings "$RUNNER_TEMP/Localizable.xcstrings"
+          find build.noindex/DerivedData/Build/Intermediates.noindex/AuthBar.build/Release/AuthBar.build \
+            -name '*.stringsdata' -print0 | xargs -0 xcrun xcstringstool sync "$RUNNER_TEMP/Localizable.xcstrings" --stringsdata
+          diff -u AuthBar/Resources/Localizable.xcstrings "$RUNNER_TEMP/Localizable.xcstrings" \
+            || { echo "::error::Localizable.xcstrings is out of date. Run scripts/sync-strings.sh and commit the result."; exit 1; }
+      - name: Translations are complete
+        run: swift scripts/check-strings.swift
       - name: Assert no network entitlement
         run: |
           ! grep -E 'com\.apple\.security\.network\.(client|server)' AuthBar/*.entitlements

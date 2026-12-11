@@ -103,12 +103,12 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
 
     private func showMenu() {
         let menu = NSMenu()
-        menu.addItem(withTitle: "Settings…", action: #selector(menuSettings), keyEquivalent: ",").target = self
-        let lockItem = menu.addItem(withTitle: "Lock Now", action: #selector(menuLock), keyEquivalent: "l")
+        menu.addItem(withTitle: String(localized: "Settings…"), action: #selector(menuSettings), keyEquivalent: ",").target = self
+        let lockItem = menu.addItem(withTitle: String(localized: "Lock Now"), action: #selector(menuLock), keyEquivalent: "l")
         lockItem.target = self
         lockItem.isEnabled = model.isUnlocked
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Quit AuthBar", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(withTitle: String(localized: "Quit AuthBar"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         statusItem.menu = menu
         statusItem.button?.performClick(nil)
         statusItem.menu = nil

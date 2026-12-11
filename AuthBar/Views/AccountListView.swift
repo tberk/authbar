@@ -27,7 +27,7 @@ struct AccountListView: View {
                 if let renaming { model.rename(renaming, issuer: renameIssuer, name: renameName) }
             }
         }
-        .alert("Delete \(deleting?.displayTitle ?? "account")?", isPresented: Binding(
+        .alert("Delete \(deleting?.displayTitle ?? "")?", isPresented: Binding(
             get: { deleting != nil }, set: { if !$0 { deleting = nil } })) {
             Button("Cancel", role: .cancel) {}
             Button("Delete", role: .destructive) {
@@ -45,7 +45,7 @@ struct AccountListView: View {
         return List {
             if model.isSearching {
                 // One flat list while searching: the first row is what Return copies.
-                header(accounts.count == 1 ? "1 match" : "\(accounts.count) matches")
+                header("\(accounts.count) matches")
                 rows(accounts, pinned: false)
             } else {
                 if !pinned.isEmpty {
@@ -73,7 +73,7 @@ struct AccountListView: View {
         Button("Delete…", role: .destructive) { deleting = account }
     }
 
-    private func header(_ title: String) -> some View {
+    private func header(_ title: LocalizedStringResource) -> some View {
         SectionLabel(title, size: 11)
             .padding(.horizontal, 8)
             .padding(.top, 8)
@@ -252,7 +252,7 @@ struct CountdownRing: View {
                 .trim(from: 0, to: CGFloat(remaining) / CGFloat(period))
                 .stroke(color, style: StrokeStyle(lineWidth: 2.2, lineCap: .round))
                 .rotationEffect(.degrees(-90))
-            Text("\(remaining)")
+            Text(verbatim: "\(remaining)")
                 .font(.system(size: 9.5, weight: .bold).monospacedDigit())
                 .foregroundStyle(color)
         }
@@ -284,7 +284,7 @@ struct CountdownSegments: View {
                         .frame(width: 3, height: 9)
                 }
             }
-            Text("\(remaining)")
+            Text(verbatim: "\(remaining)")
                 .font(.system(size: 9.5, weight: .bold, design: .monospaced))
                 .foregroundStyle(color)
                 // Room for two digits, so the blocks don't shift under ten seconds.

@@ -10,12 +10,12 @@ enum AppTheme: String, CaseIterable, Sendable {
 
     var label: String {
         switch self {
-        case .system: "System"
-        case .light: "Light"
-        case .dark: "Dark"
-        case .matrix: "Matrix"
-        case .amber: "Amber Terminal"
-        case .synthwave: "Synthwave"
+        case .system: String(localized: "System")
+        case .light: String(localized: "Light")
+        case .dark: String(localized: "Dark")
+        case .matrix: String(localized: "Matrix")
+        case .amber: String(localized: "Amber Terminal")
+        case .synthwave: String(localized: "Synthwave")
         }
     }
 
@@ -47,13 +47,13 @@ enum AppAccent: String, CaseIterable, Sendable {
 
     var label: String {
         switch self {
-        case .system: "Match macOS"
-        case .blue: "Blue"
-        case .purple: "Purple"
-        case .pink: "Pink"
-        case .orange: "Orange"
-        case .green: "Green"
-        case .graphite: "Graphite"
+        case .system: String(localized: "Match macOS", comment: "Accent colour choice: use the accent set in System Settings.")
+        case .blue: String(localized: "Blue")
+        case .purple: String(localized: "Purple")
+        case .pink: String(localized: "Pink")
+        case .orange: String(localized: "Orange")
+        case .green: String(localized: "Green")
+        case .graphite: String(localized: "Graphite")
         }
     }
 
@@ -97,13 +97,10 @@ enum AppLayout: String, CaseIterable, Sendable {
 
     var label: String {
         switch self {
-        case .tiles: "Tiles"
-        case .list: "List"
+        case .tiles: String(localized: "Tiles")
+        case .list: String(localized: "List")
         }
     }
-
-    /// What one account is called in this layout, for hints such as "Click a tile to copy".
-    var itemName: String { self == .tiles ? "tile" : "row" }
 }
 
 /// How much room each account takes in the panel's list.
@@ -112,8 +109,8 @@ enum AppDensity: String, CaseIterable, Sendable {
 
     var label: String {
         switch self {
-        case .comfortable: "Comfortable"
-        case .compact: "Compact"
+        case .comfortable: String(localized: "Comfortable")
+        case .compact: String(localized: "Compact")
         }
     }
 
@@ -133,14 +130,14 @@ enum MenuBarIcon: String, CaseIterable, Sendable {
 
     var label: String {
         switch self {
-        case .shield: "Shield with lock"
-        case .lock: "Lock"
-        case .key: "Key"
-        case .halfShield: "Shield"
-        case .code: "Code"
-        case .rain: "Lock with digital rain"
-        case .prompt: "Lock with terminal prompt"
-        case .sunset: "Lock with sunset"
+        case .shield: String(localized: "Shield with lock")
+        case .lock: String(localized: "Lock")
+        case .key: String(localized: "Key")
+        case .halfShield: String(localized: "Shield")
+        case .code: String(localized: "Code", comment: "Menu bar icon choice: a box with dots, standing for a one-time code.")
+        case .rain: String(localized: "Lock with digital rain")
+        case .prompt: String(localized: "Lock with terminal prompt")
+        case .sunset: String(localized: "Lock with sunset")
         }
     }
 
@@ -493,8 +490,17 @@ struct SegmentedControl<Value: Hashable>: View {
     var compact = false
 
     var body: some View {
+        // Labels keep their full width while they fit. A translation too long
+        // for that shrinks, and is cut short only as a last resort.
+        ViewThatFits(in: .horizontal) {
+            segments(shrinks: false)
+            segments(shrinks: true)
+        }
+    }
+
+    private func segments(shrinks: Bool) -> some View {
         let height: CGFloat = compact ? 22 : 26
-        HStack(spacing: 2) {
+        return HStack(spacing: 2) {
             ForEach(options, id: \.value) { option in
                 let isSelected = option.value == selection
                 Button { selection = option.value } label: {
@@ -508,8 +514,9 @@ struct SegmentedControl<Value: Hashable>: View {
                                 .foregroundStyle(isSelected ? Theme.segOnFg : Theme.fg)
                         }
                         .lineLimit(1)
-                        .fixedSize() // wider labels take more of the row instead of truncating
-                        .padding(.horizontal, compact ? 10 : 6)
+                        .minimumScaleFactor(shrinks ? 0.7 : 1)
+                        .fixedSize(horizontal: !shrinks, vertical: true) // wider labels take more of the row
+                        .padding(.horizontal, compact ? 10 : shrinks ? 3 : 6)
                         .frame(maxWidth: compact ? nil : .infinity, minHeight: height, maxHeight: height)
                         .background {
                             if isSelected {
@@ -534,8 +541,8 @@ struct SegmentedControl<Value: Hashable>: View {
 
 /// One row of a grouped form: the label (and an optional note) on the left, its control on the right.
 struct FormRow<Control: View>: View {
-    let label: String
-    var note: String?
+    let label: LocalizedStringResource
+    var note: LocalizedStringResource?
     @ViewBuilder var control: () -> Control
 
     var body: some View {
@@ -556,13 +563,15 @@ struct FormRow<Control: View>: View {
 /// A form row whose control is a text field: label on the left, the value
 /// (or its placeholder) right-aligned against the row's trailing edge.
 struct FieldRow: View {
-    let label: String
+    let label: LocalizedStringResource
     @Binding var text: String
+    /// Shown as it is. Pass a localized string, or an example that reads the
+    /// same in every language.
     var placeholder = ""
     var isSecure = false
     var isMono = false
     /// VoiceOver name when it should say more than the visible label.
-    var accessibilityName: String?
+    var accessibilityName: LocalizedStringResource?
     var onSubmit: () -> Void = {}
 
     var body: some View {
@@ -574,9 +583,9 @@ struct FieldRow: View {
             let prompt = Text(verbatim: " ")
             Group {
                 if isSecure {
-                    SecureField(accessibilityName ?? label, text: $text, prompt: prompt)
+                    SecureField(text: $text, prompt: prompt) { Text(accessibilityName ?? label) }
                 } else {
-                    TextField(accessibilityName ?? label, text: $text, prompt: prompt)
+                    TextField(text: $text, prompt: prompt) { Text(accessibilityName ?? label) }
                 }
             }
             .labelsHidden()
@@ -600,8 +609,8 @@ struct FieldRow: View {
 
 /// The heading and one-line explanation at the top of a step.
 struct StepHeading: View {
-    let title: String
-    var detail: String?
+    let title: LocalizedStringResource
+    var detail: LocalizedStringResource?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
@@ -614,15 +623,18 @@ struct StepHeading: View {
 
 /// The small heading above a group. Some custom themes set it in tracked capitals.
 struct SectionLabel: View {
-    let text: String
+    let text: LocalizedStringResource
     var size: CGFloat = 12
-    init(_ text: String, size: CGFloat = 12) {
+    init(_ text: LocalizedStringResource, size: CGFloat = 12) {
         self.text = text
         self.size = size
     }
 
     var body: some View {
-        Text(Theme.capitalizesHeadings ? text.uppercased() : text)
+        Text(text)
+            // Capitalised by the system for the user's language: Turkish, for
+            // one, has its own capital of "i".
+            .textCase(Theme.capitalizesHeadings ? .uppercase : nil)
             .font(Theme.font(size, weight: .semibold))
             .tracking(Theme.capitalizesHeadings ? 0.9 : 0)
             .foregroundStyle(Theme.fg2)

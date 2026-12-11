@@ -76,8 +76,32 @@ struct GoogleMigrationTests {
         #expect(batch.candidates[1].name == "bob@gmail.com")
         #expect(batch.candidates[1].parameters == OTPParameters(algorithm: .sha512, digits: 8, period: 30))
         #expect(batch.issues.count == 2)
-        #expect(batch.issues[0].reason.contains("HOTP"))
+        #expect(batch.issues[0].reason == .counterBased)
         #expect(batch.issues[0].label == "Bank (counter)")
+        #expect(batch.issues[1].reason == .md5Algorithm)
+        #expect(batch.issues[1].label == "Legacy (old)")
+    }
+
+    /// One entry that can't be imported, and why.
+    private func rejection(_ entry: [UInt8]) throws -> ImportIssue {
+        let batch = try GoogleMigration.parse(migrationURI([entry]))
+        #expect(batch.candidates.isEmpty)
+        return try #require(batch.issues.first)
+    }
+
+    @Test func reportsWhyAnEntryIsRejected() throws {
+        #expect(try rejection(otp(secret: key, name: "a", issuer: "A", type: 9)).reason == .unknownType)
+        #expect(try rejection(otp(secret: key, name: "a", issuer: "A", algorithm: 9)).reason == .unknownAlgorithm)
+        #expect(try rejection(otp(secret: key, name: "a", issuer: "A", digits: 9)).reason == .unsupportedDigits)
+        #expect(try rejection(otp(secret: [], name: "a", issuer: "A")).reason == .missingSecret)
+    }
+
+    @Test func labelsAnEntryByWhatItHas() throws {
+        #expect(try rejection(otp(secret: [], name: "a", issuer: "A")).label == "A (a)")
+        #expect(try rejection(otp(secret: [], name: "", issuer: "A")).label == "A")
+        #expect(try rejection(otp(secret: [], name: "a", issuer: "")).label == "a")
+        // The app names an entry that has neither.
+        #expect(try rejection(otp(secret: [], name: "", issuer: "")).label == "")
     }
 
     @Test func importedSecretGeneratesRFCCode() throws {
@@ -108,14 +132,15 @@ struct GoogleMigrationTests {
         let dup = try GoogleMigration.parse(migrationURI([otp(secret: key, name: "a", issuer: "a")], index: 2, size: 3))
 
         #expect(session.add(a) == .added)
-        #expect(session.progressText == "1 of 3")
+        #expect(session.scannedCount == 1)
+        #expect(session.batchSize == 3)
         #expect(session.add(a) == .alreadyScanned)
         #expect(session.add(other) == .differentExport)
         #expect(session.add(b) == .added)
         #expect(!session.isComplete)
         #expect(session.add(dup) == .added)
         #expect(session.isComplete)
-        #expect(session.progressText == "3 of 3")
+        #expect(session.scannedCount == 3)
         #expect(session.candidates.count == 2) // duplicate "a" skipped
     }
 }

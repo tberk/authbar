@@ -20,14 +20,9 @@ public enum KeepOpen {
         return Remaining(hours: total / 3600, minutes: total % 3600 / 60, seconds: total % 60)
     }
 
-    /// "tomorrow at 14:32", or "today at 14:32" once the deadline is on the current day.
-    public static func deadlineLabel(_ deadline: Date, now: Date, calendar: Calendar = .current,
-                                     locale: Locale = .current) -> String {
-        var style = Date.FormatStyle(date: .omitted, time: .shortened)
-        style.locale = locale
-        style.calendar = calendar
-        style.timeZone = calendar.timeZone
-        let day = calendar.isDate(deadline, inSameDayAs: now) ? "today" : "tomorrow"
-        return "\(day) at \(deadline.formatted(style))"
+    /// Whether the deadline falls on the current day. A fresh window ends
+    /// tomorrow; the app words the deadline as "today at 14:32" once this is true.
+    public static func endsToday(_ deadline: Date, now: Date, calendar: Calendar = .current) -> Bool {
+        calendar.isDate(deadline, inSameDayAs: now)
     }
 }

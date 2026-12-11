@@ -18,8 +18,8 @@
       var done = function () {
         clearTimeout(copyTimer);
         copyButton.classList.add('is-copied');
-        copyButton.title = 'Copied';
-        label.textContent = 'Copied: ';
+        copyButton.title = copyButton.getAttribute('data-copied-title');
+        label.textContent = copyButton.getAttribute('data-copied-label');
         copyTimer = setTimeout(function () {
           copyButton.classList.remove('is-copied');
           copyButton.title = idleTitle;
@@ -39,6 +39,10 @@
   var empty = demo.querySelector('[data-demo-empty]');
   var status = demo.querySelector('[data-demo-status]');
   var tiles = Array.prototype.slice.call(demo.querySelectorAll('.account'));
+
+  // The page carries the text, in its own language.
+  var copiedText = demo.getAttribute('data-copied');
+  var copiedStatus = demo.getAttribute('data-copied-status');
 
   var state = { active: tiles[0].getAttribute('data-id'), copied: null, query: '' };
   var flashTimer;
@@ -69,7 +73,7 @@
       tile.hidden = visible.indexOf(tile) === -1;
       tile.classList.toggle('is-active', id === active);
       tile.classList.toggle('is-copied', state.copied === id);
-      tile.querySelector('[data-code]').textContent = state.copied === id ? 'Copied' : codeFor(id, win);
+      tile.querySelector('[data-code]').textContent = state.copied === id ? copiedText : codeFor(id, win);
       tile.querySelector('[data-secs]').textContent = left;
       tile.querySelector('[data-ring]').setAttribute('stroke-dasharray', dash);
     });
@@ -81,7 +85,7 @@
     clearTimeout(flashTimer);
     state.active = id;
     state.copied = id;
-    status.textContent = tile.querySelector('.name').textContent + ' code copied (demo)';
+    status.textContent = copiedStatus.replace('{name}', tile.querySelector('.name').textContent);
     flashTimer = setTimeout(function () {
       state.copied = null;
       status.textContent = '';

@@ -7,9 +7,8 @@ import ServiceManagement
 @MainActor
 @Observable
 final class AppSettings {
-    static let lockTimeoutChoices: [(seconds: Int, label: String)] = [
-        (30, "30 seconds"), (60, "1 minute"), (120, "2 minutes"), (300, "5 minutes"),
-    ]
+    /// Seconds of inactivity before AuthBar locks.
+    static let lockTimeoutChoices = [30, 60, 120, 300]
 
     @ObservationIgnored private let defaults = UserDefaults.standard
 
@@ -116,7 +115,7 @@ final class AppSettings {
         let status = SMAppService.mainApp.status
         launchAtLogin = status == .enabled
         if status == .requiresApproval {
-            launchAtLoginError = "Approve AuthBar in System Settings › General › Login Items."
+            launchAtLoginError = String(localized: "Approve AuthBar in System Settings › General › Login Items.")
         }
     }
 }

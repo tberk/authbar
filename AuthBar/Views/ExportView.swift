@@ -10,8 +10,8 @@ enum ExportMode: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .backup: "Backup file"
-        case .qrCodes: "QR codes"
+        case .backup: String(localized: "Backup file", comment: "Tab of the Add Account and Export windows.")
+        case .qrCodes: String(localized: "QR codes", comment: "Tab of the Export window.")
         }
     }
 }
@@ -65,9 +65,9 @@ private struct BackupExportView: View {
                         detail: "Saves all \(model.accounts.count) accounts, with their names, pins and order, to a file encrypted with your passphrase. Restore it with Add Account › Backup file, on this Mac or another one.")
             VStack(alignment: .leading, spacing: 6) {
                 VStack(spacing: 0) {
-                    FieldRow(label: "Passphrase", text: $passphrase, placeholder: "Required", isSecure: true)
+                    FieldRow(label: "Passphrase", text: $passphrase, placeholder: String(localized: "Required"), isSecure: true)
                     ThemeDivider()
-                    FieldRow(label: "Confirm", text: $confirmation, placeholder: "Type it again", isSecure: true,
+                    FieldRow(label: "Confirm", text: $confirmation, placeholder: String(localized: "Type it again"), isSecure: true,
                              accessibilityName: "Confirm passphrase", onSubmit: export)
                 }
                 .themeGroup()
@@ -76,11 +76,11 @@ private struct BackupExportView: View {
                     .padding(.horizontal, 4)
             }
             if mismatch {
-                NoticeText(text: "The passphrases don’t match.")
+                NoticeText("The passphrases don’t match.")
             }
-            NoticeText(text: "AuthBar can’t recover a forgotten passphrase. Without it, the backup can’t be opened.",
+            NoticeText("AuthBar can’t recover a forgotten passphrase. Without it, the backup can’t be opened.",
                        color: Theme.fg2)
-            if let notice { NoticeText(text: notice, color: Theme.danger) }
+            if let notice { NoticeText(verbatim: notice, color: Theme.danger) }
         } buttons: {
             if let savedName {
                 Label("Saved “\(savedName)”", systemImage: "checkmark.circle")
@@ -132,8 +132,10 @@ private struct BackupExportView: View {
         panel.allowedContentTypes = [.authBarBackup]
         panel.canCreateDirectories = true
         panel.isExtensionHidden = false
-        panel.nameFieldStringValue = "AuthBar Backup \(Date.now.formatted(.iso8601.year().month().day())).\(Backup.fileExtension)"
-        panel.message = "Keep the backup somewhere safe, like an external drive or your password manager."
+        let date = Date.now.formatted(.iso8601.year().month().day())
+        let name = String(localized: "AuthBar Backup \(date)", comment: "Suggested file name for a backup. The date reads 2027-01-15.")
+        panel.nameFieldStringValue = "\(name).\(Backup.fileExtension)"
+        panel.message = String(localized: "Keep the backup somewhere safe, like an external drive or your password manager.")
         return panel.runModal() == .OK ? panel.url : nil
     }
 }
@@ -174,12 +176,12 @@ private struct QRExportView: View {
             .padding(.vertical, 12)
             .frame(maxWidth: .infinity, alignment: .leading)
             .themeGroup()
-            NoticeText(text: "Anyone who sees or photographs these codes can copy your accounts. Show them only to your own phone.")
+            NoticeText("Anyone who sees or photographs these codes can copy your accounts. Show them only to your own phone.")
             if let export, export.codes.isEmpty {
-                NoticeText(text: "None of your accounts can be shown as QR codes.", color: Theme.danger)
+                NoticeText("None of your accounts can be shown as QR codes.", color: Theme.danger)
                 skippedList(export.skipped)
             }
-            if let notice { NoticeText(text: notice, color: Theme.danger) }
+            if let notice { NoticeText(verbatim: notice, color: Theme.danger) }
         } buttons: {
             Spacer()
             Button("Cancel", action: close).buttonStyle(.theme).keyboardShortcut(.cancelAction)
@@ -203,9 +205,7 @@ private struct QRExportView: View {
             QRCodeImage(payload: export.codes[page])
                 .frame(maxWidth: .infinity)
             if !export.skipped.isEmpty {
-                NoticeText(text: export.skipped.count == 1
-                           ? "1 account isn’t included. Add it on your phone by hand."
-                           : "\(export.skipped.count) accounts aren’t included. Add them on your phone by hand.")
+                NoticeText("\(export.skipped.count) accounts aren’t included. Add them on your phone by hand.")
                 skippedList(export.skipped)
             }
         } buttons: {
@@ -226,8 +226,8 @@ private struct QRExportView: View {
             VStack(alignment: .leading, spacing: 6) {
                 ForEach(issues) { issue in
                     VStack(alignment: .leading, spacing: 1) {
-                        Text(issue.label).font(Theme.font(12, weight: .semibold)).lineLimit(1)
-                        Text(issue.reason).themeNote()
+                        Text(issue.displayLabel).font(Theme.font(12, weight: .semibold)).lineLimit(1)
+                        Text(issue.reason.message).themeNote()
                     }
                 }
             }
@@ -241,7 +241,7 @@ private struct QRExportView: View {
 
     private func step(_ number: Int, _ text: LocalizedStringKey) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Text("\(number)")
+            Text(verbatim: "\(number)")
                 .font(Theme.font(10.5, weight: .semibold).monospacedDigit())
                 .foregroundStyle(Theme.fg2)
                 .frame(width: 18, height: 18)

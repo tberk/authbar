@@ -28,7 +28,7 @@ struct AccountGridView<Menu: View>: View {
             VStack(alignment: .leading, spacing: 0) {
                 if model.isSearching {
                     // One flat grid while searching: the first tile is what Return copies.
-                    header(accounts.count == 1 ? "1 match" : "\(accounts.count) matches")
+                    header("\(accounts.count) matches")
                     grid(accounts)
                 } else if pinned.isEmpty {
                     grid(others).padding(.top, 8)
@@ -51,7 +51,7 @@ struct AccountGridView<Menu: View>: View {
         }
     }
 
-    private func header(_ title: String) -> some View {
+    private func header(_ title: LocalizedStringResource) -> some View {
         SectionLabel(title, size: 11)
             .padding(.top, 8)
             .padding(.bottom, 5)
@@ -250,7 +250,7 @@ struct AccountTile: View {
             .accessibilityLabel(account.displaySubtitle.isEmpty
                 ? account.displayTitle
                 : "\(account.displayTitle), \(account.displaySubtitle)")
-            .accessibilityValue(isCopied ? "Copied" : "")
+            .accessibilityValue(isCopied ? Text("Copied") : Text(verbatim: ""))
             .accessibilityHint("Copies the code")
             .accessibilityAddTraits(.isButton)
             .accessibilityAction(.default, copy)
