@@ -87,6 +87,27 @@ struct LocalizationTests {
         #expect(String(localized: "keep AuthBar open for 24 hours", bundle: tr) == "AuthBar’ı 24 saat açık tutma")
     }
 
+    /// Japanese has one form for every count, and puts the total before the part.
+    @Test func japanesePluralsComeFromTheCatalog() throws {
+        let ja = try Self.strings("ja")
+        #expect(String(localized: "\(1) matches", bundle: ja) == "1件一致")
+        #expect(String(localized: "\(4) matches", bundle: ja) == "4件一致")
+        #expect(String(localized: "\(1) QR codes to go", bundle: ja) == "残り1個のQRコード")
+        #expect(String(localized: "Add \(1) Accounts", bundle: ja) == "1件のアカウントを追加")
+        #expect(String(localized: "Add \(3) Accounts", bundle: ja) == "3件のアカウントを追加")
+        #expect(String(localized: "\(1) seconds left", bundle: ja) == "残り1秒")
+        #expect(String(localized: "Added \(3), skipped \(1) duplicates", bundle: ja) == "3件を追加、1件の重複をスキップしました")
+        #expect(String(localized: "\(2) of \(3) QR codes scanned", bundle: ja) == "3個中2個のQRコードをスキャン済み")
+    }
+
+    /// The system's Japanese prompt reads “AuthBarで次の操作を実行しようとしています: …”, so each reason names the action.
+    @Test func japaneseTouchIDReasonsFitTheSystemPrompt() throws {
+        let ja = try Self.strings("ja")
+        #expect(String(localized: "unlock your authenticator codes", bundle: ja) == "認証コードのロック解除")
+        #expect(String(localized: "export your authenticator accounts", bundle: ja) == "認証アカウントの書き出し")
+        #expect(String(localized: "keep AuthBar open for 24 hours", bundle: ja) == "AuthBarを24時間開いたままにする")
+    }
+
     /// AuthBarCore's errors carry no text. Without the app's wording, a view
     /// would show the system's "The operation couldn’t be completed".
     @Test func everyCoreErrorHasItsOwnMessage() {

@@ -10,6 +10,12 @@
             "value" : "Noch %@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "残り%@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -39,6 +45,12 @@
             "value" : "%1$@ · %2$lld digits · %3$llds"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$lld桁 · %3$lld秒"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -66,6 +78,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@, %2$@. Click to copy the code"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@、%2$@。クリックしてコードをコピー"
           }
         },
         "tr" : {
@@ -120,6 +138,12 @@
             }
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "残り%lld個のQRコード"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -172,6 +196,12 @@
             }
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld件のアカウントは含まれません。スマートフォンで手動で追加してください。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -192,6 +222,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld nicht importierbar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld件は読み込めません"
           }
         },
         "tr" : {
@@ -234,6 +270,12 @@
             }
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld件一致"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -262,6 +304,12 @@
             "value" : "%1$lld of %2$lld QR codes scanned"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$lld個中%1$lld個のQRコードをスキャン済み"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -282,6 +330,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld bereit zum Hinzufügen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld件を追加できます"
           }
         },
         "tr" : {
@@ -305,6 +359,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld Sekunden"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld秒"
           }
         },
         "tr" : {
@@ -359,6 +419,12 @@
             }
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "残り%lld秒"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -379,6 +445,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ein gespeichertes Konto konnte nicht gelesen werden."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存されているアカウントを読み込めませんでした。"
           }
         },
         "tr" : {
@@ -403,6 +475,12 @@
             "value" : "Ein Zwei-Faktor-Authenticator für die macOS-Menüleiste. Offline, Open Source und kostenlos."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOSのメニューバーで使う2要素認証アプリ。オフライン、オープンソース、無料。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -425,6 +503,12 @@
             "value" : "Info"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "情報"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -445,6 +529,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Akzentfarbe"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アクセントカラー"
           }
         },
         "tr" : {
@@ -470,6 +560,12 @@
             "value" : "Konto"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウント"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -492,6 +588,12 @@
             "value" : "Kontodarstellung"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウントのレイアウト"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -512,6 +614,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kontoname"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウント名"
           }
         },
         "tr" : {
@@ -537,6 +645,12 @@
             "value" : "Konten"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウント"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -557,6 +671,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konten bleiben auf diesem Mac und werden weder mit Time Machine noch mit dem Migrationsassistenten übertragen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウントはこのMacにのみ保存され、Time Machineや移行アシスタントでは移動しません。"
           }
         },
         "tr" : {
@@ -611,6 +731,12 @@
             }
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld件のアカウントを追加"
+          }
+        },
         "tr" : {
           "variations" : {
             "plural" : {
@@ -645,6 +771,12 @@
             "value" : "Konto hinzufügen"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウントを追加"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -665,6 +797,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konto hinzufügen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウントを追加"
           }
         },
         "tr" : {
@@ -688,6 +826,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld hinzugefügt"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld件を追加しました"
           }
         },
         "tr" : {
@@ -762,6 +906,12 @@
             }
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld件を追加、%2$lld件の重複をスキップしました"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -782,6 +932,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erweitert"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "詳細"
           }
         },
         "tr" : {
@@ -806,6 +962,12 @@
             "value" : "Algorithmus"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アルゴリズム"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -826,6 +988,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bereits vorhanden – wird übersprungen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "追加済み – スキップされます"
           }
         },
         "tr" : {
@@ -850,6 +1018,12 @@
             "value" : "Dieser wurde bereits gescannt. Zeige den nächsten QR-Code."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "そのQRコードはスキャン済みです。次のQRコードを表示してください。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -868,6 +1042,12 @@
       "comment" : "Theme name.",
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amber Terminal"
+          }
+        },
+        "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Amber Terminal"
@@ -895,6 +1075,12 @@
             "value" : "Wer diese Codes sieht oder fotografiert, kann deine Konten kopieren. Zeige sie nur deinem eigenen Smartphone."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これらのコードを見たり撮影したりした人は、誰でもアカウントを複製できます。自分のスマートフォンにだけ見せてください。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -915,6 +1101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erscheinungsbild"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外観"
           }
         },
         "tr" : {
@@ -939,6 +1131,12 @@
             "value" : "Erlaube AuthBar unter Systemeinstellungen › Allgemein › Anmeldeobjekte."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“システム設定” › “一般” › “ログイン項目”でAuthBarを許可してください。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -959,6 +1157,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mindestens %lld Zeichen. Ein paar zusammenhanglose Wörter eignen sich gut."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld文字以上。関連のない単語をいくつか並べるのがおすすめです。"
           }
         },
         "tr" : {
@@ -984,6 +1188,12 @@
             "value" : "AuthBar-Backup %@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBarバックアップ %@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1004,6 +1214,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AuthBar sperrt außerdem sofort, wenn dein Mac in den Ruhezustand wechselt, der Bildschirm gesperrt wird oder du den Benutzer wechselst."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macがスリープしたとき、画面がロックされたとき、ユーザを切り替えたときにも、AuthBarはすぐにロックされます。"
           }
         },
         "tr" : {
@@ -1028,6 +1244,12 @@
             "value" : "AuthBar kann eine vergessene Passphrase nicht wiederherstellen. Ohne sie lässt sich das Backup nicht öffnen."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBarでは、忘れたパスフレーズを復旧できません。パスフレーズがないとバックアップを開けません。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1048,6 +1270,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AuthBar ist gesperrt"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBarはロックされています"
           }
         },
         "tr" : {
@@ -1072,6 +1300,12 @@
             "value" : "AuthBar ist gesperrt."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBarはロックされています。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1092,6 +1326,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bis dahin bleibt AuthBar auch im Ruhezustand und bei gesperrtem Bildschirm geöffnet. Beim Benutzerwechsel oder Beenden sperrt es weiterhin."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "それまでは、スリープ中や画面ロック中もAuthBarは開いたままになります。ユーザを切り替えたときや終了したときはロックされます。"
           }
         },
         "tr" : {
@@ -1117,6 +1357,12 @@
             "value" : "Backup"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バックアップ"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1138,6 +1384,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Backup-Datei"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バックアップファイル"
           }
         },
         "tr" : {
@@ -1162,6 +1414,12 @@
             "value" : "Blau"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ブルー"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1182,6 +1440,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Kamerazugriff ist deaktiviert. Erlaube AuthBar unter Systemeinstellungen › Datenschutz & Sicherheit › Kamera."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カメラへのアクセスがオフになっています。“システム設定” › “プライバシーとセキュリティ” › “カメラ”でAuthBarを許可してください。"
           }
         },
         "tr" : {
@@ -1206,6 +1470,12 @@
             "value" : "Abbrechen"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャンセル"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1226,6 +1496,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ändern …"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変更…"
           }
         },
         "tr" : {
@@ -1250,6 +1526,12 @@
             "value" : "Wähle **Konten übertragen › Konten exportieren**"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**アカウントを移行 › アカウントのエクスポート**を選択"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1270,6 +1552,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Datei auswählen …"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイルを選択…"
           }
         },
         "tr" : {
@@ -1294,6 +1582,12 @@
             "value" : "Wähle eine .authbar-Datei, die du aus AuthBar exportiert hast, und gib ihre Passphrase ein. Bereits vorhandene Konten werden übersprungen."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBarから書き出した.authbarファイルを選択し、そのパスフレーズを入力してください。すでにあるアカウントはスキップされます。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1316,6 +1610,12 @@
             "value" : "AuthBar-Backup auswählen"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBarバックアップを選択"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1336,6 +1636,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wähle Importieren oder **Konten übertragen** und scanne einen QR-Code"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込みまたは**アカウントの移行**を選び、QRコードをスキャン"
           }
         },
         "tr" : {
@@ -1361,6 +1667,12 @@
             "value" : "Zwischenablage wird in 30 s geleert"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30秒後にクリップボードから消去"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1382,6 +1694,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zum Kopieren Zeile anklicken"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "行をクリックしてコピー"
           }
         },
         "tr" : {
@@ -1407,6 +1725,12 @@
             "value" : "Zum Kopieren Kachel anklicken"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タイルをクリックしてコピー"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1427,6 +1751,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Klicken, um den Code zu kopieren"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリックしてコードをコピー"
           }
         },
         "tr" : {
@@ -1452,6 +1782,12 @@
             "value" : "Schließen"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閉じる"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1473,6 +1809,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Code"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コード"
           }
         },
         "tr" : {
@@ -1504,6 +1846,12 @@
             "value" : "Code %1$lld of %2$lld"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コード %1$lld/%2$lld"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1524,6 +1872,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Farbiges Symbol"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カラーアイコン"
           }
         },
         "tr" : {
@@ -1549,6 +1903,12 @@
             "value" : "Großzügig"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゆったり"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1570,6 +1930,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kompakt"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コンパクト"
           }
         },
         "tr" : {
@@ -1595,6 +1961,12 @@
             "value" : "Bestätigen"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確認"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1615,6 +1987,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Passphrase bestätigen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パスフレーズを確認"
           }
         },
         "tr" : {
@@ -1640,6 +2018,12 @@
             "value" : "Kopiert"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コピー済み"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1660,6 +2044,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kopiert den Code"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コードをコピーします"
           }
         },
         "tr" : {
@@ -1684,6 +2074,12 @@
             "value" : "Ersten Treffer kopieren"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最初の一致をコピー"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1704,6 +2100,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zählerbasierte Konten (HOTP) werden nicht unterstützt."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カウンタベース（HOTP）のアカウントには対応していません。"
           }
         },
         "tr" : {
@@ -1729,6 +2131,12 @@
             "value" : "Dunkel"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダーク"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1750,6 +2158,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Löschen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除"
           }
         },
         "tr" : {
@@ -1775,6 +2189,12 @@
             "value" : "%@ löschen?"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”を削除しますか？"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1795,6 +2215,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Löschen …"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除…"
           }
         },
         "tr" : {
@@ -1820,6 +2246,12 @@
             "value" : "Ziffern"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "桁数"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1840,6 +2272,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fertig"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了"
           }
         },
         "tr" : {
@@ -1864,6 +2302,12 @@
             "value" : "Verschlüsselte Datei oder QR-Codes für dein Smartphone."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暗号化ファイル、またはスマートフォン用のQRコード。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1884,6 +2328,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Einrichtungsschlüssel eingeben …"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セットアップキーを入力…"
           }
         },
         "tr" : {
@@ -1908,6 +2358,12 @@
             "value" : "Einrichtungsschlüssel eingeben"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セットアップキーを入力"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1928,6 +2384,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konten exportieren"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウントを書き出す"
           }
         },
         "tr" : {
@@ -1952,6 +2414,12 @@
             "value" : "Konten exportieren …"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウントを書き出す…"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1972,6 +2440,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konten exportieren"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウントを書き出す"
           }
         },
         "tr" : {
@@ -1996,6 +2470,12 @@
             "value" : "Verschlüsseltes Backup exportieren"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暗号化バックアップを書き出す"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2018,6 +2498,12 @@
             "value" : "Exportieren …"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "書き出し中…"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2038,6 +2524,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exportieren …"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "書き出す…"
           }
         },
         "tr" : {
@@ -2063,6 +2555,12 @@
             "value" : "%lld gefunden"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld件見つかりました"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2085,6 +2583,12 @@
             "value" : "Aus den Zwei-Faktor-Einstellungen einer Website"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Webサイトの2要素認証設定から"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2105,6 +2609,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Allgemein"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一般"
           }
         },
         "tr" : {
@@ -2130,6 +2640,12 @@
             "value" : "Google-Import"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google読み込み"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2150,6 +2666,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Graphit"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "グラファイト"
           }
         },
         "tr" : {
@@ -2174,6 +2696,12 @@
             "value" : "Grün"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "グリーン"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2194,6 +2722,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Halte jeden QR-Code vor die Kamera"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QRコードを1つずつカメラにかざしてください"
           }
         },
         "tr" : {
@@ -2218,6 +2752,12 @@
             "value" : "Art des Hinzufügens"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "追加方法"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2238,6 +2778,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Art des Exports"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "書き出し方法"
           }
         },
         "tr" : {
@@ -2263,6 +2809,12 @@
             "value" : "Symbol"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アイコン"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2283,6 +2835,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Backup importieren"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バックアップを読み込む"
           }
         },
         "tr" : {
@@ -2307,6 +2865,12 @@
             "value" : "Import abgeschlossen"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込みが完了しました"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2327,6 +2891,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aus Google Authenticator importieren"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google Authenticatorから読み込む"
           }
         },
         "tr" : {
@@ -2351,6 +2921,12 @@
             "value" : "Aus Google Authenticator importieren …"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google Authenticatorから読み込む…"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2371,6 +2947,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Importieren …"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込む…"
           }
         },
         "tr" : {
@@ -2396,6 +2978,12 @@
             "value" : "Aussteller"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "発行元"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2416,6 +3004,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AuthBar bleibt nach einem Neustart in der Menüleiste."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再起動後もAuthBarをメニューバーに表示します。"
           }
         },
         "tr" : {
@@ -2441,6 +3035,12 @@
             "value" : "AuthBar bis morgen um %@ geöffnet lassen?"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "明日の%@までAuthBarを開いたままにしますか？"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2463,6 +3063,12 @@
             "value" : "Weiter scannen"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スキャンを続ける"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2483,6 +3089,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "24 Stunden geöffnet lassen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24時間開いたままにする"
           }
         },
         "tr" : {
@@ -2508,6 +3120,12 @@
             "value" : "24 Std. geöffnet lassen"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24時間開いたままにする"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2528,6 +3146,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bewahre das Backup an einem sicheren Ort auf, etwa auf einem externen Laufwerk oder in deinem Passwortmanager."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バックアップは、外付けドライブやパスワードマネージャなどの安全な場所に保管してください。"
           }
         },
         "tr" : {
@@ -2553,6 +3177,12 @@
             "value" : "Schlüssel"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鍵"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2574,6 +3204,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schlüsselbundfehler %d."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーチェーンエラー %d。"
           }
         },
         "tr" : {
@@ -2598,6 +3234,12 @@
             "value" : "Letzter Code"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最後のコード"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2618,6 +3260,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bei der Anmeldung öffnen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ログイン時に開く"
           }
         },
         "tr" : {
@@ -2643,6 +3291,12 @@
             "value" : "Darstellung"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "レイアウト"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2664,6 +3318,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hell"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライト"
           }
         },
         "tr" : {
@@ -2689,6 +3349,12 @@
             "value" : "Liste"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リスト"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2709,6 +3375,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zeilendichte der Liste"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リストの行の間隔"
           }
         },
         "tr" : {
@@ -2734,6 +3406,12 @@
             "value" : "Listenzeilen"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リストの行"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2755,6 +3433,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schloss"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "錠"
           }
         },
         "tr" : {
@@ -2780,6 +3464,12 @@
             "value" : "Jetzt sperren"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今すぐロック"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2800,6 +3490,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sperren nach"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ロックまでの時間"
           }
         },
         "tr" : {
@@ -2825,6 +3521,12 @@
             "value" : "Jetzt sperren"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今すぐロック"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2846,6 +3548,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schloss mit digitalem Regen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "錠とデジタルレイン"
           }
         },
         "tr" : {
@@ -2871,6 +3579,12 @@
             "value" : "Schloss mit Sonnenuntergang"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "錠と夕日"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2894,6 +3608,12 @@
             "value" : "Schloss mit Terminal-Prompt"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "錠とターミナルプロンプト"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2914,6 +3634,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sperrt bei Ruhezustand, Bildschirmsperre, Nutzerwechsel"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スリープ、画面ロック、ユーザ切り替え時に再びロック"
           }
         },
         "tr" : {
@@ -2939,6 +3665,12 @@
             "value" : "Sperrt heute um %@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日の%@にロック"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2960,6 +3692,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sperrt morgen um %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "明日の%@にロック"
           }
         },
         "tr" : {
@@ -2984,6 +3722,12 @@
             "value" : "QR-Code wird gesucht"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QRコードを探しています"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3004,6 +3748,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "MD5-basierte Codes werden nicht unterstützt."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MD5ベースのコードには対応していません。"
           }
         },
         "tr" : {
@@ -3029,6 +3779,12 @@
             "value" : "Wie macOS"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOSに合わせる"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3047,6 +3803,12 @@
       "comment" : "Theme name.",
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matrix"
+          }
+        },
+        "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Matrix"
@@ -3075,6 +3837,12 @@
             "value" : "Menüleiste"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メニューバー"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3095,6 +3863,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Symbol in der Menüleiste"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メニューバーアイコン"
           }
         },
         "tr" : {
@@ -3120,6 +3894,12 @@
             "value" : "Mehr"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "その他"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3140,6 +3920,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die meisten Dienste verwenden SHA-1, 6 Ziffern und 30 Sekunden. Ändere diese Werte nur, wenn der Dienst es verlangt."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ほとんどのサービスはSHA-1、6桁、30秒を使用します。サービス側の指定がある場合にのみ変更してください。"
           }
         },
         "tr" : {
@@ -3165,6 +3951,12 @@
             "value" : "Nach vorne bewegen"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前へ移動"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3186,6 +3978,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nach hinten bewegen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "後ろへ移動"
           }
         },
         "tr" : {
@@ -3210,6 +4008,12 @@
             "value" : "Konten auf dein Smartphone übertragen"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウントをスマートフォンに移す"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3230,6 +4034,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Übertrage deine Konten aus Google Authenticator oder füge eines per QR-Code oder Einrichtungsschlüssel hinzu."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google Authenticatorからアカウントを移すか、QRコードまたはセットアップキーで追加できます。"
           }
         },
         "tr" : {
@@ -3255,6 +4065,12 @@
             "value" : "Weiter"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次へ"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3275,6 +4091,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Noch keine Konten"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウントはまだありません"
           }
         },
         "tr" : {
@@ -3299,6 +4121,12 @@
             "value" : "Es wurde keine Kamera gefunden."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カメラが見つかりませんでした。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3319,6 +4147,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keine Datei ausgewählt"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイルが選択されていません"
           }
         },
         "tr" : {
@@ -3343,6 +4177,12 @@
             "value" : "Keine Treffer"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一致なし"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3363,6 +4203,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keines deiner Konten kann als QR-Code angezeigt werden."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QRコードとして表示できるアカウントがありません。"
           }
         },
         "tr" : {
@@ -3388,6 +4234,12 @@
             "value" : "Keine Treffer für „%@“."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”に一致するものはありません。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3405,6 +4257,12 @@
     "OK" : {
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
@@ -3432,6 +4290,12 @@
             "value" : "Öffne auf deinem Smartphone **Google Authenticator**"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スマートフォンで**Google Authenticator**を開く"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3452,6 +4316,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Öffne auf deinem Smartphone deine Authenticator-App"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スマートフォンで認証アプリを開く"
           }
         },
         "tr" : {
@@ -3476,6 +4346,12 @@
             "value" : "Nur 6- oder 8-stellige Codes werden unterstützt."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6桁または8桁のコードにのみ対応しています。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3498,6 +4374,12 @@
             "value" : "Backup öffnen"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バックアップを開く"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3518,6 +4400,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Öffne eine .authbar-Datei, die du exportiert hast"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "書き出した.authbarファイルを開く"
           }
         },
         "tr" : {
@@ -3543,6 +4431,12 @@
             "value" : "Ohne Touch ID geöffnet für"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touch IDなしで開ける残り時間"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3563,6 +4457,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wird geöffnet …"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開いています…"
           }
         },
         "tr" : {
@@ -3587,6 +4487,12 @@
             "value" : "Orange"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オレンジ"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3609,6 +4515,12 @@
             "value" : "Färbt das Symbol in den Farben des Designs. Hell und Dunkel verwenden deine Akzentfarbe."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アイコンをテーマの色で表示します。“ライト”と“ダーク”ではアクセントカラーが使われます。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3629,6 +4541,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Passphrase"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パスフレーズ"
           }
         },
         "tr" : {
@@ -3654,6 +4572,12 @@
             "value" : "Pausiert · danach wieder %@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一時停止中 · 終了後は%@に戻る"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3675,6 +4599,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Intervall"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有効期間"
           }
         },
         "tr" : {
@@ -3700,6 +4630,12 @@
             "value" : "Oben anheften"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一番上にピンで固定"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3720,6 +4656,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pink"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ピンク"
           }
         },
         "tr" : {
@@ -3745,6 +4687,12 @@
             "value" : "Angeheftet"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ピンで固定"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3765,6 +4713,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wird vorbereitet …"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "準備中…"
           }
         },
         "tr" : {
@@ -3790,6 +4744,12 @@
             "value" : "Zurück"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前へ"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3810,6 +4770,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Violett"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パープル"
           }
         },
         "tr" : {
@@ -3835,6 +4801,12 @@
             "value" : "QR-Codes"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QRコード"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3855,6 +4827,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AuthBar beenden"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBarを終了"
           }
         },
         "tr" : {
@@ -3880,6 +4858,12 @@
             "value" : "Bereit"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "追加可能"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3901,6 +4885,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Umbenennen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名称変更"
           }
         },
         "tr" : {
@@ -3925,6 +4915,12 @@
             "value" : "Konto umbenennen"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウントの名称変更"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3945,6 +4941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Umbenennen …"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名称変更…"
           }
         },
         "tr" : {
@@ -3970,6 +4972,12 @@
             "value" : "Erforderlich"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "必須"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3990,6 +4998,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AuthBar-Backup wiederherstellen …"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBarバックアップを復元…"
           }
         },
         "tr" : {
@@ -4014,6 +5028,12 @@
             "value" : "AuthBar-Backup wiederherstellen"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBarバックアップを復元"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4034,6 +5054,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aus einer .authbar-Datei wiederherstellen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ".authbarファイルから復元します。"
           }
         },
         "tr" : {
@@ -4058,6 +5084,12 @@
             "value" : "Jetzt prüfen"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今すぐ確認"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4078,6 +5110,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konten prüfen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウントを確認"
           }
         },
         "tr" : {
@@ -4102,6 +5140,12 @@
             "value" : "Riskant. Wer diesen Mac benutzen kann, kann deine Codes lesen, bis der Timer abläuft. Sperre jetzt, wenn du den Mac verlässt."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "危険です。タイマーが終了するまで、このMacを使える人は誰でもコードを見ることができます。席を離れるときは今すぐロックしてください。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4122,6 +5166,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Riskant. Solange AuthBar geöffnet bleibt, kann jeder, der diesen Mac benutzen kann, deine Codes lesen, auch nach dem Ruhezustand. Aktiviere das nur an einem Ort, dem du vertraust."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "危険です。AuthBarを開いたままにしている間は、Macがスリープしたあとでも、このMacを使える人は誰でもコードを見ることができます。信頼できる場所でのみオンにしてください。"
           }
         },
         "tr" : {
@@ -4145,6 +5195,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "„%@“ gesichert"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”を保存しました"
           }
         },
         "tr" : {
@@ -4199,6 +5255,12 @@
             }
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld件のアカウントすべてを、名前、ピン固定、並び順とともに、パスフレーズで暗号化したファイルに保存します。このMacまたは別のMacで、“アカウントを追加” › “バックアップファイル”から復元できます。"
+          }
+        },
         "tr" : {
           "variations" : {
             "plural" : {
@@ -4234,6 +5296,12 @@
             "value" : "QR-Code scannen"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QRコードをスキャン"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4254,6 +5322,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Einrichtungs-QR-Code scannen …"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セットアップ用QRコードをスキャン…"
           }
         },
         "tr" : {
@@ -4278,6 +5352,12 @@
             "value" : "Einrichtungs-QR-Code scannen"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セットアップ用QRコードをスキャン"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4298,6 +5378,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scanne jeden Code, den AuthBar anzeigt"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBarに表示されるコードを1つずつスキャン"
           }
         },
         "tr" : {
@@ -4322,6 +5408,12 @@
             "value" : "Scanne die Export-QR-Codes von deinem Smartphone"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スマートフォンに表示された書き出し用QRコードをスキャン"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4344,6 +5436,12 @@
             "value" : "Scanne diesen Code"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このコードをスキャン"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4364,6 +5462,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scannen, dann den nächsten anzeigen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スキャンしてから次のコードを表示"
           }
         },
         "tr" : {
@@ -4395,6 +5499,12 @@
             "value" : "Scanned %1$lld of %2$lld"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$lld個中%1$lld個をスキャン済み"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4415,6 +5525,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konten durchsuchen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウントを検索"
           }
         },
         "tr" : {
@@ -4439,6 +5555,12 @@
             "value" : "Geheimschlüssel bleiben im Schlüsselbund dieses Mac"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "シークレットはこのMacのキーチェーンに保管されます"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4461,6 +5583,12 @@
             "value" : "Geheimschlüssel bleiben im Schlüsselbund dieses Mac. AuthBar synchronisiert nie, verbindet sich nie mit dem Netzwerk und exportiert nur auf deinen Wunsch, mit Touch ID."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "シークレットはこのMacのキーチェーンに保管されます。AuthBarは同期もネットワーク接続も行わず、書き出しはあなたが求めたときにだけ、Touch IDで確認してから行います。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4481,6 +5609,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sicherheit"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セキュリティ"
           }
         },
         "tr" : {
@@ -4506,6 +5640,12 @@
             "value" : "Dienst"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サービス"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4526,6 +5666,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Einstellungen …"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定…"
           }
         },
         "tr" : {
@@ -4551,6 +5697,12 @@
             "value" : "Schlüssel"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セットアップキー"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4572,6 +5724,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schild"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "シールド"
           }
         },
         "tr" : {
@@ -4597,6 +5755,12 @@
             "value" : "Schild mit Schloss"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "錠付きシールド"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4617,6 +5781,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "QR-Codes anzeigen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QRコードを表示"
           }
         },
         "tr" : {
@@ -4641,6 +5811,12 @@
             "value" : "Halte den Einrichtungs-QR-Code vor die Kamera"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セットアップ用QRコードをカメラにかざしてください"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4661,6 +5837,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zeigt deine Konten als Übertragungs-QR-Codes von Google Authenticator. Die meisten Authenticator-Apps können sie scannen, auch Google Authenticator."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウントをGoogle Authenticatorの移行用QRコードとして表示します。Google Authenticatorをはじめ、ほとんどの認証アプリでスキャンできます。"
           }
         },
         "tr" : {
@@ -4685,6 +5867,12 @@
             "value" : "Etwas ist schiefgelaufen"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "問題が発生しました"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4707,6 +5895,12 @@
             "value" : "Quellcode"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ソースコード"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4725,6 +5919,12 @@
       "comment" : "Theme name.",
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synthwave"
+          }
+        },
+        "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Synthwave"
@@ -4753,6 +5953,12 @@
             "value" : "System"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システム"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4773,6 +5979,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "„System“ folgt deinem Mac. Matrix, Amber Terminal und Synthwave sind immer dunkel und behalten ihre eigenen Farben."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“システム”はMacの外観に従います。Matrix、Amber Terminal、Synthwaveは常にダークで、独自の色を使います。"
           }
         },
         "tr" : {
@@ -4797,6 +6009,12 @@
             "value" : "Dieser QR-Code stammt aus einem anderen Export. Schließe erst diesen ab oder schließe das Fenster und beginne neu."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "そのQRコードは別の書き出しのものです。先に現在の書き出しを完了するか、閉じてやり直してください。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4817,6 +6035,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dieser QR-Code ist kein Google Authenticator-Export."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "そのQRコードはGoogle Authenticatorの書き出し用QRコードではありません。"
           }
         },
         "tr" : {
@@ -4841,6 +6065,12 @@
             "value" : "Das ist ein Google Authenticator-Export. Verwende dafür den Tab „%@“."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これはGoogle Authenticatorの書き出し用QRコードです。“%@”タブを使用してください。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4861,6 +6091,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Das ist ein Code für ein einzelnes Konto. Verwende dafür den Tab „%@“."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これは1つのアカウント用のコードです。“%@”タブを使用してください。"
           }
         },
         "tr" : {
@@ -4885,6 +6121,12 @@
             "value" : "Das Konto hat keinen Geheimschlüssel."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウントにシークレットキーがありません。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4905,6 +6147,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Das Backup konnte nicht verschlüsselt werden."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バックアップを暗号化できませんでした。"
           }
         },
         "tr" : {
@@ -4929,6 +6177,12 @@
             "value" : "Die Backup-Datei ist beschädigt."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バックアップファイルが破損しています。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4949,6 +6203,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Kamera konnte nicht gestartet werden."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カメラを起動できませんでした。"
           }
         },
         "tr" : {
@@ -4973,6 +6233,12 @@
             "value" : "Das Code-Intervall liegt außerhalb des zulässigen Bereichs."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コードの有効期間が範囲外です。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4993,6 +6259,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Export-QR-Code konnte nicht gelesen werden. Scanne ihn noch einmal."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "書き出し用QRコードを読み取れませんでした。もう一度スキャンしてください。"
           }
         },
         "tr" : {
@@ -5017,6 +6289,12 @@
             "value" : "Der Schlüssel ist der Text, den ein Dienst neben seinem QR-Code anzeigt, manchmal auch Geheimschlüssel genannt."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セットアップキーは、サービスがQRコードの横に表示する文字列です。シークレットキーと呼ばれることもあります。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5037,6 +6315,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die beim Export festgelegte"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "書き出し時に設定したもの"
           }
         },
         "tr" : {
@@ -5061,6 +6345,12 @@
             "value" : "Die Passphrase ist falsch oder die Backup-Datei ist beschädigt."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パスフレーズが間違っているか、バックアップファイルが破損しています。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5081,6 +6371,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Passphrasen stimmen nicht überein."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パスフレーズが一致しません。"
           }
         },
         "tr" : {
@@ -5105,6 +6401,12 @@
             "value" : "Der Geheimschlüssel wird dauerhaft von diesem Mac entfernt. Stelle sicher, dass du dich bei diesem Konto noch auf anderem Weg anmelden kannst."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "シークレットはこのMacから完全に削除されます。別の方法でこのアカウントにサインインできることを確認してください。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5125,6 +6427,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Geheimschlüssel ist kein gültiges Base32."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "シークレットキーが有効なBase32ではありません。"
           }
         },
         "tr" : {
@@ -5149,6 +6457,12 @@
             "value" : "Der Einrichtungscode enthält keinen Geheimschlüssel."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セットアップ用コードにシークレットキーがありません。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5169,6 +6483,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Einrichtungsschlüssel ist ungültig. Er darf nur die Buchstaben A–Z und die Ziffern 2–7 enthalten."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セットアップキーが無効です。使用できるのは英字A–Zと数字2–7だけです。"
           }
         },
         "tr" : {
@@ -5193,6 +6513,12 @@
             "value" : "Design"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "テーマ"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5213,6 +6539,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dieser QR-Code ist kein Google Authenticator-Export."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このQRコードはGoogle Authenticatorの書き出し用QRコードではありません。"
           }
         },
         "tr" : {
@@ -5237,6 +6569,12 @@
             "value" : "Dieser QR-Code ist kein Authenticator-Einrichtungscode."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このQRコードは認証アプリのセットアップ用コードではありません。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5257,6 +6595,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dieses Konto ist bereits in AuthBar."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このアカウントはすでにAuthBarにあります。"
           }
         },
         "tr" : {
@@ -5281,6 +6625,12 @@
             "value" : "Dieses Backup wurde mit einer neueren Version von AuthBar erstellt. Aktualisiere AuthBar, um es zu importieren."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このバックアップは新しいバージョンのAuthBarで作成されました。読み込むにはAuthBarをアップデートしてください。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5301,6 +6651,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diese Datei ist kein AuthBar-Backup."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このファイルはAuthBarバックアップではありません。"
           }
         },
         "tr" : {
@@ -5326,6 +6682,12 @@
             "value" : "Kacheln"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タイル"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5346,6 +6708,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Übertragungs-QR-Code"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移行用QRコード"
           }
         },
         "tr" : {
@@ -5370,6 +6738,12 @@
             "value" : "Aktivieren …"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オンにする…"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5390,6 +6764,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erneut eingeben"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もう一度入力"
           }
         },
         "tr" : {
@@ -5414,6 +6794,12 @@
             "value" : "Base32-Schlüssel von Hand eingeben"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Base32キーを手入力"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5436,6 +6822,12 @@
             "value" : "Unbekannter OTP-Typ."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不明なOTPタイプです。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5456,6 +6848,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unbekannter Algorithmus."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不明なアルゴリズムです。"
           }
         },
         "tr" : {
@@ -5481,6 +6879,12 @@
             "value" : "Entsperren"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ロックを解除"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5501,6 +6905,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unbenanntes Konto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名称未設定のアカウント"
           }
         },
         "tr" : {
@@ -5525,6 +6935,12 @@
             "value" : "Loslösen"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ピン固定を解除"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5545,6 +6961,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nicht unterstützter OTP-Typ „%@“."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OTPタイプ“%@”には対応していません。"
           }
         },
         "tr" : {
@@ -5569,6 +6991,12 @@
             "value" : "Nicht unterstützter Algorithmus „%@“."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アルゴリズム“%@”には対応していません。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5589,6 +7017,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nicht unterstützte Ziffernanzahl oder nicht unterstütztes Code-Intervall."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この桁数またはコードの有効期間には対応していません。"
           }
         },
         "tr" : {
@@ -5613,6 +7047,12 @@
             "value" : "Nicht unterstützte Ziffernanzahl."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この桁数には対応していません。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5633,6 +7073,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verwende Touch ID oder dein Mac-Passwort, um deine Codes zu sehen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コードを表示するには、Touch IDまたはMacのパスワードを使用してください。"
           }
         },
         "tr" : {
@@ -5657,6 +7103,12 @@
             "value" : "Verwende eine Passphrase mit mindestens %lld Zeichen."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld文字以上のパスフレーズを使用してください。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5677,6 +7129,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verwendet ein Intervall von %lld Sekunden, das Google Authenticator-Exporte nicht übertragen können."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有効期間が%lld秒のため、Google Authenticatorの書き出し形式には含められません。"
           }
         },
         "tr" : {
@@ -5701,6 +7159,12 @@
             "value" : "Version"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バージョン"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5721,6 +7185,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Warten auf den ersten QR-Code …"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最初のQRコードを待っています…"
           }
         },
         "tr" : {
@@ -5745,6 +7215,12 @@
             "value" : "Website"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Webサイト"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5767,6 +7243,12 @@
             "value" : "Deine Codes bleiben die nächsten 24 Stunden ohne Touch ID sichtbar, auch nach dem Ruhezustand deines Mac oder bei gesperrtem Bildschirm. Wer diesen Mac benutzen kann, kann sie lesen."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今後24時間は、Macがスリープしたり画面がロックされたりしたあとでも、Touch IDなしでコードが表示されます。このMacを使える人は誰でもコードを見ることができます。"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5787,6 +7269,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Du findest ihn in den Zwei-Faktor-Einstellungen der Website, meist unter „Authenticator-App“."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Webサイトの2要素認証設定にあり、通常は“認証アプリ”の項目に表示されます。"
           }
         },
         "tr" : {
@@ -5812,6 +7300,12 @@
             "value" : "deine Authenticator-Konten exportieren"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "認証アカウントの書き出し"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5833,6 +7327,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stunden"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時間"
           }
         },
         "tr" : {
@@ -5858,6 +7358,12 @@
             "value" : "24 Stunden geöffnet bleiben"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBarを24時間開いたままにする"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5879,6 +7385,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Minuten"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分"
           }
         },
         "tr" : {
@@ -5904,6 +7416,12 @@
             "value" : "Sekunden"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "秒"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5925,6 +7443,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "deine Authenticator-Codes entsperren"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "認証コードのロック解除"
           }
         },
         "tr" : {

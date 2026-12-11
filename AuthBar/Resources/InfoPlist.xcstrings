@@ -17,6 +17,12 @@
             "value" : "AuthBar Backup"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBarバックアップ"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -45,6 +51,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AuthBar uses the camera only while you scan a setup or Google Authenticator export QR code. Frames are processed in memory and never saved."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBarは、セットアップ用QRコードまたはGoogle Authenticatorの書き出し用QRコードをスキャンする間だけカメラを使用します。映像はメモリ内で処理され、保存されることはありません。"
           }
         },
         "tr" : {

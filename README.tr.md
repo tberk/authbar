@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="README.md">English</a> · <a href="README.de.md">Deutsch</a> · <a href="README.zh-Hans.md">简体中文</a> · Türkçe
+  <a href="README.md">English</a> · <a href="README.de.md">Deutsch</a> · <a href="README.zh-Hans.md">简体中文</a> · Türkçe · <a href="README.ja.md">日本語</a>
 </p>
 
 <p align="center">
