@@ -140,7 +140,7 @@ struct PanelView: View {
         } else {
             AccountListView(accounts: visible, onCopied: copied)
                 // Kept faint so the rows stay easy to read.
-                .background { if Theme.hasDigitalRain { MatrixRain(intensity: 0.3, paused: !model.isPanelVisible) } }
+                .background { ThemeBackdrop(intensity: 0.3, paused: !model.isPanelVisible) }
         }
     }
 
@@ -200,6 +200,9 @@ private struct LockedView: View {
     @Environment(AppModel.self) private var model
     let unlock: () -> Void
 
+    /// A busy backdrop would show through the prompt, so it gets a box of its own.
+    private var isBoxed: Bool { Theme.backdrop?.boxesLockPrompt ?? false }
+
     var body: some View {
         VStack(spacing: 14) {
             Image(systemName: "lock")
@@ -232,18 +235,17 @@ private struct LockedView: View {
             .keyboardShortcut(.defaultAction)
             .disabled(model.lockState == .unlocking)
         }
-        .padding(.horizontal, Theme.hasDigitalRain ? 20 : 36)
-        .padding(.vertical, Theme.hasDigitalRain ? 22 : 0)
+        .padding(.horizontal, isBoxed ? 20 : 36)
+        .padding(.vertical, isBoxed ? 22 : 0)
         .background {
-            // The prompt is boxed so it stays readable over the rain.
-            if Theme.hasDigitalRain {
+            if isBoxed {
                 RoundedRectangle(cornerRadius: Theme.radius(10)).fill(Theme.panel)
                     .overlay { RoundedRectangle(cornerRadius: Theme.radius(10)).strokeBorder(Theme.edge) }
             }
         }
-        .padding(.horizontal, Theme.hasDigitalRain ? 28 : 0)
+        .padding(.horizontal, isBoxed ? 28 : 0)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background { if Theme.hasDigitalRain { MatrixRain(paused: !model.isPanelVisible) } }
+        .background { ThemeBackdrop(paused: !model.isPanelVisible) }
     }
 }
 
