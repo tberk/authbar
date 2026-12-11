@@ -101,7 +101,8 @@ When you add or change text:
 
 `swift scripts/check-strings.swift` checks every translation: none missing,
 none stale, and each one keeps the placeholders (`%@`, `%lld`) of the English
-text.
+text. It also checks that "Touch ID" is joined by a no-break space (U+00A0) in
+translations, so the name never wraps onto two lines.
 
 ### Adding a language
 

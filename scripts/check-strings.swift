@@ -8,7 +8,9 @@
 //   - it uses the same placeholders (%@, %lld, ...) as the English text, so a
 //     translation can't crash the app or show the wrong value;
 //   - a plural has an "other" form, and no form uses a placeholder the English
-//     text lacks.
+//     text lacks;
+//   - a product name made of two words, such as Touch ID, is joined by a
+//     no-break space, so it can't wrap onto two lines.
 // No string may be stale, which means the code no longer uses it.
 //
 // This doesn't judge wording. See CONTRIBUTING.md, "Translations".
@@ -53,6 +55,10 @@ func arguments(in format: String, substitutions: [String: Argument] = [:], own: 
     return found
 }
 
+/// Names that must stay on one line, as written with an ordinary space. The
+/// English text is exempt: its layout is checked in the English screenshots.
+let unbreakableNames = ["Touch ID", "触控 ID"]
+
 var problems: [String] = []
 var supported: Set<String> = []
 var loaded: [(path: String, source: String, strings: [String: JSON])] = []
@@ -84,6 +90,9 @@ func check(unit: JSON?, where place: String, isSource: Bool, expected: Set<Argum
         if value.isEmpty { problems.append("\(place): is empty") }
         if unit["state"] as? String != "translated" {
             problems.append("\(place): is marked “\(unit["state"] as? String ?? "?")”, not translated")
+        }
+        for name in unbreakableNames where value.contains(name) {
+            problems.append("\(place): join “\(name)” with a no-break space (U+00A0) so it stays on one line")
         }
     }
     let used = arguments(in: value, substitutions: substitutions, own: own)
