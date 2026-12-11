@@ -79,6 +79,9 @@ Every export asks for Touch ID again.
 MAKE IT YOURS
 Follow the system appearance, or pick a theme: Light, Dark, Matrix with green codes and falling digital rain, Amber Terminal with a glowing phosphor screen, or Synthwave with neon codes over a glowing grid.
 
+LANGUAGES
+English, German, Simplified Chinese, Turkish and Japanese.
+
 AuthBar lives only in the menu bar: no Dock icon, no main window. It can start at login so your codes are always one click away.
 
 AuthBar is open source: github.com/tberk/authbar
@@ -155,21 +158,37 @@ Keep AuthBar open for 24 hours
 ## Version 1.3.0
 
 Promotional text and keywords are unchanged from 1.0. The description's "MAKE IT
-YOURS" paragraph now names the two new themes, and screenshot 5 shows them.
+YOURS" paragraph now names the two new themes, a new "LANGUAGES" paragraph lists
+the languages, and screenshot 5 shows the new themes.
 
 ### What's New (4000)
 
 ```
-Two new themes, and tiles for your accounts
+Two new themes, tiles for your accounts, and four new languages
 
 New themes in Settings › Appearance
 • Amber Terminal: glowing amber codes on a phosphor screen with scanlines, and a countdown made of blocks.
 • Synthwave: pink-to-cyan neon codes over a glowing grid and a starry sky.
 • Like Matrix, both are always dark and keep their own colours, so the accent colour doesn't apply to them. Their animated backgrounds pause when Reduce Motion is on.
+• Matrix is refined: deeper digital rain, glowing codes and a darker background.
 
 Tiles
 • Accounts now show as tiles, so more of them fit in the panel. Hover a tile to see its code, click to copy.
-• Prefer the list? Switch back in Settings › Appearance › Accounts.
+• Prefer the list? Switch back in Settings › General › Layout.
+
+Menu bar icon
+• Three new icons in the style of the Matrix, Amber Terminal and Synthwave themes, for any theme.
+• Colour icon, in Settings › General, paints the icon in your theme's colours. It's off by default, and Increase Contrast keeps the icon monochrome.
+
+Languages
+• AuthBar is now available in German, Simplified Chinese, Turkish and Japanese, and follows the language of your Mac.
+
+Settings
+• Settings is now split into General, Appearance, Security, Backup and About panes, and reopens the last one you used.
+• About shows the version, links to the website and source code, and how your secrets are kept.
+
+Fixes
+• Pinning and unpinning an account no longer moves other accounts. An unpinned account returns to where it was before it was pinned.
 ```
 
 ## Screenshots
@@ -195,17 +214,18 @@ HOW TO USE IT (no login, no demo account needed)
 - Click Unlock and use Touch ID or the Mac password.
 - Click + > Enter Setup Key. Enter any Issuer (e.g. Example) and Account name (e.g. reviewer@example.com), Secret key JBSWY3DPEHPK3PXP, then click Add Account.
 - Hover the account's tile to see the 6-digit code and the 30 s countdown. Click it to copy. Type in the search field and press Return to copy the top match.
-- Right-click a tile to pin, rename or delete it. Drag tiles to reorder. Settings > Appearance > Accounts switches between tiles and a list.
+- Right-click a tile to pin, rename or delete it. Drag tiles to reorder. Settings > General > Layout switches between tiles and a list.
 - + > Scan Setup QR Code uses the Mac camera to read an otpauth:// QR code from any website's two-factor setup page. + > Import from Google Authenticator reads the transfer QR codes from Google Authenticator's Transfer accounts > Export screen.
 - ... (More) > Export Accounts saves an encrypted .authbar backup (asks for Touch ID and a passphrase) or shows transfer QR codes for a phone. + > Restore AuthBar Backup opens that file again.
-- ... > Settings: launch at login, theme (System, Light, Dark, Matrix, Amber Terminal, Synthwave) and lock timeout. The app also locks when the Mac sleeps or the screen locks.
+- ... > Settings has five panes. General: launch at login, account layout and the menu bar icon. Appearance: theme (System, Light, Dark, Matrix, Amber Terminal, Synthwave) and accent colour. Security: lock timeout, and Keep open for 24 hours (asks for Touch ID or the password first). Backup: export and import. About: version and links.
+- The app also locks when the Mac sleeps or the screen locks.
 No sample files are needed; the setup key above is enough to try every feature.
 
 EXTERNAL SERVICES
 None. AuthBar uses no external services, servers, SDKs, analytics, authentication, payment or AI services. It has no network entitlement. It uses only Apple system frameworks on the device: Keychain and LocalAuthentication (Touch ID), AVFoundation and Vision (reading QR codes in memory), CryptoKit (backup encryption) and ServiceManagement (launch at login).
 
 REGIONAL DIFFERENCES
-None. The app works the same in all regions. The interface is in English.
+None. The app works the same in all regions. The interface is in English, German, Simplified Chinese, Turkish and Japanese, and follows the language set for the Mac. To review another language, choose it for AuthBar in System Settings > General > Language & Region > Applications.
 
 REGULATED INDUSTRY / THIRD-PARTY MATERIAL
 Not applicable. AuthBar is not in a regulated industry and contains no third-party content. It implements the open TOTP/HOTP standards (RFC 6238/4226) and the publicly documented otpauth:// URI format. It is not affiliated with Google; "Google Authenticator" is named only to describe import and export compatibility.
