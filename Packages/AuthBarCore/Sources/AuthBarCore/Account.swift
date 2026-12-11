@@ -8,16 +8,22 @@ public struct Account: Codable, Identifiable, Hashable, Sendable {
     public var name: String
     public var parameters: OTPParameters
     public var isPinned: Bool
+    /// Place in the unpinned list. A pinned account keeps it, so unpinning
+    /// puts the account back where it was.
     public var sortIndex: Int
+    /// Place among pinned accounts. Accounts pinned before this existed have
+    /// none and fall back to `sortIndex`.
+    public var pinIndex: Int?
 
     public init(id: UUID = UUID(), issuer: String, name: String, parameters: OTPParameters = .standard,
-                isPinned: Bool = false, sortIndex: Int = 0) {
+                isPinned: Bool = false, sortIndex: Int = 0, pinIndex: Int? = nil) {
         self.id = id
         self.issuer = issuer
         self.name = name
         self.parameters = parameters
         self.isPinned = isPinned
         self.sortIndex = sortIndex
+        self.pinIndex = pinIndex
     }
 
     public var displayTitle: String { issuer.isEmpty ? name : issuer }

@@ -264,11 +264,7 @@ final class AppModel {
     }
 
     func togglePin(_ account: Account) {
-        var updated = account
-        updated.isPinned.toggle()
-        // Land at the end of the destination section.
-        updated.sortIndex = AccountList.nextSortIndex(accounts)
-        save([updated])
+        save([AccountList.togglingPin(account, in: accounts)])
     }
 
     func move(pinned: Bool, from source: IndexSet, to destination: Int) {
