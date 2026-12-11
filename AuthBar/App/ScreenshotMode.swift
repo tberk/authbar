@@ -27,6 +27,7 @@ enum ScreenshotMode {
         let noAction = PanelActions(addAccount: { _ in }, openSettings: {}, exportAccounts: {}, lock: {}, unlock: {}, quit: {}, close: {})
 
         let savedTheme = model.settings.theme
+        let savedPane = model.settings.settingsPane
         // System would only repeat Light or Dark.
         for theme in AppTheme.allCases where theme != .system {
             // Codes are live; each theme waits for a fresh window so no countdown is caught expiring.
@@ -76,10 +77,14 @@ enum ScreenshotMode {
             await capture(AddAccountView(initialMode: .manual, close: {}), model: model, appearance: appearance,
                           title: String(localized: "Add Account"), to: output.appendingPathComponent("manual-\(suffix).png"))
 
-            await capture(SettingsView(), model: model, appearance: appearance, title: String(localized: "AuthBar Settings"),
-                          to: output.appendingPathComponent("settings-\(suffix).png"))
+            for pane in SettingsPane.allCases {
+                model.settings.settingsPane = pane
+                await capture(SettingsView(), model: model, appearance: appearance, title: String(localized: pane.title),
+                              to: output.appendingPathComponent("settings-\(pane.rawValue)-\(suffix).png"))
+            }
         }
         model.settings.theme = savedTheme
+        model.settings.settingsPane = savedPane
         print("Wrote screenshots to \(output.path)")
         NSApp.terminate(nil)
     }

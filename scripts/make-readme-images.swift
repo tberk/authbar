@@ -133,7 +133,7 @@ struct WindowSet: View {
                         detail: "Scan the export QR codes, review, then add", dark: dark)
             }
             VStack(spacing: 26) {
-                Framed(image: shot("settings-\(suffix).png"), radius: 16, dark: dark)
+                Framed(image: shot("settings-security-\(suffix).png"), radius: 16, dark: dark)
                 Caption(title: "Locks itself", detail: "After a timeout, on sleep, screen lock or user switch",
                         dark: dark)
             }
@@ -427,7 +427,7 @@ func renderAppStore() {
                  detail: "Touch ID to open. Locks on sleep and screen lock. Secrets stay in this Mac’s Keychain, and AuthBar never connects to the network.") {
         HStack(alignment: .center, spacing: 40) {
             Framed(image: shot("locked-dark.png"), dark: true)
-            Framed(image: shot("settings-dark.png"), radius: 16, dark: true)
+            Framed(image: shot("settings-security-dark.png"), radius: 16, dark: true)
         }
     }, to: "04-private.png", in: appStoreOut)
 

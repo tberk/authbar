@@ -68,6 +68,11 @@ final class AppSettings {
         return theme.custom?.menuBarTint ?? Theme.accentChoice.menuBarTint
     }
 
+    /// The Settings pane that was open last, shown again the next time.
+    var settingsPane: SettingsPane {
+        didSet { defaults.set(settingsPane.rawValue, forKey: "settingsPane") }
+    }
+
     /// Lets the window owner repaint chrome that SwiftUI doesn't draw.
     @ObservationIgnored var onThemeChange: (() -> Void)?
     @ObservationIgnored var onMenuBarIconChange: (() -> Void)?
@@ -87,6 +92,7 @@ final class AppSettings {
         density = storedDensity
         menuBarIcon = UserDefaults.standard.string(forKey: "menuBarIcon").flatMap(MenuBarIcon.init) ?? .shield
         menuBarIconUsesColor = UserDefaults.standard.bool(forKey: "menuBarIconUsesColor")
+        settingsPane = UserDefaults.standard.string(forKey: "settingsPane").flatMap(SettingsPane.init) ?? .general
         launchAtLogin = SMAppService.mainApp.status == .enabled
         Theme.apply(storedTheme)
         Theme.apply(accent: storedAccent)
