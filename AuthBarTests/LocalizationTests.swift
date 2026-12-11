@@ -4,10 +4,12 @@ import Testing
 @testable import AuthBar
 
 struct LocalizationTests {
-    /// The English strings, whatever language the Mac running the tests uses.
-    private static func english() throws -> Bundle {
-        try #require(Bundle.main.path(forResource: "en", ofType: "lproj").flatMap(Bundle.init(path:)))
+    /// One language's strings, whatever language the Mac running the tests uses.
+    private static func strings(_ language: String) throws -> Bundle {
+        try #require(Bundle.main.path(forResource: language, ofType: "lproj").flatMap(Bundle.init(path:)))
     }
+
+    private static func english() throws -> Bundle { try strings("en") }
 
     /// Counts pick their form from the catalog, not from code.
     @Test func englishPluralsComeFromTheCatalog() throws {
@@ -20,6 +22,28 @@ struct LocalizationTests {
         #expect(String(localized: "\(1) seconds left", bundle: en) == "1 second left")
         #expect(String(localized: "Added \(3), skipped \(1) duplicates", bundle: en) == "Added 3, skipped 1 duplicate")
         #expect(String(localized: "Added \(1), skipped \(2) duplicates", bundle: en) == "Added 1, skipped 2 duplicates")
+    }
+
+    /// German has its own singular forms, and puts the counts where its grammar wants them.
+    @Test func germanPluralsComeFromTheCatalog() throws {
+        let de = try Self.strings("de")
+        #expect(String(localized: "\(1) matches", bundle: de) == "1 Treffer")
+        #expect(String(localized: "\(1) QR codes to go", bundle: de) == "Noch 1 QR-Code")
+        #expect(String(localized: "\(2) QR codes to go", bundle: de) == "Noch 2 QR-Codes")
+        #expect(String(localized: "Add \(1) Accounts", bundle: de) == "Konto hinzufügen")
+        #expect(String(localized: "Add \(3) Accounts", bundle: de) == "3 Konten hinzufügen")
+        #expect(String(localized: "\(1) seconds left", bundle: de) == "Noch 1 Sekunde")
+        #expect(String(localized: "Added \(3), skipped \(1) duplicates", bundle: de) == "3 hinzugefügt, 1 Duplikat übersprungen")
+        #expect(String(localized: "Added \(1), skipped \(2) duplicates", bundle: de) == "1 hinzugefügt, 2 Duplikate übersprungen")
+        #expect(String(localized: "\(2) of \(3) QR codes scanned", bundle: de) == "2 von 3 QR-Codes gescannt")
+    }
+
+    /// The system's German prompt reads “„AuthBar“ möchte …”, so each reason ends in an infinitive.
+    @Test func germanTouchIDReasonsFitTheSystemPrompt() throws {
+        let de = try Self.strings("de")
+        #expect(String(localized: "unlock your authenticator codes", bundle: de) == "deine Authenticator-Codes entsperren")
+        #expect(String(localized: "export your authenticator accounts", bundle: de) == "deine Authenticator-Konten exportieren")
+        #expect(String(localized: "keep AuthBar open for 24 hours", bundle: de) == "24 Stunden geöffnet bleiben")
     }
 
     /// AuthBarCore's errors carry no text. Without the app's wording, a view

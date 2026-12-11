@@ -74,7 +74,8 @@ swift scripts/build-site.swift build.noindex/site       # the website builds in 
 ## Translations
 
 The app, the website and the README are written in English and translated from
-it. Planned languages: German, Simplified Chinese, Turkish and Japanese.
+it. German is available. Planned languages: Simplified Chinese, Turkish and
+Japanese.
 Corrections to a translation are welcome as ordinary pull requests.
 
 ### Text in the app

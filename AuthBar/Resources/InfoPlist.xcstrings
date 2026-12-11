@@ -5,6 +5,12 @@
       "comment" : "The kind of an .authbar file, as Finder shows it.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar-Backup"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17,6 +23,12 @@
       "comment" : "Shown by macOS when AuthBar first asks to use the camera.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar verwendet die Kamera nur, während du einen Einrichtungs-QR-Code oder einen Export-QR-Code von Google Authenticator scannst. Die Bilder werden im Arbeitsspeicher verarbeitet und nie gesichert."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",

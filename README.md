@@ -1,4 +1,8 @@
 <p align="center">
+  English · <a href="README.de.md">Deutsch</a>
+</p>
+
+<p align="center">
   <img src="docs/images/cover.png" alt="AuthBar: two-factor codes, one click away, in your Mac's menu bar" width="100%">
 </p>
 

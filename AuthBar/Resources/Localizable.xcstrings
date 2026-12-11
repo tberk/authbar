@@ -2,11 +2,25 @@
   "sourceLanguage" : "en",
   "strings" : {
     "%@ left" : {
-      "comment" : "VoiceOver: the time left, such as “23 hours, 59 minutes left”."
+      "comment" : "VoiceOver: the time left, such as “23 hours, 59 minutes left”.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch %@"
+          }
+        }
+      }
     },
     "%@ · %lld digits · %llds" : {
       "comment" : "An account’s unusual settings, such as “SHA-256 · 8 digits · 60s”: the algorithm, the code length, and the seconds each code lasts.",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$lld Ziffern · %3$lld s"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -18,6 +32,12 @@
     "%@, %@. Click to copy the code" : {
       "comment" : "Tooltip. The placeholders are the service and the account name.",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@. Klicken, um den Code zu kopieren"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -28,6 +48,24 @@
     },
     "%lld QR codes to go" : {
       "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Noch %lld QR-Code"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Noch %lld QR-Codes"
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -50,6 +88,24 @@
     },
     "%lld accounts aren’t included. Add them on your phone by hand." : {
       "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Konto ist nicht enthalten. Füge es auf deinem Smartphone von Hand hinzu."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Konten sind nicht enthalten. Füge sie auf deinem Smartphone von Hand hinzu."
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -71,10 +127,23 @@
       }
     },
     "%lld can’t be imported" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld nicht importierbar"
+          }
+        }
+      }
     },
     "%lld matches" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Treffer"
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -97,6 +166,12 @@
     },
     "%lld of %lld QR codes scanned" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld von %2$lld QR-Codes gescannt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -106,13 +181,46 @@
       }
     },
     "%lld ready to add" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld bereit zum Hinzufügen"
+          }
+        }
+      }
     },
     "%lld seconds" : {
-      "comment" : "How long each code lasts, from 15 to 120 seconds."
+      "comment" : "How long each code lasts, from 15 to 120 seconds.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Sekunden"
+          }
+        }
+      }
     },
     "%lld seconds left" : {
       "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Noch %lld Sekunde"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Noch %lld Sekunden"
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -134,31 +242,107 @@
       }
     },
     "A stored account could not be read." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein gespeichertes Konto konnte nicht gelesen werden."
+          }
+        }
+      }
     },
     "About" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Info"
+          }
+        }
+      }
     },
     "Accent colour" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akzentfarbe"
+          }
+        }
+      }
     },
     "Account" : {
-      "comment" : "Field label: the account name at a service, such as an email address."
+      "comment" : "Field label: the account name at a service, such as an email address.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto"
+          }
+        }
+      }
     },
     "Account layout" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontodarstellung"
+          }
+        }
+      }
     },
     "Account name" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontoname"
+          }
+        }
+      }
     },
     "Accounts" : {
-      "comment" : "Heading of the accounts that aren’t pinned, and the Settings row that picks Tiles or List."
+      "comment" : "Heading of the accounts that aren’t pinned, and the Settings row that picks Tiles or List.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konten"
+          }
+        }
+      }
     },
     "Accounts stay on this Mac and don’t move with Time Machine or Migration Assistant." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konten bleiben auf diesem Mac und werden weder mit Time Machine noch mit dem Migrationsassistenten übertragen."
+          }
+        }
+      }
     },
     "Add %lld Accounts" : {
       "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Konto hinzufügen"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Konten hinzufügen"
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -180,16 +364,66 @@
       }
     },
     "Add Account" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto hinzufügen"
+          }
+        }
+      }
     },
     "Add account" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto hinzufügen"
+          }
+        }
+      }
     },
     "Added %lld" : {
-      "comment" : "After an import: how many accounts were added."
+      "comment" : "After an import: how many accounts were added.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld hinzugefügt"
+          }
+        }
+      }
     },
     "Added %lld, skipped %lld duplicates" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld hinzugefügt, %#@duplicates@ übersprungen"
+          },
+          "substitutions" : {
+            "duplicates" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Duplikat"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Duplikate"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -221,107 +455,353 @@
       }
     },
     "Advanced" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erweitert"
+          }
+        }
+      }
     },
     "Algorithm" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algorithmus"
+          }
+        }
+      }
     },
     "Already added – will skip" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereits vorhanden – wird übersprungen"
+          }
+        }
+      }
     },
     "Already scanned that one. Show the next QR code." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser wurde bereits gescannt. Zeige den nächsten QR-Code."
+          }
+        }
+      }
     },
     "Amber Terminal" : {
-      "comment" : "Theme name."
+      "comment" : "Theme name.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amber Terminal"
+          }
+        }
+      }
     },
     "Anyone who sees or photographs these codes can copy your accounts. Show them only to your own phone." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wer diese Codes sieht oder fotografiert, kann deine Konten kopieren. Zeige sie nur deinem eigenen Smartphone."
+          }
+        }
+      }
     },
     "Appearance" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erscheinungsbild"
+          }
+        }
+      }
     },
     "Approve AuthBar in System Settings › General › Login Items." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaube AuthBar unter Systemeinstellungen › Allgemein › Anmeldeobjekte."
+          }
+        }
+      }
     },
     "At least %lld characters. A few unrelated words work well." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mindestens %lld Zeichen. Ein paar zusammenhanglose Wörter eignen sich gut."
+          }
+        }
+      }
     },
     "AuthBar Backup %@" : {
-      "comment" : "Suggested file name for a backup. The date reads 2027-01-15."
+      "comment" : "Suggested file name for a backup. The date reads 2027-01-15.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar-Backup %@"
+          }
+        }
+      }
     },
     "AuthBar Settings" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar-Einstellungen"
+          }
+        }
+      }
     },
     "AuthBar also locks right away when your Mac sleeps, the screen locks or you switch users." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar sperrt außerdem sofort, wenn dein Mac in den Ruhezustand wechselt, der Bildschirm gesperrt wird oder du den Benutzer wechselst."
+          }
+        }
+      }
     },
     "AuthBar can’t recover a forgotten passphrase. Without it, the backup can’t be opened." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar kann eine vergessene Passphrase nicht wiederherstellen. Ohne sie lässt sich das Backup nicht öffnen."
+          }
+        }
+      }
     },
     "AuthBar is locked" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar ist gesperrt"
+          }
+        }
+      }
     },
     "AuthBar is locked." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar ist gesperrt."
+          }
+        }
+      }
     },
     "AuthBar stays open through sleep and screen lock until then. It still locks when you switch users or quit." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bis dahin bleibt AuthBar auch im Ruhezustand und bei gesperrtem Bildschirm geöffnet. Beim Benutzerwechsel oder Beenden sperrt es weiterhin."
+          }
+        }
+      }
     },
     "Backup" : {
-      "comment" : "Settings section heading (noun)."
+      "comment" : "Settings section heading (noun).",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup"
+          }
+        }
+      }
     },
     "Backup file" : {
-      "comment" : "Tab of the Add Account and Export windows."
+      "comment" : "Tab of the Add Account and Export windows.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup-Datei"
+          }
+        }
+      }
     },
     "Blue" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blau"
+          }
+        }
+      }
     },
     "Camera access is off. Allow AuthBar in System Settings › Privacy & Security › Camera." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Kamerazugriff ist deaktiviert. Erlaube AuthBar unter Systemeinstellungen › Datenschutz & Sicherheit › Kamera."
+          }
+        }
+      }
     },
     "Cancel" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        }
+      }
     },
     "Change…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ändern …"
+          }
+        }
+      }
     },
     "Choose **Transfer accounts › Export accounts**" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle **Konten übertragen › Konten exportieren**"
+          }
+        }
+      }
     },
     "Choose File…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datei auswählen …"
+          }
+        }
+      }
     },
     "Choose a .authbar file you exported from AuthBar, then enter its passphrase. Accounts you already have are skipped." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle eine .authbar-Datei, die du aus AuthBar exportiert hast, und gib ihre Passphrase ein. Bereits vorhandene Konten werden übersprungen."
+          }
+        }
+      }
     },
     "Choose an AuthBar backup" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar-Backup auswählen"
+          }
+        }
+      }
     },
     "Choose to import or **transfer accounts** and scan a QR code" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle Importieren oder **Konten übertragen** und scanne einen QR-Code"
+          }
+        }
+      }
     },
     "Clears from the clipboard in 30 s" : {
-      "comment" : "After copying a code. Keep it short: it must fit on one line of the panel."
+      "comment" : "After copying a code. Keep it short: it must fit on one line of the panel.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zwischenablage wird in 30 s geleert"
+          }
+        }
+      }
     },
     "Click a row to copy" : {
-      "comment" : "Hint at the bottom of the panel. Keep it short."
+      "comment" : "Hint at the bottom of the panel. Keep it short.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Kopieren Zeile anklicken"
+          }
+        }
+      }
     },
     "Click a tile to copy" : {
-      "comment" : "Hint at the bottom of the panel. Keep it short."
+      "comment" : "Hint at the bottom of the panel. Keep it short.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Kopieren Kachel anklicken"
+          }
+        }
+      }
     },
     "Click to copy the code" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicken, um den Code zu kopieren"
+          }
+        }
+      }
     },
     "Close" : {
-      "comment" : "Beside the esc key hint: closes the panel."
+      "comment" : "Beside the esc key hint: closes the panel.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließen"
+          }
+        }
+      }
     },
     "Code" : {
-      "comment" : "Menu bar icon choice: a box with dots, standing for a one-time code."
+      "comment" : "Menu bar icon choice: a box with dots, standing for a one-time code.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code"
+          }
+        }
+      }
     },
     "Code %lld of %lld" : {
       "comment" : "Which QR code is showing, such as “Code 2 of 3”.",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code %1$lld von %2$lld"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -331,352 +811,1219 @@
       }
     },
     "Colour icon" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Farbiges Symbol"
+          }
+        }
+      }
     },
     "Comfortable" : {
-      "comment" : "Row size choice: taller rows."
+      "comment" : "Row size choice: taller rows.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Großzügig"
+          }
+        }
+      }
     },
     "Compact" : {
-      "comment" : "Row size choice: shorter rows."
+      "comment" : "Row size choice: shorter rows.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kompakt"
+          }
+        }
+      }
     },
     "Confirm" : {
-      "comment" : "Field label: type the passphrase a second time."
+      "comment" : "Field label: type the passphrase a second time.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestätigen"
+          }
+        }
+      }
     },
     "Confirm passphrase" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passphrase bestätigen"
+          }
+        }
+      }
     },
     "Copied" : {
-      "comment" : "Shown in place of a code right after it was copied."
+      "comment" : "Shown in place of a code right after it was copied.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiert"
+          }
+        }
+      }
     },
     "Copies the code" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiert den Code"
+          }
+        }
+      }
     },
     "Copy top match" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ersten Treffer kopieren"
+          }
+        }
+      }
     },
     "Counter-based (HOTP) accounts are not supported." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zählerbasierte Konten (HOTP) werden nicht unterstützt."
+          }
+        }
+      }
     },
     "Dark" : {
-      "comment" : "Theme choice."
+      "comment" : "Theme choice.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dunkel"
+          }
+        }
+      }
     },
     "Delete" : {
-      "comment" : "Button (verb)."
+      "comment" : "Button (verb).",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löschen"
+          }
+        }
+      }
     },
     "Delete %@?" : {
-      "comment" : "Alert title. The placeholder is the account’s name, such as GitHub."
+      "comment" : "Alert title. The placeholder is the account’s name, such as GitHub.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ löschen?"
+          }
+        }
+      }
     },
     "Delete…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löschen …"
+          }
+        }
+      }
     },
     "Digits" : {
-      "comment" : "How many digits a code has: 6 or 8."
+      "comment" : "How many digits a code has: 6 or 8.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziffern"
+          }
+        }
+      }
     },
     "Done" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        }
+      }
     },
     "Encrypted file, or QR codes for your phone." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschlüsselte Datei oder QR-Codes für dein Smartphone."
+          }
+        }
+      }
     },
     "Enter Setup Key…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einrichtungsschlüssel eingeben …"
+          }
+        }
+      }
     },
     "Enter a setup key" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einrichtungsschlüssel eingeben"
+          }
+        }
+      }
     },
     "Export Accounts" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konten exportieren"
+          }
+        }
+      }
     },
     "Export Accounts…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konten exportieren …"
+          }
+        }
+      }
     },
     "Export accounts" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konten exportieren"
+          }
+        }
+      }
     },
     "Export an encrypted backup" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschlüsseltes Backup exportieren"
+          }
+        }
+      }
     },
     "Exporting…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportieren …"
+          }
+        }
+      }
     },
     "Export…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportieren …"
+          }
+        }
+      }
     },
     "Found %lld" : {
-      "comment" : "Heading: how many accounts were found in what was scanned."
+      "comment" : "Heading: how many accounts were found in what was scanned.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld gefunden"
+          }
+        }
+      }
     },
     "From a website’s two-factor settings" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus den Zwei-Faktor-Einstellungen einer Website"
+          }
+        }
+      }
     },
     "General" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allgemein"
+          }
+        }
+      }
     },
     "Google import" : {
-      "comment" : "Tab of the Add Account window."
+      "comment" : "Tab of the Add Account window.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google-Import"
+          }
+        }
+      }
     },
     "Graphite" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Graphit"
+          }
+        }
+      }
     },
     "Green" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grün"
+          }
+        }
+      }
     },
     "Hold each QR code up to the camera" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte jeden QR-Code vor die Kamera"
+          }
+        }
+      }
     },
     "How to add" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Art des Hinzufügens"
+          }
+        }
+      }
     },
     "How to export" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Art des Exports"
+          }
+        }
+      }
     },
     "Import backup" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup importieren"
+          }
+        }
+      }
     },
     "Import finished" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import abgeschlossen"
+          }
+        }
+      }
     },
     "Import from Google Authenticator" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus Google Authenticator importieren"
+          }
+        }
+      }
     },
     "Import from Google Authenticator…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus Google Authenticator importieren …"
+          }
+        }
+      }
     },
     "Import…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importieren …"
+          }
+        }
+      }
     },
     "Issuer" : {
-      "comment" : "Field in Rename Account: who the account is with, such as GitHub."
+      "comment" : "Field in Rename Account: who the account is with, such as GitHub.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aussteller"
+          }
+        }
+      }
     },
     "Keep AuthBar in the menu bar after you restart." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar bleibt nach einem Neustart in der Menüleiste."
+          }
+        }
+      }
     },
     "Keep AuthBar open until tomorrow at %@?" : {
-      "comment" : "The placeholder is a time, such as 14:32."
+      "comment" : "The placeholder is a time, such as 14:32.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar bis morgen um %@ geöffnet lassen?"
+          }
+        }
+      }
     },
     "Keep Scanning" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter scannen"
+          }
+        }
+      }
     },
     "Keep open for 24 hours" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 Stunden geöffnet lassen"
+          }
+        }
+      }
     },
     "Keep open for 24h" : {
-      "comment" : "Button that confirms keeping AuthBar open. Keep it short."
+      "comment" : "Button that confirms keeping AuthBar open. Keep it short.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 Std. geöffnet lassen"
+          }
+        }
+      }
     },
     "Keep the backup somewhere safe, like an external drive or your password manager." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewahre das Backup an einem sicheren Ort auf, etwa auf einem externen Laufwerk oder in deinem Passwortmanager."
+          }
+        }
+      }
     },
     "Key" : {
-      "comment" : "Menu bar icon choice: a key."
+      "comment" : "Menu bar icon choice: a key.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlüssel"
+          }
+        }
+      }
     },
     "Keychain error %d." : {
-      "comment" : "The placeholder is the system’s error number."
+      "comment" : "The placeholder is the system’s error number.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlüsselbundfehler %d."
+          }
+        }
+      }
     },
     "Last code" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzter Code"
+          }
+        }
+      }
     },
     "Launch at login" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei der Anmeldung öffnen"
+          }
+        }
+      }
     },
     "Light" : {
-      "comment" : "Theme choice."
+      "comment" : "Theme choice.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hell"
+          }
+        }
+      }
     },
     "List" : {
-      "comment" : "Layout choice: accounts as rows."
+      "comment" : "Layout choice: accounts as rows.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liste"
+          }
+        }
+      }
     },
     "List row density" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeilendichte der Liste"
+          }
+        }
+      }
     },
     "List rows" : {
-      "comment" : "Settings row that picks Comfortable or Compact rows."
+      "comment" : "Settings row that picks Comfortable or Compact rows.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listenzeilen"
+          }
+        }
+      }
     },
     "Lock" : {
-      "comment" : "Menu bar icon choice: a padlock (noun)."
+      "comment" : "Menu bar icon choice: a padlock (noun).",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schloss"
+          }
+        }
+      }
     },
     "Lock Now" : {
-      "comment" : "Menu item."
+      "comment" : "Menu item.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt sperren"
+          }
+        }
+      }
     },
     "Lock after" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sperren nach"
+          }
+        }
+      }
     },
     "Lock now" : {
-      "comment" : "Button."
+      "comment" : "Button.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt sperren"
+          }
+        }
+      }
     },
     "Lock with digital rain" : {
-      "comment" : "Menu bar icon choice, in the style of the Matrix theme."
+      "comment" : "Menu bar icon choice, in the style of the Matrix theme.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schloss mit digitalem Regen"
+          }
+        }
+      }
     },
     "Lock with sunset" : {
-      "comment" : "Menu bar icon choice, in the style of the Synthwave theme."
+      "comment" : "Menu bar icon choice, in the style of the Synthwave theme.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schloss mit Sonnenuntergang"
+          }
+        }
+      }
     },
     "Lock with terminal prompt" : {
-      "comment" : "Menu bar icon choice, in the style of the Amber Terminal theme."
+      "comment" : "Menu bar icon choice, in the style of the Amber Terminal theme.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schloss mit Terminal-Prompt"
+          }
+        }
+      }
     },
     "Locks again on sleep, screen lock or user switch" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sperrt bei Ruhezustand, Bildschirmsperre, Nutzerwechsel"
+          }
+        }
+      }
     },
     "Locks today at %@" : {
-      "comment" : "The placeholder is a time, such as 14:32."
+      "comment" : "The placeholder is a time, such as 14:32.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sperrt heute um %@"
+          }
+        }
+      }
     },
     "Locks tomorrow at %@" : {
-      "comment" : "The placeholder is a time, such as 14:32."
+      "comment" : "The placeholder is a time, such as 14:32.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sperrt morgen um %@"
+          }
+        }
+      }
     },
     "Looking for a QR code" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR-Code wird gesucht"
+          }
+        }
+      }
     },
     "MD5-based codes are not supported." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MD5-basierte Codes werden nicht unterstützt."
+          }
+        }
+      }
     },
     "Match macOS" : {
-      "comment" : "Accent colour choice: use the accent set in System Settings."
+      "comment" : "Accent colour choice: use the accent set in System Settings.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie macOS"
+          }
+        }
+      }
     },
     "Matrix" : {
-      "comment" : "Theme name."
+      "comment" : "Theme name.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matrix"
+          }
+        }
+      }
     },
     "Menu bar icon" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Symbol in der Menüleiste"
+          }
+        }
+      }
     },
     "More" : {
-      "comment" : "Button that opens a menu with Settings, Export, Lock and Quit."
+      "comment" : "Button that opens a menu with Settings, Export, Lock and Quit.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr"
+          }
+        }
+      }
     },
     "Most services use SHA-1, 6 digits and 30 seconds. Change these only if the service says so." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die meisten Dienste verwenden SHA-1, 6 Ziffern und 30 Sekunden. Ändere diese Werte nur, wenn der Dienst es verlangt."
+          }
+        }
+      }
     },
     "Move Earlier" : {
-      "comment" : "VoiceOver action: move this account one place towards the start."
+      "comment" : "VoiceOver action: move this account one place towards the start.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach vorne bewegen"
+          }
+        }
+      }
     },
     "Move Later" : {
-      "comment" : "VoiceOver action: move this account one place towards the end."
+      "comment" : "VoiceOver action: move this account one place towards the end.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach hinten bewegen"
+          }
+        }
+      }
     },
     "Move accounts to your phone" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konten auf dein Smartphone übertragen"
+          }
+        }
+      }
     },
     "Move your accounts over from Google Authenticator, or add one by QR code or setup key." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übertrage deine Konten aus Google Authenticator oder füge eines per QR-Code oder Einrichtungsschlüssel hinzu."
+          }
+        }
+      }
     },
     "Next" : {
-      "comment" : "Shows the next QR code."
+      "comment" : "Shows the next QR code.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter"
+          }
+        }
+      }
     },
     "No accounts yet" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Konten"
+          }
+        }
+      }
     },
     "No camera was found." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es wurde keine Kamera gefunden."
+          }
+        }
+      }
     },
     "No file chosen" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Datei ausgewählt"
+          }
+        }
+      }
     },
     "No matches" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Treffer"
+          }
+        }
+      }
     },
     "None of your accounts can be shown as QR codes." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keines deiner Konten kann als QR-Code angezeigt werden."
+          }
+        }
+      }
     },
     "Nothing matches “%@”." : {
-      "comment" : "The placeholder is what the user typed in the search field."
+      "comment" : "The placeholder is what the user typed in the search field.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Treffer für „%@“."
+          }
+        }
+      }
     },
     "OK" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
     },
     "On your phone, open **Google Authenticator**" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne auf deinem Smartphone **Google Authenticator**"
+          }
+        }
+      }
     },
     "On your phone, open your authenticator app" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne auf deinem Smartphone deine Authenticator-App"
+          }
+        }
+      }
     },
     "Only 6- or 8-digit codes are supported." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur 6- oder 8-stellige Codes werden unterstützt."
+          }
+        }
+      }
     },
     "Open Backup" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup öffnen"
+          }
+        }
+      }
     },
     "Open a .authbar file you exported" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne eine .authbar-Datei, die du exportiert hast"
+          }
+        }
+      }
     },
     "Open without Touch ID for" : {
-      "comment" : "Heading above a countdown of hours, minutes and seconds."
+      "comment" : "Heading above a countdown of hours, minutes and seconds.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Touch ID geöffnet für"
+          }
+        }
+      }
     },
     "Opening…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird geöffnet …"
+          }
+        }
+      }
     },
     "Orange" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orange"
+          }
+        }
+      }
     },
     "Paint the icon in the theme’s colours. Light and Dark use your accent colour." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Färbt das Symbol in den Farben des Designs. Hell und Dunkel verwenden deine Akzentfarbe."
+          }
+        }
+      }
     },
     "Passphrase" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passphrase"
+          }
+        }
+      }
     },
     "Paused · back to %@ after" : {
-      "comment" : "Beside “Lock after” while AuthBar is kept open for 24 hours. The placeholder is the usual timeout, such as “2 min”."
+      "comment" : "Beside “Lock after” while AuthBar is kept open for 24 hours. The placeholder is the usual timeout, such as “2 min”.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausiert · danach wieder %@"
+          }
+        }
+      }
     },
     "Period" : {
-      "comment" : "How many seconds each code lasts."
+      "comment" : "How many seconds each code lasts.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intervall"
+          }
+        }
+      }
     },
     "Pin to Top" : {
-      "comment" : "Menu item: keep this account at the top of the list."
+      "comment" : "Menu item: keep this account at the top of the list.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oben anheften"
+          }
+        }
+      }
     },
     "Pink" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pink"
+          }
+        }
+      }
     },
     "Pinned" : {
-      "comment" : "Heading of the pinned accounts."
+      "comment" : "Heading of the pinned accounts.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angeheftet"
+          }
+        }
+      }
     },
     "Preparing…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird vorbereitet …"
+          }
+        }
+      }
     },
     "Previous" : {
-      "comment" : "Shows the previous QR code."
+      "comment" : "Shows the previous QR code.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurück"
+          }
+        }
+      }
     },
     "Purple" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Violett"
+          }
+        }
+      }
     },
     "QR codes" : {
-      "comment" : "Tab of the Export window."
+      "comment" : "Tab of the Export window.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR-Codes"
+          }
+        }
+      }
     },
     "Quit AuthBar" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar beenden"
+          }
+        }
+      }
     },
     "Ready" : {
-      "comment" : "VoiceOver: this account will be added."
+      "comment" : "VoiceOver: this account will be added.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereit"
+          }
+        }
+      }
     },
     "Rename" : {
-      "comment" : "Button (verb)."
+      "comment" : "Button (verb).",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umbenennen"
+          }
+        }
+      }
     },
     "Rename Account" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto umbenennen"
+          }
+        }
+      }
     },
     "Rename…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umbenennen …"
+          }
+        }
+      }
     },
     "Required" : {
-      "comment" : "Placeholder in the passphrase field."
+      "comment" : "Placeholder in the passphrase field.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erforderlich"
+          }
+        }
+      }
     },
     "Restore AuthBar Backup…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar-Backup wiederherstellen …"
+          }
+        }
+      }
     },
     "Restore an AuthBar backup" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar-Backup wiederherstellen"
+          }
+        }
+      }
     },
     "Restore from an .authbar file." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus einer .authbar-Datei wiederherstellen."
+          }
+        }
+      }
     },
     "Review Now" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt prüfen"
+          }
+        }
+      }
     },
     "Review accounts" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konten prüfen"
+          }
+        }
+      }
     },
     "Risky. Anyone who can use this Mac can read your codes until the timer ends. Lock now if you step away." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riskant. Wer diesen Mac benutzen kann, kann deine Codes lesen, bis der Timer abläuft. Sperre jetzt, wenn du den Mac verlässt."
+          }
+        }
+      }
     },
     "Risky. While AuthBar is kept open, anyone who can use this Mac can read your codes, even after it sleeps. Only turn it on somewhere you trust." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riskant. Solange AuthBar geöffnet bleibt, kann jeder, der diesen Mac benutzen kann, deine Codes lesen, auch nach dem Ruhezustand. Aktiviere das nur an einem Ort, dem du vertraust."
+          }
+        }
+      }
     },
     "Saved “%@”" : {
-      "comment" : "The placeholder is a file name."
+      "comment" : "The placeholder is a file name.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ gesichert"
+          }
+        }
+      }
     },
     "Saves all %lld accounts, with their names, pins and order, to a file encrypted with your passphrase. Restore it with Add Account › Backup file, on this Mac or another one." : {
       "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sichert dein Konto mit Name und Anheftung in einer Datei, die mit deiner Passphrase verschlüsselt ist. Stelle es über Konto hinzufügen › Backup-Datei wieder her, auf diesem oder einem anderen Mac."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sichert alle %lld Konten mit Namen, Anheftungen und Reihenfolge in einer Datei, die mit deiner Passphrase verschlüsselt ist. Stelle sie über Konto hinzufügen › Backup-Datei wieder her, auf diesem oder einem anderen Mac."
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -698,29 +2045,85 @@
       }
     },
     "Scan QR code" : {
-      "comment" : "Tab of the Add Account window."
+      "comment" : "Tab of the Add Account window.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR-Code scannen"
+          }
+        }
+      }
     },
     "Scan Setup QR Code…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einrichtungs-QR-Code scannen …"
+          }
+        }
+      }
     },
     "Scan a setup QR code" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einrichtungs-QR-Code scannen"
+          }
+        }
+      }
     },
     "Scan each code AuthBar shows" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanne jeden Code, den AuthBar anzeigt"
+          }
+        }
+      }
     },
     "Scan the export QR codes from your phone" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanne die Export-QR-Codes von deinem Smartphone"
+          }
+        }
+      }
     },
     "Scan this code" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanne diesen Code"
+          }
+        }
+      }
     },
     "Scan, then show the next one" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scannen, dann den nächsten anzeigen"
+          }
+        }
+      }
     },
     "Scanned %lld of %lld" : {
       "comment" : "How many QR codes of an export were scanned, such as “Scanned 2 of 3”.",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld von %2$lld gescannt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -730,205 +2133,688 @@
       }
     },
     "Search accounts" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konten durchsuchen"
+          }
+        }
+      }
     },
     "Secrets stay in this Mac’s Keychain" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geheimschlüssel bleiben im Schlüsselbund dieses Mac"
+          }
+        }
+      }
     },
     "Secrets stay in this Mac’s Keychain. AuthBar never syncs or connects to the network, and only exports when you ask, with Touch ID." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geheimschlüssel bleiben im Schlüsselbund dieses Mac. AuthBar synchronisiert nie, verbindet sich nie mit dem Netzwerk und exportiert nur auf deinen Wunsch, mit Touch ID."
+          }
+        }
+      }
     },
     "Security" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sicherheit"
+          }
+        }
+      }
     },
     "Service" : {
-      "comment" : "Field label: who the account is with, such as GitHub."
+      "comment" : "Field label: who the account is with, such as GitHub.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dienst"
+          }
+        }
+      }
     },
     "Settings…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen …"
+          }
+        }
+      }
     },
     "Setup key" : {
-      "comment" : "Tab of the Add Account window."
+      "comment" : "Tab of the Add Account window.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlüssel"
+          }
+        }
+      }
     },
     "Shield" : {
-      "comment" : "Menu bar icon choice: a shield."
+      "comment" : "Menu bar icon choice: a shield.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schild"
+          }
+        }
+      }
     },
     "Shield with lock" : {
-      "comment" : "Menu bar icon choice."
+      "comment" : "Menu bar icon choice.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schild mit Schloss"
+          }
+        }
+      }
     },
     "Show QR Codes" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR-Codes anzeigen"
+          }
+        }
+      }
     },
     "Show the setup QR code to the camera" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte den Einrichtungs-QR-Code vor die Kamera"
+          }
+        }
+      }
     },
     "Shows your accounts as Google Authenticator transfer QR codes. Most authenticator apps can scan them, including Google Authenticator." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt deine Konten als Übertragungs-QR-Codes von Google Authenticator. Die meisten Authenticator-Apps können sie scannen, auch Google Authenticator."
+          }
+        }
+      }
     },
     "Something went wrong" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etwas ist schiefgelaufen"
+          }
+        }
+      }
     },
     "Synthwave" : {
-      "comment" : "Theme name."
+      "comment" : "Theme name.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synthwave"
+          }
+        }
+      }
     },
     "System" : {
-      "comment" : "Theme choice: follow the Mac’s light or dark appearance."
+      "comment" : "Theme choice: follow the Mac’s light or dark appearance.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System"
+          }
+        }
+      }
     },
     "System follows your Mac. Matrix, Amber Terminal and Synthwave are always dark and keep their own colours." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„System“ folgt deinem Mac. Matrix, Amber Terminal und Synthwave sind immer dunkel und behalten ihre eigenen Farben."
+          }
+        }
+      }
     },
     "That QR code is from a different export. Finish this one first, or close and start again." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser QR-Code stammt aus einem anderen Export. Schließe erst diesen ab oder schließe das Fenster und beginne neu."
+          }
+        }
+      }
     },
     "That QR code isn’t a Google Authenticator export." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser QR-Code ist kein Google Authenticator-Export."
+          }
+        }
+      }
     },
     "That’s a Google Authenticator export. Use the “%@” tab for it." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist ein Google Authenticator-Export. Verwende dafür den Tab „%@“."
+          }
+        }
+      }
     },
     "That’s a single-account code. Use the “%@” tab for it." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist ein Code für ein einzelnes Konto. Verwende dafür den Tab „%@“."
+          }
+        }
+      }
     },
     "The account has no secret key." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Konto hat keinen Geheimschlüssel."
+          }
+        }
+      }
     },
     "The backup could not be encrypted." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Backup konnte nicht verschlüsselt werden."
+          }
+        }
+      }
     },
     "The backup file is damaged." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Backup-Datei ist beschädigt."
+          }
+        }
+      }
     },
     "The camera could not be started." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Kamera konnte nicht gestartet werden."
+          }
+        }
+      }
     },
     "The code period is out of range." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Code-Intervall liegt außerhalb des zulässigen Bereichs."
+          }
+        }
+      }
     },
     "The export QR code could not be read. Try scanning it again." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Export-QR-Code konnte nicht gelesen werden. Scanne ihn noch einmal."
+          }
+        }
+      }
     },
     "The key is the text a service shows next to its QR code, sometimes called a secret key." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Schlüssel ist der Text, den ein Dienst neben seinem QR-Code anzeigt, manchmal auch Geheimschlüssel genannt."
+          }
+        }
+      }
     },
     "The one you set when exporting" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die beim Export festgelegte"
+          }
+        }
+      }
     },
     "The passphrase is wrong, or the backup file is damaged." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Passphrase ist falsch oder die Backup-Datei ist beschädigt."
+          }
+        }
+      }
     },
     "The passphrases don’t match." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Passphrasen stimmen nicht überein."
+          }
+        }
+      }
     },
     "The secret is removed from this Mac permanently. Make sure you can still sign in to this account another way." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Geheimschlüssel wird dauerhaft von diesem Mac entfernt. Stelle sicher, dass du dich bei diesem Konto noch auf anderem Weg anmelden kannst."
+          }
+        }
+      }
     },
     "The secret key is not valid Base32." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Geheimschlüssel ist kein gültiges Base32."
+          }
+        }
+      }
     },
     "The setup code has no secret key." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Einrichtungscode enthält keinen Geheimschlüssel."
+          }
+        }
+      }
     },
     "The setup key isn’t valid. It should contain only letters A–Z and digits 2–7." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Einrichtungsschlüssel ist ungültig. Er darf nur die Buchstaben A–Z und die Ziffern 2–7 enthalten."
+          }
+        }
+      }
     },
     "Theme" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Design"
+          }
+        }
+      }
     },
     "This QR code is not a Google Authenticator export." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser QR-Code ist kein Google Authenticator-Export."
+          }
+        }
+      }
     },
     "This QR code is not an authenticator setup code." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser QR-Code ist kein Authenticator-Einrichtungscode."
+          }
+        }
+      }
     },
     "This account is already in AuthBar." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Konto ist bereits in AuthBar."
+          }
+        }
+      }
     },
     "This backup was made by a newer version of AuthBar. Update AuthBar to import it." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Backup wurde mit einer neueren Version von AuthBar erstellt. Aktualisiere AuthBar, um es zu importieren."
+          }
+        }
+      }
     },
     "This file isn’t an AuthBar backup." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Datei ist kein AuthBar-Backup."
+          }
+        }
+      }
     },
     "Tiles" : {
-      "comment" : "Layout choice: accounts as a grid of squares."
+      "comment" : "Layout choice: accounts as a grid of squares.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kacheln"
+          }
+        }
+      }
     },
     "Transfer QR code" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übertragungs-QR-Code"
+          }
+        }
+      }
     },
     "Turn on…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktivieren …"
+          }
+        }
+      }
     },
     "Type it again" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut eingeben"
+          }
+        }
+      }
     },
     "Type the Base32 key by hand" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Base32-Schlüssel von Hand eingeben"
+          }
+        }
+      }
     },
     "Unknown OTP type." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbekannter OTP-Typ."
+          }
+        }
+      }
     },
     "Unknown algorithm." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbekannter Algorithmus."
+          }
+        }
+      }
     },
     "Unlock" : {
-      "comment" : "Button (verb)."
+      "comment" : "Button (verb).",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entsperren"
+          }
+        }
+      }
     },
     "Unnamed account" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbenanntes Konto"
+          }
+        }
+      }
     },
     "Unpin" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loslösen"
+          }
+        }
+      }
     },
     "Unsupported OTP type “%@”." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht unterstützter OTP-Typ „%@“."
+          }
+        }
+      }
     },
     "Unsupported algorithm “%@”." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht unterstützter Algorithmus „%@“."
+          }
+        }
+      }
     },
     "Unsupported number of digits or code period." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht unterstützte Ziffernanzahl oder nicht unterstütztes Code-Intervall."
+          }
+        }
+      }
     },
     "Unsupported number of digits." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht unterstützte Ziffernanzahl."
+          }
+        }
+      }
     },
     "Use Touch ID or your Mac password to see your codes." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwende Touch ID oder dein Mac-Passwort, um deine Codes zu sehen."
+          }
+        }
+      }
     },
     "Use a passphrase of at least %lld characters." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwende eine Passphrase mit mindestens %lld Zeichen."
+          }
+        }
+      }
     },
     "Uses a %lld-second period, which Google Authenticator exports can’t carry." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwendet ein Intervall von %lld Sekunden, das Google Authenticator-Exporte nicht übertragen können."
+          }
+        }
+      }
     },
     "Version" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        }
+      }
     },
     "Waiting for the first QR code…" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warten auf den ersten QR-Code …"
+          }
+        }
+      }
     },
     "Your codes stay visible without Touch ID for the next 24 hours, even after your Mac sleeps or the screen locks. Anyone who can use this Mac can read them." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Codes bleiben die nächsten 24 Stunden ohne Touch ID sichtbar, auch nach dem Ruhezustand deines Mac oder bei gesperrtem Bildschirm. Wer diesen Mac benutzen kann, kann sie lesen."
+          }
+        }
+      }
     },
     "You’ll find it in the website’s two-factor settings, usually under “Authenticator app”." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du findest ihn in den Zwei-Faktor-Einstellungen der Website, meist unter „Authenticator-App“."
+          }
+        }
+      }
     },
     "export your authenticator accounts" : {
-      "comment" : "Ends the system's Touch ID prompt, which starts “AuthBar is trying to”. Lowercase, no full stop."
+      "comment" : "Ends the system's Touch ID prompt, which starts “AuthBar is trying to”. Lowercase, no full stop.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "deine Authenticator-Konten exportieren"
+          }
+        }
+      }
     },
     "hours" : {
-      "comment" : "Caption under the hours of a countdown, whatever the number."
+      "comment" : "Caption under the hours of a countdown, whatever the number.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stunden"
+          }
+        }
+      }
     },
     "keep AuthBar open for 24 hours" : {
-      "comment" : "Ends the system's Touch ID prompt, which starts “AuthBar is trying to”. Lowercase, no full stop."
+      "comment" : "Ends the system's Touch ID prompt, which starts “AuthBar is trying to”. Lowercase, no full stop.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 Stunden geöffnet bleiben"
+          }
+        }
+      }
     },
     "minutes" : {
-      "comment" : "Caption under the minutes of a countdown, whatever the number."
+      "comment" : "Caption under the minutes of a countdown, whatever the number.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minuten"
+          }
+        }
+      }
     },
     "seconds" : {
-      "comment" : "Caption under the seconds of a countdown, whatever the number."
+      "comment" : "Caption under the seconds of a countdown, whatever the number.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sekunden"
+          }
+        }
+      }
     },
     "unlock your authenticator codes" : {
-      "comment" : "Ends the system's Touch ID prompt, which starts “AuthBar is trying to”. Lowercase, no full stop."
+      "comment" : "Ends the system's Touch ID prompt, which starts “AuthBar is trying to”. Lowercase, no full stop.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "deine Authenticator-Codes entsperren"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
