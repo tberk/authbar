@@ -25,6 +25,13 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/configure-pages@v5
+      # Browsers keep styles.css and demo.js for hours but index.html for minutes,
+      # so a deploy that changes both would pair the new page with old assets.
+      # A per-commit query string makes each deploy fetch its own.
+      - name: Version the asset URLs
+        run: |
+          sed -i -E "s#\"/(styles\.css|demo\.js)\"#\"/\1?v=${GITHUB_SHA::8}\"#" site/index.html
+          test "$(grep -c "?v=${GITHUB_SHA::8}\"" site/index.html)" -eq 2
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
