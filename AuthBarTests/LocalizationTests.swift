@@ -46,6 +46,26 @@ struct LocalizationTests {
         #expect(String(localized: "keep AuthBar open for 24 hours", bundle: de) == "24 Stunden geöffnet bleiben")
     }
 
+    /// Chinese has one form for every count, and its own word order.
+    @Test func simplifiedChinesePluralsComeFromTheCatalog() throws {
+        let zh = try Self.strings("zh-Hans")
+        #expect(String(localized: "\(1) matches", bundle: zh) == "1 个匹配项")
+        #expect(String(localized: "\(1) QR codes to go", bundle: zh) == "还剩 1 个二维码")
+        #expect(String(localized: "Add \(1) Accounts", bundle: zh) == "添加 1 个账户")
+        #expect(String(localized: "Add \(3) Accounts", bundle: zh) == "添加 3 个账户")
+        #expect(String(localized: "\(1) seconds left", bundle: zh) == "剩余 1 秒")
+        #expect(String(localized: "Added \(3), skipped \(1) duplicates", bundle: zh) == "已添加 3 个，跳过 1 个重复项")
+        #expect(String(localized: "\(2) of \(3) QR codes scanned", bundle: zh) == "已扫描 2 个二维码，共 3 个")
+    }
+
+    /// The system's Chinese prompt reads ““AuthBar”正在尝试…”, so each reason starts with its verb.
+    @Test func simplifiedChineseTouchIDReasonsFitTheSystemPrompt() throws {
+        let zh = try Self.strings("zh-Hans")
+        #expect(String(localized: "unlock your authenticator codes", bundle: zh) == "解锁你的验证码")
+        #expect(String(localized: "export your authenticator accounts", bundle: zh) == "导出你的身份验证器账户")
+        #expect(String(localized: "keep AuthBar open for 24 hours", bundle: zh) == "保持打开 24 小时")
+    }
+
     /// AuthBarCore's errors carry no text. Without the app's wording, a view
     /// would show the system's "The operation couldn’t be completed".
     @Test func everyCoreErrorHasItsOwnMessage() {
