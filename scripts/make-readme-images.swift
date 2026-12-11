@@ -7,7 +7,7 @@
 //   social-preview.png             1280×640 for GitHub's social preview setting
 //   panel-{light,dark}.png         the menu bar panel in three states
 //   windows-{light,dark}.png       Google import review and Settings
-//   matrix.png                     Matrix theme teaser: codes and lock screen
+//   {matrix,amber,synthwave}.png   custom theme teasers: codes and lock screen
 import AppKit
 import SwiftUI
 
@@ -144,22 +144,49 @@ struct WindowSet: View {
     }
 }
 
-/// Matrix is always dark, so it gets one image on its own backdrop.
-struct MatrixSet: View {
-    private static let green = Color(hex: 0x00FF66)
+/// The custom themes are always dark, so each gets one image on its own backdrop.
+struct ThemeSet: View {
+    struct Style {
+        let file: String
+        let backdrop: Color
+        let glow: Color
+        let title: Color
+        let detail: Color
+        let design: Font.Design
+        let panel: (title: String, detail: String)
+        let locked: (title: String, detail: String)
+    }
+
+    static let matrix = Style(
+        file: "matrix", backdrop: Color(hex: 0x020A05), glow: Color(hex: 0x00FF66),
+        title: Color(hex: 0x00FF66), detail: Color(hex: 0x00FF66).opacity(0.6), design: .monospaced,
+        panel: ("Wake up, Neo", "Your codes, in falling green rain"),
+        locked: ("Follow the white rabbit", "Touch ID to jack back in"))
+    static let amber = Style(
+        file: "amber", backdrop: Color(hex: 0x0A0602), glow: Color(hex: 0xFFB000),
+        title: Color(hex: 0xFFB000), detail: Color(hex: 0xFFB000).opacity(0.6), design: .monospaced,
+        panel: ("Amber Terminal", "Glowing codes on a phosphor screen"),
+        locked: ("Login required", "Touch ID to get back to the prompt"))
+    static let synthwave = Style(
+        file: "synthwave", backdrop: Color(hex: 0x0D0619), glow: Color(hex: 0xFF4FA8),
+        title: Color(hex: 0xFF5CB8), detail: Color(hex: 0x4DE8FF).opacity(0.75), design: .default,
+        panel: ("Synthwave", "Neon codes over a glowing grid"),
+        locked: ("Locked at sunset", "Touch ID to drive back in"))
+
+    let style: Style
 
     var body: some View {
         HStack(alignment: .top, spacing: 44) {
-            item("panel-matrix.png", "Wake up, Neo", "Your codes, in falling green rain")
-            item("locked-matrix.png", "Follow the white rabbit", "Touch ID to jack back in")
+            item("panel-\(style.file).png", style.panel)
+            item("locked-\(style.file).png", style.locked)
         }
         .padding(.horizontal, 56)
         .padding(.top, 40)
         .padding(.bottom, 56)
         .background {
             ZStack {
-                Color(hex: 0x020A05)
-                RadialGradient(colors: [Self.green.opacity(0.16), .clear],
+                style.backdrop
+                RadialGradient(colors: [style.glow.opacity(0.16), .clear],
                                center: .top, startRadius: 0, endRadius: 520)
                 DotGrid().opacity(0.05)
             }
@@ -167,15 +194,15 @@ struct MatrixSet: View {
         .environment(\.colorScheme, .dark)
     }
 
-    private func item(_ file: String, _ title: String, _ detail: String) -> some View {
+    private func item(_ file: String, _ caption: (title: String, detail: String)) -> some View {
         VStack(spacing: 26) {
             Framed(image: shot(file), dark: true)
-                .shadow(color: Self.green.opacity(0.18), radius: 40)
+                .shadow(color: style.glow.opacity(0.18), radius: 40)
             VStack(spacing: 4) {
-                Text(title).font(.system(size: 15, weight: .semibold, design: .monospaced))
-                    .foregroundStyle(Self.green)
-                Text(detail).font(.system(size: 13, design: .monospaced))
-                    .foregroundStyle(Self.green.opacity(0.6))
+                Text(caption.title).font(.system(size: 15, weight: .semibold, design: style.design))
+                    .foregroundStyle(style.title)
+                Text(caption.detail).font(.system(size: 13, design: style.design))
+                    .foregroundStyle(style.detail)
             }
             .multilineTextAlignment(.center)
         }
@@ -404,15 +431,26 @@ func renderAppStore() {
         }
     }, to: "04-private.png", in: appStoreOut)
 
-    render(Slide(title: "Light, Dark or Matrix.",
-                 detail: "Follow the system, or pick a theme. Matrix adds green codes and digital rain.",
+    // Five panels don't fit side by side at full size, so the row is scaled down.
+    let themes: [(file: String, glow: Color?)] = [
+        ("light", nil), ("dark", nil), ("matrix", ThemeSet.matrix.glow),
+        ("amber", ThemeSet.amber.glow), ("synthwave", ThemeSet.synthwave.glow),
+    ]
+    let panel = shot("panel-dark.png").size
+    let spacing: CGFloat = 36
+    let scale: CGFloat = 0.74
+    let rowWidth = panel.width * CGFloat(themes.count) + spacing * CGFloat(themes.count - 1)
+    render(Slide(title: "Six themes.",
+                 detail: "Follow the system, pick Light or Dark, or go further with Matrix, Amber Terminal and Synthwave.",
                  layout: .top) {
-        HStack(alignment: .top, spacing: 40) {
-            Framed(image: shot("panel-light.png"), dark: false)
-            Framed(image: shot("panel-dark.png"), dark: true)
-            Framed(image: shot("panel-matrix.png"), dark: true)
-                .shadow(color: Color(hex: 0x00FF66).opacity(0.18), radius: 40)
+        HStack(alignment: .top, spacing: spacing) {
+            ForEach(themes, id: \.file) { theme in
+                Framed(image: shot("panel-\(theme.file).png"), dark: theme.file != "light")
+                    .shadow(color: (theme.glow ?? .clear).opacity(0.18), radius: 40)
+            }
         }
+        .scaleEffect(scale)
+        .frame(width: rowWidth * scale, height: panel.height * scale)
     }, to: "05-themes.png", in: appStoreOut)
 }
 
@@ -459,6 +497,8 @@ MainActor.assumeIsolated {
         render(PanelSet(dark: dark), to: "panel-\(suffix).png")
         render(WindowSet(dark: dark), to: "windows-\(suffix).png")
     }
-    render(MatrixSet(), to: "matrix.png")
+    for style in [ThemeSet.matrix, ThemeSet.amber, ThemeSet.synthwave] {
+        render(ThemeSet(style: style), to: "\(style.file).png")
+    }
     renderAppStore()
 }

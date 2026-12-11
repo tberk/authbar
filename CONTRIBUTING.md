@@ -72,7 +72,7 @@ The README images are rendered from the real views with made-up demo accounts
 
 ```bash
 scripts/screenshots.sh                 # raw captures -> docs/images/screenshots/
-swift scripts/make-readme-images.swift # cover, social preview, framed sets, Matrix teaser -> docs/images/
+swift scripts/make-readme-images.swift # cover, social preview, framed sets, theme teasers -> docs/images/
                                        # and App Store screenshots -> docs/app-store/screenshots/
 ```
 
