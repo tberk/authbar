@@ -38,9 +38,9 @@
   var search = demo.querySelector('[data-demo-search]');
   var empty = demo.querySelector('[data-demo-empty]');
   var status = demo.querySelector('[data-demo-status]');
-  var rows = Array.prototype.slice.call(demo.querySelectorAll('.row'));
+  var tiles = Array.prototype.slice.call(demo.querySelectorAll('.account'));
 
-  var state = { active: rows[0].getAttribute('data-id'), copied: null, query: '' };
+  var state = { active: tiles[0].getAttribute('data-id'), copied: null, query: '' };
   var flashTimer;
 
   // A stable fake 6-digit code per account and 30 second window.
@@ -52,8 +52,8 @@
     return d.slice(0, 3) + ' ' + d.slice(3);
   }
 
-  function matches(row) {
-    return !state.query || row.getAttribute('data-search').indexOf(state.query) !== -1;
+  function matches(tile) {
+    return !state.query || tile.getAttribute('data-search').indexOf(state.query) !== -1;
   }
 
   function render() {
@@ -61,26 +61,27 @@
     var win = Math.floor(now / 30000);
     var left = 30 - (Math.floor(now / 1000) % 30);
     var dash = ((left / 30) * RING_LENGTH).toFixed(1) + ' ' + RING_LENGTH;
-    var visible = rows.filter(matches);
+    var visible = tiles.filter(matches);
     var active = state.query ? (visible[0] ? visible[0].getAttribute('data-id') : null) : state.active;
 
-    rows.forEach(function (row) {
-      var id = row.getAttribute('data-id');
-      row.hidden = visible.indexOf(row) === -1;
-      row.classList.toggle('is-active', id === active);
-      row.querySelector('[data-code]').textContent = state.copied === id ? 'Copied' : codeFor(id, win);
-      row.querySelector('[data-secs]').textContent = left;
-      row.querySelector('[data-ring]').setAttribute('stroke-dasharray', dash);
+    tiles.forEach(function (tile) {
+      var id = tile.getAttribute('data-id');
+      tile.hidden = visible.indexOf(tile) === -1;
+      tile.classList.toggle('is-active', id === active);
+      tile.classList.toggle('is-copied', state.copied === id);
+      tile.querySelector('[data-code]').textContent = state.copied === id ? 'Copied' : codeFor(id, win);
+      tile.querySelector('[data-secs]').textContent = left;
+      tile.querySelector('[data-ring]').setAttribute('stroke-dasharray', dash);
     });
     empty.hidden = visible.length > 0;
   }
 
-  function copy(row) {
-    var id = row.getAttribute('data-id');
+  function copy(tile) {
+    var id = tile.getAttribute('data-id');
     clearTimeout(flashTimer);
     state.active = id;
     state.copied = id;
-    status.textContent = row.querySelector('.name').textContent + ' code copied (demo)';
+    status.textContent = tile.querySelector('.name').textContent + ' code copied (demo)';
     flashTimer = setTimeout(function () {
       state.copied = null;
       status.textContent = '';
@@ -89,15 +90,15 @@
     render();
   }
 
-  rows.forEach(function (row) {
+  tiles.forEach(function (tile) {
     var select = function () {
       if (state.query) return;
-      state.active = row.getAttribute('data-id');
+      state.active = tile.getAttribute('data-id');
       render();
     };
-    row.addEventListener('mouseenter', select);
-    row.addEventListener('focus', select);
-    row.addEventListener('click', function () { copy(row); });
+    tile.addEventListener('mouseenter', select);
+    tile.addEventListener('focus', select);
+    tile.addEventListener('click', function () { copy(tile); });
   });
 
   search.addEventListener('input', function () {
@@ -106,7 +107,7 @@
   });
   search.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter') return;
-    var first = rows.filter(matches)[0];
+    var first = tiles.filter(matches)[0];
     if (first) copy(first);
   });
 
