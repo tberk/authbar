@@ -55,6 +55,8 @@ xcodebuild -scheme AuthBar -derivedDataPath build.noindex/DerivedData -allowProv
 
 ## Pull requests
 
+- Use [Conventional Commits](https://www.conventionalcommits.org) (`feat:`,
+  `fix:`, `docs:`).
 - Add or update tests for any change in behavior.
 - Follow Apple's Human Interface Guidelines and native macOS conventions:
   menus, keyboard shortcuts, the Settings window, Dark Mode and accessibility.
