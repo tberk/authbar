@@ -30,9 +30,22 @@ struct CustomThemeTests {
         ("danger on panel", \.danger, \.panel),
     ]
 
-    @Test func matrixIsACustomTheme() {
-        #expect(Self.themes.contains(.matrix))
+    @Test func onlyTheStandardThemesFollowTheAccent() {
+        #expect(Self.themes == [.matrix, .amber, .synthwave])
         #expect([AppTheme.system, .light, .dark].allSatisfy { $0.custom == nil })
+    }
+
+    /// A gradient colours the codes, so each of its stops has to be readable as text.
+    @Test(arguments: themes)
+    func gradientIsReadable(theme: AppTheme) throws {
+        let custom = try #require(theme.custom)
+        for stop in custom.accentGradient ?? [] {
+            #expect(stop.alpha == 1, "\(theme.label): gradient stops must be opaque")
+            for background in [custom.palette.panel, custom.palette.surface] {
+                let ratio = Self.contrast(stop, background)
+                #expect(ratio >= 4.5, "\(theme.label): a gradient stop is \(ratio):1")
+            }
+        }
     }
 
     @Test(arguments: themes)

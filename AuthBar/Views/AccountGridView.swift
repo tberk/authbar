@@ -185,6 +185,9 @@ struct AccountTile: View {
         return model.isSearching ? isTopMatch : showsHover
     }
 
+    /// Selected and filled with the accent. A theme that outlines its selection never fills it.
+    private var isFilled: Bool { isSelected && !Theme.outlinesSelection }
+
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: Theme.radius(8))
         // The clear square sets the size; the content is laid over it.
@@ -203,7 +206,7 @@ struct AccountTile: View {
                             .foregroundStyle(Theme.ok)
                     } else if showsHover || isTopMatch {
                         // Only these tiles compute a code and tick once a second.
-                        CodeView(account: account, onAccent: isSelected, stacked: true)
+                        CodeView(account: account, onAccent: isFilled, stacked: true)
                     } else {
                         MonogramTile(title: account.displayTitle, size: Self.monogramSize,
                                      cornerRadius: Self.monogramRadius, fontSize: 12)
@@ -226,10 +229,12 @@ struct AccountTile: View {
                 }
                 .padding(.horizontal, 5)
             }
-            .background { shape.fill(Theme.surface).overlay { shape.fill(fill) } }
+            .background { shape.fill(Theme.surface).overlay { shape.fill(fill) }.themeGlow(isFilled, radius: 6) }
             .overlay {
                 if isDropTarget {
                     shape.strokeBorder(Theme.accentText, lineWidth: 2)
+                } else if isSelected, !isFilled {
+                    shape.strokeBorder(Theme.accentStyle, lineWidth: 1.5).themeGlow()
                 } else if !isSelected && !isCopied {
                     shape.strokeBorder(Theme.line)
                 }
@@ -253,8 +258,8 @@ struct AccountTile: View {
 
     private var fill: Color {
         if isCopied { return Theme.okSoft }
-        if isSelected { return Theme.accent }
-        return showsHover ? Theme.hover : .clear
+        if isFilled { return Theme.accent }
+        return showsHover || isSelected ? Theme.hover : .clear
     }
 
     private func copy() {

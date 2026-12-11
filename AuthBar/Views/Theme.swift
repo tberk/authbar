@@ -6,7 +6,7 @@ import SwiftUI
 /// Each colour resolves for the current theme: light, dark or a custom theme's palette.
 /// The appearance the user picked in Settings. `system` follows the Mac.
 enum AppTheme: String, CaseIterable, Sendable {
-    case system, light, dark, matrix
+    case system, light, dark, matrix, amber, synthwave
 
     var label: String {
         switch self {
@@ -14,6 +14,8 @@ enum AppTheme: String, CaseIterable, Sendable {
         case .light: "Light"
         case .dark: "Dark"
         case .matrix: "Matrix"
+        case .amber: "Amber Terminal"
+        case .synthwave: "Synthwave"
         }
     }
 
@@ -22,6 +24,8 @@ enum AppTheme: String, CaseIterable, Sendable {
         switch self {
         case .system, .light, .dark: nil
         case .matrix: .matrix
+        case .amber: .amber
+        case .synthwave: .synthwave
         }
     }
 
@@ -194,6 +198,21 @@ enum Theme {
     static var hasUniformTiles: Bool { custom?.hasUniformTiles ?? false }
     static var searchPrompt: String? { custom?.searchPrompt }
     static var hasDigitalRain: Bool { custom?.hasDigitalRain ?? false }
+    static var outlinesSelection: Bool { custom?.outlinesSelection ?? false }
+    static var countdown: CountdownStyle { custom?.countdown ?? .ring }
+    static var glow: Color? { (custom?.glow).map { Color(nsColor: rgb($0)) } }
+
+    /// The theme's gradient, if it has one.
+    private static var accentGradient: AnyShapeStyle? {
+        guard let stops = custom?.accentGradient else { return nil }
+        return AnyShapeStyle(LinearGradient(colors: stops.map { Color(nsColor: rgb($0)) },
+                                            startPoint: .leading, endPoint: .trailing))
+    }
+
+    /// A code on the panel: the text colour, or the theme's gradient.
+    static var codeStyle: AnyShapeStyle { accentGradient ?? AnyShapeStyle(fg) }
+    /// The countdown and the outline of a selected account: the accent text colour, or the theme's gradient.
+    static var accentStyle: AnyShapeStyle { accentGradient ?? AnyShapeStyle(accentText) }
 
     /// Switches the theme and the AppKit appearance behind it (menus, alerts, system controls).
     static func apply(_ theme: AppTheme) {
@@ -295,17 +314,21 @@ enum Theme {
 
     /// The colours of a theme's thumbnail in Settings, whatever theme is active.
     /// Only the selection bar follows the accent.
-    static func preview(of theme: AppTheme) -> (left: Color, right: Color, selection: Color, bar: Color) {
+    static func preview(of theme: AppTheme) -> (left: Color, right: Color, selection: AnyShapeStyle, bar: Color) {
         func c(_ hex: UInt32) -> Color { Color(nsColor: rgb(hex)) }
-        if let palette = theme.custom?.palette {
-            let panel = Color(nsColor: rgb(palette.panel))
-            return (panel, panel, Color(nsColor: rgb(palette.accent)), Color(nsColor: rgb(palette.edge)))
+        if let custom = theme.custom {
+            let panel = Color(nsColor: rgb(custom.palette.panel))
+            let selection = custom.accentGradient.map { stops in
+                AnyShapeStyle(LinearGradient(colors: stops.map { Color(nsColor: rgb($0)) },
+                                             startPoint: .leading, endPoint: .trailing))
+            } ?? AnyShapeStyle(Color(nsColor: rgb(custom.palette.accent)))
+            return (panel, panel, selection, Color(nsColor: rgb(custom.palette.edge)))
         }
         let p = accentChoice.palette
         return switch theme {
-        case .system: (c(0xF5F5F7), c(0x252527), c(p.fillLight), c(0x9A9AA0))
-        case .light: (c(0xF5F5F7), c(0xF5F5F7), c(p.fillLight), c(0xC4C4CA))
-        default: (c(0x252527), c(0x252527), c(p.fillDark), c(0x5A5A60))
+        case .system: (c(0xF5F5F7), c(0x252527), AnyShapeStyle(c(p.fillLight)), c(0x9A9AA0))
+        case .light: (c(0xF5F5F7), c(0xF5F5F7), AnyShapeStyle(c(p.fillLight)), c(0xC4C4CA))
+        default: (c(0x252527), c(0x252527), AnyShapeStyle(c(p.fillDark)), c(0x5A5A60))
         }
     }
 
@@ -601,6 +624,12 @@ extension View {
     }
 
     func iconButtonChrome() -> some View { modifier(IconButtonChrome()) }
+
+    /// The halo of a theme that glows. Does nothing in the others.
+    @ViewBuilder
+    func themeGlow(_ isOn: Bool = true, radius: CGFloat = 4) -> some View {
+        if isOn, let glow = Theme.glow { shadow(color: glow, radius: radius) } else { self }
+    }
 }
 
 /// A 38×22 switch: accent track with a round white knob. Flat themes colour the

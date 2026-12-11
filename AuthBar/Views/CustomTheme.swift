@@ -23,7 +23,22 @@ struct CustomTheme: Sendable {
     var searchPrompt: String?
     /// Draws falling glyphs behind the account list and the lock screen.
     var hasDigitalRain = false
+    /// A soft halo around the codes, the countdown and the selected account, like a lit tube.
+    var glow: ThemeColor?
+    /// Colours the codes, the countdown and the selection outline with a gradient, leading to trailing.
+    var accentGradient: [ThemeColor]?
+    /// Outlines the selected account instead of filling it with the accent.
+    var outlinesSelection = false
+    var countdown = CountdownStyle.ring
     let palette: ThemePalette
+}
+
+/// How the time left on a code is drawn.
+enum CountdownStyle: Sendable {
+    /// A ring that empties around the seconds left.
+    case ring
+    /// A row of blocks that go out one by one, beside the seconds left.
+    case segments
 }
 
 /// One sRGB colour of a custom theme.
@@ -122,6 +137,99 @@ extension CustomTheme {
             danger: 0xFF7A7A,
             camera: 0x000000,
             viewfinder: 0x00E65C
+        )
+    )
+}
+
+extension CustomTheme {
+    /// An amber phosphor monitor: one warm hue on near-black, monospaced, with a faint glow.
+    static let amber = CustomTheme(
+        isDark: true,
+        isMonospaced: true,
+        cornerCap: 2,
+        isFlat: true,
+        capitalizesHeadings: true,
+        hasUniformTiles: true,
+        searchPrompt: "$",
+        glow: ThemeColor(0xFFB000, 0.55),
+        countdown: .segments,
+        palette: ThemePalette(
+            panel: 0x0D0803,
+            window: 0x0D0803,
+            surface: 0x160E05,
+            field: 0x1A1106,
+            fieldEdge: 0x5A3A0C,
+            switchOff: 0x1A1106,
+            line: 0x3A2608,
+            edge: 0x5A3A0C,
+            hover: ThemeColor(0xFFB000, 0.10),
+            fg: 0xFFD08A,
+            fg2: 0xC08430,
+            accent: 0xFFB000,
+            onAccent: 0x1F1300,
+            onAccent2: 0x4A2F00,
+            onAccentWash: ThemeColor(0x000000, 0.16),
+            onAccentTrack: ThemeColor(0x000000, 0.20),
+            accentText: 0xFFBF3D,
+            focus: ThemeColor(0xFFB000, 0.25),
+            segOn: 0xFFB000,
+            segOnFg: 0x1F1300,
+            button: ThemeColor(0x000000, 0),
+            buttonEdge: 0x7A5010,
+            warn: 0xFFE27A,
+            onWarn: 0x2A2005,
+            warnSoft: 0x2A2005,
+            ok: 0xFFE2A8,
+            okSoft: 0x33210A,
+            // Everything here is amber, so a code about to expire turns red instead.
+            expiring: 0xFF6A3D,
+            danger: 0xFF7A6B,
+            camera: 0x000000,
+            viewfinder: 0xFFB000
+        )
+    )
+
+    /// 1980s neon: deep purple with a magenta-to-cyan gradient on the codes
+    /// and a glowing outline around the selected account.
+    static let synthwave = CustomTheme(
+        isDark: true,
+        capitalizesHeadings: true,
+        hasUniformTiles: true,
+        glow: ThemeColor(0xFF3CAC, 0.6),
+        accentGradient: [0xFF5CB8, 0xB98CFF, 0x4DE8FF],
+        outlinesSelection: true,
+        palette: ThemePalette(
+            panel: 0x140A26,
+            window: 0x110822,
+            surface: 0x1E1038,
+            field: 0x24143F,
+            fieldEdge: 0x3D2466,
+            switchOff: 0x35215A,
+            line: 0x34205A,
+            edge: 0x4A2E7A,
+            hover: ThemeColor(0xFF3CAC, 0.10),
+            fg: 0xF4EBFF,
+            fg2: 0xA994D6,
+            accent: 0xFF4FA8,
+            onAccent: 0x1C0A2B,
+            onAccent2: 0x45123A,
+            onAccentWash: ThemeColor(0x000000, 0.16),
+            onAccentTrack: ThemeColor(0x000000, 0.20),
+            accentText: 0x4DE8FF,
+            focus: ThemeColor(0x4DE8FF, 0.30),
+            segOn: 0x5B3A96,
+            segOnFg: 0xFFFFFF,
+            button: ThemeColor(0xFFFFFF, 0.08),
+            buttonEdge: ThemeColor(0xFFFFFF, 0.10),
+            warn: 0xFFD166,
+            onWarn: 0x2A1D05,
+            warnSoft: 0x3A2A14,
+            ok: 0x5CF2B0,
+            okSoft: 0x12382E,
+            expiring: 0xFFD166,
+            danger: 0xFF7A90,
+            camera: 0x0A0514,
+            viewfinder: 0x4DE8FF
         )
     )
 }

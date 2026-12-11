@@ -64,7 +64,7 @@ with `brew upgrade`.
   with Google Authenticator transfer QR codes.
 - **Careful with the clipboard.** Copied codes are hidden from clipboard
   managers, kept off Universal Clipboard and cleared after 30 seconds.
-- **Themes:** System, Light, Dark and Matrix.
+- **Themes:** System, Light, Dark, Matrix, Amber Terminal and Synthwave.
 
 <details>
 <summary>More screenshots</summary>

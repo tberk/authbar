@@ -34,12 +34,13 @@ struct SettingsView: View {
                 .padding(.vertical, 8)
                 .frame(minHeight: 52)
             }
-            section("Appearance", note: "System follows your Mac. Matrix is always dark and keeps its green accent.") {
+            section("Appearance", note: "System follows your Mac. Matrix, Amber Terminal and Synthwave are always dark and keep their own colours.") {
                 VStack(spacing: 0) {
-                    HStack(alignment: .top, spacing: 10) {
+                    // Three to a row: the standard themes, then the custom ones.
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10, alignment: .top), count: 3),
+                              spacing: 12) {
                         ForEach(AppTheme.allCases, id: \.self) { theme in
                             ThemeThumbnail(theme: theme, isSelected: settings.theme == theme) { settings.theme = theme }
-                                .frame(maxWidth: .infinity)
                         }
                     }
                     .padding(.horizontal, 12)

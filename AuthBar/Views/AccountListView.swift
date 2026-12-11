@@ -123,6 +123,9 @@ struct AccountRow: View {
         return model.isSearching ? isTopMatch : showsHover
     }
 
+    /// Selected and filled with the accent. A theme that outlines its selection never fills it.
+    private var isFilled: Bool { isSelected && !Theme.outlinesSelection }
+
     var body: some View {
         let density = Theme.density
         let isCompact = density == .compact
@@ -136,7 +139,7 @@ struct AccountRow: View {
                     .accessibilityHidden(true)
             } else {
                 MonogramTile(title: account.displayTitle, size: density.tileSize, cornerRadius: density.tileRadius,
-                             fontSize: density.tileFontSize, onAccent: isSelected)
+                             fontSize: density.tileFontSize, onAccent: isFilled)
             }
             // Compact sets the subtitle beside the title; it gives way first when space runs out.
             let labels = isCompact ? AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 6))
@@ -144,13 +147,13 @@ struct AccountRow: View {
             labels {
                 Text(account.displayTitle)
                     .font(Theme.font(13, weight: .semibold))
-                    .foregroundStyle(isSelected ? Theme.onAccent : Theme.fg)
+                    .foregroundStyle(isFilled ? Theme.onAccent : Theme.fg)
                     .lineLimit(1)
                     .layoutPriority(1)
                 if !account.displaySubtitle.isEmpty {
                     Text(account.displaySubtitle)
                         .font(Theme.font(11.5))
-                        .foregroundStyle(isSelected ? Theme.onAccent2 : Theme.fg2)
+                        .foregroundStyle(isFilled ? Theme.onAccent2 : Theme.fg2)
                         .lineLimit(1)
                 }
             }
@@ -159,12 +162,20 @@ struct AccountRow: View {
                 Text("Copied").font(Theme.font(12, weight: .semibold)).foregroundStyle(Theme.ok)
             } else if showsHover || isTopMatch {
                 // Only the hovered row (or the top search match) computes a code and ticks once a second.
-                CodeView(account: account, onAccent: isSelected)
+                CodeView(account: account, onAccent: isFilled)
             }
         }
         .padding(.horizontal, isCompact ? 6 : 8)
         .frame(height: density.rowHeight)
-        .background(rowBackground, in: .rect(cornerRadius: Theme.radius(8)))
+        .background {
+            RoundedRectangle(cornerRadius: Theme.radius(8)).fill(rowBackground).themeGlow(isFilled, radius: 6)
+        }
+        .overlay {
+            if isSelected, !isFilled {
+                RoundedRectangle(cornerRadius: Theme.radius(8)).strokeBorder(Theme.accentStyle, lineWidth: 1.5)
+                    .themeGlow()
+            }
+        }
         // The gap between rows belongs to the hit area, so hover never drops out between them.
         .padding(.vertical, 0.5)
         .contentShape(.rect)
@@ -180,8 +191,8 @@ struct AccountRow: View {
 
     private var rowBackground: Color {
         if isCopied { return Theme.okSoft }
-        if isSelected { return Theme.accent }
-        return showsHover ? Theme.hover : .clear
+        if isFilled { return Theme.accent }
+        return showsHover || isSelected ? Theme.hover : .clear
     }
 }
 
@@ -204,8 +215,13 @@ struct CodeView: View {
                 // An 8-digit code is a little wider than a tile.
                 .lineLimit(1)
                 .minimumScaleFactor(stacked ? 0.8 : 1)
-                .foregroundStyle(onAccent ? Theme.onAccent : remaining <= 5 ? Theme.expiring : Theme.fg)
-            CountdownRing(remaining: remaining, period: period, onAccent: onAccent)
+                .foregroundStyle(onAccent ? AnyShapeStyle(Theme.onAccent)
+                    : remaining <= 5 ? AnyShapeStyle(Theme.expiring) : Theme.codeStyle)
+                .themeGlow(!onAccent)
+            switch Theme.countdown {
+            case .ring: CountdownRing(remaining: remaining, period: period, onAccent: onAccent)
+            case .segments: CountdownSegments(remaining: remaining, period: period, onAccent: onAccent)
+            }
         }
         .task(id: model.isPanelVisible) {
             now = Date()
@@ -228,7 +244,8 @@ struct CountdownRing: View {
     var onAccent = false
 
     var body: some View {
-        let color = onAccent ? Theme.onAccent : remaining <= 5 ? Theme.expiring : Theme.accentText
+        let color = onAccent ? AnyShapeStyle(Theme.onAccent)
+            : remaining <= 5 ? AnyShapeStyle(Theme.expiring) : Theme.accentStyle
         ZStack {
             Circle().stroke(onAccent ? Theme.onAccentTrack : Theme.edge, lineWidth: 2.2)
             Circle()
@@ -241,6 +258,40 @@ struct CountdownRing: View {
         }
         .frame(width: 22, height: 22)
         .padding(1)
+        .themeGlow(!onAccent)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(remaining) seconds left")
+    }
+}
+
+/// The countdown as a row of blocks that go out one by one, with the seconds left beside it.
+struct CountdownSegments: View {
+    let remaining: Int
+    let period: Int
+    var onAccent = false
+
+    private static let count = 10
+
+    var body: some View {
+        let color = onAccent ? Theme.onAccent : remaining <= 5 ? Theme.expiring : Theme.accentText
+        // Rounded up, so the last block stays lit until the code changes.
+        let lit = (remaining * Self.count + period - 1) / max(period, 1)
+        HStack(spacing: 5) {
+            HStack(spacing: 1.5) {
+                ForEach(0..<Self.count, id: \.self) { index in
+                    Rectangle()
+                        .fill(index < lit ? color : onAccent ? Theme.onAccentTrack : Theme.edge)
+                        .frame(width: 3, height: 9)
+                }
+            }
+            Text("\(remaining)")
+                .font(.system(size: 9.5, weight: .bold, design: .monospaced))
+                .foregroundStyle(color)
+                // Room for two digits, so the blocks don't shift under ten seconds.
+                .frame(width: 13, alignment: .trailing)
+        }
+        .frame(height: 24)
+        .themeGlow(!onAccent)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(remaining) seconds left")
     }
