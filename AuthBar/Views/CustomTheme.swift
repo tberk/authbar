@@ -96,6 +96,8 @@ struct ThemePalette: Sendable {
 
 extension CustomTheme {
     /// Phosphor green on near-black, monospaced, squarer corners, over digital rain.
+    /// The codes and the selected account glow like a lit tube, and the selection
+    /// is outlined, so the only solid green is a button or a switch.
     static let matrix = CustomTheme(
         isDark: true,
         isMonospaced: true,
@@ -105,38 +107,41 @@ extension CustomTheme {
         hasUniformTiles: true,
         searchPrompt: ">",
         backdrop: .rain,
+        glow: ThemeColor(0x00FF41, 0.45),
+        outlinesSelection: true,
         palette: ThemePalette(
-            panel: 0x040A06,
-            window: 0x040A06,
-            surface: 0x08130C,
-            field: 0x0A160E,
-            fieldEdge: 0x17522D,
-            switchOff: 0x0A160E,
-            line: 0x12381F,
-            edge: 0x17522D,
-            hover: ThemeColor(0x00E65C, 0.10),
-            fg: 0xD2FFE0,
-            fg2: 0x56C47E,
-            accent: 0x00E65C,
-            onAccent: 0x021A0A,
-            onAccent2: 0x053D18,
+            panel: 0x020703,
+            window: 0x020703,
+            surface: 0x061209,
+            field: 0x08160C,
+            fieldEdge: 0x16502A,
+            switchOff: 0x08160C,
+            line: 0x0F3018,
+            edge: 0x16502A,
+            hover: ThemeColor(0x00FF41, 0.08),
+            // Pale like the leading glyph of a rain column, with the trail's green below it.
+            fg: 0xCCFFD8,
+            fg2: 0x4CC46A,
+            accent: 0x00E83E,
+            onAccent: 0x011A07,
+            onAccent2: 0x043A12,
             onAccentWash: ThemeColor(0x000000, 0.16),
             onAccentTrack: ThemeColor(0x000000, 0.20),
-            accentText: 0x2BFF7E,
-            focus: ThemeColor(0x00E65C, 0.25),
-            segOn: 0x00E65C,
-            segOnFg: 0x021A0A,
+            accentText: 0x2EFF62,
+            focus: ThemeColor(0x00FF41, 0.25),
+            segOn: 0x00E83E,
+            segOnFg: 0x011A07,
             button: ThemeColor(0x000000, 0),
-            buttonEdge: 0x1F7A40,
+            buttonEdge: 0x1E7A3C,
             warn: 0xFFD24A,
             onWarn: 0x2A2408,
             warnSoft: 0x2A2408,
-            ok: 0x2BFF7E,
-            okSoft: 0x0D2B18,
+            ok: 0x8CFFAA,
+            okSoft: 0x0B2B15,
             expiring: 0xFFD24A,
             danger: 0xFF7A7A,
             camera: 0x000000,
-            viewfinder: 0x00E65C
+            viewfinder: 0x00FF41
         )
     )
 }
