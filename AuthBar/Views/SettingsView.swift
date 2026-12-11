@@ -79,6 +79,23 @@ struct SettingsView: View {
                     FormRow(label: "Menu bar icon") {
                         MenuBarIconPicker(selection: $settings.menuBarIcon)
                     }
+                    ThemeDivider()
+                    Toggle(isOn: $settings.menuBarIconUsesColor) {
+                        HStack(spacing: 10) {
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text("Colour icon").font(Theme.font(13))
+                                Text("Paint the icon in the theme’s colours. Light and Dark use your accent colour.")
+                                    .themeNote()
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            MenuBarIconPreview(icon: settings.menuBarIcon,
+                                               tint: settings.effectiveMenuBarTint)
+                        }
+                    }
+                    .toggleStyle(ThemeSwitchStyle())
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .frame(minHeight: 52)
                 }
             }
             section("Security",
@@ -370,7 +387,8 @@ private struct AccentSwatch: View {
     }
 }
 
-/// The menu bar symbols, laid out like a segmented control.
+/// The menu bar icons, laid out like a segmented control. Each one is the
+/// same template image the menu bar shows, so the picker previews it exactly.
 private struct MenuBarIconPicker: View {
     @Binding var selection: MenuBarIcon
 
@@ -379,8 +397,7 @@ private struct MenuBarIconPicker: View {
             ForEach(MenuBarIcon.allCases, id: \.self) { icon in
                 let isSelected = icon == selection
                 Button { selection = icon } label: {
-                    Image(systemName: icon.symbolName)
-                        .font(.system(size: 13, weight: .medium))
+                    MenuBarIconImage(icon: icon)
                         .foregroundStyle(isSelected ? Theme.segOnFg : Theme.fg)
                         .frame(width: 32, height: 22)
                         .background {
@@ -402,5 +419,44 @@ private struct MenuBarIconPicker: View {
         .overlay { RoundedRectangle(cornerRadius: Theme.radius(7)).strokeBorder(Theme.fieldEdge) }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Menu bar icon")
+    }
+}
+
+private struct MenuBarIconImage: View {
+    let icon: MenuBarIcon
+
+    var body: some View {
+        if let image = icon.image(accessibilityDescription: icon.label) {
+            Image(nsImage: image).renderingMode(.template)
+        }
+    }
+}
+
+/// The icon as the menu bar shows it right now, on a light and a dark strip,
+/// since the menu bar can be either.
+private struct MenuBarIconPreview: View {
+    let icon: MenuBarIcon
+    let tint: MenuBarTint?
+
+    var body: some View {
+        HStack(spacing: 0) {
+            strip(isDark: false)
+            strip(isDark: true)
+        }
+        .clipShape(.rect(cornerRadius: Theme.radius(5)))
+        .overlay { RoundedRectangle(cornerRadius: Theme.radius(5)).strokeBorder(Theme.fieldEdge) }
+        .accessibilityHidden(true)
+    }
+
+    private func strip(isDark: Bool) -> some View {
+        let colors = tint?.colors(isDark: isDark) ?? []
+        return Group {
+            if let image = icon.image(accessibilityDescription: icon.label, colors: colors) {
+                Image(nsImage: image).renderingMode(colors.isEmpty ? .template : .original)
+            }
+        }
+        .foregroundStyle(isDark ? Color.white : Color.black)
+        .frame(width: 30, height: 22)
+        .background(isDark ? Color(white: 0.12) : Color(white: 0.93))
     }
 }

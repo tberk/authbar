@@ -60,6 +60,29 @@ struct CustomThemeTests {
         }
     }
 
+    /// A coloured menu bar icon must stay visible on both a light and a dark menu bar:
+    /// WCAG's 3:1 for graphics, against white and against the dark menu bar.
+    @Test(arguments: themes)
+    func menuBarTintIsVisible(theme: AppTheme) throws {
+        try Self.expectVisible(try #require(theme.custom).menuBarTint, theme.label)
+    }
+
+    @Test(arguments: AppAccent.allCases)
+    func accentMenuBarTintIsVisible(accent: AppAccent) throws {
+        try Self.expectVisible(accent.menuBarTint, accent.label)
+    }
+
+    private static func expectVisible(_ tint: MenuBarTint, _ name: String) throws {
+        for (stops, background) in [(tint.light, ThemeColor(0xFFFFFF)), (tint.dark, ThemeColor(0x1E1E1E))] {
+            try #require(!stops.isEmpty, "\(name): a menu bar tint needs a colour")
+            for stop in stops {
+                #expect(stop.alpha == 1, "\(name): menu bar colours must be opaque")
+                let ratio = contrast(stop, background)
+                #expect(ratio >= 3, "\(name): a menu bar colour is \(ratio):1")
+            }
+        }
+    }
+
     @Test(arguments: themes)
     func appearanceIsFixed(theme: AppTheme) throws {
         let custom = try #require(theme.custom)

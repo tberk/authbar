@@ -22,6 +22,7 @@ final class AppSettings {
             defaults.set(theme.rawValue, forKey: "theme")
             Theme.apply(theme)
             onThemeChange?()
+            onMenuBarIconChange?()
         }
     }
 
@@ -29,6 +30,7 @@ final class AppSettings {
         didSet {
             defaults.set(accent.rawValue, forKey: "accent")
             Theme.apply(accent: accent)
+            onMenuBarIconChange?()
         }
     }
 
@@ -51,6 +53,22 @@ final class AppSettings {
         }
     }
 
+    /// Paints the menu bar icon in the theme's colours instead of the menu bar's
+    /// own black or white. Off by default, as macOS expects monochrome status items.
+    var menuBarIconUsesColor: Bool {
+        didSet {
+            defaults.set(menuBarIconUsesColor, forKey: "menuBarIconUsesColor")
+            onMenuBarIconChange?()
+        }
+    }
+
+    /// The colours for the menu bar icon, or `nil` to leave it monochrome:
+    /// a custom theme's own, otherwise the accent colour.
+    var effectiveMenuBarTint: MenuBarTint? {
+        guard menuBarIconUsesColor else { return nil }
+        return theme.custom?.menuBarTint ?? Theme.accentChoice.menuBarTint
+    }
+
     /// Lets the window owner repaint chrome that SwiftUI doesn't draw.
     @ObservationIgnored var onThemeChange: (() -> Void)?
     @ObservationIgnored var onMenuBarIconChange: (() -> Void)?
@@ -69,14 +87,18 @@ final class AppSettings {
         let storedDensity = UserDefaults.standard.string(forKey: "density").flatMap(AppDensity.init) ?? .comfortable
         density = storedDensity
         menuBarIcon = UserDefaults.standard.string(forKey: "menuBarIcon").flatMap(MenuBarIcon.init) ?? .shield
+        menuBarIconUsesColor = UserDefaults.standard.bool(forKey: "menuBarIconUsesColor")
         launchAtLogin = SMAppService.mainApp.status == .enabled
         Theme.apply(storedTheme)
         Theme.apply(accent: storedAccent)
         Theme.apply(density: storedDensity)
         // Match macOS follows the accent in System Settings as it changes.
         NotificationCenter.default.addObserver(forName: NSColor.systemColorsDidChangeNotification, object: nil,
-                                               queue: .main) { _ in
-            MainActor.assumeIsolated { Theme.refreshSystemAccent() }
+                                               queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                Theme.refreshSystemAccent()
+                self?.onMenuBarIconChange?() // a coloured icon follows Match macOS
+            }
         }
     }
 

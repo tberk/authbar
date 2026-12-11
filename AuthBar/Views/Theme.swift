@@ -70,6 +70,12 @@ enum AppAccent: String, CaseIterable, Sendable {
         }
     }
 
+    /// A coloured menu bar icon in this accent: the text shade, which is tuned to
+    /// stand out on a light and on a dark background.
+    var menuBarTint: MenuBarTint {
+        MenuBarTint(light: [ThemeColor(palette.textLight)], dark: [ThemeColor(palette.textDark)])
+    }
+
     /// The preset closest to the accent set in System Settings › Appearance.
     @MainActor
     static func closestToSystem() -> AppAccent {
@@ -120,9 +126,10 @@ enum AppDensity: String, CaseIterable, Sendable {
     var headerHeight: CGFloat { self == .compact ? 27 : 32 }
 }
 
-/// The symbol shown in the menu bar.
+/// The icon shown in the menu bar: an SF Symbol, or one of the drawn glyphs
+/// that match a custom theme.
 enum MenuBarIcon: String, CaseIterable, Sendable {
-    case shield, lock, key, halfShield, code
+    case shield, lock, key, halfShield, code, rain, prompt, sunset
 
     var label: String {
         switch self {
@@ -131,18 +138,71 @@ enum MenuBarIcon: String, CaseIterable, Sendable {
         case .key: "Key"
         case .halfShield: "Shield"
         case .code: "Code"
+        case .rain: "Lock with digital rain"
+        case .prompt: "Lock with terminal prompt"
+        case .sunset: "Lock with sunset"
         }
     }
 
-    var symbolName: String {
+    private enum Source {
+        case symbol(String)
+        case glyph(MenuBarGlyph)
+    }
+
+    private var source: Source {
         switch self {
-        case .shield: "lock.shield"
-        case .lock: "lock"
-        case .key: "key"
-        case .halfShield: "shield.lefthalf.filled"
-        case .code: "ellipsis.rectangle"
+        case .shield: .symbol("lock.shield")
+        case .lock: .symbol("lock")
+        case .key: .symbol("key")
+        case .halfShield: .symbol("shield.lefthalf.filled")
+        case .code: .symbol("ellipsis.rectangle")
+        case .rain: .glyph(.rain)
+        case .prompt: .glyph(.prompt)
+        case .sunset: .glyph(.sunset)
         }
     }
+
+    /// A template image, so the menu bar (or a view's foreground style) colours it.
+    /// With `colors`, the icon is painted in them instead: one colour fills it, more
+    /// run as a gradient from leading to trailing.
+    func image(accessibilityDescription: String, colors: [ThemeColor] = []) -> NSImage? {
+        let template: NSImage? = switch source {
+        case let .symbol(name): NSImage(systemSymbolName: name, accessibilityDescription: accessibilityDescription)
+        case let .glyph(glyph): glyph.image(accessibilityDescription: accessibilityDescription)
+        }
+        guard let template else { return nil }
+        template.isTemplate = true
+        guard !colors.isEmpty else { return template }
+
+        let fill = colors.map(\.nsColor)
+        let tinted = NSImage(size: template.size, flipped: false) { rect in
+            template.draw(in: rect)
+            // Paint only where the icon has ink, keeping its alpha (the rain's fading drops).
+            NSGraphicsContext.current?.compositingOperation = .sourceAtop
+            if fill.count == 1 {
+                fill[0].setFill()
+                rect.fill(using: .sourceAtop)
+            } else {
+                NSGradient(colors: fill)?.draw(in: rect, angle: 0)
+            }
+            return true
+        }
+        tinted.isTemplate = false
+        tinted.accessibilityDescription = accessibilityDescription
+        return tinted
+    }
+}
+
+/// The colours of a coloured menu bar icon. The menu bar turns light or dark
+/// with the wallpaper, so each holds a set for either; more than one colour
+/// draws a gradient.
+struct MenuBarTint: Sendable, Equatable {
+    /// On a light menu bar: dark enough to keep 3:1 against white.
+    let light: [ThemeColor]
+    /// On a dark menu bar: bright enough to keep 3:1 against near-black.
+    let dark: [ThemeColor]
+
+    func colors(isDark: Bool) -> [ThemeColor] { isDark ? dark : light }
 }
 
 /// Observable holder for the current look, so every view that reads a token
@@ -361,7 +421,7 @@ enum Theme {
         }
     }
 
-    private static func rgb(_ color: ThemeColor) -> NSColor { rgb(color.hex, color.alpha) }
+    private static func rgb(_ color: ThemeColor) -> NSColor { color.nsColor }
 
     /// A custom theme's own colour, or the light and dark pair everywhere else.
     private static func nsColor(light: NSColor, dark: NSColor, custom: KeyPath<ThemePalette, ThemeColor>) -> NSColor {
