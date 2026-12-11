@@ -66,6 +66,27 @@ struct LocalizationTests {
         #expect(String(localized: "keep AuthBar open for 24 hours", bundle: zh) == "保持打开 24 小时")
     }
 
+    /// Turkish keeps the noun singular after a number, and puts the verb last.
+    @Test func turkishPluralsComeFromTheCatalog() throws {
+        let tr = try Self.strings("tr")
+        #expect(String(localized: "\(1) matches", bundle: tr) == "1 eşleşme")
+        #expect(String(localized: "\(4) matches", bundle: tr) == "4 eşleşme")
+        #expect(String(localized: "\(2) QR codes to go", bundle: tr) == "2 QR kodu kaldı")
+        #expect(String(localized: "Add \(1) Accounts", bundle: tr) == "Hesap Ekle")
+        #expect(String(localized: "Add \(3) Accounts", bundle: tr) == "3 Hesap Ekle")
+        #expect(String(localized: "\(1) seconds left", bundle: tr) == "1 saniye kaldı")
+        #expect(String(localized: "Added \(3), skipped \(1) duplicates", bundle: tr) == "3 hesap eklendi, 1 yinelenen hesap atlandı")
+        #expect(String(localized: "\(2) of \(3) QR codes scanned", bundle: tr) == "3 QR kodundan 2 tanesi tarandı")
+    }
+
+    /// The system's Turkish prompt reads “AuthBar şu işlemi yapmaya çalışıyor: …”, so each reason is a verbal noun.
+    @Test func turkishTouchIDReasonsFitTheSystemPrompt() throws {
+        let tr = try Self.strings("tr")
+        #expect(String(localized: "unlock your authenticator codes", bundle: tr) == "doğrulama kodlarınızın kilidini açma")
+        #expect(String(localized: "export your authenticator accounts", bundle: tr) == "kimlik doğrulama hesaplarınızı dışa aktarma")
+        #expect(String(localized: "keep AuthBar open for 24 hours", bundle: tr) == "AuthBar’ı 24 saat açık tutma")
+    }
+
     /// AuthBarCore's errors carry no text. Without the app's wording, a view
     /// would show the system's "The operation couldn’t be completed".
     @Test func everyCoreErrorHasItsOwnMessage() {
