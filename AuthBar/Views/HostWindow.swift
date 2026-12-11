@@ -16,6 +16,9 @@ extension NSWindow {
 }
 
 /// Holds the window a SwiftUI view is in, without making SwiftUI observe it.
+///
+/// Main-actor isolated, like the `NSWindow` it holds and the views that own it.
+@MainActor
 final class HostWindow {
     weak var window: NSWindow?
 
