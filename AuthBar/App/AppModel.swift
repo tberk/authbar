@@ -275,6 +275,11 @@ final class AppModel {
         save(AccountList.move(in: accounts, pinned: pinned, from: source, to: destination))
     }
 
+    /// Moves an account to another's place in the same section (tile drag and drop).
+    func move(_ id: UUID, onto targetID: UUID) {
+        save(AccountList.move(in: accounts, id: id, onto: targetID))
+    }
+
     func delete(_ account: Account) {
         guard let context else { return }
         do {

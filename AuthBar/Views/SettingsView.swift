@@ -60,10 +60,19 @@ struct SettingsView: View {
                         .accessibilityLabel("Accent colour")
                     }
                     ThemeDivider()
-                    FormRow(label: "Account list") {
+                    FormRow(label: "Accounts") {
+                        SegmentedControl(selection: $settings.layout,
+                                         options: AppLayout.allCases.map { ($0, $0.label) }, compact: true)
+                            .accessibilityLabel("Account layout")
+                    }
+                    ThemeDivider()
+                    // Density sizes the rows; tiles have a single size.
+                    FormRow(label: "List rows") {
                         SegmentedControl(selection: $settings.density,
                                          options: AppDensity.allCases.map { ($0, $0.label) }, compact: true)
-                            .accessibilityLabel("Account list density")
+                            .disabled(settings.layout != .list)
+                            .opacity(settings.layout == .list ? 1 : 0.35)
+                            .accessibilityLabel("List row density")
                     }
                     ThemeDivider()
                     FormRow(label: "Menu bar icon") {

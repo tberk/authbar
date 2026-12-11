@@ -144,4 +144,31 @@ struct AccountListTests {
         for c in changed { merged[c.id] = c }
         #expect(AccountList.sorted(Array(merged.values)).map(\.issuer) == ["Google", "AWS", "GitHub", "Café"])
     }
+
+    /// The order after dropping the account `moving` on the account `target`.
+    private func order(dropping moving: String, on target: String) -> [String] {
+        let id = { issuer in accounts.first { $0.issuer == issuer }!.id }
+        var merged = Dictionary(uniqueKeysWithValues: accounts.map { ($0.id, $0) })
+        for c in AccountList.move(in: accounts, id: id(moving), onto: id(target)) { merged[c.id] = c }
+        return AccountList.sorted(Array(merged.values)).map(\.issuer)
+    }
+
+    @Test func dropOnEarlierAccountTakesItsPlace() {
+        #expect(order(dropping: "AWS", on: "GitHub") == ["Google", "AWS", "GitHub", "Café"])
+    }
+
+    @Test func dropOnLaterAccountTakesItsPlace() {
+        #expect(order(dropping: "GitHub", on: "AWS") == ["Google", "Café", "AWS", "GitHub"])
+        #expect(order(dropping: "GitHub", on: "Café") == ["Google", "Café", "GitHub", "AWS"])
+    }
+
+    @Test func dropThatCannotMoveChangesNothing() {
+        let github = accounts[0].id, google = accounts[1].id
+        #expect(AccountList.move(in: accounts, id: github, onto: github).isEmpty)
+        // Pinned and unpinned accounts are separate sections.
+        #expect(AccountList.move(in: accounts, id: github, onto: google).isEmpty)
+        #expect(AccountList.move(in: accounts, id: google, onto: github).isEmpty)
+        #expect(AccountList.move(in: accounts, id: UUID(), onto: github).isEmpty)
+        #expect(AccountList.move(in: accounts, id: github, onto: UUID()).isEmpty)
+    }
 }
