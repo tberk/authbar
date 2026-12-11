@@ -171,4 +171,38 @@ struct AccountListTests {
         #expect(AccountList.move(in: accounts, id: UUID(), onto: github).isEmpty)
         #expect(AccountList.move(in: accounts, id: github, onto: UUID()).isEmpty)
     }
+
+    /// Applies changed accounts to a list, as the app model does.
+    private func merging(_ changed: [Account], into list: [Account]) -> [Account] {
+        var merged = Dictionary(uniqueKeysWithValues: list.map { ($0.id, $0) })
+        for c in changed { merged[c.id] = c }
+        return AccountList.sorted(Array(merged.values))
+    }
+
+    private func toggling(_ issuer: String, in list: [Account]) -> [Account] {
+        let account = list.first { $0.issuer == issuer }!
+        return merging([AccountList.togglingPin(account, in: list)], into: list)
+    }
+
+    @Test func unpinReturnsToOldPlace() {
+        let pinned = toggling("Café", in: accounts)
+        #expect(pinned.map(\.issuer) == ["Google", "Café", "GitHub", "AWS"])
+        #expect(toggling("Café", in: pinned).map(\.issuer) == ["Google", "GitHub", "Café", "AWS"])
+    }
+
+    @Test func unpinReturnsToOldPlaceAfterReordering() {
+        var list = toggling("Café", in: accounts)
+        // Reorder both sections while Café is pinned.
+        list = merging(AccountList.move(in: list, pinned: true, from: [1], to: 0), into: list)
+        #expect(list.map(\.issuer) == ["Café", "Google", "GitHub", "AWS"])
+        list = merging(AccountList.move(in: list, pinned: false, from: [1], to: 0), into: list)
+        #expect(list.map(\.issuer) == ["Café", "Google", "AWS", "GitHub"])
+        // Café keeps its slot: AWS and GitHub swapped around it.
+        #expect(toggling("Café", in: list).map(\.issuer) == ["Google", "AWS", "Café", "GitHub"])
+    }
+
+    @Test func pinGoesLastAmongPinned() {
+        #expect(toggling("AWS", in: toggling("GitHub", in: accounts)).map(\.issuer)
+            == ["Google", "GitHub", "AWS", "Café"])
+    }
 }

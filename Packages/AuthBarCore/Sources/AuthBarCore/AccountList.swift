@@ -2,11 +2,12 @@ import Foundation
 
 /// Pure ordering / search logic for the account list.
 public enum AccountList {
-    /// Pinned first, then by the user's manual order.
+    /// Pinned first in their pinned order, then the rest in the user's manual order.
     public static func sorted(_ accounts: [Account]) -> [Account] {
         accounts.sorted {
             if $0.isPinned != $1.isPinned { return $0.isPinned }
-            if $0.sortIndex != $1.sortIndex { return $0.sortIndex < $1.sortIndex }
+            let (a, b) = $0.isPinned ? (pinOrder($0), pinOrder($1)) : ($0.sortIndex, $1.sortIndex)
+            if a != b { return a < b }
             return $0.displayTitle.localizedStandardCompare($1.displayTitle) == .orderedAscending
         }
     }
@@ -19,17 +20,49 @@ public enum AccountList {
         return accounts.filter { $0.issuer.range(of: q, options: opts) != nil || $0.name.range(of: q, options: opts) != nil }
     }
 
-    /// Moves rows within one section (pinned or unpinned) and renumbers
-    /// `sortIndex` for the whole list. Returns only accounts whose index changed.
+    /// Moves rows within one section (pinned or unpinned) and renumbers that
+    /// section's order. Pinned accounts keep their place in the unpinned order,
+    /// so moving unpinned rows goes around those places. Returns only accounts
+    /// whose index changed.
     public static func move(in all: [Account], pinned: Bool, from source: IndexSet, to destination: Int) -> [Account] {
-        let ordered = sorted(all)
-        var section = ordered.filter { $0.isPinned == pinned }
-        let others = ordered.filter { $0.isPinned != pinned }
+        var section = sorted(all).filter { $0.isPinned == pinned }
         let moving = source.sorted().map { section[$0] }
         let insertAt = destination - source.filter { $0 < destination }.count
         for i in source.sorted(by: >) { section.remove(at: i) }
         section.insert(contentsOf: moving, at: min(max(0, insertAt), section.count))
-        return renumber(pinned ? section + others : others + section, original: all)
+
+        if pinned {
+            return section.enumerated().compactMap { i, account in
+                guard account.pinIndex != i else { return nil }
+                var a = account
+                a.pinIndex = i
+                return a
+            }
+        }
+        // Put the reordered rows back into the unpinned slots, leaving pinned
+        // accounts' remembered places where they are.
+        var rows = section.makeIterator()
+        let home = byHomeOrder(all).map { $0.isPinned ? $0 : rows.next()! }
+        return home.enumerated().compactMap { i, account in
+            guard account.sortIndex != i else { return nil }
+            var a = account
+            a.sortIndex = i
+            return a
+        }
+    }
+
+    /// The account with its pin toggled: pinning puts it last among pinned
+    /// accounts, and unpinning returns it to its old place in the list.
+    public static func togglingPin(_ account: Account, in all: [Account]) -> Account {
+        var updated = account
+        updated.isPinned.toggle()
+        if updated.isPinned {
+            let last = all.filter { $0.isPinned && $0.id != account.id }.map(pinOrder).max() ?? -1
+            updated.pinIndex = last + 1
+        } else {
+            updated.pinIndex = nil
+        }
+        return updated
     }
 
     /// Moves one account to the place of another in the same section, as when a
@@ -49,14 +82,15 @@ public enum AccountList {
         (accounts.map(\.sortIndex).max() ?? -1) + 1
     }
 
-    private static func renumber(_ list: [Account], original: [Account]) -> [Account] {
-        let before = Dictionary(uniqueKeysWithValues: original.map { ($0.id, $0.sortIndex) })
-        var changed: [Account] = []
-        for (i, account) in list.enumerated() where before[account.id] != i {
-            var a = account
-            a.sortIndex = i
-            changed.append(a)
+    private static func pinOrder(_ account: Account) -> Int {
+        account.pinIndex ?? account.sortIndex
+    }
+
+    /// Every account, pinned or not, in the unpinned order.
+    private static func byHomeOrder(_ accounts: [Account]) -> [Account] {
+        accounts.sorted {
+            if $0.sortIndex != $1.sortIndex { return $0.sortIndex < $1.sortIndex }
+            return $0.displayTitle.localizedStandardCompare($1.displayTitle) == .orderedAscending
         }
-        return changed
     }
 }
