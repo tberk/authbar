@@ -1,0 +1,11 @@
+// Debug builds: everything in Base.xcconfig, under their own identity.
+//
+// A separate bundle ID gives Debug builds their own Keychain items, keychain
+// access group, sandbox container and settings, so a build in progress never
+// reads or changes the secrets of the AuthBar you use day to day. It also keeps
+// Launch Services, Spotlight and login items from opening one copy for the other.
+
+#include "Base.xcconfig"
+
+AUTHBAR_BUNDLE_ID = dev.tberk.AuthBar.debug
+AUTHBAR_DISPLAY_NAME = AuthBar Dev

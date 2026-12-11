@@ -55,7 +55,14 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
             let isDark = button.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
             colors = tint.colors(isDark: isDark)
         }
-        button.image = model.settings.menuBarIcon.image(accessibilityDescription: "AuthBar", colors: colors)
+        let isDevelopment = BuildInfo.isDevelopment
+        let name = isDevelopment
+            ? String(localized: "AuthBar development build",
+                     comment: "Menu bar icon tooltip and VoiceOver label in local Debug builds.")
+            : "AuthBar"
+        button.image = model.settings.menuBarIcon.image(accessibilityDescription: name, colors: colors,
+                                                        badged: isDevelopment)
+        button.toolTip = isDevelopment ? name : nil
     }
 
     @objc private func accessibilityDisplayOptionsChanged() { updateIcon() }

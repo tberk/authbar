@@ -12,7 +12,7 @@ import SwiftUI
 /// so the files can land in the repository.
 @MainActor
 enum ScreenshotMode {
-    static var outputDirectory: URL? {
+    nonisolated static var outputDirectory: URL? {
         let args = ProcessInfo.processInfo.arguments
         guard let index = args.firstIndex(of: "-screenshots"), args.indices.contains(index + 1) else { return nil }
         return URL(fileURLWithPath: args[index + 1], isDirectory: true)
