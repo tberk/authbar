@@ -158,8 +158,8 @@ struct ThemeSet: View {
     }
 
     static let matrix = Style(
-        file: "matrix", backdrop: Color(hex: 0x020A05), glow: Color(hex: 0x00FF66),
-        title: Color(hex: 0x00FF66), detail: Color(hex: 0x00FF66).opacity(0.6), design: .monospaced,
+        file: "matrix", backdrop: Color(hex: 0x020703), glow: Color(hex: 0x00FF41),
+        title: Color(hex: 0x00FF41), detail: Color(hex: 0x00FF41).opacity(0.6), design: .monospaced,
         panel: ("Wake up, Neo", "Your codes, in falling green rain"),
         locked: ("Follow the white rabbit", "Touch ID to jack back in"))
     static let amber = Style(

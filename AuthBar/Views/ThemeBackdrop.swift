@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The moving picture a custom theme draws behind the account list and the lock screen.
 enum Backdrop: Sendable {
-    /// Falling columns of katakana.
+    /// Falling columns of katakana and digits.
     case rain
     /// The scanlines of a CRT, with a faint band rolling down the screen.
     case scanlines
@@ -45,7 +45,10 @@ private extension View {
     }
 }
 
-/// Falling columns of katakana.
+/// Falling columns of katakana and digits, some mirrored. Each column has a pale
+/// leading glyph and a green trail that fades out behind it. Columns sit at two
+/// depths: the far ones are smaller, dimmer and slower, which gives the rain depth
+/// without crowding the content in front of it.
 private struct MatrixRain: View {
     /// Scales every glyph's opacity; lower it when the rain sits behind content.
     var intensity: Double = 1
@@ -55,43 +58,68 @@ private struct MatrixRain: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var time = Date.timeIntervalSinceReferenceDate
 
-    private static let glyphs = Array("ヲアウエオカキケコサシスセソタツテナニヌネハヒホマミムメモヤユラリワ")
-    private static let columnWidth: CGFloat = 14, rowHeight: CGFloat = 15, pitch: CGFloat = 28
+    private static let glyphs = Array("ヲアウエオカキケコサシスセソタツテナニヌネハヒホマミムメモヤユラリワ012345789Z")
+    private static let pitch: CGFloat = 18
+
+    /// One of the two depths a column can fall at.
+    private struct Layer {
+        let fontSize: CGFloat, rowHeight: CGFloat, strength: Double, speed: ClosedRange<Double>
+    }
+    private static let near = Layer(fontSize: 13, rowHeight: 16, strength: 0.55, speed: 5.5...9)
+    private static let far = Layer(fontSize: 10, rowHeight: 12, strength: 0.3, speed: 3...5)
 
     var body: some View {
-        Canvas { context, size in
-            let glyphs = Self.glyphs.map {
-                context.resolve(Text(String($0)).font(Theme.mono(12, weight: .regular)).foregroundStyle(Theme.accentText))
+        let fonts = [Self.near, Self.far].map { Theme.mono($0.fontSize, weight: .medium) }
+        let trailColor = Theme.accentText, headColor = Theme.fg, glyphs = Self.glyphs
+        return Canvas { context, size in
+            func resolve(_ font: Font, _ color: Color) -> [GraphicsContext.ResolvedText] {
+                glyphs.map { context.resolve(Text(String($0)).font(font).foregroundStyle(color)) }
             }
+            let trails = fonts.map { resolve($0, trailColor) }
+            let heads = fonts.map { resolve($0, headColor) }
+
             let columns = Int(size.width / Self.pitch) + 1
-            let maxRows = Int(size.height / Self.rowHeight) + 1
             for column in 0..<columns {
-                // Fixed pseudo-random speed, length and phase per column.
+                // Fixed pseudo-random depth, speed, length and phase per column.
                 let seed = (column &* 7919 &+ 13) % 97
-                let trail = max(6, maxRows * (30 + seed % 50) / 100)
-                let speed = 3.5 + Double(seed % 7) * 0.9 // rows per second
-                let strength = (0.24 + Double(seed % 5) * 0.07) * intensity
-                let cycle = Double(maxRows + trail)
+                // Every third column or so is near; the rest fall further back.
+                let depth = seed % 3 == 0 ? 0 : 1
+                let layer = depth == 0 ? Self.near : Self.far
+                // Some columns are empty so the rain never reads as a regular grid.
+                guard seed % 5 != 1 else { continue }
+                let maxRows = Int(size.height / layer.rowHeight) + 1
+                let trail = max(6, maxRows * (25 + seed % 45) / 100)
+                let span = layer.speed.upperBound - layer.speed.lowerBound
+                let speed = layer.speed.lowerBound + span * Double(seed % 11) / 10 // rows per second
+                let cycle = Double(maxRows + trail) * 1.3 // with a pause between drops
                 let head = (time * speed + Double(seed) * 1.7).truncatingRemainder(dividingBy: cycle)
+                let x = Self.pitch / 2 + CGFloat(column) * Self.pitch
                 for row in 0..<maxRows {
-                    // Brightest at the falling head, fading up the trail behind it.
                     let distance = head - Double(row)
                     guard distance >= 0, distance < Double(trail) else { continue }
-                    let fade = 1 - distance / Double(trail)
-                    // Glyphs change now and then, each cell on its own beat.
-                    let beat = Int((time + Double((row * 31 + column * 17) % 23) / 5) / 2.3)
-                    let glyph = glyphs[(seed + row * 3 + column * 5 + beat * 7) % glyphs.count]
-                    var layer = context
-                    layer.opacity = min(1, strength * fade * (distance < 1 ? 1.6 : 1))
-                    layer.draw(glyph, at: CGPoint(x: 10 + CGFloat(column) * Self.pitch + Self.columnWidth / 2,
-                                                  y: CGFloat(row) * Self.rowHeight + Self.rowHeight / 2))
+                    let isHead = distance < 1
+                    // Glyphs change now and then, each cell on its own beat; the head changes fastest.
+                    let beat = Int((time + Double((row * 31 + column * 17) % 23) / 5) / (isHead ? 0.12 : 1.9))
+                    let index = (seed + row * 3 + column * 5 + beat * 7) % glyphs.count
+                    // Bright just behind the head, then falling off quickly, as phosphor does.
+                    let fade = pow(1 - distance / Double(trail), 1.6)
+                    var cell = context
+                    cell.opacity = min(1, layer.strength * intensity * (isHead ? 2.6 : fade))
+                    cell.translateBy(x: x, y: CGFloat(row) * layer.rowHeight + layer.rowHeight / 2)
+                    if (index + column) % 3 == 0 { cell.scaleBy(x: -1, y: 1) }
+                    cell.draw(trails[depth][index], at: .zero)
+                    // The head is the pale colour laid over the green, so it stays a lit
+                    // green-white even when the rain is faded behind content, not grey.
+                    if isHead {
+                        cell.opacity *= 0.7
+                        cell.draw(heads[depth][index], at: .zero)
+                    }
                 }
             }
         }
         .backdropClock($time, fps: 20, paused: paused || reduceMotion)
     }
 }
-
 
 /// CRT scanlines with a soft band that rolls down the screen, as on a tube out of sync.
 private struct Scanlines: View {
