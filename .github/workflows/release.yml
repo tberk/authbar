@@ -23,10 +23,14 @@ permissions:
 jobs:
   release:
     runs-on: xcode-27
+    timeout-minutes: 45
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
       - uses: actions/checkout@v5
+      # The tag push doesn't wait for CI, so don't ship a build whose tests fail.
+      - name: Core tests (RFC 6238 vectors, parsers)
+        run: swift test --package-path Packages/AuthBarCore
       - name: Install tools
         run: brew install xcodegen
       - name: Import signing certificate into a temporary keychain

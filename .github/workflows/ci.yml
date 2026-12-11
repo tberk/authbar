@@ -10,9 +10,15 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request cancels its older run. Runs on main always finish.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     runs-on: xcode-27
+    timeout-minutes: 20
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
@@ -36,6 +42,10 @@ jobs:
             || { echo "::error::Localizable.xcstrings is out of date. Run scripts/sync-strings.sh and commit the result."; exit 1; }
       - name: Translations are complete
         run: swift scripts/check-strings.swift
+      # grep exits 1 for "no match" and 2 if it can't read the files (for example a
+      # renamed entitlements file), so only 1 passes.
       - name: Assert no network entitlement
         run: |
-          ! grep -E 'com\.apple\.security\.network\.(client|server)' AuthBar/*.entitlements
+          rc=0
+          grep -E 'com\.apple\.security\.network\.(client|server)' AuthBar/*.entitlements || rc=$?
+          test "$rc" -eq 1 || { echo "::error::Network entitlement found, or no entitlements file could be read (grep exit $rc)."; exit 1; }
