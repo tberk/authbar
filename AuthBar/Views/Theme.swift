@@ -488,6 +488,7 @@ struct SegmentedControl<Value: Hashable>: View {
     /// Compact hugs its labels to sit at the end of a form row; otherwise the
     /// segments share the full width, as tabs.
     var compact = false
+    @Environment(\.isEnabled) private var isEnabled
 
     var body: some View {
         // Labels keep their full width while they fit. A translation too long
@@ -511,7 +512,7 @@ struct SegmentedControl<Value: Hashable>: View {
                         .overlay {
                             Text(option.label)
                                 .font(Theme.font(compact ? 12 : 12.5, weight: isSelected ? .semibold : .regular))
-                                .foregroundStyle(isSelected ? Theme.segOnFg : Theme.fg)
+                                .foregroundStyle(labelColor(isSelected: isSelected))
                         }
                         .lineLimit(1)
                         .minimumScaleFactor(shrinks ? 0.7 : 1)
@@ -520,8 +521,12 @@ struct SegmentedControl<Value: Hashable>: View {
                         .frame(maxWidth: compact ? nil : .infinity, minHeight: height, maxHeight: height)
                         .background {
                             if isSelected {
-                                RoundedRectangle(cornerRadius: Theme.radius(5)).fill(Theme.segOn)
-                                    .shadow(color: .black.opacity(Theme.isFlat ? 0 : 0.18), radius: 1, y: 1)
+                                if isEnabled {
+                                    RoundedRectangle(cornerRadius: Theme.radius(5)).fill(Theme.segOn)
+                                        .shadow(color: .black.opacity(Theme.isFlat ? 0 : 0.18), radius: 1, y: 1)
+                                } else {
+                                    RoundedRectangle(cornerRadius: Theme.radius(5)).strokeBorder(Theme.fg2.opacity(0.5))
+                                }
                             }
                         }
                         .contentShape(.rect(cornerRadius: Theme.radius(5)))
@@ -534,6 +539,14 @@ struct SegmentedControl<Value: Hashable>: View {
         .padding(2)
         .background(Theme.field, in: .rect(cornerRadius: Theme.radius(7)))
         .overlay { RoundedRectangle(cornerRadius: Theme.radius(7)).strokeBorder(Theme.fieldEdge) }
+    }
+
+    /// A disabled control dims itself rather than being faded as a whole:
+    /// fading the selected segment's fill would leave its label, dark on a
+    /// bright fill in Matrix and Amber, dark on a dark fill.
+    private func labelColor(isSelected: Bool) -> Color {
+        guard isEnabled else { return isSelected ? Theme.fg2 : Theme.fg2.opacity(0.6) }
+        return isSelected ? Theme.segOnFg : Theme.fg
     }
 }
 

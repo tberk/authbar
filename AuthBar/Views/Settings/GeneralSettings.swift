@@ -38,8 +38,7 @@ struct GeneralSettings: View {
                     FormRow(label: "List rows") {
                         SegmentedControl(selection: $settings.density,
                                          options: AppDensity.allCases.map { ($0, $0.label) }, compact: true)
-                            .disabled(settings.layout != .list)
-                            .opacity(settings.layout == .list ? 1 : 0.35)
+                            .disabled(settings.layout != .list) // SegmentedControl dims itself.
                             .accessibilityLabel("List row density")
                     }
                 }

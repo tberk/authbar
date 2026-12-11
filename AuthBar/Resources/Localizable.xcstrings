@@ -1389,7 +1389,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "バックアップファイル"
+            "value" : "バックアップ"
           }
         },
         "tr" : {
@@ -4428,25 +4428,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ohne Touch ID geöffnet für"
+            "value" : "Ohne Touch ID geöffnet für"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Touch IDなしで開ける残り時間"
+            "value" : "Touch IDなしで開ける残り時間"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Touch ID olmadan açık kalma süresi"
+            "value" : "Touch ID olmadan açık kalma süresi"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无需触控 ID 的剩余时间"
+            "value" : "无需触控 ID 的剩余时间"
           }
         }
       }
@@ -5258,7 +5258,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld件のアカウントすべてを、名前、ピン固定、並び順とともに、パスフレーズで暗号化したファイルに保存します。このMacまたは別のMacで、“アカウントを追加” › “バックアップファイル”から復元できます。"
+            "value" : "%lld件のアカウントすべてを、名前、ピン固定、並び順とともに、パスフレーズで暗号化したファイルに保存します。このMacまたは別のMacで、“アカウントを追加” › “バックアップ”から復元できます。"
           }
         },
         "tr" : {
@@ -5299,7 +5299,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "QRコードをスキャン"
+            "value" : "QRコード"
           }
         },
         "tr" : {
@@ -5580,25 +5580,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geheimschlüssel bleiben im Schlüsselbund dieses Mac. AuthBar synchronisiert nie, verbindet sich nie mit dem Netzwerk und exportiert nur auf deinen Wunsch, mit Touch ID."
+            "value" : "Geheimschlüssel bleiben im Schlüsselbund dieses Mac. AuthBar synchronisiert nie, verbindet sich nie mit dem Netzwerk und exportiert nur auf deinen Wunsch, mit Touch ID."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "シークレットはこのMacのキーチェーンに保管されます。AuthBarは同期もネットワーク接続も行わず、書き出しはあなたが求めたときにだけ、Touch IDで確認してから行います。"
+            "value" : "シークレットはこのMacのキーチェーンに保管されます。AuthBarは同期もネットワーク接続も行わず、書き出しはあなたが求めたときにだけ、Touch IDで確認してから行います。"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gizli anahtarlar bu Mac’in Anahtar Zinciri’nde kalır. AuthBar hiçbir zaman eşzamanlama yapmaz veya ağa bağlanmaz; yalnızca siz istediğinizde, Touch ID ile dışa aktarır."
+            "value" : "Gizli anahtarlar bu Mac’in Anahtar Zinciri’nde kalır. AuthBar hiçbir zaman eşzamanlama yapmaz veya ağa bağlanmaz; yalnızca siz istediğinizde, Touch ID ile dışa aktarır."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "密钥只保存在这台 Mac 的钥匙串中。AuthBar 从不同步，也从不连接网络，只在你要求时通过触控 ID 导出。"
+            "value" : "密钥只保存在这台 Mac 的钥匙串中。AuthBar 从不同步，也从不连接网络，只在你要求时通过触控 ID 导出。"
           }
         }
       }
@@ -7072,25 +7072,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verwende Touch ID oder dein Mac-Passwort, um deine Codes zu sehen."
+            "value" : "Verwende Touch ID oder dein Mac-Passwort, um deine Codes zu sehen."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "コードを表示するには、Touch IDまたはMacのパスワードを使用してください。"
+            "value" : "コードを表示するには、Touch IDまたはMacのパスワードを使用してください。"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kodlarınızı görmek için Touch ID’yi veya Mac parolanızı kullanın."
+            "value" : "Kodlarınızı görmek için Touch ID’yi veya Mac parolanızı kullanın."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用触控 ID 或 Mac 密码查看你的验证码。"
+            "value" : "使用触控 ID 或 Mac 密码查看你的验证码。"
           }
         }
       }
@@ -7240,25 +7240,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine Codes bleiben die nächsten 24 Stunden ohne Touch ID sichtbar, auch nach dem Ruhezustand deines Mac oder bei gesperrtem Bildschirm. Wer diesen Mac benutzen kann, kann sie lesen."
+            "value" : "Deine Codes bleiben die nächsten 24 Stunden ohne Touch ID sichtbar, auch nach dem Ruhezustand deines Mac oder bei gesperrtem Bildschirm. Wer diesen Mac benutzen kann, kann sie lesen."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "今後24時間は、Macがスリープしたり画面がロックされたりしたあとでも、Touch IDなしでコードが表示されます。このMacを使える人は誰でもコードを見ることができます。"
+            "value" : "今後24時間は、Macがスリープしたり画面がロックされたりしたあとでも、Touch IDなしでコードが表示されます。このMacを使える人は誰でもコードを見ることができます。"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kodlarınız, Mac’iniz uyku durumuna geçtikten veya ekran kilitlendikten sonra bile önümüzdeki 24 saat boyunca Touch ID olmadan görünür kalır. Bu Mac’i kullanabilen herkes kodları okuyabilir."
+            "value" : "Kodlarınız, Mac’iniz uyku durumuna geçtikten veya ekran kilitlendikten sonra bile önümüzdeki 24 saat boyunca Touch ID olmadan görünür kalır. Bu Mac’i kullanabilen herkes kodları okuyabilir."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "接下来的 24 小时内，无需触控 ID 即可看到你的验证码，即使 Mac 进入睡眠或屏幕锁定之后也是如此。任何能使用这台 Mac 的人都能看到它们。"
+            "value" : "接下来的 24 小时内，无需触控 ID 即可看到你的验证码，即使 Mac 进入睡眠或屏幕锁定之后也是如此。任何能使用这台 Mac 的人都能看到它们。"
           }
         }
       }
