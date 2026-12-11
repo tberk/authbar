@@ -9,6 +9,12 @@
             "state" : "translated",
             "value" : "Noch %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "剩余 %@"
+          }
         }
       }
     },
@@ -26,6 +32,12 @@
             "state" : "new",
             "value" : "%1$@ · %2$lld digits · %3$llds"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$lld 位 · %3$lld 秒"
+          }
         }
       }
     },
@@ -42,6 +54,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@, %2$@. Click to copy the code"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@，%2$@。点按以拷贝验证码"
           }
         }
       }
@@ -83,6 +101,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "还剩 %lld 个二维码"
+          }
         }
       }
     },
@@ -123,6 +147,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有 %lld 个账户未包含在内。请在手机上手动添加。"
+          }
         }
       }
     },
@@ -132,6 +162,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld nicht importierbar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 个无法导入"
           }
         }
       }
@@ -161,6 +197,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 个匹配项"
+          }
         }
       }
     },
@@ -177,6 +219,12 @@
             "state" : "new",
             "value" : "%1$lld of %2$lld QR codes scanned"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已扫描 %1$lld 个二维码，共 %2$lld 个"
+          }
         }
       }
     },
@@ -186,6 +234,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld bereit zum Hinzufügen"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 个可以添加"
           }
         }
       }
@@ -197,6 +251,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld Sekunden"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 秒"
           }
         }
       }
@@ -238,6 +298,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "剩余 %lld 秒"
+          }
         }
       }
     },
@@ -247,6 +313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ein gespeichertes Konto konnte nicht gelesen werden."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取一个已存储的账户。"
           }
         }
       }
@@ -258,6 +330,12 @@
             "state" : "translated",
             "value" : "Ein Zwei-Faktor-Authenticator für die macOS-Menüleiste. Offline, Open Source und kostenlos."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 菜单栏中的双重认证验证器。离线、开源、免费。"
+          }
         }
       }
     },
@@ -268,6 +346,12 @@
             "state" : "translated",
             "value" : "Info"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关于"
+          }
         }
       }
     },
@@ -277,6 +361,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Akzentfarbe"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "强调色"
           }
         }
       }
@@ -289,6 +379,12 @@
             "state" : "translated",
             "value" : "Konto"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "账户"
+          }
         }
       }
     },
@@ -299,6 +395,12 @@
             "state" : "translated",
             "value" : "Kontodarstellung"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "账户布局"
+          }
         }
       }
     },
@@ -308,6 +410,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kontoname"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "账户名称"
           }
         }
       }
@@ -320,6 +428,12 @@
             "state" : "translated",
             "value" : "Konten"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "账户"
+          }
         }
       }
     },
@@ -329,6 +443,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konten bleiben auf diesem Mac und werden weder mit Time Machine noch mit dem Migrationsassistenten übertragen."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "账户只保留在这台 Mac 上，不会随时间机器或迁移助理转移。"
           }
         }
       }
@@ -370,6 +490,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加 %lld 个账户"
+          }
         }
       }
     },
@@ -379,6 +505,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konto hinzufügen"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加账户"
           }
         }
       }
@@ -390,6 +522,12 @@
             "state" : "translated",
             "value" : "Konto hinzufügen"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加账户"
+          }
         }
       }
     },
@@ -400,6 +538,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld hinzugefügt"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已添加 %lld 个"
           }
         }
       }
@@ -461,6 +605,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已添加 %1$lld 个，跳过 %2$lld 个重复项"
+          }
         }
       }
     },
@@ -470,6 +620,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erweitert"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高级"
           }
         }
       }
@@ -481,6 +637,12 @@
             "state" : "translated",
             "value" : "Algorithmus"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "算法"
+          }
         }
       }
     },
@@ -490,6 +652,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bereits vorhanden – wird übersprungen"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已添加，将跳过"
           }
         }
       }
@@ -501,6 +669,12 @@
             "state" : "translated",
             "value" : "Dieser wurde bereits gescannt. Zeige den nächsten QR-Code."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这个二维码已经扫描过了。请出示下一个。"
+          }
         }
       }
     },
@@ -508,6 +682,12 @@
       "comment" : "Theme name.",
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amber Terminal"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Amber Terminal"
@@ -522,6 +702,12 @@
             "state" : "translated",
             "value" : "Wer diese Codes sieht oder fotografiert, kann deine Konten kopieren. Zeige sie nur deinem eigenen Smartphone."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "任何看到或拍下这些二维码的人都能复制你的账户。请只向你自己的手机出示。"
+          }
         }
       }
     },
@@ -531,6 +717,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erscheinungsbild"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外观"
           }
         }
       }
@@ -542,6 +734,12 @@
             "state" : "translated",
             "value" : "Erlaube AuthBar unter Systemeinstellungen › Allgemein › Anmeldeobjekte."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在“系统设置”›“通用”›“登录项”中允许 AuthBar。"
+          }
         }
       }
     },
@@ -551,6 +749,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mindestens %lld Zeichen. Ein paar zusammenhanglose Wörter eignen sich gut."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "至少 %lld 个字符。几个互不相关的词就很合适。"
           }
         }
       }
@@ -563,6 +767,12 @@
             "state" : "translated",
             "value" : "AuthBar-Backup %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar 备份 %@"
+          }
         }
       }
     },
@@ -572,6 +782,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AuthBar sperrt außerdem sofort, wenn dein Mac in den Ruhezustand wechselt, der Bildschirm gesperrt wird oder du den Benutzer wechselst."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Mac 进入睡眠、屏幕锁定或切换用户时，AuthBar 也会立即锁定。"
           }
         }
       }
@@ -583,6 +799,12 @@
             "state" : "translated",
             "value" : "AuthBar kann eine vergessene Passphrase nicht wiederherstellen. Ohne sie lässt sich das Backup nicht öffnen."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar 无法找回忘记的密码短语。没有它，备份将无法打开。"
+          }
         }
       }
     },
@@ -592,6 +814,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AuthBar ist gesperrt"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar 已锁定"
           }
         }
       }
@@ -603,6 +831,12 @@
             "state" : "translated",
             "value" : "AuthBar ist gesperrt."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar 已锁定。"
+          }
         }
       }
     },
@@ -612,6 +846,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bis dahin bleibt AuthBar auch im Ruhezustand und bei gesperrtem Bildschirm geöffnet. Beim Benutzerwechsel oder Beenden sperrt es weiterhin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在此之前，即使 Mac 进入睡眠或屏幕锁定，AuthBar 也保持打开。切换用户或退出时仍会锁定。"
           }
         }
       }
@@ -624,6 +864,12 @@
             "state" : "translated",
             "value" : "Backup"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "备份"
+          }
         }
       }
     },
@@ -635,6 +881,12 @@
             "state" : "translated",
             "value" : "Backup-Datei"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "备份文件"
+          }
         }
       }
     },
@@ -644,6 +896,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Blau"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "蓝色"
           }
         }
       }
@@ -655,6 +913,12 @@
             "state" : "translated",
             "value" : "Der Kamerazugriff ist deaktiviert. Erlaube AuthBar unter Systemeinstellungen › Datenschutz & Sicherheit › Kamera."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摄像头访问权限已关闭。请在“系统设置”›“隐私与安全性”›“摄像头”中允许 AuthBar。"
+          }
         }
       }
     },
@@ -664,6 +928,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abbrechen"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消"
           }
         }
       }
@@ -675,6 +945,12 @@
             "state" : "translated",
             "value" : "Ändern …"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更改…"
+          }
         }
       }
     },
@@ -684,6 +960,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wähle **Konten übertragen › Konten exportieren**"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选取**转移账号 › 导出账号**"
           }
         }
       }
@@ -695,6 +977,12 @@
             "state" : "translated",
             "value" : "Datei auswählen …"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选取文件…"
+          }
         }
       }
     },
@@ -704,6 +992,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wähle eine .authbar-Datei, die du aus AuthBar exportiert hast, und gib ihre Passphrase ein. Bereits vorhandene Konten werden übersprungen."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选取从 AuthBar 导出的 .authbar 文件，然后输入它的密码短语。已有的账户会被跳过。"
           }
         }
       }
@@ -715,6 +1009,12 @@
             "state" : "translated",
             "value" : "AuthBar-Backup auswählen"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选取 AuthBar 备份"
+          }
         }
       }
     },
@@ -724,6 +1024,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wähle Importieren oder **Konten übertragen** und scanne einen QR-Code"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选取导入或**转移账号**，然后扫描二维码"
           }
         }
       }
@@ -736,6 +1042,12 @@
             "state" : "translated",
             "value" : "Zwischenablage wird in 30 s geleert"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 秒后从剪贴板清除"
+          }
         }
       }
     },
@@ -746,6 +1058,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zum Kopieren Zeile anklicken"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按一行即可拷贝"
           }
         }
       }
@@ -758,6 +1076,12 @@
             "state" : "translated",
             "value" : "Zum Kopieren Kachel anklicken"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按卡片即可拷贝"
+          }
         }
       }
     },
@@ -767,6 +1091,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Klicken, um den Code zu kopieren"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按以拷贝验证码"
           }
         }
       }
@@ -779,6 +1109,12 @@
             "state" : "translated",
             "value" : "Schließen"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭"
+          }
         }
       }
     },
@@ -789,6 +1125,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Code"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "验证码"
           }
         }
       }
@@ -807,6 +1149,12 @@
             "state" : "new",
             "value" : "Code %1$lld of %2$lld"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %1$lld 个二维码，共 %2$lld 个"
+          }
         }
       }
     },
@@ -816,6 +1164,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Farbiges Symbol"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "彩色图标"
           }
         }
       }
@@ -828,6 +1182,12 @@
             "state" : "translated",
             "value" : "Großzügig"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宽松"
+          }
         }
       }
     },
@@ -838,6 +1198,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kompakt"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "紧凑"
           }
         }
       }
@@ -850,6 +1216,12 @@
             "state" : "translated",
             "value" : "Bestätigen"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "确认"
+          }
         }
       }
     },
@@ -859,6 +1231,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Passphrase bestätigen"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "确认密码短语"
           }
         }
       }
@@ -871,6 +1249,12 @@
             "state" : "translated",
             "value" : "Kopiert"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已拷贝"
+          }
         }
       }
     },
@@ -880,6 +1264,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kopiert den Code"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拷贝验证码"
           }
         }
       }
@@ -891,6 +1281,12 @@
             "state" : "translated",
             "value" : "Ersten Treffer kopieren"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拷贝首个匹配项"
+          }
         }
       }
     },
@@ -900,6 +1296,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zählerbasierte Konten (HOTP) werden nicht unterstützt."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不支持基于计数器（HOTP）的账户。"
           }
         }
       }
@@ -912,6 +1314,12 @@
             "state" : "translated",
             "value" : "Dunkel"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "深色"
+          }
         }
       }
     },
@@ -922,6 +1330,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Löschen"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除"
           }
         }
       }
@@ -934,6 +1348,12 @@
             "state" : "translated",
             "value" : "%@ löschen?"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要删除“%@”吗？"
+          }
         }
       }
     },
@@ -943,6 +1363,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Löschen …"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除…"
           }
         }
       }
@@ -955,6 +1381,12 @@
             "state" : "translated",
             "value" : "Ziffern"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "位数"
+          }
         }
       }
     },
@@ -964,6 +1396,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fertig"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
           }
         }
       }
@@ -975,6 +1413,12 @@
             "state" : "translated",
             "value" : "Verschlüsselte Datei oder QR-Codes für dein Smartphone."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加密文件，或供手机扫描的二维码。"
+          }
         }
       }
     },
@@ -984,6 +1428,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Einrichtungsschlüssel eingeben …"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "输入设置密钥…"
           }
         }
       }
@@ -995,6 +1445,12 @@
             "state" : "translated",
             "value" : "Einrichtungsschlüssel eingeben"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "输入设置密钥"
+          }
         }
       }
     },
@@ -1004,6 +1460,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konten exportieren"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导出账户"
           }
         }
       }
@@ -1015,6 +1477,12 @@
             "state" : "translated",
             "value" : "Konten exportieren …"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导出账户…"
+          }
         }
       }
     },
@@ -1024,6 +1492,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konten exportieren"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导出账户"
           }
         }
       }
@@ -1035,6 +1509,12 @@
             "state" : "translated",
             "value" : "Verschlüsseltes Backup exportieren"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导出加密备份"
+          }
         }
       }
     },
@@ -1045,6 +1525,12 @@
             "state" : "translated",
             "value" : "Exportieren …"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在导出…"
+          }
         }
       }
     },
@@ -1054,6 +1540,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exportieren …"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导出…"
           }
         }
       }
@@ -1066,6 +1558,12 @@
             "state" : "translated",
             "value" : "%lld gefunden"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找到 %lld 个"
+          }
         }
       }
     },
@@ -1076,6 +1574,12 @@
             "state" : "translated",
             "value" : "Aus den Zwei-Faktor-Einstellungen einer Website"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "来自网站的双重认证设置"
+          }
         }
       }
     },
@@ -1085,6 +1589,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Allgemein"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通用"
           }
         }
       }
@@ -1097,6 +1607,12 @@
             "state" : "translated",
             "value" : "Google-Import"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google 导入"
+          }
         }
       }
     },
@@ -1106,6 +1622,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Graphit"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "石墨色"
           }
         }
       }
@@ -1117,6 +1639,12 @@
             "state" : "translated",
             "value" : "Grün"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "绿色"
+          }
         }
       }
     },
@@ -1126,6 +1654,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Halte jeden QR-Code vor die Kamera"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将每个二维码对准摄像头"
           }
         }
       }
@@ -1137,6 +1671,12 @@
             "state" : "translated",
             "value" : "Art des Hinzufügens"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加方式"
+          }
         }
       }
     },
@@ -1146,6 +1686,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Art des Exports"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导出方式"
           }
         }
       }
@@ -1158,6 +1704,12 @@
             "state" : "translated",
             "value" : "Symbol"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "图标"
+          }
         }
       }
     },
@@ -1167,6 +1719,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Backup importieren"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导入备份"
           }
         }
       }
@@ -1178,6 +1736,12 @@
             "state" : "translated",
             "value" : "Import abgeschlossen"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导入完成"
+          }
         }
       }
     },
@@ -1187,6 +1751,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aus Google Authenticator importieren"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从 Google Authenticator 导入"
           }
         }
       }
@@ -1198,6 +1768,12 @@
             "state" : "translated",
             "value" : "Aus Google Authenticator importieren …"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从 Google Authenticator 导入…"
+          }
         }
       }
     },
@@ -1207,6 +1783,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Importieren …"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导入…"
           }
         }
       }
@@ -1219,6 +1801,12 @@
             "state" : "translated",
             "value" : "Aussteller"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "签发者"
+          }
         }
       }
     },
@@ -1228,6 +1816,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AuthBar bleibt nach einem Neustart in der Menüleiste."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新启动后，AuthBar 仍留在菜单栏中。"
           }
         }
       }
@@ -1240,6 +1834,12 @@
             "state" : "translated",
             "value" : "AuthBar bis morgen um %@ geöffnet lassen?"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要让 AuthBar 保持打开到明天 %@ 吗？"
+          }
         }
       }
     },
@@ -1250,6 +1850,12 @@
             "state" : "translated",
             "value" : "Weiter scannen"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "继续扫描"
+          }
         }
       }
     },
@@ -1259,6 +1865,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "24 Stunden geöffnet lassen"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保持打开 24 小时"
           }
         }
       }
@@ -1271,6 +1883,12 @@
             "state" : "translated",
             "value" : "24 Std. geöffnet lassen"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保持打开 24 小时"
+          }
         }
       }
     },
@@ -1280,6 +1898,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bewahre das Backup an einem sicheren Ort auf, etwa auf einem externen Laufwerk oder in deinem Passwortmanager."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请将备份存放在安全的地方，例如外置硬盘或密码管理器。"
           }
         }
       }
@@ -1292,6 +1916,12 @@
             "state" : "translated",
             "value" : "Schlüssel"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "钥匙"
+          }
         }
       }
     },
@@ -1303,6 +1933,12 @@
             "state" : "translated",
             "value" : "Schlüsselbundfehler %d."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "钥匙串错误 %d。"
+          }
         }
       }
     },
@@ -1313,6 +1949,12 @@
             "state" : "translated",
             "value" : "Letzter Code"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最后一个二维码"
+          }
         }
       }
     },
@@ -1322,6 +1964,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bei der Anmeldung öffnen"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登录时打开"
           }
         }
       }
@@ -1334,6 +1982,12 @@
             "state" : "translated",
             "value" : "Darstellung"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "布局"
+          }
         }
       }
     },
@@ -1344,6 +1998,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hell"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "浅色"
           }
         }
       }
@@ -1356,6 +2016,12 @@
             "state" : "translated",
             "value" : "Liste"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "列表"
+          }
         }
       }
     },
@@ -1365,6 +2031,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zeilendichte der Liste"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "列表行密度"
           }
         }
       }
@@ -1377,6 +2049,12 @@
             "state" : "translated",
             "value" : "Listenzeilen"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "列表行"
+          }
         }
       }
     },
@@ -1387,6 +2065,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schloss"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "锁"
           }
         }
       }
@@ -1399,6 +2083,12 @@
             "state" : "translated",
             "value" : "Jetzt sperren"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立即锁定"
+          }
         }
       }
     },
@@ -1408,6 +2098,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sperren nach"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自动锁定"
           }
         }
       }
@@ -1420,6 +2116,12 @@
             "state" : "translated",
             "value" : "Jetzt sperren"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立即锁定"
+          }
         }
       }
     },
@@ -1430,6 +2132,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schloss mit digitalem Regen"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "锁与数字雨"
           }
         }
       }
@@ -1442,6 +2150,12 @@
             "state" : "translated",
             "value" : "Schloss mit Sonnenuntergang"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "锁与落日"
+          }
         }
       }
     },
@@ -1453,6 +2167,12 @@
             "state" : "translated",
             "value" : "Schloss mit Terminal-Prompt"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "锁与终端提示符"
+          }
         }
       }
     },
@@ -1462,6 +2182,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sperrt bei Ruhezustand, Bildschirmsperre, Nutzerwechsel"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠、屏幕锁定或切换用户时会再次锁定"
           }
         }
       }
@@ -1474,6 +2200,12 @@
             "state" : "translated",
             "value" : "Sperrt heute um %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天 %@ 锁定"
+          }
         }
       }
     },
@@ -1485,6 +2217,12 @@
             "state" : "translated",
             "value" : "Sperrt morgen um %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "明天 %@ 锁定"
+          }
         }
       }
     },
@@ -1495,6 +2233,12 @@
             "state" : "translated",
             "value" : "QR-Code wird gesucht"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在查找二维码"
+          }
         }
       }
     },
@@ -1504,6 +2248,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "MD5-basierte Codes werden nicht unterstützt."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不支持基于 MD5 的验证码。"
           }
         }
       }
@@ -1516,6 +2266,12 @@
             "state" : "translated",
             "value" : "Wie macOS"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跟随 macOS"
+          }
         }
       }
     },
@@ -1523,6 +2279,12 @@
       "comment" : "Theme name.",
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matrix"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Matrix"
@@ -1538,6 +2300,12 @@
             "state" : "translated",
             "value" : "Menüleiste"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "菜单栏"
+          }
         }
       }
     },
@@ -1547,6 +2315,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Symbol in der Menüleiste"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "菜单栏图标"
           }
         }
       }
@@ -1559,6 +2333,12 @@
             "state" : "translated",
             "value" : "Mehr"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更多"
+          }
         }
       }
     },
@@ -1568,6 +2348,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die meisten Dienste verwenden SHA-1, 6 Ziffern und 30 Sekunden. Ändere diese Werte nur, wenn der Dienst es verlangt."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大多数服务使用 SHA-1、6 位和 30 秒。仅在服务要求时才更改。"
           }
         }
       }
@@ -1580,6 +2366,12 @@
             "state" : "translated",
             "value" : "Nach vorne bewegen"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前移"
+          }
         }
       }
     },
@@ -1591,6 +2383,12 @@
             "state" : "translated",
             "value" : "Nach hinten bewegen"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "后移"
+          }
         }
       }
     },
@@ -1601,6 +2399,12 @@
             "state" : "translated",
             "value" : "Konten auf dein Smartphone übertragen"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将账户转移到手机"
+          }
         }
       }
     },
@@ -1610,6 +2414,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Übertrage deine Konten aus Google Authenticator oder füge eines per QR-Code oder Einrichtungsschlüssel hinzu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从 Google Authenticator 转移你的账户，或通过二维码或设置密钥添加一个。"
           }
         }
       }
@@ -1622,6 +2432,12 @@
             "state" : "translated",
             "value" : "Weiter"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一个"
+          }
         }
       }
     },
@@ -1631,6 +2447,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Noch keine Konten"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "还没有账户"
           }
         }
       }
@@ -1642,6 +2464,12 @@
             "state" : "translated",
             "value" : "Es wurde keine Kamera gefunden."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到摄像头。"
+          }
         }
       }
     },
@@ -1651,6 +2479,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keine Datei ausgewählt"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未选取文件"
           }
         }
       }
@@ -1662,6 +2496,12 @@
             "state" : "translated",
             "value" : "Keine Treffer"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无匹配项"
+          }
         }
       }
     },
@@ -1671,6 +2511,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keines deiner Konten kann als QR-Code angezeigt werden."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的账户都无法显示为二维码。"
           }
         }
       }
@@ -1683,6 +2529,12 @@
             "state" : "translated",
             "value" : "Keine Treffer für „%@“."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有与“%@”匹配的项目。"
+          }
         }
       }
     },
@@ -1692,6 +2544,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "好"
           }
         }
       }
@@ -1703,6 +2561,12 @@
             "state" : "translated",
             "value" : "Öffne auf deinem Smartphone **Google Authenticator**"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在手机上打开 **Google Authenticator**"
+          }
         }
       }
     },
@@ -1712,6 +2576,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Öffne auf deinem Smartphone deine Authenticator-App"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在手机上打开你的身份验证器 App"
           }
         }
       }
@@ -1723,6 +2593,12 @@
             "state" : "translated",
             "value" : "Nur 6- oder 8-stellige Codes werden unterstützt."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅支持 6 位或 8 位验证码。"
+          }
         }
       }
     },
@@ -1733,6 +2609,12 @@
             "state" : "translated",
             "value" : "Backup öffnen"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开备份"
+          }
         }
       }
     },
@@ -1742,6 +2624,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Öffne eine .authbar-Datei, die du exportiert hast"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开你导出的 .authbar 文件"
           }
         }
       }
@@ -1754,6 +2642,12 @@
             "state" : "translated",
             "value" : "Ohne Touch ID geöffnet für"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无需触控 ID 的剩余时间"
+          }
         }
       }
     },
@@ -1763,6 +2657,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wird geöffnet …"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在打开…"
           }
         }
       }
@@ -1774,6 +2674,12 @@
             "state" : "translated",
             "value" : "Orange"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "橙色"
+          }
         }
       }
     },
@@ -1784,6 +2690,12 @@
             "state" : "translated",
             "value" : "Färbt das Symbol in den Farben des Designs. Hell und Dunkel verwenden deine Akzentfarbe."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用主题的颜色为图标着色。“浅色”和“深色”使用你的强调色。"
+          }
         }
       }
     },
@@ -1793,6 +2705,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Passphrase"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密码短语"
           }
         }
       }
@@ -1805,6 +2723,12 @@
             "state" : "translated",
             "value" : "Pausiert · danach wieder %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已暂停 · 之后恢复为 %@"
+          }
         }
       }
     },
@@ -1815,6 +2739,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Intervall"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "周期"
           }
         }
       }
@@ -1827,6 +2757,12 @@
             "state" : "translated",
             "value" : "Oben anheften"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "置顶"
+          }
         }
       }
     },
@@ -1836,6 +2772,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pink"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "粉色"
           }
         }
       }
@@ -1848,6 +2790,12 @@
             "state" : "translated",
             "value" : "Angeheftet"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已置顶"
+          }
         }
       }
     },
@@ -1857,6 +2805,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wird vorbereitet …"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在准备…"
           }
         }
       }
@@ -1869,6 +2823,12 @@
             "state" : "translated",
             "value" : "Zurück"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上一个"
+          }
         }
       }
     },
@@ -1878,6 +2838,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Violett"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "紫色"
           }
         }
       }
@@ -1890,6 +2856,12 @@
             "state" : "translated",
             "value" : "QR-Codes"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "二维码"
+          }
         }
       }
     },
@@ -1899,6 +2871,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AuthBar beenden"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退出 AuthBar"
           }
         }
       }
@@ -1911,6 +2889,12 @@
             "state" : "translated",
             "value" : "Bereit"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可以添加"
+          }
         }
       }
     },
@@ -1922,6 +2906,12 @@
             "state" : "translated",
             "value" : "Umbenennen"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新命名"
+          }
         }
       }
     },
@@ -1932,6 +2922,12 @@
             "state" : "translated",
             "value" : "Konto umbenennen"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新命名账户"
+          }
         }
       }
     },
@@ -1941,6 +2937,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Umbenennen …"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新命名…"
           }
         }
       }
@@ -1953,6 +2955,12 @@
             "state" : "translated",
             "value" : "Erforderlich"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "必填"
+          }
         }
       }
     },
@@ -1962,6 +2970,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AuthBar-Backup wiederherstellen …"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢复 AuthBar 备份…"
           }
         }
       }
@@ -1973,6 +2987,12 @@
             "state" : "translated",
             "value" : "AuthBar-Backup wiederherstellen"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢复 AuthBar 备份"
+          }
         }
       }
     },
@@ -1982,6 +3002,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aus einer .authbar-Datei wiederherstellen."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从 .authbar 文件恢复。"
           }
         }
       }
@@ -1993,6 +3019,12 @@
             "state" : "translated",
             "value" : "Jetzt prüfen"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立即检查"
+          }
         }
       }
     },
@@ -2002,6 +3034,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konten prüfen"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "检查账户"
           }
         }
       }
@@ -2013,6 +3051,12 @@
             "state" : "translated",
             "value" : "Riskant. Wer diesen Mac benutzen kann, kann deine Codes lesen, bis der Timer abläuft. Sperre jetzt, wenn du den Mac verlässt."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有风险。在计时结束前，任何能使用这台 Mac 的人都能看到你的验证码。离开时请立即锁定。"
+          }
         }
       }
     },
@@ -2022,6 +3066,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Riskant. Solange AuthBar geöffnet bleibt, kann jeder, der diesen Mac benutzen kann, deine Codes lesen, auch nach dem Ruhezustand. Aktiviere das nur an einem Ort, dem du vertraust."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有风险。AuthBar 保持打开期间，任何能使用这台 Mac 的人都能看到你的验证码，即使在睡眠之后也是如此。请只在你信任的地方打开此功能。"
           }
         }
       }
@@ -2033,6 +3083,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "„%@“ gesichert"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已存储“%@”"
           }
         }
       }
@@ -2074,6 +3130,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将全部 %lld 个账户连同名称、置顶状态和顺序，存储到用你的密码短语加密的文件中。可在这台或另一台 Mac 上通过“添加账户”›“备份文件”恢复。"
+          }
         }
       }
     },
@@ -2085,6 +3147,12 @@
             "state" : "translated",
             "value" : "QR-Code scannen"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "扫描二维码"
+          }
         }
       }
     },
@@ -2094,6 +3162,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Einrichtungs-QR-Code scannen …"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "扫描设置二维码…"
           }
         }
       }
@@ -2105,6 +3179,12 @@
             "state" : "translated",
             "value" : "Einrichtungs-QR-Code scannen"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "扫描设置二维码"
+          }
         }
       }
     },
@@ -2114,6 +3194,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scanne jeden Code, den AuthBar anzeigt"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "扫描 AuthBar 显示的每个二维码"
           }
         }
       }
@@ -2125,6 +3211,12 @@
             "state" : "translated",
             "value" : "Scanne die Export-QR-Codes von deinem Smartphone"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "扫描手机上的导出二维码"
+          }
         }
       }
     },
@@ -2135,6 +3227,12 @@
             "state" : "translated",
             "value" : "Scanne diesen Code"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "扫描此二维码"
+          }
         }
       }
     },
@@ -2144,6 +3242,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scannen, dann den nächsten anzeigen"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "扫描后，再显示下一个"
           }
         }
       }
@@ -2162,6 +3266,12 @@
             "state" : "new",
             "value" : "Scanned %1$lld of %2$lld"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已扫描 %1$lld 个，共 %2$lld 个"
+          }
         }
       }
     },
@@ -2171,6 +3281,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konten durchsuchen"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜索账户"
           }
         }
       }
@@ -2182,6 +3298,12 @@
             "state" : "translated",
             "value" : "Geheimschlüssel bleiben im Schlüsselbund dieses Mac"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密钥只保存在这台 Mac 的钥匙串中"
+          }
         }
       }
     },
@@ -2192,6 +3314,12 @@
             "state" : "translated",
             "value" : "Geheimschlüssel bleiben im Schlüsselbund dieses Mac. AuthBar synchronisiert nie, verbindet sich nie mit dem Netzwerk und exportiert nur auf deinen Wunsch, mit Touch ID."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密钥只保存在这台 Mac 的钥匙串中。AuthBar 从不同步，也从不连接网络，只在你要求时通过触控 ID 导出。"
+          }
         }
       }
     },
@@ -2201,6 +3329,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sicherheit"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全性"
           }
         }
       }
@@ -2213,6 +3347,12 @@
             "state" : "translated",
             "value" : "Dienst"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "服务"
+          }
         }
       }
     },
@@ -2222,6 +3362,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Einstellungen …"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置…"
           }
         }
       }
@@ -2234,6 +3380,12 @@
             "state" : "translated",
             "value" : "Schlüssel"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置密钥"
+          }
         }
       }
     },
@@ -2244,6 +3396,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schild"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "盾牌"
           }
         }
       }
@@ -2256,6 +3414,12 @@
             "state" : "translated",
             "value" : "Schild mit Schloss"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "带锁的盾牌"
+          }
         }
       }
     },
@@ -2265,6 +3429,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "QR-Codes anzeigen"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示二维码"
           }
         }
       }
@@ -2276,6 +3446,12 @@
             "state" : "translated",
             "value" : "Halte den Einrichtungs-QR-Code vor die Kamera"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将设置二维码对准摄像头"
+          }
         }
       }
     },
@@ -2285,6 +3461,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zeigt deine Konten als Übertragungs-QR-Codes von Google Authenticator. Die meisten Authenticator-Apps können sie scannen, auch Google Authenticator."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将你的账户显示为 Google Authenticator 转移二维码。大多数身份验证器 App 都能扫描，包括 Google Authenticator。"
           }
         }
       }
@@ -2296,6 +3478,12 @@
             "state" : "translated",
             "value" : "Etwas ist schiefgelaufen"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "出了点问题"
+          }
         }
       }
     },
@@ -2306,6 +3494,12 @@
             "state" : "translated",
             "value" : "Quellcode"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "源代码"
+          }
         }
       }
     },
@@ -2313,6 +3507,12 @@
       "comment" : "Theme name.",
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synthwave"
+          }
+        },
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Synthwave"
@@ -2328,6 +3528,12 @@
             "state" : "translated",
             "value" : "System"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系统"
+          }
         }
       }
     },
@@ -2337,6 +3543,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "„System“ folgt deinem Mac. Matrix, Amber Terminal und Synthwave sind immer dunkel und behalten ihre eigenen Farben."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“系统”会跟随你的 Mac。Matrix、Amber Terminal 和 Synthwave 始终为深色，并保留各自的颜色。"
           }
         }
       }
@@ -2348,6 +3560,12 @@
             "state" : "translated",
             "value" : "Dieser QR-Code stammt aus einem anderen Export. Schließe erst diesen ab oder schließe das Fenster und beginne neu."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这个二维码来自另一次导出。请先完成当前这次，或者关闭后重新开始。"
+          }
         }
       }
     },
@@ -2357,6 +3575,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dieser QR-Code ist kein Google Authenticator-Export."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这个二维码不是 Google Authenticator 的导出二维码。"
           }
         }
       }
@@ -2368,6 +3592,12 @@
             "state" : "translated",
             "value" : "Das ist ein Google Authenticator-Export. Verwende dafür den Tab „%@“."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这是 Google Authenticator 的导出二维码。请使用“%@”标签页。"
+          }
         }
       }
     },
@@ -2377,6 +3607,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Das ist ein Code für ein einzelnes Konto. Verwende dafür den Tab „%@“."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这是单个账户的二维码。请使用“%@”标签页。"
           }
         }
       }
@@ -2388,6 +3624,12 @@
             "state" : "translated",
             "value" : "Das Konto hat keinen Geheimschlüssel."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "该账户没有密钥。"
+          }
         }
       }
     },
@@ -2397,6 +3639,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Das Backup konnte nicht verschlüsselt werden."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法加密备份。"
           }
         }
       }
@@ -2408,6 +3656,12 @@
             "state" : "translated",
             "value" : "Die Backup-Datei ist beschädigt."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "备份文件已损坏。"
+          }
         }
       }
     },
@@ -2417,6 +3671,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Kamera konnte nicht gestartet werden."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法启动摄像头。"
           }
         }
       }
@@ -2428,6 +3688,12 @@
             "state" : "translated",
             "value" : "Das Code-Intervall liegt außerhalb des zulässigen Bereichs."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "验证码周期超出范围。"
+          }
         }
       }
     },
@@ -2437,6 +3703,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Export-QR-Code konnte nicht gelesen werden. Scanne ihn noch einmal."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取导出二维码。请再扫描一次。"
           }
         }
       }
@@ -2448,6 +3720,12 @@
             "state" : "translated",
             "value" : "Der Schlüssel ist der Text, den ein Dienst neben seinem QR-Code anzeigt, manchmal auch Geheimschlüssel genannt."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置密钥是服务显示在二维码旁边的一串文本，有时也称为“密钥”。"
+          }
         }
       }
     },
@@ -2457,6 +3735,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die beim Export festgelegte"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导出时设定的密码短语"
           }
         }
       }
@@ -2468,6 +3752,12 @@
             "state" : "translated",
             "value" : "Die Passphrase ist falsch oder die Backup-Datei ist beschädigt."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密码短语不正确，或者备份文件已损坏。"
+          }
         }
       }
     },
@@ -2477,6 +3767,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Passphrasen stimmen nicht überein."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "两次输入的密码短语不一致。"
           }
         }
       }
@@ -2488,6 +3784,12 @@
             "state" : "translated",
             "value" : "Der Geheimschlüssel wird dauerhaft von diesem Mac entfernt. Stelle sicher, dass du dich bei diesem Konto noch auf anderem Weg anmelden kannst."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密钥将从这台 Mac 上永久移除。请确保你仍能通过其他方式登录此账户。"
+          }
         }
       }
     },
@@ -2497,6 +3799,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Geheimschlüssel ist kein gültiges Base32."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密钥不是有效的 Base32。"
           }
         }
       }
@@ -2508,6 +3816,12 @@
             "state" : "translated",
             "value" : "Der Einrichtungscode enthält keinen Geheimschlüssel."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置二维码中没有密钥。"
+          }
         }
       }
     },
@@ -2517,6 +3831,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Einrichtungsschlüssel ist ungültig. Er darf nur die Buchstaben A–Z und die Ziffern 2–7 enthalten."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置密钥无效。它只能包含字母 A–Z 和数字 2–7。"
           }
         }
       }
@@ -2528,6 +3848,12 @@
             "state" : "translated",
             "value" : "Design"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主题"
+          }
         }
       }
     },
@@ -2537,6 +3863,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dieser QR-Code ist kein Google Authenticator-Export."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此二维码不是 Google Authenticator 的导出二维码。"
           }
         }
       }
@@ -2548,6 +3880,12 @@
             "state" : "translated",
             "value" : "Dieser QR-Code ist kein Authenticator-Einrichtungscode."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此二维码不是身份验证器的设置二维码。"
+          }
         }
       }
     },
@@ -2557,6 +3895,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dieses Konto ist bereits in AuthBar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此账户已在 AuthBar 中。"
           }
         }
       }
@@ -2568,6 +3912,12 @@
             "state" : "translated",
             "value" : "Dieses Backup wurde mit einer neueren Version von AuthBar erstellt. Aktualisiere AuthBar, um es zu importieren."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此备份由更新版本的 AuthBar 创建。请更新 AuthBar 后再导入。"
+          }
         }
       }
     },
@@ -2577,6 +3927,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diese Datei ist kein AuthBar-Backup."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此文件不是 AuthBar 备份。"
           }
         }
       }
@@ -2589,6 +3945,12 @@
             "state" : "translated",
             "value" : "Kacheln"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卡片"
+          }
         }
       }
     },
@@ -2598,6 +3960,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Übertragungs-QR-Code"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "转移二维码"
           }
         }
       }
@@ -2609,6 +3977,12 @@
             "state" : "translated",
             "value" : "Aktivieren …"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开…"
+          }
         }
       }
     },
@@ -2618,6 +3992,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erneut eingeben"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再输入一次"
           }
         }
       }
@@ -2629,6 +4009,12 @@
             "state" : "translated",
             "value" : "Base32-Schlüssel von Hand eingeben"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手动输入 Base32 密钥"
+          }
         }
       }
     },
@@ -2639,6 +4025,12 @@
             "state" : "translated",
             "value" : "Unbekannter OTP-Typ."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未知的 OTP 类型。"
+          }
         }
       }
     },
@@ -2648,6 +4040,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unbekannter Algorithmus."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未知的算法。"
           }
         }
       }
@@ -2660,6 +4058,12 @@
             "state" : "translated",
             "value" : "Entsperren"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解锁"
+          }
         }
       }
     },
@@ -2669,6 +4073,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unbenanntes Konto"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未命名账户"
           }
         }
       }
@@ -2680,6 +4090,12 @@
             "state" : "translated",
             "value" : "Loslösen"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消置顶"
+          }
         }
       }
     },
@@ -2689,6 +4105,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nicht unterstützter OTP-Typ „%@“."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不支持的 OTP 类型“%@”。"
           }
         }
       }
@@ -2700,6 +4122,12 @@
             "state" : "translated",
             "value" : "Nicht unterstützter Algorithmus „%@“."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不支持的算法“%@”。"
+          }
         }
       }
     },
@@ -2709,6 +4137,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nicht unterstützte Ziffernanzahl oder nicht unterstütztes Code-Intervall."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不支持的位数或验证码周期。"
           }
         }
       }
@@ -2720,6 +4154,12 @@
             "state" : "translated",
             "value" : "Nicht unterstützte Ziffernanzahl."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不支持的位数。"
+          }
         }
       }
     },
@@ -2729,6 +4169,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verwende Touch ID oder dein Mac-Passwort, um deine Codes zu sehen."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用触控 ID 或 Mac 密码查看你的验证码。"
           }
         }
       }
@@ -2740,6 +4186,12 @@
             "state" : "translated",
             "value" : "Verwende eine Passphrase mit mindestens %lld Zeichen."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请使用至少 %lld 个字符的密码短语。"
+          }
         }
       }
     },
@@ -2749,6 +4201,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verwendet ein Intervall von %lld Sekunden, das Google Authenticator-Exporte nicht übertragen können."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 %lld 秒的周期，Google Authenticator 的导出格式无法包含它。"
           }
         }
       }
@@ -2760,6 +4218,12 @@
             "state" : "translated",
             "value" : "Version"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "版本"
+          }
         }
       }
     },
@@ -2769,6 +4233,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Warten auf den ersten QR-Code …"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在等待第一个二维码…"
           }
         }
       }
@@ -2780,6 +4250,12 @@
             "state" : "translated",
             "value" : "Website"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "网站"
+          }
         }
       }
     },
@@ -2790,6 +4266,12 @@
             "state" : "translated",
             "value" : "Deine Codes bleiben die nächsten 24 Stunden ohne Touch ID sichtbar, auch nach dem Ruhezustand deines Mac oder bei gesperrtem Bildschirm. Wer diesen Mac benutzen kann, kann sie lesen."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接下来的 24 小时内，无需触控 ID 即可看到你的验证码，即使 Mac 进入睡眠或屏幕锁定之后也是如此。任何能使用这台 Mac 的人都能看到它们。"
+          }
         }
       }
     },
@@ -2799,6 +4281,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Du findest ihn in den Zwei-Faktor-Einstellungen der Website, meist unter „Authenticator-App“."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你可以在网站的双重认证设置中找到它，通常位于“身份验证器 App”下。"
           }
         }
       }
@@ -2811,6 +4299,12 @@
             "state" : "translated",
             "value" : "deine Authenticator-Konten exportieren"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导出你的身份验证器账户"
+          }
         }
       }
     },
@@ -2821,6 +4315,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stunden"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小时"
           }
         }
       }
@@ -2833,6 +4333,12 @@
             "state" : "translated",
             "value" : "24 Stunden geöffnet bleiben"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保持打开 24 小时"
+          }
         }
       }
     },
@@ -2843,6 +4349,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Minuten"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分钟"
           }
         }
       }
@@ -2855,6 +4367,12 @@
             "state" : "translated",
             "value" : "Sekunden"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "秒"
+          }
         }
       }
     },
@@ -2865,6 +4383,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "deine Authenticator-Codes entsperren"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解锁你的验证码"
           }
         }
       }
