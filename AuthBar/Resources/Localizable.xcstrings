@@ -251,6 +251,16 @@
         }
       }
     },
+    "A two-factor authenticator for the macOS menu bar. Offline, open source, and free." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Zwei-Faktor-Authenticator für die macOS-Menüleiste. Offline, Open Source und kostenlos."
+          }
+        }
+      }
+    },
     "About" : {
       "localizations" : {
         "de" : {
@@ -303,7 +313,7 @@
       }
     },
     "Accounts" : {
-      "comment" : "Heading of the accounts that aren’t pinned, and the Settings row that picks Tiles or List.",
+      "comment" : "Heading of the accounts that aren’t pinned, and the Settings heading over how the panel lists them.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -552,16 +562,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AuthBar-Backup %@"
-          }
-        }
-      }
-    },
-    "AuthBar Settings" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AuthBar-Einstellungen"
           }
         }
       }
@@ -1150,6 +1150,17 @@
         }
       }
     },
+    "Icon" : {
+      "comment" : "Settings row: which icon AuthBar shows in the menu bar.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Symbol"
+          }
+        }
+      }
+    },
     "Import backup" : {
       "localizations" : {
         "de" : {
@@ -1311,6 +1322,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bei der Anmeldung öffnen"
+          }
+        }
+      }
+    },
+    "Layout" : {
+      "comment" : "Settings row: show the accounts as tiles or as a list.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darstellung"
           }
         }
       }
@@ -1504,6 +1526,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Matrix"
+          }
+        }
+      }
+    },
+    "Menu bar" : {
+      "comment" : "Settings heading: AuthBar’s icon in the menu bar.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menüleiste"
           }
         }
       }
@@ -2266,6 +2299,16 @@
         }
       }
     },
+    "Source code" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quellcode"
+          }
+        }
+      }
+    },
     "Synthwave" : {
       "comment" : "Theme name.",
       "localizations" : {
@@ -2726,6 +2769,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Warten auf den ersten QR-Code …"
+          }
+        }
+      }
+    },
+    "Website" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Website"
           }
         }
       }

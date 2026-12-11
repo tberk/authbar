@@ -48,7 +48,9 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
                 exportAccounts: { [weak self] in self?.showExport() },
                 importBackup: { [weak self] in self?.showAddAccount(mode: .backup) }))
             // Settings shows no secrets, so it doesn't hold off the auto-lock countdown.
-            settingsWindow = makeWindow(title: String(localized: "AuthBar Settings"), content: view.environment(model))
+            // Named after its pane; SettingsView renames it as the pane changes.
+            settingsWindow = makeWindow(title: String(localized: model.settings.settingsPane.title),
+                                        content: view.environment(model))
         }
         present(settingsWindow!)
     }
@@ -137,11 +139,13 @@ extension NSWindow {
         restyleCenteredTitle()
     }
 
-    /// The label is AppKit, so it doesn't follow SwiftUI's theme redraws.
+    /// The label is AppKit, so it doesn't follow SwiftUI's theme redraws, or a
+    /// change of `title`.
     func restyleCenteredTitle() {
         guard let titlebar = standardWindowButton(.closeButton)?.superview,
               let label = titlebar.subviews.first(where: { $0.identifier == Self.centeredTitleID }) as? NSTextField
         else { return }
+        label.stringValue = title
         label.font = Theme.isMonospaced ? .monospacedSystemFont(ofSize: 12.5, weight: .semibold)
                                         : .systemFont(ofSize: 13, weight: .semibold)
         label.textColor = Theme.fgNS
