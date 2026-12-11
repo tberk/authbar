@@ -16,6 +16,10 @@ Security comes first, then performance.
 - Local builds without a provisioning profile (unregistered Mac or no team) fall back to the app's sandboxed,
   login-keychain items (same non-sync, device-only flags; the Touch ID gate is
   enforced by the app). Items made by one kind of build aren't visible to the other.
+- Debug builds use their own bundle ID (`dev.tberk.AuthBar.debug`), so their
+  Keychain items, access group and sandbox container are separate from a release
+  build's. A build in development can't read or change the secrets of the
+  installed app.
 - Account names, issuers, pin state and order are stored as metadata on the same
   Keychain item, not in UserDefaults or files.
 - Secrets never leave the Keychain except through an export the user starts

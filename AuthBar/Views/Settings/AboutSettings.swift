@@ -19,6 +19,11 @@ struct AboutSettings: View {
                 VStack(spacing: 3) {
                     // The app's name is the same in every language.
                     Text(verbatim: "AuthBar").font(Theme.font(17, weight: .semibold))
+                    if BuildInfo.isDevelopment {
+                        Text("Development build", comment: "About pane: shown under the app name in local Debug builds.")
+                            .font(Theme.font(11.5, weight: .semibold))
+                            .foregroundStyle(Theme.warn)
+                    }
                     Text("A two-factor authenticator for the macOS menu bar. Offline, open source, and free.")
                         .font(Theme.font(12.5))
                         .foregroundStyle(Theme.fg2)

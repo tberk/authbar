@@ -29,6 +29,13 @@ open build.noindex/DerivedData/Build/Products/Debug/AuthBar.app
 
 Without a team, the app is ad-hoc signed ("Sign to Run Locally").
 
+Debug builds run as **AuthBar Dev** (`dev.tberk.AuthBar.debug`, set in
+`Config/Debug.xcconfig`), so they can sit beside an installed AuthBar without
+being mistaken for it. They keep their own Keychain items, sandbox container and
+settings, and never see the accounts in your installed copy. A dot on the menu
+bar icon and a "Development build" line in About mark them. Screenshot mode
+leaves both out.
+
 If this Mac is registered as a device in your team, also set
 `AUTHBAR_ENTITLEMENTS = AuthBar/AuthBar.Distribution.entitlements` in
 `Config/Local.xcconfig` and add `-allowProvisioningUpdates` to `xcodebuild`, so

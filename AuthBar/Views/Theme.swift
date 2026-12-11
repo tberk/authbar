@@ -161,14 +161,17 @@ enum MenuBarIcon: String, CaseIterable, Sendable {
 
     /// A template image, so the menu bar (or a view's foreground style) colours it.
     /// With `colors`, the icon is painted in them instead: one colour fills it, more
-    /// run as a gradient from leading to trailing.
-    func image(accessibilityDescription: String, colors: [ThemeColor] = []) -> NSImage? {
-        let template: NSImage? = switch source {
+    /// run as a gradient from leading to trailing. With `badged`, a dot in the top
+    /// trailing corner marks a development build; it takes the icon's colours.
+    func image(accessibilityDescription: String, colors: [ThemeColor] = [], badged: Bool = false) -> NSImage? {
+        let symbol: NSImage? = switch source {
         case let .symbol(name): NSImage(systemSymbolName: name, accessibilityDescription: accessibilityDescription)
         case let .glyph(glyph): glyph.image(accessibilityDescription: accessibilityDescription)
         }
-        guard let template else { return nil }
+        guard let symbol else { return nil }
+        let template = badged ? Self.badge(symbol) : symbol
         template.isTemplate = true
+        template.accessibilityDescription = accessibilityDescription
         guard !colors.isEmpty else { return template }
 
         let fill = colors.map(\.nsColor)
@@ -187,6 +190,26 @@ enum MenuBarIcon: String, CaseIterable, Sendable {
         tinted.isTemplate = false
         tinted.accessibilityDescription = accessibilityDescription
         return tinted
+    }
+
+    /// The icon with a dot in its top trailing corner, set apart from the icon by
+    /// a clear ring so it reads as a badge on any glyph.
+    private static func badge(_ icon: NSImage) -> NSImage {
+        let dotRadius: CGFloat = 2.25, gap: CGFloat = 1.25
+        return NSImage(size: icon.size, flipped: false) { rect in
+            icon.draw(in: rect)
+            let center = NSPoint(x: rect.maxX - dotRadius, y: rect.maxY - dotRadius)
+            func circle(_ radius: CGFloat) -> NSBezierPath {
+                NSBezierPath(ovalIn: NSRect(x: center.x - radius, y: center.y - radius,
+                                            width: radius * 2, height: radius * 2))
+            }
+            NSGraphicsContext.current?.compositingOperation = .destinationOut
+            circle(dotRadius + gap).fill()
+            NSGraphicsContext.current?.compositingOperation = .sourceOver
+            NSColor.black.setFill()
+            circle(dotRadius).fill()
+            return true
+        }
     }
 }
 

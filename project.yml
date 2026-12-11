@@ -6,7 +6,7 @@ options:
   createIntermediateGroups: true
   generateEmptyDirectories: true
 configFiles:
-  Debug: Config/Base.xcconfig
+  Debug: Config/Debug.xcconfig
   Release: Config/Base.xcconfig
 packages:
   AuthBarCore:
@@ -22,7 +22,7 @@ targets:
     info:
       path: AuthBar/Resources/Info.plist
       properties:
-        CFBundleDisplayName: AuthBar
+        CFBundleDisplayName: $(AUTHBAR_DISPLAY_NAME)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSUIElement: true

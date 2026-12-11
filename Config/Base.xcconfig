@@ -4,6 +4,7 @@
 MARKETING_VERSION = 1.3.0
 CURRENT_PROJECT_VERSION = 6
 AUTHBAR_BUNDLE_ID = dev.tberk.AuthBar
+AUTHBAR_DISPLAY_NAME = AuthBar
 
 // Local builds: sandbox + camera, no provisioning profile needed. Secrets go to
 // the app's sandboxed login-keychain items.

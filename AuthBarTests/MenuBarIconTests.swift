@@ -39,6 +39,30 @@ struct MenuBarIconTests {
         #expect(try #require(MenuBarIcon.lock.image(accessibilityDescription: "AuthBar", colors: [])).isTemplate)
     }
 
+    /// A development build's icon keeps its tint behaviour and carries a dot in the
+    /// top trailing corner, set apart from the glyph by a clear ring.
+    @Test(arguments: MenuBarIcon.allCases)
+    func badgesADevelopmentBuild(icon: MenuBarIcon) throws {
+        let plain = try #require(icon.image(accessibilityDescription: "AuthBar"))
+        let image = try #require(icon.image(accessibilityDescription: "AuthBar development build", badged: true))
+        #expect(image.isTemplate)
+        #expect(image.size == plain.size)
+        #expect(image.accessibilityDescription == "AuthBar development build")
+        let rep = try Self.render(image)
+        // render(_:) stretches the image to 36×36 pixels, with the origin at the top left.
+        let scaleX = 36 / image.size.width, scaleY = 36 / image.size.height
+        func alpha(trailing: CGFloat, top: CGFloat) -> CGFloat {
+            let x = Int((image.size.width - trailing) * scaleX), y = Int(top * scaleY)
+            return rep.colorAt(x: x, y: y)?.alphaComponent ?? 0
+        }
+        #expect(alpha(trailing: 2.25, top: 2.25) > 0.9, "the dot")
+        #expect(alpha(trailing: 2.25 + 2.9, top: 2.25) < 0.1, "the ring to its leading side")
+        #expect(alpha(trailing: 2.25, top: 2.25 + 2.9) < 0.1, "the ring below it")
+
+        let coloured = try #require(icon.image(accessibilityDescription: "AuthBar", colors: [0xFF0000], badged: true))
+        #expect(!coloured.isTemplate)
+    }
+
     private static func render(_ image: NSImage) throws -> NSBitmapImageRep {
         let rep = try #require(NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 36, pixelsHigh: 36,
                                                 bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
