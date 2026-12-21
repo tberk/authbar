@@ -89,3 +89,39 @@ scripts/release-profile.sh cleanup
 [[ "$(cat "$dir/unrelated.provisionprofile")" == unrelated ]]
 [[ -z "$(find "$dir" -name '.authbar.*' -print)" ]]
 echo "Release entitlement and profile cleanup checks passed."
+
+# Include direct fixes and PRs, but never list the version bump as a change.
+swiftc scripts/release-notes.swift -o "$work/notes"
+cat > "$work/commits" <<'JSON'
+{"sha":"abc1234abc","subject":"fix: keep codes visible","login":"tberk","name":"Tugberk Kilic"}
+{"sha":"def5678def","subject":"feat(ui): add tiles (#2)","login":"tberk","name":"Tuğberk Kılıç"}
+{"sha":"1122334455","subject":"Update the website","login":null,"name":"Example Contributor"}
+{"sha":"1234567890","subject":"chore(release): v1.2.3","login":"release-bot","name":"Release Bot"}
+JSON
+"$work/notes" example/app v1.2.2 v1.2.3 < "$work/commits" > "$work/result"
+cat > "$work/expected" <<'MARKDOWN'
+## 👉 Changelog
+
+[compare changes](https://github.com/example/app/compare/v1.2.2...v1.2.3)
+
+### 🚀 Enhancements
+
+- **ui:** Add tiles (#2) ([def5678](https://github.com/example/app/commit/def5678def))
+
+### 🩹 Fixes
+
+- Keep codes visible ([abc1234](https://github.com/example/app/commit/abc1234abc))
+
+### 📌 Other changes
+
+- Update the website ([1122334](https://github.com/example/app/commit/1122334455))
+
+### ❤️ Contributors
+
+- Example Contributor
+- Tuğberk Kılıç ([@tberk](https://github.com/tberk))
+MARKDOWN
+diff -u "$work/expected" "$work/result"
+reject "$work/notes" example/app v1.2.2 v1.2.3 < /dev/null
+reject "$work/notes" example/app v1.2.2 v1.2.3 <<< 'invalid JSON'
+echo "Release note checks passed."

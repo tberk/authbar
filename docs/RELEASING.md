@@ -25,7 +25,13 @@ only a profile it installed that is still the same file at cleanup.
 ## Version
 
 Bump `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` in `Config/Base.xcconfig`,
-commit, then tag `v<version>`.
+commit as `chore(release): v<version>`, then tag `v<version>`.
+
+GitHub release notes group Conventional Commits since the previous tag by
+type, including direct commits and commits from pull requests. The publisher
+skips merge commits and the version bump, links each change to its commit
+and credits contributors by GitHub account when available. Write commit
+subjects for readers of the changelog.
 
 ## Direct download (Developer ID, GitHub Releases, Homebrew)
 
@@ -42,6 +48,10 @@ TEAM_ID=XXXXXXXXXX NOTARY_PROFILE=authbar-notary scripts/release.sh developer-id
 scripts/publish-github-release.sh
 scripts/update-cask.sh ~/Projects/homebrew-tap   # then commit + push the tap
 ```
+
+Publishing requires both tags on GitHub and a checkout with the preceding
+tag in its history. Pushing a version tag already triggers publication in CI.
+Run the local publish command only if CI isn't publishing that tag.
 
 The cask's `sha256` must match the zip on the GitHub release. If the release was
 built in CI, download its zip first so `update-cask.sh` hashes the published file:
