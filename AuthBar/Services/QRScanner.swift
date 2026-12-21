@@ -23,6 +23,9 @@ final class QRScanner: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, @
         r.symbologies = [.qr]
         return r
     }()
+    // Permission and delivery belong to the same appearance of the scanner.
+    @MainActor private var activeScan: UUID?
+
     // Accessed only on `queue`.
     private var frameIndex = 0
     private var handler: (@MainActor @Sendable (String) -> Void)?
@@ -37,13 +40,26 @@ final class QRScanner: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, @
         }
     }
 
-    func start(onCode: @escaping @MainActor @Sendable (String) -> Void) async throws {
-        guard await Self.requestAccess() else { throw ScanError.denied }
+    @MainActor
+    func start(requestAccess: @MainActor () async -> Bool = QRScanner.requestAccess,
+               onCode: @escaping @MainActor @Sendable (String) -> Void) async throws {
+        try Task.checkCancellation()
+        let scan = UUID()
+        activeScan = scan
+        let granted = await requestAccess()
+        try Task.checkCancellation()
+        guard activeScan == scan else { throw CancellationError() }
+        guard granted else { throw ScanError.denied }
+        let deliver: @MainActor @Sendable (String) -> Void = { [weak self] payload in
+            guard self?.activeScan == scan else { return }
+            onCode(payload)
+        }
+        // Enqueue on the main actor so a later stop always runs after this start.
         try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in
             queue.async {
                 do {
                     try self.configureIfNeeded()
-                    self.handler = onCode
+                    self.handler = deliver
                     self.frameIndex = 0
                     if !self.session.isRunning { self.session.startRunning() }
                     cont.resume()
@@ -52,9 +68,16 @@ final class QRScanner: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, @
                 }
             }
         }
+        guard activeScan == scan else { throw CancellationError() }
+        if Task.isCancelled {
+            stop()
+            throw CancellationError()
+        }
     }
 
+    @MainActor
     func stop() {
+        activeScan = nil
         queue.async {
             self.handler = nil
             if self.session.isRunning { self.session.stopRunning() }

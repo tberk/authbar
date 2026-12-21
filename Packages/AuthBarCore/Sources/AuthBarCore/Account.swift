@@ -58,8 +58,11 @@ public struct ImportCandidate: Identifiable, Sendable {
     }
 
     public func matches(issuer: String, name: String, parameters: OTPParameters) -> Bool {
-        self.parameters == parameters && self.issuer.caseInsensitiveCompare(issuer) == .orderedSame
-            && self.name.caseInsensitiveCompare(name) == .orderedSame
+        matchKey == ImportMatchKey(issuer: issuer, name: name, parameters: parameters)
+    }
+
+    var matchKey: ImportMatchKey {
+        ImportMatchKey(issuer: issuer, name: name, parameters: parameters)
     }
 }
 

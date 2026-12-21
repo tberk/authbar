@@ -26,8 +26,7 @@ enum KeychainError: LocalizedError {
 ///   `.userPresence`, so it can only be read through an `LAContext` that has
 ///   passed Touch ID / password. AuthBar invalidates that context on lock.
 /// - There is deliberately no API that returns secrets in bulk or as text.
-@MainActor
-final class KeychainStore {
+final class KeychainStore: AccountStorage {
     private let service: String
     /// Ad-hoc signed local builds lack the entitlement the data-protection
     /// keychain needs; they fall back to the (still sandbox-scoped, local-only)

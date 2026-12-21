@@ -94,6 +94,7 @@ private struct BackupExportView: View {
                              accessibilityName: "Confirm passphrase", onSubmit: export)
                 }
                 .themeGroup()
+                .disabled(working)
                 Text("At least \(Backup.minimumPassphraseLength) characters. A few unrelated words work well.")
                     .themeNote()
                     .padding(.horizontal, 4)
@@ -122,6 +123,7 @@ private struct BackupExportView: View {
                 .disabled(isTooShort || confirmation != passphrase || working || model.accounts.isEmpty)
         }
         .hostWindow(host)
+        .task(id: working) { if working { await saveBackup() } }
         .onDisappear { passphrase = ""; confirmation = "" }
     }
 
@@ -129,24 +131,25 @@ private struct BackupExportView: View {
         guard !isTooShort, confirmation == passphrase, !working else { return }
         working = true
         notice = nil
-        Task {
-            defer { working = false }
-            do {
-                let result = try await model.makeBackup(passphrase: passphrase, allowPartial: allowPartial)
-                // The Touch ID prompt hands focus to the previous app; come back
-                // so the save panel and this window aren't left behind it.
-                host.bringToFront()
-                guard var data = result else { return }
-                defer { data.wipe() }
-                guard let url = chooseDestination() else { return }
-                try data.write(to: url, options: [.atomic])
-                passphrase = ""
-                confirmation = ""
-                savedName = url.lastPathComponent
-            } catch {
-                host.bringToFront()
-                notice = error.localizedDescription
-            }
+        savedName = nil
+    }
+
+    private func saveBackup() async {
+        defer { working = false }
+        do {
+            var data = try await model.makeBackup(passphrase: passphrase, allowPartial: allowPartial)
+            defer { data.wipe() }
+            guard !Task.isCancelled, model.isUnlocked else { return }
+            host.bringToFront()
+            guard let url = chooseDestination(), !Task.isCancelled, model.isUnlocked else { return }
+            try data.write(to: url, options: [.atomic])
+            passphrase = ""
+            confirmation = ""
+            savedName = url.lastPathComponent
+        } catch {
+            guard !Task.isCancelled, model.isUnlocked else { return }
+            host.bringToFront()
+            if !(error is CancellationError) { notice = error.localizedDescription }
         }
     }
 
@@ -185,6 +188,8 @@ private struct QRExportView: View {
             }
         }
         .hostWindow(host)
+        .task(id: working) { if working { await prepareCodes() } }
+        .onDisappear(perform: wipe)
     }
 
     private var intro: some View {
@@ -243,7 +248,6 @@ private struct QRExportView: View {
             Spacer()
             Button("Done", action: finish).buttonStyle(.themeProminent).keyboardShortcut(.defaultAction)
         }
-        .onDisappear(perform: wipe)
     }
 
     private func skippedList(_ issues: [ImportIssue]) -> some View {
@@ -280,20 +284,20 @@ private struct QRExportView: View {
         guard !working else { return }
         working = true
         notice = nil
-        Task {
-            defer { working = false }
-            do {
-                let made = try await model.makeGoogleExport(allowPartial: allowPartial)
-                // The Touch ID prompt hands focus to the previous app; come back
-                // so the codes aren't shown in a window hidden behind it.
-                host.bringToFront()
-                guard let result = made else { return }
-                page = 0
-                export = result
-            } catch {
-                host.bringToFront()
-                notice = error.localizedDescription
-            }
+    }
+
+    private func prepareCodes() async {
+        defer { working = false }
+        do {
+            var result = try await model.makeGoogleExport(allowPartial: allowPartial)
+            guard !Task.isCancelled, model.isUnlocked else { result.wipe(); return }
+            host.bringToFront()
+            page = 0
+            export = result
+        } catch {
+            guard !Task.isCancelled, model.isUnlocked else { return }
+            host.bringToFront()
+            if !(error is CancellationError) { notice = error.localizedDescription }
         }
     }
 
@@ -305,8 +309,7 @@ private struct QRExportView: View {
     /// Best effort, like the rest of AuthBar's secret handling: zero the
     /// payloads in place, then drop them.
     private func wipe() {
-        guard let count = export?.codes.count else { return }
-        for i in 0..<count { export?.codes[i].wipe() }
+        export?.wipe()
         export = nil
     }
 }

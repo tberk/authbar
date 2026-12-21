@@ -1,13 +1,10 @@
 import AppKit
 import AuthBarCore
-import LocalAuthentication
 import Observation
 import os
 
 private let log = Logger(subsystem: "AuthBar", category: "app")
 
-/// Central state. Secrets are never stored here: they are fetched from the
-/// Keychain for a single code computation and wiped immediately.
 /// Why AuthBar asks for Touch ID or the Mac password. macOS puts each one into
 /// its own sentence: "AuthBar is trying to unlock your authenticator codes."
 enum AuthReason {
@@ -27,6 +24,7 @@ enum AuthReason {
     }
 }
 
+/// Central state. Secrets are fetched from the Keychain for one operation at a time.
 @MainActor
 @Observable
 final class AppModel {
@@ -55,20 +53,34 @@ final class AppModel {
     /// quitting ends it, and so does any lock.
     private(set) var keepOpenUntil: Date?
 
-    let settings = AppSettings()
-    @ObservationIgnored let clipboard = Clipboard()
-    @ObservationIgnored private let store = KeychainStore()
-    @ObservationIgnored private var context: LAContext?
+    let settings: AppSettings
+    private let now: () -> ContinuousClock.Instant
+    @ObservationIgnored private var idleSince: ContinuousClock.Instant?
+
+    private let makeSession: () -> KeychainSession
+    let clipboard: Clipboard
+    @ObservationIgnored private var session: KeychainSession?
+    @ObservationIgnored private var temporarySessions: [UUID: KeychainSession] = [:]
+    @ObservationIgnored private var loadRequest = 0
+    @ObservationIgnored private var copyTask: Task<Void, Never>?
+    private(set) var isEditingAccounts = false
     @ObservationIgnored private var lockTask: Task<Void, Never>?
     @ObservationIgnored private var keepOpenTask: Task<Void, Never>?
     @ObservationIgnored private var activeSurfaces = 0
-    /// Bumped by every `lock()`, so an unlock prompt that was already up when
-    /// the app locked can't unlock it once it finishes.
-    @ObservationIgnored private var lockGeneration = 0
     /// One code per account for the current window; not secret material,
     /// but still dropped on lock and when the panel closes.
-    @ObservationIgnored private var codeCache: [UUID: (counter: UInt64, code: String)] = [:]
+    private var codeCache: [UUID: (counter: UInt64, code: String)] = [:]
     @ObservationIgnored var onLock: (() -> Void)?
+
+    init(settings: AppSettings = AppSettings(), clipboard: Clipboard = Clipboard(),
+         now: @escaping () -> ContinuousClock.Instant = { .now },
+         makeSession: @escaping () -> KeychainSession = { KeychainSession() }) {
+        self.settings = settings
+        self.clipboard = clipboard
+        self.now = now
+        self.makeSession = makeSession
+        settings.onLockTimeoutChange = { [weak self] in self?.armLockTimerIfIdle() }
+    }
 
     #if DEBUG
     /// Screenshot mode only: in-memory demo secrets and a row drawn as hovered.
@@ -98,54 +110,57 @@ final class AppModel {
         if lockState == .unlocked { return true }
         guard lockState == .locked else { return false }
         lockState = .unlocking
-        let generation = lockGeneration
-
-        let ctx = LAContext()
-        ctx.localizedCancelTitle = String(localized: "Cancel")
+        let attempt = makeSession()
+        session = attempt
         do {
-            try await Self.evaluate(ctx, reason: reason)
+            try await attempt.authenticate(reason: reason)
         } catch {
-            // Locked meanwhile: the state belongs to `lock()` or a newer attempt.
-            guard generation == lockGeneration else { return false }
+            guard session === attempt else { return false }
+            attempt.invalidate()
+            session = nil
             lockState = .locked
-            if let la = error as? LAError, [.userCancel, .systemCancel, .appCancel].contains(la.code) { return false }
-            errorMessage = error.localizedDescription
+            if !(error is CancellationError) { errorMessage = error.localizedDescription }
             return false
         }
-        // The app locked while the prompt was up (sleep, screen lock, Lock Now):
-        // that lock wins, and this authentication is thrown away.
-        guard generation == lockGeneration else {
-            ctx.invalidate()
-            return false
-        }
-        // From here on the keychain must never show its own prompt.
-        ctx.interactionNotAllowed = true
-        context = ctx
+        // A lock or a newer unlock always wins, even while metadata is loading.
+        guard session === attempt else { return false }
+        await reloadAccounts()
+        guard session === attempt else { return false }
+        guard !Task.isCancelled else { lock(); return false }
         lockState = .unlocked
-        reloadAccounts()
         armLockTimerIfIdle()
         return true
     }
 
-    private nonisolated static func evaluate(_ ctx: LAContext, reason: String) async throws {
-        let box = UncheckedBox(ctx)
-        try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in
-            box.value.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason) { ok, error in
-                if ok { cont.resume() } else { cont.resume(throwing: error ?? LAError(.authenticationFailed)) }
-            }
+    /// Keep-open and export each require their own, short-lived authorization.
+    private func withFreshAuthentication<T>(reason: String,
+                                            perform: (KeychainSession) async throws -> T) async throws -> T {
+        guard let session, isUnlocked else { throw KeychainError.locked }
+        let id = UUID()
+        let temporary = makeSession()
+        temporarySessions[id] = temporary
+        defer {
+            temporary.invalidate()
+            temporarySessions[id] = nil
         }
+        try await temporary.authenticate(reason: reason)
+        guard self.session === session else { throw CancellationError() }
+        return try await perform(temporary)
     }
 
     func lock() {
         guard lockState != .locked else { return }
-        lockGeneration += 1
-        lockTask?.cancel()
-        lockTask = nil
+        cancelIdleTimer()
         keepOpenTask?.cancel()
         keepOpenTask = nil
         keepOpenUntil = nil
-        context?.invalidate()
-        context = nil
+        session?.invalidate()
+        session = nil
+        temporarySessions.values.forEach { $0.invalidate() }
+        temporarySessions.removeAll()
+        isEditingAccounts = false
+        copyTask?.cancel()
+        copyTask = nil
         codeCache.removeAll()
         accounts = []
         accountLoadState = .complete
@@ -162,14 +177,15 @@ final class AppModel {
     func surfaceDidAppear(isPanel: Bool = false) {
         activeSurfaces += 1
         if isPanel { panelOpenCount += 1; isPanelVisible = true }
-        lockTask?.cancel()
-        lockTask = nil
+        cancelIdleTimer()
     }
 
     func surfaceDidDisappear(isPanel: Bool = false) {
         activeSurfaces = max(0, activeSurfaces - 1)
         if isPanel {
             isPanelVisible = false
+            copyTask?.cancel()
+            copyTask = nil
             codeCache.removeAll()
             searchText = ""
             copiedAccountID = nil
@@ -177,13 +193,24 @@ final class AppModel {
         armLockTimerIfIdle()
     }
 
+    private func cancelIdleTimer() {
+        idleSince = nil
+        lockTask?.cancel()
+        lockTask = nil
+    }
+
     private func armLockTimerIfIdle() {
         guard isUnlocked, activeSurfaces == 0, keepOpenUntil == nil else { return }
         lockTask?.cancel()
-        let timeout = settings.lockTimeout
+        // Editing Settings doesn't count as activity. Keep time already spent idle.
+        let current = now()
+        let start = idleSince ?? current
+        idleSince = start
+        let deadline = start.advanced(by: .seconds(settings.lockTimeout))
+        guard deadline > current else { lock(); return }
         // A single one-shot sleep: no repeating timer while idle.
         lockTask = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(timeout))
+            try? await Task.sleep(until: deadline, clock: .continuous)
             guard !Task.isCancelled else { return }
             self?.lock()
         }
@@ -201,24 +228,17 @@ final class AppModel {
     func startKeepOpen() async -> Bool {
         let reason = AuthReason.keepOpen
         if isUnlocked {
-            let generation = lockGeneration
-            let ctx = LAContext()
-            ctx.localizedCancelTitle = String(localized: "Cancel")
-            defer { ctx.invalidate() }
             do {
-                try await Self.evaluate(ctx, reason: reason)
+                try await withFreshAuthentication(reason: reason) { _ in }
+                guard isUnlocked, !Task.isCancelled else { return false }
             } catch {
-                if let la = error as? LAError, [.userCancel, .systemCancel, .appCancel].contains(la.code) { return false }
-                errorMessage = error.localizedDescription
+                if !(error is CancellationError) { errorMessage = error.localizedDescription }
                 return false
             }
-            // The app may have locked while the prompt was up.
-            guard generation == lockGeneration, isUnlocked else { return false }
         } else {
             guard await unlock(reason: reason) else { return false }
         }
-        lockTask?.cancel()
-        lockTask = nil
+        cancelIdleTimer()
         keepOpenTask?.cancel()
         keepOpenUntil = Date.now.addingTimeInterval(KeepOpen.duration)
         // The continuous clock keeps running through sleep, so this fires on
@@ -241,49 +261,72 @@ final class AppModel {
 
     // MARK: - Codes
 
-    func code(for account: Account, at date: Date) -> String? {
+    func cachedCode(for account: Account, at date: Date) -> String? {
+        guard isUnlocked else { return nil }
         #if DEBUG
         if let demo = demoSecrets[account.id] {
             return TOTP.code(secret: SensitiveBytes(bytes: demo), at: date, parameters: account.parameters)
         }
         #endif
-        guard let context, isUnlocked else { return nil }
         let counter = TOTP.counter(at: date, period: account.parameters.period)
-        if let cached = codeCache[account.id], cached.counter == counter { return cached.code }
+        guard let cached = codeCache[account.id], cached.counter == counter else { return nil }
+        return cached.code
+    }
+
+    /// A delayed read may cross a code boundary, a panel close or a lock.
+    /// Never publish that result into a different window or session.
+    @discardableResult
+    func loadCode(for account: Account) async -> String? {
+        guard isPanelVisible, isUnlocked, !Task.isCancelled else { return nil }
+        if let cached = cachedCode(for: account, at: .now) { return cached }
+        guard let session else { return nil }
+        let opening = panelOpenCount
+        let period = account.parameters.period
         do {
-            let secret = try store.secret(for: account.id, context: context)
-            defer { secret.wipe() }
-            let code = TOTP.code(secret: secret, counter: counter, parameters: account.parameters)
-            codeCache[account.id] = (counter, code)
-            return code
-        } catch KeychainError.locked {
-            lock()
-            return nil
+            while true {
+                let counter = TOTP.counter(at: .now, period: period)
+                let code = try await session.code(for: account, counter: counter)
+                guard !Task.isCancelled, self.session === session, isPanelVisible, panelOpenCount == opening,
+                      accounts.contains(where: { $0.id == account.id }) else { return nil }
+                guard TOTP.counter(at: .now, period: period) == counter else { continue }
+                codeCache[account.id] = (counter, code)
+                return code
+            }
         } catch {
-            errorMessage = error.localizedDescription
+            guard !Task.isCancelled, self.session === session, isPanelVisible, panelOpenCount == opening else { return nil }
+            if case KeychainError.locked = error { lock() } else { errorMessage = error.localizedDescription }
             return nil
         }
     }
 
-    @discardableResult
-    func copyCode(for account: Account) -> Bool {
-        guard let code = code(for: account, at: .now) else { return false }
-        clipboard.copy(code)
-        copiedAccountID = account.id
-        return true
+    func copyCode(for account: Account, onCopied: @escaping () -> Void) {
+        copyTask?.cancel()
+        copyTask = Task {
+            guard let code = await loadCode(for: account), !Task.isCancelled else { return }
+            clipboard.copy(code)
+            copiedAccountID = account.id
+            onCopied()
+        }
     }
 
     // MARK: - Account management
 
-    func reloadAccounts() {
-        guard let context else { return }
+    @discardableResult
+    func reloadAccounts() async -> Bool {
+        guard let session, !Task.isCancelled else { return false }
+        loadRequest += 1
+        let request = loadRequest
         do {
-            let result = try store.loadAccounts(context: context)
-            accounts = AccountList.sorted(result.accounts)
+            let result = try await session.loadAccounts()
+            guard self.session === session, request == loadRequest else { return false }
+            accounts = result.accounts
             accountLoadState = result.hasUnreadableItems ? .partial : .complete
+            return true
         } catch {
+            guard self.session === session, request == loadRequest, !Task.isCancelled else { return false }
             accountLoadState = .failed
             errorMessage = error.localizedDescription
+            return false
         }
     }
 
@@ -309,136 +352,100 @@ final class AppModel {
     }
 
     func delete(_ account: Account) {
-        guard let context else { return }
-        do {
-            try store.delete(id: account.id, context: context)
-            codeCache[account.id] = nil
-            accounts.removeAll { $0.id == account.id }
-        } catch {
-            errorMessage = error.localizedDescription
-        }
+        codeCache[account.id] = nil
+        edit { try await $0.delete(account.id) }
     }
 
     private func save(_ changed: [Account]) {
-        guard let context, !changed.isEmpty else { return }
-        do {
-            for account in changed { try store.update(account, context: context) }
-            var byID = Dictionary(uniqueKeysWithValues: accounts.map { ($0.id, $0) })
-            for account in changed { byID[account.id] = account }
-            accounts = AccountList.sorted(Array(byID.values))
-        } catch {
-            errorMessage = error.localizedDescription
-            reloadAccounts()
+        guard !changed.isEmpty else { return }
+        edit { try await $0.update(changed) }
+    }
+
+    private func edit(_ operation: @escaping (KeychainSession) async throws -> Void) {
+        guard let session, isUnlocked, !isEditingAccounts else { return }
+        isEditingAccounts = true
+        Task {
+            do {
+                try await operation(session)
+            } catch {
+                guard self.session === session else { return }
+                errorMessage = error.localizedDescription
+            }
+            guard self.session === session else { return }
+            await reloadAccounts()
+            if self.session === session { isEditingAccounts = false }
         }
     }
 
     // MARK: - Importing
 
-    /// IDs of candidates that already exist (same label, code settings and secret).
-    func existingDuplicates(among candidates: [ImportCandidate]) -> Set<UUID> {
-        guard let context else { return [] }
-        var duplicates = Set<UUID>()
-        for candidate in candidates {
-            for existing in accounts {
-                guard candidate.matches(issuer: existing.issuer, name: existing.name,
-                                        parameters: existing.parameters) else { continue }
-                guard let secret = try? store.secret(for: existing.id, context: context) else { continue }
-                defer { secret.wipe() }
-                if secret.isEqual(to: candidate.secret) { duplicates.insert(candidate.id); break }
-            }
-        }
-        return duplicates
+    func existingDuplicates(among candidates: [ImportCandidate]) async throws -> Set<UUID> {
+        #if DEBUG
+        if BuildInfo.isDemoCapture { return [] }
+        #endif
+        guard let session, isUnlocked else { throw KeychainError.locked }
+        let matches = try await session.duplicates(candidates, in: accounts)
+        guard self.session === session else { throw CancellationError() }
+        return matches
     }
 
-    struct ImportResult { var added = 0; var skipped = 0 }
+    struct ImportResult { let added: Int; let skipped: Int }
 
-    /// Saves candidates, skipping ones that already exist, and wipes their
-    /// secrets once all are saved. If it throws, the secrets are left intact so
-    /// the caller can retry: accounts saved before the failure are then skipped
-    /// as duplicates. A candidate wipes itself when it is released.
-    func importAccounts(_ candidates: [ImportCandidate]) throws -> ImportResult {
-        guard let context else { throw KeychainError.locked }
-        let duplicates = existingDuplicates(among: candidates)
-        let pending = candidates.filter { !duplicates.contains($0.id) }
-        let imported = AccountList.imported(pending, after: accounts)
+    func importAccounts(_ candidates: [ImportCandidate]) async throws -> ImportResult {
+        guard let session, isUnlocked else { throw KeychainError.locked }
+        let added: Int
         do {
-            for (account, candidate) in zip(imported, pending) {
-                try store.add(account, secret: candidate.secret, context: context)
-            }
+            added = try await session.add(candidates)
         } catch {
-            // Show what did get saved, and let a retry see it as existing.
-            reloadAccounts()
+            await refreshAfterImport(session)
             throw error
         }
-        candidates.forEach { $0.secret.wipe() }
-        reloadAccounts()
-        return ImportResult(added: imported.count, skipped: candidates.count - imported.count)
+        await refreshAfterImport(session)
+        try Task.checkCancellation()
+        guard self.session === session else { throw CancellationError() }
+        return ImportResult(added: added, skipped: candidates.count - added)
+    }
+
+    /// The window can close after any write, even the last one. Refresh in a
+    /// separate task so cancellation cannot hide accounts that were saved.
+    private func refreshAfterImport(_ session: KeychainSession) async {
+        await Task {
+            guard self.session === session else { return }
+            await reloadAccounts()
+        }.value
     }
 
     // MARK: - Exporting
 
-    /// Asks for Touch ID / the password again, even while unlocked, and reads
-    /// every secret through that fresh context. Returns nil if the user cancels.
-    /// The caller must wipe every returned secret.
-    private func authorizedExportEntries(allowPartial: Bool) async throws -> [ExportEntry]? {
-        guard isUnlocked else { throw KeychainError.locked }
+    private func export<T: Sendable>(allowPartial: Bool, wipe: (inout T) -> Void,
+                                     encode: @Sendable ([ExportEntry]) throws -> T) async throws -> T {
         guard !accounts.isEmpty, accountLoadState.permitsExport(allowPartial: allowPartial) else {
             throw KeychainError.corruptItem
         }
-        let generation = lockGeneration
-        let ctx = LAContext()
-        ctx.localizedCancelTitle = String(localized: "Cancel")
-        do {
-            try await Self.evaluate(ctx, reason: AuthReason.export)
-        } catch {
-            if let la = error as? LAError, [.userCancel, .systemCancel, .appCancel].contains(la.code) { return nil }
-            throw error
+        guard let session, isUnlocked else { throw KeychainError.locked }
+        var result = try await withFreshAuthentication(reason: AuthReason.export) { fresh in
+            // Recheck after authentication in case any metadata became unreadable.
+            guard await reloadAccounts(), !accounts.isEmpty, accountLoadState.permitsExport(allowPartial: allowPartial)
+            else { throw KeychainError.corruptItem }
+            return try await fresh.export(accounts, encode: encode)
         }
-        ctx.interactionNotAllowed = true
-        defer { ctx.invalidate() }
-        // The app may have locked while the prompt was up.
-        guard generation == lockGeneration, isUnlocked else { throw KeychainError.locked }
-        // Recheck after authentication in case a previously readable item is now missing metadata.
-        reloadAccounts()
-        guard !accounts.isEmpty, accountLoadState.permitsExport(allowPartial: allowPartial) else {
-            throw KeychainError.corruptItem
+        guard !Task.isCancelled, self.session === session else {
+            wipe(&result)
+            throw CancellationError()
         }
-
-        var entries: [ExportEntry] = []
-        do {
-            for account in accounts {
-                entries.append(ExportEntry(account: account, secret: try store.secret(for: account.id, context: ctx)))
-            }
-        } catch {
-            entries.forEach { $0.secret.wipe() }
-            throw error
-        }
-        log.info("Exported \(entries.count, privacy: .public) accounts")
-        return entries
+        return result
     }
 
-    /// Encrypted backup file contents, or nil if the user cancelled authentication.
-    func makeBackup(passphrase: String, allowPartial: Bool) async throws -> Data? {
-        // Check before prompting, so a bad passphrase doesn't cost a Touch ID.
+    func makeBackup(passphrase: String, allowPartial: Bool) async throws -> Data {
         guard passphrase.count >= Backup.minimumPassphraseLength else { throw Backup.Error.passphraseTooShort }
-        guard let entries = try await authorizedExportEntries(allowPartial: allowPartial) else { return nil }
-        defer { entries.forEach { $0.secret.wipe() } }
-        return try await Task.detached(priority: .userInitiated) {
-            try Backup.encrypt(entries, passphrase: passphrase)
-        }.value
+        return try await export(allowPartial: allowPartial, wipe: { $0.wipe() }) {
+            try Backup.encrypt($0, passphrase: passphrase)
+        }
     }
 
-    /// Google Authenticator transfer QR payloads, or nil if the user cancelled authentication.
-    func makeGoogleExport(allowPartial: Bool) async throws -> GoogleMigration.Export? {
-        guard let entries = try await authorizedExportEntries(allowPartial: allowPartial) else { return nil }
-        defer { entries.forEach { $0.secret.wipe() } }
-        return try GoogleMigration.export(entries)
+    func makeGoogleExport(allowPartial: Bool) async throws -> GoogleMigration.Export {
+        try await export(allowPartial: allowPartial, wipe: { $0.wipe() }) {
+            try GoogleMigration.export($0)
+        }
     }
-}
-
-/// Moves a non-Sendable reference across the callback boundary; the value is
-/// only touched by the single LocalAuthentication call that owns it.
-private struct UncheckedBox<T>: @unchecked Sendable {
-    let value: T
-    init(_ value: T) { self.value = value }
 }

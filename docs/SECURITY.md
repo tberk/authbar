@@ -55,16 +55,25 @@ them to another Mac. Export is the only way out, and it is deliberately narrow:
   dropped when you press Done, switch tabs, close the window or AuthBar locks.
   Accounts with a period other than 30 s or too large for a code are listed
   separately. A transfer is limited to 100 QR codes.
+- Leaving an import or export tab cancels its pending work. A system call
+  already in progress can finish. Accounts already saved stay in the Keychain,
+  and retrying an import skips them. If a matching secret can't be read,
+  AuthBar reports the error and stops the import.
 - There is **no plaintext export** (no `otpauth://` list, CSV or unencrypted JSON).
 - Files are read and written only where the user picks in an Open or Save panel
   (`files.user-selected.read-write`). Backups over 4 MiB are refused on both export and import.
 
 ## Locking
 
-- Touch ID / password is required before the panel opens.
+- Touch ID / password is required before the panel opens. Each authentication
+  has its own Keychain session. Locking revokes those sessions immediately,
+  discards pending results and invalidates each authentication context as
+  soon as any in-flight Keychain call finishes.
 - Auto-lock after the chosen timeout once the panel and the Add Account and
   Export windows are closed (a single one-shot timer, not a repeating one).
   The Settings window shows no secrets and does not hold the timer off.
+  Changing the timeout counts time already spent idle and locks immediately
+  if the new deadline has passed.
 - "Keep open for 24 hours" (Settings › Security) pauses that timeout for one
   day. It is off by default, asks for a confirmation and then Touch ID / the
   password even while unlocked, and is held only in memory: quitting ends it,

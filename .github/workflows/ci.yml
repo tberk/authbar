@@ -40,6 +40,12 @@ jobs:
             -name '*.stringsdata' -print0 | xargs -0 xcrun xcstringstool sync "$RUNNER_TEMP/Localizable.xcstrings" --stringsdata
           diff -u AuthBar/Resources/Localizable.xcstrings "$RUNNER_TEMP/Localizable.xcstrings" \
             || { echo "::error::Localizable.xcstrings is out of date. Run scripts/sync-strings.sh and commit the result."; exit 1; }
+      # Ad-hoc signing exercises the local Keychain without a Touch ID prompt.
+      - name: Hosted macOS tests
+        run: |
+          xcodebuild -project AuthBar.xcodeproj -scheme AuthBar -configuration Debug \
+            -derivedDataPath build.noindex/DerivedData -destination 'platform=macOS' \
+            CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= AUTHBAR_ENTITLEMENTS=AuthBar/AuthBar.entitlements test
       - name: Translations are complete
         run: swift scripts/check-strings.swift
       # grep exits 1 for "no match" and 2 if it can't read the files (for example a

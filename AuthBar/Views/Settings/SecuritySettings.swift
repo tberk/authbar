@@ -66,6 +66,11 @@ private struct SecurityGroup: View {
                 }
             }
         }
+        .task(id: isStarting) {
+            guard isStarting else { return }
+            defer { isStarting = false }
+            if await model.startKeepOpen() { isConfirming = false }
+        }
     }
 
     private var confirmation: some View {
@@ -86,22 +91,12 @@ private struct SecurityGroup: View {
                 Button("Cancel") { isConfirming = false }
                     .buttonStyle(.theme)
                     .keyboardShortcut(.cancelAction)
-                Button("Keep open for 24h", action: start)
+                Button("Keep open for 24h") { isStarting = true }
                     .buttonStyle(.themeCaution)
             }
             .disabled(isStarting)
         }
         .padding(12)
-    }
-
-    /// Asks for Touch ID first; the confirmation stays up if that is cancelled.
-    private func start() {
-        isStarting = true
-        Task {
-            let started = await model.startKeepOpen()
-            isStarting = false
-            if started { isConfirming = false }
-        }
     }
 }
 

@@ -151,6 +151,7 @@ struct PanelView: View {
             NoMatchesView(query: model.searchText)
         } else {
             AccountListView(accounts: visible, onCopied: copied)
+                .disabled(model.isEditingAccounts)
                 // Kept faint so the rows stay easy to read.
                 .background { ThemeBackdrop(intensity: 0.3, paused: !model.isPanelVisible) }
         }
@@ -197,13 +198,15 @@ struct PanelView: View {
     }
 
     private func copyFirstMatch() {
-        guard let first = model.visibleAccounts.first, model.copyCode(for: first) else { return }
-        copied()
+        guard let first = model.visibleAccounts.first, !model.isEditingAccounts else { return }
+        model.copyCode(for: first, onCopied: copied)
     }
 
     private func copied() {
+        let opening = model.panelOpenCount
         Task {
             try? await Task.sleep(for: .milliseconds(450))
+            guard model.isPanelVisible, model.panelOpenCount == opening, model.copiedAccountID != nil else { return }
             actions.close()
         }
     }
@@ -216,7 +219,7 @@ struct AccountLoadWarning: View {
         HStack(spacing: 10) {
             NoticeText("AuthBar couldn’t read all accounts from the Keychain.")
             Spacer(minLength: 0)
-            Button("Retry", action: model.reloadAccounts).buttonStyle(.themeRow)
+            Button("Retry") { Task { await model.reloadAccounts() } }.buttonStyle(.themeRow)
         }
         .padding(10)
         .background(Theme.warnSoft)

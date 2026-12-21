@@ -78,9 +78,10 @@ struct KeychainStoreTests {
     }
 
     @Test func clipboardClearsOnlyOwnCode() async throws {
-        let clipboard = Clipboard()
+        let pb = NSPasteboard.withUniqueName()
+        defer { pb.releaseGlobally() }
+        let clipboard = Clipboard(pasteboard: pb)
         clipboard.copy("123456", clearAfter: .milliseconds(50))
-        let pb = NSPasteboard.general
         #expect(pb.string(forType: .string) == "123456")
         #expect(pb.types?.contains(.init("org.nspasteboard.ConcealedType")) == true)
         try await Task.sleep(for: .milliseconds(200))

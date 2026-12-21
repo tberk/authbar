@@ -181,12 +181,12 @@ struct AccountRow: View {
         .contentShape(.rect)
         .onHover { isHovered = $0 }
         .onTapGesture {
-            if model.copyCode(for: account) { onCopied() }
+            model.copyCode(for: account, onCopied: onCopied)
         }
         .help("Click to copy the code")
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
-        .accessibilityAction { if model.copyCode(for: account) { onCopied() } }
+        .accessibilityAction { model.copyCode(for: account, onCopied: onCopied) }
     }
 
     private var rowBackground: Color {
@@ -211,7 +211,7 @@ struct CodeView: View {
         let layout = stacked ? AnyLayout(VStackLayout(spacing: 5)) : AnyLayout(HStackLayout(spacing: 9))
         layout {
             if model.isPanelVisible || BuildInfo.isDemoCapture {
-                CodeDigits(text: Self.format(model.code(for: account, at: now) ?? ""),
+                CodeDigits(text: Self.format(model.cachedCode(for: account, at: now) ?? ""),
                            onAccent: onAccent, stacked: stacked, expiring: remaining <= 5)
                     .equatable()
             }
@@ -224,6 +224,9 @@ struct CodeView: View {
             now = Date()
             guard model.isPanelVisible else { return }
             for await _ in MenuProofTicks.every(1) { now = Date() }
+        }
+        .task(id: model.isPanelVisible ? TOTP.counter(at: now, period: period) : nil) {
+            if model.isPanelVisible { await model.loadCode(for: account) }
         }
     }
 

@@ -140,8 +140,15 @@ struct ScannerSurface: View {
             // button is clicked, focus goes back to the previously active app and
             // this window drops behind it, so bring it back to the front.
             let willPrompt = AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined
-            do { try await scanner.start(onCode: onCode) } catch { self.error = error.localizedDescription }
-            if willPrompt { host.bringToFront() }
+            do {
+                try await scanner.start(onCode: onCode)
+            } catch is CancellationError {
+                return
+            } catch {
+                guard !Task.isCancelled else { return }
+                self.error = error.localizedDescription
+            }
+            if willPrompt, !Task.isCancelled { host.bringToFront() }
         }
         .onDisappear { scanner.stop() }
     }
@@ -315,6 +322,8 @@ struct ImportPreview: View {
     let close: () -> Void
 
     @State private var duplicates: Set<UUID> = []
+    @State private var checking = true
+    @State private var saving = false
     @State private var result: AppModel.ImportResult?
     @State private var error: String?
 
@@ -344,25 +353,30 @@ struct ImportPreview: View {
                 Spacer()
                 Button("Done", action: close).buttonStyle(.themeProminent).keyboardShortcut(.defaultAction)
             } else {
-                if let onBack { Button("Keep Scanning", action: onBack).buttonStyle(.theme) }
+                if let onBack { Button("Keep Scanning", action: onBack).buttonStyle(.theme).disabled(saving) }
+                if checking || saving { ProgressView().controlSize(.small) }
                 Spacer()
                 Button("Cancel", action: close).buttonStyle(.theme).keyboardShortcut(.cancelAction)
-                Button("Add \(newCount) Accounts", action: save)
+                Button("Add \(newCount) Accounts") { saving = true }
                     .buttonStyle(.themeProminent)
                     .keyboardShortcut(.defaultAction)
-                    .disabled(newCount == 0)
+                    .disabled(newCount == 0 || checking || saving)
             }
         }
-        .onAppear { duplicates = model.existingDuplicates(among: candidates) }
+        .task {
+            defer { checking = false }
+            await checkDuplicates()
+        }
+        .task(id: saving) { if saving { await save() } }
     }
 
     private func group<Item: Identifiable>(_ title: LocalizedStringResource, items: [Item],
                                            @ViewBuilder row: @escaping (Item) -> some View) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             SectionLabel(title).padding(.horizontal, 4)
-            VStack(spacing: 0) {
-                ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
-                    if index > 0 { ThemeDivider() }
+            LazyVStack(spacing: 0) {
+                ForEach(items) { item in
+                    if item.id != items.first?.id { ThemeDivider() }
                     row(item)
                         .padding(.horizontal, 12)
                         .frame(minHeight: 48)
@@ -416,14 +430,27 @@ struct ImportPreview: View {
         .padding(.vertical, 8)
     }
 
-    private func save() {
+    private func checkDuplicates() async {
         do {
-            result = try model.importAccounts(candidates)
+            let ids = try await model.existingDuplicates(among: candidates)
+            if !Task.isCancelled { duplicates = ids }
+        } catch {
+            if !Task.isCancelled { self.error = error.localizedDescription }
+        }
+    }
+
+    private func save() async {
+        defer { saving = false }
+        do {
+            let saved = try await model.importAccounts(candidates)
+            guard !Task.isCancelled else { return }
+            result = saved
             error = nil
         } catch {
+            guard !Task.isCancelled else { return }
             self.error = error.localizedDescription
             // Accounts saved before the failure now count as already added.
-            duplicates = model.existingDuplicates(among: candidates)
+            await checkDuplicates()
         }
     }
 }
@@ -471,6 +498,7 @@ struct BackupImportView: View {
                     }
                 }
                 .themeGroup()
+                .disabled(decrypting)
                 if let notice { NoticeText(verbatim: notice, color: Theme.danger) }
             } buttons: {
                 Spacer()
@@ -480,6 +508,7 @@ struct BackupImportView: View {
                     .keyboardShortcut(.defaultAction)
                     .disabled(file == nil || passphrase.isEmpty || decrypting)
             }
+            .task(id: decrypting) { if decrypting { await openBackup() } }
             .onDisappear { passphrase = "" }
         }
     }
@@ -517,21 +546,32 @@ struct BackupImportView: View {
     }
 
     private func decrypt() {
-        guard let data = file?.data, !passphrase.isEmpty, !decrypting else { return }
+        guard file != nil, !passphrase.isEmpty, !decrypting else { return }
         decrypting = true
-        let passphrase = passphrase
-        Task {
-            defer { decrypting = false }
-            do {
-                result = try await Task.detached(priority: .userInitiated) {
-                    try Backup.decrypt(data, passphrase: passphrase)
-                }.value
-                self.passphrase = ""
-                notice = nil
-            } catch {
-                notice = error.localizedDescription
+    }
+
+    private func openBackup() async {
+        defer { decrypting = false }
+        guard let data = file?.data else { return }
+        do {
+            let opened = try await Self.decrypt(data, passphrase: passphrase)
+            guard !Task.isCancelled else {
+                opened.candidates.forEach { $0.secret.wipe() }
+                return
             }
+            result = opened
+            passphrase = ""
+            notice = nil
+        } catch {
+            if !Task.isCancelled { notice = error.localizedDescription }
         }
+    }
+
+    @concurrent
+    private static func decrypt(_ data: Data, passphrase: String) async throws
+        -> (candidates: [ImportCandidate], issues: [ImportIssue]) {
+        try Task.checkCancellation()
+        return try Backup.decrypt(data, passphrase: passphrase)
     }
 }
 
@@ -545,6 +585,7 @@ struct ManualEntryView: View {
     @State private var name = ""
     @State private var secret = ""
     @State private var parameters = OTPParameters.standard
+    @State private var saving = false
     @State private var error: String?
 
     var body: some View {
@@ -593,19 +634,23 @@ struct ManualEntryView: View {
         } buttons: {
             Spacer()
             Button("Cancel", action: close).buttonStyle(.theme).keyboardShortcut(.cancelAction)
-            Button("Add Account", action: save)
+            Button("Add Account") { saving = true }
                 .buttonStyle(.themeProminent)
                 .keyboardShortcut(.defaultAction)
                 .disabled(secret.isEmpty || (issuer.isEmpty && name.isEmpty))
         }
+        .disabled(saving)
+        .task(id: saving) { if saving { await save() } }
         .onDisappear { secret = "" }
     }
 
-    private func save() {
+    private func save() async {
+        defer { saving = false }
         do {
             let bytes = try Base32.decode(secret)
             let candidate = ImportCandidate(issuer: issuer, name: name, parameters: parameters, secret: bytes)
-            let result = try model.importAccounts([candidate])
+            let result = try await model.importAccounts([candidate])
+            guard !Task.isCancelled else { return }
             secret = ""
             if result.added == 0 {
                 error = String(localized: "This account is already in AuthBar.")
@@ -615,7 +660,7 @@ struct ManualEntryView: View {
         } catch is Base32.Error {
             error = String(localized: "The setup key isn’t valid. It should contain only letters A–Z and digits 2–7.")
         } catch {
-            self.error = error.localizedDescription
+            if !Task.isCancelled { self.error = error.localizedDescription }
         }
     }
 }

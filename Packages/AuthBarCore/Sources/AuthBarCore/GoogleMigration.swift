@@ -151,6 +151,11 @@ extension GoogleMigration {
         public var codes: [Data]
         /// Accounts that the Google format can't describe.
         public var skipped: [ImportIssue]
+
+        public mutating func wipe() {
+            for index in codes.indices { codes[index].wipe() }
+            codes.removeAll()
+        }
     }
 
     /// Encodes accounts as a Google Authenticator "Transfer accounts" export.
@@ -254,6 +259,7 @@ public struct MigrationSession: Sendable {
 
     public private(set) var batchID: Int32?
     public private(set) var batchSize = 0
+    private var index = ImportIndex()
     public private(set) var scannedIndices: Set<Int> = []
     public private(set) var candidates: [ImportCandidate] = []
     public private(set) var issues: [ImportIssue] = []
@@ -273,7 +279,7 @@ public struct MigrationSession: Sendable {
         }
         guard !scannedIndices.contains(batch.batchIndex) else { return .alreadyScanned }
         scannedIndices.insert(batch.batchIndex)
-        for c in batch.candidates where !candidates.contains(where: { $0.isDuplicate(of: c) }) {
+        for c in batch.candidates where index.insert(c) {
             candidates.append(c)
         }
         issues.append(contentsOf: batch.issues)

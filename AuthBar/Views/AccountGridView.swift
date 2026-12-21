@@ -263,6 +263,6 @@ struct AccountTile: View {
     }
 
     private func copy() {
-        if model.copyCode(for: account) { onCopied() }
+        model.copyCode(for: account, onCopied: onCopied)
     }
 }

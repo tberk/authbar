@@ -10,11 +10,17 @@ final class AppSettings {
     /// Seconds of inactivity before AuthBar locks.
     static let lockTimeoutChoices = [30, 60, 120, 300]
 
-    @ObservationIgnored private let defaults = UserDefaults.standard
+    @ObservationIgnored private let defaults: UserDefaults
 
     var lockTimeout: Int {
-        didSet { defaults.set(lockTimeout, forKey: "lockTimeout") }
+        didSet {
+            guard lockTimeout != oldValue else { return }
+            defaults.set(lockTimeout, forKey: "lockTimeout")
+            onLockTimeoutChange?()
+        }
     }
+
+    @ObservationIgnored var onLockTimeoutChange: (() -> Void)?
 
     var theme: AppTheme {
         didSet {
@@ -80,19 +86,20 @@ final class AppSettings {
     private(set) var launchAtLogin: Bool
     private(set) var launchAtLoginError: String?
 
-    init() {
-        let stored = UserDefaults.standard.integer(forKey: "lockTimeout")
-        lockTimeout = stored > 0 ? stored : 60
-        let storedTheme = UserDefaults.standard.string(forKey: "theme").flatMap(AppTheme.init) ?? .system
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        let stored = defaults.integer(forKey: "lockTimeout")
+        lockTimeout = Self.lockTimeoutChoices.contains(stored) ? stored : 60
+        let storedTheme = defaults.string(forKey: "theme").flatMap(AppTheme.init) ?? .system
         theme = storedTheme
-        let storedAccent = UserDefaults.standard.string(forKey: "accent").flatMap(AppAccent.init) ?? .blue
+        let storedAccent = defaults.string(forKey: "accent").flatMap(AppAccent.init) ?? .blue
         accent = storedAccent
-        layout = UserDefaults.standard.string(forKey: "layout").flatMap(AppLayout.init) ?? .tiles
-        let storedDensity = UserDefaults.standard.string(forKey: "density").flatMap(AppDensity.init) ?? .comfortable
+        layout = defaults.string(forKey: "layout").flatMap(AppLayout.init) ?? .tiles
+        let storedDensity = defaults.string(forKey: "density").flatMap(AppDensity.init) ?? .comfortable
         density = storedDensity
-        menuBarIcon = UserDefaults.standard.string(forKey: "menuBarIcon").flatMap(MenuBarIcon.init) ?? .shield
-        menuBarIconUsesColor = UserDefaults.standard.bool(forKey: "menuBarIconUsesColor")
-        settingsPane = UserDefaults.standard.string(forKey: "settingsPane").flatMap(SettingsPane.init) ?? .general
+        menuBarIcon = defaults.string(forKey: "menuBarIcon").flatMap(MenuBarIcon.init) ?? .shield
+        menuBarIconUsesColor = defaults.bool(forKey: "menuBarIconUsesColor")
+        settingsPane = defaults.string(forKey: "settingsPane").flatMap(SettingsPane.init) ?? .general
         launchAtLogin = SMAppService.mainApp.status == .enabled
         Theme.apply(storedTheme)
         Theme.apply(accent: storedAccent)
