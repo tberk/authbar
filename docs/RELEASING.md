@@ -13,8 +13,8 @@ private clipboard so unattended runs don't need Touch ID.
 Before export or upload, the release script verifies the archive's signature,
 bundle ID, signing team and signed entitlements. It requires the sandbox,
 camera access, read/write access to user-selected files and a single private
-Keychain group matching the signed app ID. Additional sandbox permissions,
-network access and debugging entitlements stop the release. The Developer ID
+Keychain group matching the signed app ID. Any entitlement beyond those four
+and the application and team identifiers stops the release. The Developer ID
 export is checked again after signing, before notarization.
 
 Run `scripts/test-release-checks.sh` to test these entitlement rules and CI

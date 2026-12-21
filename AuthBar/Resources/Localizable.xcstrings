@@ -6339,6 +6339,34 @@
         }
       }
     },
+    "The account list changed. Review it and try exporting again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Kontoliste hat sich geändert. Prüfe sie und versuche den Export erneut."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウント一覧が変更されました。内容を確認して、もう一度書き出してください。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesap listesi değişti. Listeyi kontrol edip tekrar dışa aktarmayı deneyin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "账户列表已更改。请检查列表后重新尝试导出。"
+          }
+        }
+      }
+    },
     "The backup could not be encrypted." : {
       "localizations" : {
         "de" : {

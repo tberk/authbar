@@ -1,12 +1,13 @@
 import AppKit
 import AuthBarCore
 import LocalAuthentication
+import Synchronization
 import Testing
 @testable import AuthBar
 
 /// Script the system prompt and use synthetic accounts only. No Touch ID,
 /// application Keychain items or general pasteboard are involved.
-private final class TestContext: LAContext {
+final class TestContext: LAContext {
     let prompt: @Sendable () async throws -> Bool
 
     init(prompt: @escaping @Sendable () async throws -> Bool = { true }) {
@@ -20,27 +21,36 @@ private final class TestContext: LAContext {
     }
 }
 
-private final class TestStore: AccountStorage {
+final class TestStore: AccountStorage {
+    enum Operation: CaseIterable, Sendable { case load, read, add, update, delete }
+    private let before: @Sendable (Operation) throws -> Void
     private var accounts: [Account]
     private var failSecondWrite: Bool
+    private let partial: Bool
 
-    init(_ accounts: [Account] = [], failSecondWrite: Bool = false) {
+    init(_ accounts: [Account] = [], failSecondWrite: Bool = false, partial: Bool = false,
+         before: @escaping @Sendable (Operation) throws -> Void = { _ in }) {
         self.accounts = accounts
         self.failSecondWrite = failSecondWrite
+        self.partial = partial
+        self.before = before
     }
 
     func loadAccounts(context: LAContext) throws -> KeychainStore.LoadResult {
         #expect(context.interactionNotAllowed)
-        return .init(accounts: accounts)
+        try before(.load)
+        return .init(accounts: accounts, hasUnreadableItems: partial)
     }
 
     func secret(for id: UUID, context: LAContext) throws -> SensitiveBytes {
         #expect(context.interactionNotAllowed)
+        try before(.read)
         guard accounts.contains(where: { $0.id == id }) else { throw KeychainError.corruptItem }
         return SensitiveBytes(bytes: [1, 2, 3])
     }
 
     func add(_ account: Account, secret: SensitiveBytes, context: LAContext) throws {
+        try before(.add)
         if failSecondWrite && accounts.count == 1 {
             failSecondWrite = false
             throw KeychainError.corruptItem
@@ -49,16 +59,96 @@ private final class TestStore: AccountStorage {
     }
 
     func update(_ account: Account, context: LAContext) throws {
+        try before(.update)
         accounts = accounts.map { $0.id == account.id ? account : $0 }
     }
 
     func delete(id: UUID, context: LAContext) throws {
+        try before(.delete)
         accounts.removeAll { $0.id == id }
     }
 }
 
+/// Hold one synchronous store call while the main actor starts another operation.
+final class StoreGate: Sendable {
+    private enum State { case idle, armed, paused }
+    private let state = Mutex(State.idle)
+    private let resume = DispatchSemaphore(value: 0)
+
+    func arm() { state.withLock { $0 = .armed } }
+
+    func pause() {
+        let shouldPause = state.withLock {
+            guard $0 == .armed else { return false }
+            $0 = .paused
+            return true
+        }
+        guard shouldPause else { return }
+        if resume.wait(timeout: .now() + 5) == .timedOut { Issue.record("Store gate timed out") }
+    }
+
+    func waitForCall() async throws {
+        for _ in 0..<200 {
+            if state.withLock({ $0 == .paused }) { return }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        Issue.record("Expected a store call")
+    }
+
+    func release() { resume.signal() }
+}
+
 @MainActor
 struct KeychainSessionTests {
+    @Test(arguments: TestStore.Operation.allCases)
+    func expiredAuthorizationLocksActiveSession(operation: TestStore.Operation) async throws {
+        let account = Account(issuer: "Example", name: "work")
+        let model = AppModel(makeSession: {
+            KeychainSession(context: TestContext(), store: TestStore([account]) {
+                if $0 == operation { throw KeychainError.locked }
+            })
+        })
+        let unlocked = await model.unlock()
+        #expect(unlocked == (operation != .load))
+        let candidate = ImportCandidate(issuer: account.issuer, name: operation == .add ? "home" : account.name,
+                                        parameters: .standard, secret: SensitiveBytes(bytes: [1, 2, 3]))
+        switch operation {
+        case .load: break
+        case .read:
+            await #expect(throws: CancellationError.self) { try await model.existingDuplicates(among: [candidate]) }
+        case .add:
+            await #expect(throws: CancellationError.self) { try await model.importAccounts([candidate]) }
+        case .update: model.togglePin(account)
+        case .delete: model.delete(account)
+        }
+        for _ in 0..<100 where model.isEditingAccounts { try await Task.sleep(for: .milliseconds(10)) }
+        #expect(model.lockState == .locked)
+        #expect(model.accounts.isEmpty)
+        #expect(model.errorMessage == nil)
+    }
+
+    @Test func staleAuthorizationFailureDoesNotLockNewSession() async throws {
+        let account = Account(issuer: "Example", name: "work")
+        let gate = StoreGate()
+        gate.arm()
+        let model = AppModel(makeSession: {
+            KeychainSession(context: TestContext(), store: TestStore([account]) {
+                if $0 == .read { gate.pause(); throw KeychainError.locked }
+            })
+        })
+        #expect(await model.unlock())
+        model.surfaceDidAppear(isPanel: true)
+        let attempt = Task { await model.loadCode(for: account) }
+        try await gate.waitForCall()
+        model.lock()
+        #expect(await model.unlock())
+        gate.release()
+        #expect(await attempt.value == nil)
+        #expect(model.isUnlocked)
+        #expect(model.errorMessage == nil)
+        model.lock()
+    }
+
     @Test func sessionRequiresAuthenticationAndCannotBeReusedAfterLock() async throws {
         let session = KeychainSession(context: TestContext(), store: TestStore())
         await #expect(throws: KeychainError.self) { try await session.loadAccounts() }
@@ -128,6 +218,37 @@ struct KeychainSessionTests {
         #expect(model.copiedAccountID == nil)
     }
 
+    @Test func secondCopyCancelsFirstCloseEvenDuringSlowRead() async throws {
+        let pb = NSPasteboard.withUniqueName()
+        defer { pb.releaseGlobally() }
+        let first = Account(issuer: "Example", name: "one")
+        let second = Account(issuer: "Example", name: "two", parameters: .init(digits: 8))
+        let gate = StoreGate()
+        let model = AppModel(clipboard: Clipboard(pasteboard: pb), makeSession: {
+            KeychainSession(context: TestContext(), store: TestStore([first, second]) {
+                if $0 == .read { gate.pause() }
+            })
+        })
+        #expect(await model.unlock())
+        defer { model.lock() }
+        model.surfaceDidAppear(isPanel: true)
+        var closed: [UUID] = []
+        model.copyCode(for: first) { closed.append(first.id) }
+        for _ in 0..<100 where model.copiedAccountID == nil { try await Task.sleep(for: .milliseconds(10)) }
+        #expect(model.copiedAccountID == first.id)
+        gate.arm()
+        model.copyCode(for: second) { closed.append(second.id) }
+        #expect(model.copiedAccountID == nil)
+        try await gate.waitForCall()
+        try await Task.sleep(for: .milliseconds(500))
+        #expect(closed.isEmpty)
+        gate.release()
+        for _ in 0..<150 where closed.isEmpty { try await Task.sleep(for: .milliseconds(10)) }
+        #expect(closed == [second.id])
+        #expect(model.copiedAccountID == second.id)
+        #expect(pb.string(forType: .string)?.count == 8)
+    }
+
     @Test func failedClipboardWriteKeepsPanelOpenAndAllowsRetry() async throws {
         let pb = NSPasteboard.withUniqueName()
         defer { pb.releaseGlobally() }
@@ -181,6 +302,97 @@ struct KeychainSessionTests {
         #expect(model.copiedAccountID == nil)
     }
 
+    @Test func rejectedExportAuthorizationLocksAndDropsCodes() async throws {
+        let account = Account(issuer: "Example", name: "work")
+        var first = true
+        let model = AppModel(makeSession: {
+            defer { first = false }
+            let store = first ? TestStore([account]) : TestStore([account]) {
+                if $0 == .read { throw KeychainError.locked }
+            }
+            return KeychainSession(context: TestContext(), store: store)
+        })
+        #expect(await model.unlock())
+        model.surfaceDidAppear(isPanel: true)
+        #expect(await model.loadCode(for: account) != nil)
+        await #expect(throws: CancellationError.self) { try await model.makeGoogleExport(allowPartial: false) }
+        #expect(model.lockState == .locked)
+        #expect(model.cachedCode(for: account, at: .now) == nil)
+        #expect(model.errorMessage == nil)
+    }
+
+    @Test func exportPreservesFreshMetadataReadErrors() async throws {
+        let account = Account(issuer: "Example", name: "work")
+        var first = true
+        let model = AppModel(makeSession: {
+            defer { first = false }
+            let store = first ? TestStore([account]) : TestStore([account]) {
+                if $0 == .load { throw KeychainError.status(errSecNotAvailable) }
+            }
+            return KeychainSession(context: TestContext(), store: store)
+        })
+        #expect(await model.unlock())
+        defer { model.lock() }
+        let failure = await #expect(throws: KeychainError.self) { try await model.makeGoogleExport(allowPartial: false) }
+        guard case .status(errSecNotAvailable)? = failure else {
+            Issue.record("Expected original Keychain error")
+            return
+        }
+        #expect(model.errorMessage == nil)
+        #expect(model.accountLoadState == .complete)
+    }
+
+    @Test(arguments: [true, false])
+    func exportDuringFreshMetadataLoad(cancel: Bool) async throws {
+        let account = Account(issuer: "Example", name: "work")
+        let gate = StoreGate()
+        gate.arm()
+        var first = true
+        let model = AppModel(makeSession: {
+            defer { first = false }
+            let store = first ? TestStore([account]) : TestStore([account]) {
+                if $0 == .load { gate.pause() }
+                if $0 == .read && cancel { Issue.record("Read a secret after cancellation") }
+            }
+            return KeychainSession(context: TestContext(), store: store)
+        })
+        #expect(await model.unlock())
+        defer { model.lock() }
+        let task = Task { try await model.makeGoogleExport(allowPartial: false) }
+        try await gate.waitForCall()
+        if cancel { task.cancel() } else { #expect(await model.reloadAccounts()) }
+        gate.release()
+        if cancel {
+            await #expect(throws: CancellationError.self) { try await task.value }
+        } else {
+            var export = try await task.value
+            #expect(export.codes.count == 1)
+            export.wipe()
+        }
+        #expect(model.errorMessage == nil)
+        #expect(model.isUnlocked)
+    }
+
+    @Test(arguments: [true, false])
+    func changedExportRequiresReview(partial: Bool) async throws {
+        let account = Account(issuer: "Example", name: "work")
+        var first = true
+        let model = AppModel(makeSession: {
+            defer { first = false }
+            let store = first ? TestStore([account]) : TestStore([], partial: partial)
+            return KeychainSession(context: TestContext(), store: store)
+        })
+        #expect(await model.unlock())
+        defer { model.lock() }
+        if partial {
+            await #expect(throws: KeychainError.self) { try await model.makeGoogleExport(allowPartial: false) }
+            #expect(model.accountLoadState == .partial)
+        } else {
+            await #expect(throws: AppModel.ExportError.accountsChanged) { try await model.makeGoogleExport(allowPartial: false) }
+        }
+        #expect(model.accounts.isEmpty)
+    }
+
     @Test func exportUsesFreshSessionAndCanWipeItsPayloads() async throws {
         let account = Account(issuer: "Sample", name: "work")
         var count = 0
@@ -216,6 +428,30 @@ struct KeychainSessionTests {
         #expect(model.keepOpenUntil != nil)
         model.systemDidLock(.userSwitch)
         #expect(!model.isUnlocked)
+        #expect(model.keepOpenUntil == nil)
+    }
+
+    @Test func lockDuringKeepOpenDiscardsLatePromptError() async {
+        let (started, start) = AsyncStream.makeStream(of: Void.self)
+        let (responses, response) = AsyncStream.makeStream(of: Bool.self)
+        var first = true
+        let model = AppModel(makeSession: {
+            defer { first = false }
+            let context = first ? TestContext() : TestContext {
+                start.yield()
+                var iterator = responses.makeAsyncIterator()
+                return await iterator.next() ?? false
+            }
+            return KeychainSession(context: context, store: TestStore())
+        })
+        #expect(await model.unlock())
+        let attempt = Task { await model.startKeepOpen() }
+        var events = started.makeAsyncIterator()
+        await events.next()
+        model.lock()
+        response.yield(true)
+        #expect(await !attempt.value)
+        #expect(model.errorMessage == nil)
         #expect(model.keepOpenUntil == nil)
     }
 

@@ -29,6 +29,33 @@ struct ProtectedImageTests {
     }
 
     #if DEBUG
+    @Test func delayedKeychainReadReservesSpaceThenShowsProtectedCode() async throws {
+        let account = Account(issuer: "Example", name: "work", parameters: .init(digits: 8))
+        let gate = StoreGate()
+        gate.arm()
+        let model = AppModel(makeSession: {
+            KeychainSession(context: TestContext(), store: TestStore([account]) {
+                if $0 == .read { gate.pause() }
+            })
+        })
+        #expect(await model.unlock())
+        defer { model.lock() }
+        model.surfaceDidAppear(isPanel: true)
+        let host = NSHostingController(rootView: CodeView(account: account).fixedSize().environment(model))
+        let window = NSWindow(contentViewController: host)
+        window.isReleasedWhenClosed = false
+        window.setFrameOrigin(NSPoint(x: -20_000, y: -20_000))
+        window.orderFrontRegardless()
+        defer { window.close() }
+
+        try await gate.waitForCall()
+        try await expectFrames(0, in: host.view)
+        let loadingWidth = host.view.fittingSize.width
+        gate.release()
+        try await expectFrames(1, in: host.view)
+        #expect(abs(host.view.fittingSize.width - loadingWidth) <= 1)
+    }
+
     @Test func panelAndTransferFramesAreProtected() async throws {
         let model = AppModel()
         let account = Account(issuer: "Example", name: "test")

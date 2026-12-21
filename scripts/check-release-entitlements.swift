@@ -19,8 +19,10 @@ for key in required {
     guard let value = entitlements[key] as? NSNumber, CFGetTypeID(value) == CFBooleanGetTypeID(), value.boolValue
     else { refuse("Missing or invalid entitlement \(key).") }
 }
-for key in entitlements.keys where key.hasPrefix("com.apple.security.") || key == "get-task-allow" {
-    guard required.contains(key) else { refuse("Unexpected entitlement \(key).") }
+let allowed = Set(required + ["com.apple.application-identifier", "com.apple.developer.team-identifier",
+                              "keychain-access-groups"])
+for key in entitlements.keys where !allowed.contains(key) {
+    refuse("Unexpected entitlement \(key).")
 }
 
 // The App ID prefix can differ from the team ID. The sole private Keychain

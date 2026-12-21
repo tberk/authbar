@@ -211,9 +211,11 @@ struct CodeView: View {
         let layout = stacked ? AnyLayout(VStackLayout(spacing: 5)) : AnyLayout(HStackLayout(spacing: 9))
         layout {
             if model.isPanelVisible || BuildInfo.isDemoCapture {
-                CodeDigits(text: Self.format(model.cachedCode(for: account, at: now) ?? ""),
+                CodeDigits(text: model.cachedCode(for: account, at: now).map(Self.format),
+                           digits: account.parameters.digits,
                            onAccent: onAccent, stacked: stacked, expiring: remaining <= 5)
                     .equatable()
+                    .id(TOTP.counter(at: now, period: period)) // Retry a failed protected frame with each new code.
             }
             switch Theme.countdown {
             case .ring: CountdownRing(remaining: remaining, period: period, onAccent: onAccent)
@@ -240,7 +242,8 @@ struct CodeView: View {
 
 /// Render only when the code or its styling changes. The countdown still ticks independently.
 private struct CodeDigits: View, Equatable {
-    let text: String
+    let text: String?
+    let digits: Int
     let onAccent: Bool
     let stacked: Bool
     let expiring: Bool
@@ -249,11 +252,11 @@ private struct CodeDigits: View, Equatable {
     @State private var failed = false
 
     nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
-        lhs.text == rhs.text && lhs.onAccent == rhs.onAccent
+        lhs.text == rhs.text && lhs.digits == rhs.digits && lhs.onAccent == rhs.onAccent
             && lhs.stacked == rhs.stacked && lhs.expiring == rhs.expiring
     }
 
-    var label: some View {
+    private func label(_ text: String) -> some View {
         Text(verbatim: text)
             .font(Theme.mono(stacked ? 13.5 : Theme.density.codeFontSize))
             .lineLimit(1)
@@ -264,17 +267,26 @@ private struct CodeDigits: View, Equatable {
     }
 
     var body: some View {
-        #if DEBUG
-        // Off-screen README captures use only the demo model and need ordinary text.
-        if BuildInfo.isDemoCapture { label } else { protectedDigits }
-        #else
-        protectedDigits
-        #endif
+        // The same monospaced placeholder sizes both loading and protected
+        // content. Rows reserve the full width; tiles can scale down to fit.
+        label(digits == 8 ? "0000 0000" : "000 000")
+            .fixedSize(horizontal: !stacked, vertical: true)
+            .hidden()
+            .overlay {
+                if let text {
+                    #if DEBUG
+                    // Off-screen README captures use only the demo model and need ordinary text.
+                    if BuildInfo.isDemoCapture { label(text) } else { protectedDigits(text) }
+                    #else
+                    protectedDigits(text)
+                    #endif
+                }
+            }
     }
 
-    @ViewBuilder private var protectedDigits: some View {
+    @ViewBuilder private func protectedDigits(_ text: String) -> some View {
         let inset: CGFloat = Theme.glow != nil && !onAccent ? 8 : 0
-        if !failed, !text.isEmpty, let image = render(inset: inset) {
+        if !failed, let image = render(text, inset: inset) {
             ProtectedImage(image: image) { failed = true }
                 .frame(maxWidth: CGFloat(image.width) / scale)
                 .frame(height: CGFloat(image.height) / scale)
@@ -288,8 +300,8 @@ private struct CodeDigits: View, Equatable {
         }
     }
 
-    private func render(inset: CGFloat) -> CGImage? {
-        let renderer = ImageRenderer(content: label.padding(inset).environment(\.colorScheme, colorScheme))
+    private func render(_ text: String, inset: CGFloat) -> CGImage? {
+        let renderer = ImageRenderer(content: label(text).padding(inset).environment(\.colorScheme, colorScheme))
         renderer.scale = scale
         return renderer.cgImage
     }

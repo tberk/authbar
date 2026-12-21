@@ -30,6 +30,14 @@ enum AuthReason {
 final class AppModel {
     enum LockState: Equatable { case locked, unlocking, unlocked }
 
+    enum ExportError: LocalizedError {
+        case accountsChanged
+
+        var errorDescription: String? {
+            String(localized: "The account list changed. Review it and try exporting again.")
+        }
+    }
+
     enum AccountLoadState {
         case complete, partial, failed
 
@@ -132,6 +140,17 @@ final class AppModel {
         return true
     }
 
+    /// An expired authorization invalidates the entire session, including cached
+    /// codes. Late failures from an earlier session must never lock a newer one.
+    private func withAccess<T>(to session: KeychainSession, _ operation: () async throws -> T) async throws -> T {
+        do {
+            return try await operation()
+        } catch KeychainError.locked {
+            if self.session === session { lock() }
+            throw CancellationError()
+        }
+    }
+
     /// Keep-open and export each require their own, short-lived authorization.
     private func withFreshAuthentication<T>(reason: String,
                                             perform: (KeychainSession) async throws -> T) async throws -> T {
@@ -143,9 +162,14 @@ final class AppModel {
             temporary.invalidate()
             temporarySessions[id] = nil
         }
-        try await temporary.authenticate(reason: reason)
-        guard self.session === session else { throw CancellationError() }
-        return try await perform(temporary)
+        do {
+            try await temporary.authenticate(reason: reason)
+            guard self.session === session else { throw CancellationError() }
+            return try await withAccess(to: session) { try await perform(temporary) }
+        } catch {
+            guard self.session === session, !Task.isCancelled else { throw CancellationError() }
+            throw error
+        }
     }
 
     func lock() {
@@ -285,7 +309,9 @@ final class AppModel {
         do {
             while true {
                 let counter = TOTP.counter(at: .now, period: period)
-                let code = try await session.code(for: account, counter: counter)
+                let code = try await withAccess(to: session) {
+                    try await session.code(for: account, counter: counter)
+                }
                 guard !Task.isCancelled, self.session === session, isPanelVisible, panelOpenCount == opening,
                       accounts.contains(where: { $0.id == account.id }) else { return nil }
                 guard TOTP.counter(at: .now, period: period) == counter else { continue }
@@ -294,21 +320,24 @@ final class AppModel {
             }
         } catch {
             guard !Task.isCancelled, self.session === session, isPanelVisible, panelOpenCount == opening else { return nil }
-            if case KeychainError.locked = error { lock() } else { errorMessage = error.localizedDescription }
+            errorMessage = error.localizedDescription
             return nil
         }
     }
 
     func copyCode(for account: Account, onCopied: @escaping () -> Void) {
         copyTask?.cancel()
+        copiedAccountID = nil
         copyTask = Task {
             guard let code = await loadCode(for: account), !Task.isCancelled else { return }
             guard clipboard.copy(code) else {
-                copiedAccountID = nil
                 errorMessage = String(localized: "AuthBar couldn’t copy the code to the clipboard. Try again.")
                 return
             }
             copiedAccountID = account.id
+            // A new copy, panel close or lock cancels this confirmation delay too.
+            do { try await Task.sleep(for: .milliseconds(450)) } catch { return }
+            guard !Task.isCancelled, isPanelVisible else { return }
             onCopied()
         }
     }
@@ -321,8 +350,8 @@ final class AppModel {
         loadRequest += 1
         let request = loadRequest
         do {
-            let result = try await session.loadAccounts()
-            guard self.session === session, request == loadRequest else { return false }
+            let result = try await withAccess(to: session) { try await session.loadAccounts() }
+            guard self.session === session, request == loadRequest, !Task.isCancelled else { return false }
             accounts = result.accounts
             accountLoadState = result.hasUnreadableItems ? .partial : .complete
             return true
@@ -370,7 +399,7 @@ final class AppModel {
         isEditingAccounts = true
         Task {
             do {
-                try await operation(session)
+                try await withAccess(to: session) { try await operation(session) }
             } catch {
                 guard self.session === session else { return }
                 errorMessage = error.localizedDescription
@@ -388,7 +417,7 @@ final class AppModel {
         if BuildInfo.isDemoCapture { return [] }
         #endif
         guard let session, isUnlocked else { throw KeychainError.locked }
-        let matches = try await session.duplicates(candidates, in: accounts)
+        let matches = try await withAccess(to: session) { try await session.duplicates(candidates, in: accounts) }
         guard self.session === session else { throw CancellationError() }
         return matches
     }
@@ -399,7 +428,7 @@ final class AppModel {
         guard let session, isUnlocked else { throw KeychainError.locked }
         let added: Int
         do {
-            added = try await session.add(candidates)
+            added = try await withAccess(to: session) { try await session.add(candidates) }
         } catch {
             await refreshAfterImport(session)
             throw error
@@ -423,19 +452,35 @@ final class AppModel {
 
     private func export<T: Sendable>(allowPartial: Bool, wipe: (inout T) -> Void,
                                      encode: @Sendable ([ExportEntry]) throws -> T) async throws -> T {
-        guard !accounts.isEmpty, accountLoadState.permitsExport(allowPartial: allowPartial) else {
-            throw KeychainError.corruptItem
-        }
         guard let session, isUnlocked else { throw KeychainError.locked }
+        guard !accounts.isEmpty else { throw ExportError.accountsChanged }
+        guard accountLoadState.permitsExport(allowPartial: allowPartial) else { throw KeychainError.corruptItem }
+        let reviewed = accounts
         var result = try await withFreshAuthentication(reason: AuthReason.export) { fresh in
-            // Recheck after authentication in case any metadata became unreadable.
-            guard await reloadAccounts(), !accounts.isEmpty, accountLoadState.permitsExport(allowPartial: allowPartial)
-            else { throw KeychainError.corruptItem }
-            return try await fresh.export(accounts, encode: encode)
+            // Read metadata and secrets under the same authorization. A panel
+            // refresh can run independently and must not be overwritten here.
+            let request = loadRequest
+            let snapshot = try await fresh.loadAccounts()
+            try Task.checkCancellation()
+            guard self.session === session else { throw CancellationError() }
+            let state: AccountLoadState = snapshot.hasUnreadableItems ? .partial : .complete
+            if request == loadRequest, accounts != snapshot.accounts || accountLoadState != state {
+                loadRequest += 1
+                accounts = snapshot.accounts
+                accountLoadState = state
+            }
+            guard !snapshot.hasUnreadableItems || allowPartial else { throw KeychainError.corruptItem }
+            guard snapshot.accounts == reviewed, accounts == reviewed,
+                  accountLoadState.permitsExport(allowPartial: allowPartial) else { throw ExportError.accountsChanged }
+            return try await fresh.export(snapshot.accounts, encode: encode)
         }
         guard !Task.isCancelled, self.session === session else {
             wipe(&result)
             throw CancellationError()
+        }
+        guard accounts == reviewed, accountLoadState.permitsExport(allowPartial: allowPartial) else {
+            wipe(&result)
+            throw ExportError.accountsChanged
         }
         return result
     }

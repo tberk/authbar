@@ -31,6 +31,7 @@ enum KeychainError: LocalizedError {
 /// - There is deliberately no API that returns secrets in bulk or as text.
 final class KeychainStore: AccountStorage {
     private let service: String
+    private let allowsLoginKeychain: Bool
     private let createAccessControl: () -> SecAccessControl?
     /// Ad-hoc signed local builds lack the entitlement the data-protection
     /// keychain needs; they fall back to the (still sandbox-scoped, local-only)
@@ -38,10 +39,12 @@ final class KeychainStore: AccountStorage {
     private(set) var useDataProtection = true
 
     init(service: String = (Bundle.main.bundleIdentifier ?? "AuthBar") + ".totp",
+         allowsLoginKeychain: Bool = KeychainStore.localFallbackAllowed,
          createAccessControl: @escaping () -> SecAccessControl? = {
              SecAccessControlCreateWithFlags(nil, kSecAttrAccessibleWhenUnlockedThisDeviceOnly, .userPresence, nil)
          }) {
         self.service = service
+        self.allowsLoginKeychain = allowsLoginKeychain
         self.createAccessControl = createAccessControl
     }
 
@@ -92,11 +95,7 @@ final class KeychainStore: AccountStorage {
 
         var result: CFTypeRef?
         let status = perform { SecItemCopyMatching(query.merging(self.dataProtectionAttribute) { $1 } as CFDictionary, &result) }
-        switch status {
-        case errSecSuccess: break
-        case errSecInteractionNotAllowed, errSecAuthFailed, errSecUserCanceled: throw KeychainError.locked
-        default: throw KeychainError.status(status)
-        }
+        try check(status)
         guard var data = result as? Data, !data.isEmpty else { throw KeychainError.corruptItem }
         return SensitiveBytes(consuming: &data)
     }
@@ -161,20 +160,21 @@ final class KeychainStore: AccountStorage {
 
     /// Never change stores on an entitlement error in a provisioned build.
     /// A failed entitlement lookup must not authorize the local fallback either.
-    private static let allowsLoginKeychain: Bool = {
+    private static let localFallbackAllowed: Bool = {
         guard let task = SecTaskCreateFromSelf(nil) else { return false }
-        let values = SecTaskCopyValuesForEntitlements(task, ["keychain-access-groups"] as CFArray, nil)
+        // The signed app ID and app groups also grant Keychain access groups.
+        let keys = ["keychain-access-groups", "com.apple.application-identifier", "com.apple.security.application-groups"]
+        let values = SecTaskCopyValuesForEntitlements(task, keys as CFArray, nil)
         return permitsLoginKeychain(entitlements: values as? [String: Any])
     }()
 
     static func permitsLoginKeychain(entitlements: [String: Any]?) -> Bool {
-        guard let entitlements else { return false }
-        return entitlements["keychain-access-groups"] == nil
+        entitlements?.isEmpty == true
     }
 
-    private func perform(_ call: () throws -> OSStatus) rethrows -> OSStatus {
+    func perform(_ call: () throws -> OSStatus) rethrows -> OSStatus {
         let status = try call()
-        if status == errSecMissingEntitlement, useDataProtection, Self.allowsLoginKeychain {
+        if status == errSecMissingEntitlement, useDataProtection, allowsLoginKeychain {
             useDataProtection = false
             return try call()
         }
@@ -182,6 +182,10 @@ final class KeychainStore: AccountStorage {
     }
 
     private func check(_ status: OSStatus) throws {
-        guard status == errSecSuccess else { throw KeychainError.status(status) }
+        switch status {
+        case errSecSuccess: return
+        case errSecInteractionNotAllowed, errSecAuthFailed, errSecUserCanceled: throw KeychainError.locked
+        default: throw KeychainError.status(status)
+        }
     }
 }

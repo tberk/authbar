@@ -9,7 +9,8 @@ import Testing
 struct KeychainStoreTests {
     static var hasKeychainAccessGroups: Bool {
         guard let task = SecTaskCreateFromSelf(nil) else { return false }
-        return SecTaskCopyValueForEntitlement(task, "keychain-access-groups" as CFString, nil) != nil
+        return ["keychain-access-groups", "com.apple.application-identifier", "com.apple.security.application-groups"]
+            .contains { SecTaskCopyValueForEntitlement(task, $0 as CFString, nil) != nil }
     }
 
     @Test func unreadableMetadataIsReportedAlongsideValidAccounts() throws {
@@ -39,6 +40,21 @@ struct KeychainStoreTests {
         #expect(!KeychainStore.permitsLoginKeychain(entitlements: nil))
         #expect(!KeychainStore.permitsLoginKeychain(entitlements: ["keychain-access-groups": ["test.group"]]))
         #expect(!KeychainStore.permitsLoginKeychain(entitlements: ["keychain-access-groups": []]))
+        #expect(!KeychainStore.permitsLoginKeychain(entitlements: ["com.apple.application-identifier": "test.id"]))
+        #expect(!KeychainStore.permitsLoginKeychain(entitlements: ["com.apple.security.application-groups": ["test"]]))
+    }
+
+    @Test(arguments: [true, false])
+    func missingEntitlementRetriesOnlyForLocalBuilds(allowed: Bool) {
+        let store = KeychainStore(allowsLoginKeychain: allowed)
+        var attempts: [Bool] = []
+        let status = store.perform {
+            attempts.append(store.useDataProtection)
+            return store.useDataProtection ? errSecMissingEntitlement : errSecSuccess
+        }
+        #expect(attempts == (allowed ? [true, false] : [true]))
+        #expect(status == (allowed ? errSecSuccess : errSecMissingEntitlement))
+        #expect(store.useDataProtection == !allowed)
     }
 
     @Test func failedAccessControlNeverWritesOrFallsBack() throws {
@@ -100,6 +116,28 @@ struct KeychainStoreTests {
 
         try store.delete(id: account.id, context: context)
         #expect(try store.loadAccounts(context: context).accounts.isEmpty)
+    }
+
+    @Test(arguments: [true, false])
+    func failedReplacementClearsOnlyOurPartialWrite(newOwner: Bool) {
+        let pb = NSPasteboard.withUniqueName()
+        defer { pb.releaseGlobally() }
+        var first = true
+        let clipboard = Clipboard(pasteboard: pb) { board, item in
+            if first {
+                first = false
+                return board.writeObjects([item])
+            }
+            // Even another owner copying the exact same text must be preserved.
+            if newOwner { board.clearContents() }
+            board.setString("654321", forType: .string)
+            return false
+        }
+        #expect(clipboard.copy("123456"))
+        #expect(!clipboard.copy("654321"))
+        #expect(pb.string(forType: .string) == (newOwner ? "654321" : nil))
+        clipboard.clearIfStillOurs()
+        #expect(pb.string(forType: .string) == (newOwner ? "654321" : nil))
     }
 
     @Test func clipboardClearsOnlyOwnCode() async throws {

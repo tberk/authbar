@@ -37,9 +37,12 @@ for key in app-sandbox device.camera files.user-selected.read-write; do
   reject_change "Delete :com.apple.security.$key"
   reject_change "Set :com.apple.security.$key false"
 done
-for key in com.apple.security.network.client com.apple.security.network.server com.apple.security.get-task-allow get-task-allow; do
+for key in com.apple.security.network.client com.apple.security.network.server com.apple.security.get-task-allow \
+           get-task-allow task_for_pid-allow com.apple.private.example; do
   reject_change "Add :$key bool true"
 done
+reject_change "Add :com.apple.developer.icloud-services array"
+reject_change "Add :com.apple.developer.networking.networkextension array"
 reject_change "Delete :com.apple.application-identifier"
 reject_change "Delete :com.apple.developer.team-identifier"
 reject_change "Delete :keychain-access-groups"

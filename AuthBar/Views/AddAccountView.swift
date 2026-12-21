@@ -321,13 +321,12 @@ struct ImportPreview: View {
     let onBack: (() -> Void)?
     let close: () -> Void
 
-    @State private var duplicates: Set<UUID> = []
+    // nil means verification hasn't succeeded. An empty set means all are new.
+    @State private var duplicates: Set<UUID>?
     @State private var checking = true
     @State private var saving = false
     @State private var result: AppModel.ImportResult?
     @State private var error: String?
-
-    private var newCount: Int { candidates.count - duplicates.count }
 
     var body: some View {
         StepLayout {
@@ -335,7 +334,7 @@ struct ImportPreview: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     if !candidates.isEmpty {
-                        group(duplicates.isEmpty ? "\(candidates.count) ready to add" : "Found \(candidates.count)",
+                        group(duplicates?.isEmpty == true ? "\(candidates.count) ready to add" : "Found \(candidates.count)",
                               items: candidates) { candidateRow($0) }
                     }
                     if !issues.isEmpty {
@@ -357,14 +356,23 @@ struct ImportPreview: View {
                 if checking || saving { ProgressView().controlSize(.small) }
                 Spacer()
                 Button("Cancel", action: close).buttonStyle(.theme).keyboardShortcut(.cancelAction)
-                Button("Add \(newCount) Accounts") { saving = true }
-                    .buttonStyle(.themeProminent)
-                    .keyboardShortcut(.defaultAction)
-                    .disabled(newCount == 0 || checking || saving)
+                if let duplicates {
+                    let newCount = candidates.count - duplicates.count
+                    Button("Add \(newCount) Accounts") { saving = true }
+                        .buttonStyle(.themeProminent)
+                        .keyboardShortcut(.defaultAction)
+                        .disabled(newCount == 0 || checking || saving)
+                } else if !checking && !saving {
+                    Button("Retry") { checking = true }
+                        .buttonStyle(.themeProminent)
+                        .keyboardShortcut(.defaultAction)
+                }
             }
         }
-        .task {
+        .task(id: checking) {
+            guard checking else { return }
             defer { checking = false }
+            error = nil
             await checkDuplicates()
         }
         .task(id: saving) { if saving { await save() } }
@@ -387,7 +395,7 @@ struct ImportPreview: View {
     }
 
     private func candidateRow(_ c: ImportCandidate) -> some View {
-        let isDuplicate = duplicates.contains(c.id)
+        let isDuplicate = duplicates?.contains(c.id) == true
         return HStack(spacing: 10) {
             MonogramTile(title: c.issuer.isEmpty ? c.name : c.issuer, size: 28)
             VStack(alignment: .leading, spacing: 1) {
@@ -404,10 +412,12 @@ struct ImportPreview: View {
                          comment: "An account’s unusual settings, such as “SHA-256 · 8 digits · 60s”: the algorithm, the code length, and the seconds each code lasts.")
                         .themeNote()
                 }
-                Image(systemName: "checkmark")
-                    .font(Theme.font(12, weight: .bold))
-                    .foregroundStyle(Theme.accentText)
-                    .accessibilityLabel("Ready")
+                if duplicates != nil {
+                    Image(systemName: "checkmark")
+                        .font(Theme.font(12, weight: .bold))
+                        .foregroundStyle(Theme.accentText)
+                        .accessibilityLabel("Ready")
+                }
             }
         }
         .opacity(isDuplicate ? 0.6 : 1)
@@ -431,6 +441,7 @@ struct ImportPreview: View {
     }
 
     private func checkDuplicates() async {
+        duplicates = nil
         do {
             let ids = try await model.existingDuplicates(among: candidates)
             if !Task.isCancelled { duplicates = ids }

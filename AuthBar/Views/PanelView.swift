@@ -150,7 +150,7 @@ struct PanelView: View {
         } else if visible.isEmpty {
             NoMatchesView(query: model.searchText)
         } else {
-            AccountListView(accounts: visible, onCopied: copied)
+            AccountListView(accounts: visible, onCopied: actions.close)
                 .disabled(model.isEditingAccounts)
                 // Kept faint so the rows stay easy to read.
                 .background { ThemeBackdrop(intensity: 0.3, paused: !model.isPanelVisible) }
@@ -199,16 +199,7 @@ struct PanelView: View {
 
     private func copyFirstMatch() {
         guard let first = model.visibleAccounts.first, !model.isEditingAccounts else { return }
-        model.copyCode(for: first, onCopied: copied)
-    }
-
-    private func copied() {
-        let opening = model.panelOpenCount
-        Task {
-            try? await Task.sleep(for: .milliseconds(450))
-            guard model.isPanelVisible, model.panelOpenCount == opening, model.copiedAccountID != nil else { return }
-            actions.close()
-        }
+        model.copyCode(for: first, onCopied: actions.close)
     }
 }
 
