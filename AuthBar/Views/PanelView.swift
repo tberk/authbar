@@ -151,6 +151,7 @@ struct PanelView: View {
             NoMatchesView(query: model.searchText)
         } else {
             AccountListView(accounts: visible, onCopied: actions.close)
+                .id(model.keepOpenUntil) // Restart code loads when setup replaces the session.
                 .disabled(model.isEditingAccounts)
                 // Kept faint so the rows stay easy to read.
                 .background { ThemeBackdrop(intensity: 0.3, paused: !model.isPanelVisible) }

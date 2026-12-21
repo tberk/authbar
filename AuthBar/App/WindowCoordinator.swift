@@ -12,6 +12,7 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
     init(model: AppModel) { self.model = model }
 
     func showAddAccount(mode: AddAccountMode) {
+        model.enforceDeadline()
         if let addWindow {
             present(addWindow)
             return
@@ -28,6 +29,7 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
     }
 
     func showExport() {
+        model.enforceDeadline()
         if let exportWindow {
             present(exportWindow)
             return

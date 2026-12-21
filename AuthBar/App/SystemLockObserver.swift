@@ -1,7 +1,7 @@
 import AppKit
 
 /// Reports sleep, display sleep, screen lock/screensaver and fast user
-/// switching, each of which locks the app immediately.
+/// switching, plus wake and clock changes for deadline checks.
 @MainActor
 final class SystemLockObserver {
     enum Event: Sendable {
@@ -9,6 +9,7 @@ final class SystemLockObserver {
         case away
         /// Fast user switching: someone else is at the Mac.
         case userSwitch
+        case checkDeadline
     }
 
     private var tokens: [(NotificationCenter, NSObjectProtocol)] = []
@@ -21,10 +22,14 @@ final class SystemLockObserver {
         }
         for (name, event) in [(NSWorkspace.willSleepNotification, Event.away),
                               (NSWorkspace.screensDidSleepNotification, .away),
+                              (NSWorkspace.didWakeNotification, .checkDeadline),
                               (NSWorkspace.sessionDidResignActiveNotification, .userSwitch)] {
             tokens.append((workspace, workspace.addObserver(forName: name, object: nil, queue: .main,
                                                             using: handler(event))))
         }
+        let center = NotificationCenter.default
+        tokens.append((center, center.addObserver(forName: .NSSystemClockDidChange, object: nil, queue: .main,
+                                                  using: handler(.checkDeadline))))
         for name in ["com.apple.screenIsLocked", "com.apple.screensaver.didstart"] {
             let token = distributed.addObserver(forName: .init(name), object: nil, queue: .main, using: handler(.away))
             tokens.append((distributed, token))

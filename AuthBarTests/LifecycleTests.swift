@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 import Testing
 @testable import AuthBar
 
@@ -12,19 +13,19 @@ struct LifecycleTests {
         defaults.set(Int.max, forKey: "lockTimeout")
         let settings = AppSettings(defaults: defaults)
         #expect(settings.lockTimeout == 60)
-        var now = ContinuousClock.now
-        let model = AppModel(settings: settings, now: { now })
+        let now = Mutex(ContinuousClock.now)
+        let model = AppModel(settings: settings, now: { now.withLock { $0 } })
         model.enterDemoMode(accounts: [])
         model.surfaceDidAppear(isPanel: true)
         model.surfaceDidAppear()
         model.surfaceDidDisappear(isPanel: true)
-        now += .seconds(90)
+        now.withLock { $0 += .seconds(90) }
         settings.lockTimeout = 30
         #expect(model.isUnlocked) // the other window is still open
         model.surfaceDidDisappear()
-        now += .seconds(20)
+        now.withLock { $0 += .seconds(20) }
         settings.lockTimeout = 120
-        now += .seconds(30)
+        now.withLock { $0 += .seconds(30) }
         settings.lockTimeout = 60
         #expect(model.isUnlocked)
         settings.lockTimeout = 30
@@ -35,13 +36,13 @@ struct LifecycleTests {
         let suite = UUID().uuidString
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
-        var now = ContinuousClock.now
-        let model = AppModel(settings: AppSettings(defaults: defaults), now: { now })
+        let now = Mutex(ContinuousClock.now)
+        let model = AppModel(settings: AppSettings(defaults: defaults), now: { now.withLock { $0 } })
         model.enterDemoMode(accounts: [])
         for _ in 0..<2 {
             model.surfaceDidAppear(isPanel: true)
             model.surfaceDidDisappear(isPanel: true)
-            now += .seconds(20)
+            now.withLock { $0 += .seconds(20) }
         }
         model.settings.lockTimeout = 30
         #expect(model.isUnlocked)

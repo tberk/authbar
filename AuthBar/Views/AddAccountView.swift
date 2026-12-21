@@ -460,8 +460,13 @@ struct ImportPreview: View {
         } catch {
             guard !Task.isCancelled else { return }
             self.error = error.localizedDescription
-            // Accounts saved before the failure now count as already added.
-            await checkDuplicates()
+            // Don't immediately prompt again if the user declined authentication.
+            if case KeychainError.authorizationRequired = error {
+                duplicates = nil
+            } else {
+                // Accounts saved before the failure now count as already added.
+                await checkDuplicates()
+            }
         }
     }
 }

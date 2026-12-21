@@ -28,8 +28,10 @@ Security comes first, then performance.
   Keychain item, not in UserDefaults or files.
 - Secrets never leave the Keychain except through an export the user starts
   (below). There is no API that returns secrets as text.
-- Secrets are fetched for a single code computation and wiped right away
-  (`SensitiveBytes` zeroes with `memset_s`; HMAC keys go through CryptoKit's
+- For normal use, AuthBar fetches a secret for one code. For a confirmed
+  24-hour session it computes one bounded batch per account, as described
+  below. It immediately wipes each secret after computation
+  (`SensitiveBytes` zeroes with `memset_s` and HMAC keys use CryptoKit's
   `SymmetricKey`). Swift `String`s from QR payloads and the manual-entry field
   can't be reliably zeroed; they're dropped as soon as they're parsed.
 - Secrets are never logged, written to files, UserDefaults, analytics or crash
@@ -72,10 +74,10 @@ them to another Mac. Export is the only way out, and it is deliberately narrow:
 ## Locking
 
 - Touch ID / password is required before the panel opens. Each authentication
-  has its own Keychain session. Locking revokes those sessions immediately,
+  uses a fresh context. Locking revokes those sessions immediately,
   discards pending results and invalidates each authentication context as
-  soon as any in-flight Keychain call finishes. If the Keychain rejects the
-  active session's authorization, AuthBar locks and drops all cached codes.
+  soon as any in-flight Keychain call finishes. Outside the 24-hour mode,
+  a rejected Keychain authorization locks AuthBar and drops all cached codes.
 - Auto-lock after the chosen timeout once the panel and the Add Account and
   Export windows are closed (a single one-shot timer, not a repeating one).
   The Settings window shows no secrets and does not hold the timer off.
@@ -86,6 +88,26 @@ them to another Mac. Export is the only way out, and it is deliberately narrow:
   password even while unlocked, and is held only in memory: quitting ends it,
   and so do Lock Now and fast user switching. While it runs, sleep, display
   sleep, screen lock and the screensaver do not lock AuthBar.
+- After that fresh authentication, AuthBar prepares the codes whose periods
+  overlap the 24-hour window. New accounts get only the remaining time. Each
+  batch is sealed in memory with AES-GCM and a random, in-memory key. Display
+  and copy can then use the current code without another Keychain read.
+  Closing the panel clears displayed codes. Deleting an account drops its
+  batch, and locking revokes access and drops all batches and keys.
+  This mode increases exposure if the process is compromised during the
+  session, since its memory contains both the sealed codes and their keys.
+  No batch contains the account secret or grants access to later periods.
+  Account management and exports still require Keychain access.
+- During setup, AuthBar blocks concurrent edits and imports and suspends the
+  idle timer. Cancelling restores the original idle deadline. The session ends
+  at the earlier of the displayed deadline and 24 hours of elapsed time,
+  including sleep. A clock correction that leaves the prepared periods makes
+  the code unavailable until time returns to a covered period. Display and
+  copy never fall back to reading the secret in this mode.
+- If Keychain authorization expires during account management, AuthBar asks
+  for a fresh authentication and retries the rejected operation once.
+  A denial prevents the operation without discarding prepared codes or
+  extending the deadline. Exports always use separate fresh authentication.
 - Immediate lock on system sleep, display sleep, screen lock, screensaver and
   fast user switching (the last one only, while kept open for 24 hours). Locking also closes the Add Account and Export windows.
 

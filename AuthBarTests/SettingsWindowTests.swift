@@ -1,4 +1,5 @@
 import AppKit
+import AuthBarCore
 import SwiftUI
 import Testing
 @testable import AuthBar
@@ -14,6 +15,57 @@ struct SettingsWindowTests {
     @Test func aboutLinksAreSecureWebPages() {
         #expect(AppLinks.website.absoluteString == "https://authbar.tberk.com")
         #expect(AppLinks.sourceCode.absoluteString == "https://github.com/tberk/authbar")
+    }
+
+    @Test func keepOpenStatesFitEveryTheme() async throws {
+        let saved = Theme.choice
+        defer { Theme.apply(saved) }
+        let account = Account(issuer: "Example", name: "work")
+        let model = AppModel(makeSession: {
+            KeychainSession(context: TestContext(), store: TestStore([account]))
+        })
+        defer { model.lock() }
+        try #require(await model.startKeepOpen())
+        model.surfaceDidAppear(isPanel: true)
+        try #require(await model.loadCode(for: account) != nil)
+        let actions = PanelActions(addAccount: { _ in }, openSettings: {}, exportAccounts: {},
+                                   lock: {}, unlock: {}, quit: {}, close: {})
+        for theme in AppTheme.allCases {
+            Theme.apply(theme)
+            let states = VStack(spacing: 10) {
+                KeepOpenConfirmation(isStarting: true, error: nil, cancel: {}, start: {})
+                KeepOpenConfirmation(isStarting: false, error: KeychainError.corruptItem.localizedDescription,
+                                     cancel: {}, start: {})
+                SecuritySettings()
+            }
+            .frame(width: SettingsView.width - 40)
+            .padding(20)
+            .background(Theme.window)
+            .foregroundStyle(Theme.fg)
+            let candidate = ImportCandidate(issuer: "Example", name: "home", parameters: .standard,
+                                            secret: SensitiveBytes(bytes: [1, 2, 3]))
+            let view = NSHostingView(rootView: HStack {
+                states
+                PanelView(actions: actions)
+                ImportPreview(candidates: [candidate], issues: [], onBack: nil, close: {})
+                    .frame(width: 480, height: 520).background(Theme.window).foregroundStyle(Theme.fg)
+            }.environment(model))
+            let window = NSWindow(contentRect: NSRect(origin: .zero, size: view.fittingSize),
+                                  styleMask: .borderless, backing: .buffered, defer: false)
+            window.isReleasedWhenClosed = false
+            window.contentView = view
+            window.setFrameOrigin(NSPoint(x: -20_000, y: -20_000))
+            window.orderFrontRegardless()
+            defer { window.close() }
+            try await Task.sleep(for: .milliseconds(50))
+            view.layoutSubtreeIfNeeded()
+            #expect(view.fittingSize.width <= SettingsView.width + PanelView.size.width + 480 + 24)
+            #expect(view.fittingSize.height < 900)
+            let bitmap = try #require(view.bitmapImageRepForCachingDisplay(in: view.bounds))
+            view.cacheDisplay(in: view.bounds, to: bitmap)
+            let data = try #require(bitmap.representation(using: .png, properties: [:]))
+            Attachment.record(data, named: "keep-open-\(theme.rawValue).png")
+        }
     }
 
     /// The window is as tall as the pane it shows, changes height at its bottom

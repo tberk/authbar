@@ -6,12 +6,16 @@ import Security
 enum KeychainError: LocalizedError {
     case status(OSStatus)
     case locked
+    case authorizationRequired
+    case codeUnavailable
     case corruptItem
     case protectionUnavailable
 
     var errorDescription: String? {
         switch self {
         case .locked: String(localized: "AuthBar is locked.")
+        case .authorizationRequired: String(localized: "Authenticate to manage your accounts. Try again.")
+        case .codeUnavailable: String(localized: "No code is available for this time. Check your Mac’s clock.")
         case .corruptItem: String(localized: "A stored account could not be read.")
         case .protectionUnavailable:
             String(localized: "AuthBar couldn’t set up Keychain protection. The account wasn’t saved.")

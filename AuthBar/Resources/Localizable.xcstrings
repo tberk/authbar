@@ -1,35 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "%@ left" : {
-      "comment" : "VoiceOver: the time left, such as “23 hours, 59 minutes left”.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noch %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "残り%@"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ kaldı"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "剩余 %@"
-          }
-        }
-      }
-    },
     "%@ · %lld digits · %llds" : {
       "comment" : "An account’s unusual settings, such as “SHA-256 · 8 digits · 60s”: the algorithm, the code length, and the seconds each code lasts.",
       "localizations" : {
@@ -65,6 +36,35 @@
         }
       }
     },
+    "%@ left" : {
+      "comment" : "VoiceOver: the time left, such as “23 hours, 59 minutes left”.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "残り%@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kaldı"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "剩余 %@"
+          }
+        }
+      }
+    },
     "%@, %@. Click to copy the code" : {
       "comment" : "Tooltip. The placeholders are the service and the account name.",
       "localizations" : {
@@ -96,64 +96,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@，%2$@。点按以拷贝验证码"
-          }
-        }
-      }
-    },
-    "%lld QR codes to go" : {
-      "localizations" : {
-        "de" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Noch %lld QR-Code"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Noch %lld QR-Codes"
-                }
-              }
-            }
-          }
-        },
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld QR code to go"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld QR codes to go"
-                }
-              }
-            }
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "残り%lld個のQRコード"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld QR kodu kaldı"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "还剩 %lld 个二维码"
           }
         }
       }
@@ -320,6 +262,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已扫描 %1$lld 个二维码，共 %2$lld 个"
+          }
+        }
+      }
+    },
+    "%lld QR codes to go" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Noch %lld QR-Code"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Noch %lld QR-Codes"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld QR code to go"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld QR codes to go"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "残り%lld個のQRコード"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld QR kodu kaldı"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "还剩 %lld 个二维码"
           }
         }
       }
@@ -763,34 +763,6 @@
         }
       }
     },
-    "Add Account" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Konto hinzufügen"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アカウントを追加"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hesap Ekle"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "添加账户"
-          }
-        }
-      }
-    },
     "Add account" : {
       "localizations" : {
         "de" : {
@@ -809,6 +781,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hesap ekle"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加账户"
+          }
+        }
+      }
+    },
+    "Add Account" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto hinzufügen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウントを追加"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesap Ekle"
           }
         },
         "zh-Hans" : {
@@ -1067,6 +1067,34 @@
         }
       }
     },
+    "Another account operation is in progress. Try again in a moment." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein anderer Kontovorgang läuft. Versuche es gleich noch einmal."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "別のアカウント操作を実行中です。しばらくしてからもう一度お試しください。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başka bir hesap işlemi sürüyor. Biraz sonra tekrar deneyin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "另一项账户操作正在进行中。请稍后再试。"
+          }
+        }
+      }
+    },
     "Appearance" : {
       "localizations" : {
         "de" : {
@@ -1151,6 +1179,34 @@
         }
       }
     },
+    "AuthBar also locks right away when your Mac sleeps, the screen locks or you switch users." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar sperrt außerdem sofort, wenn dein Mac in den Ruhezustand wechselt, der Bildschirm gesperrt wird oder du den Benutzer wechselst."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macがスリープしたとき、画面がロックされたとき、ユーザを切り替えたときにも、AuthBarはすぐにロックされます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar ayrıca Mac’iniz uyku durumuna geçtiğinde, ekran kilitlendiğinde veya kullanıcı değiştirdiğinizde hemen kilitlenir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Mac 进入睡眠、屏幕锁定或切换用户时，AuthBar 也会立即锁定。"
+          }
+        }
+      }
+    },
     "AuthBar Backup %@" : {
       "comment" : "Suggested file name for a backup. The date reads 2027-01-15.",
       "localizations" : {
@@ -1176,34 +1232,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AuthBar 备份 %@"
-          }
-        }
-      }
-    },
-    "AuthBar also locks right away when your Mac sleeps, the screen locks or you switch users." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AuthBar sperrt außerdem sofort, wenn dein Mac in den Ruhezustand wechselt, der Bildschirm gesperrt wird oder du den Benutzer wechselst."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Macがスリープしたとき、画面がロックされたとき、ユーザを切り替えたときにも、AuthBarはすぐにロックされます。"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AuthBar ayrıca Mac’iniz uyku durumuna geçtiğinde, ekran kilitlendiğinde veya kullanıcı değiştirdiğinizde hemen kilitlenir."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在 Mac 进入睡眠、屏幕锁定或切换用户时，AuthBar 也会立即锁定。"
           }
         }
       }
@@ -1264,34 +1292,6 @@
         }
       }
     },
-    "AuthBar couldn’t set up Keychain protection. The account wasn’t saved." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AuthBar konnte den Schlüsselbundschutz nicht einrichten. Das Konto wurde nicht gesichert."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AuthBar はキーチェーンの保護を設定できませんでした。アカウントは保存されませんでした。"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AuthBar, Anahtar Zinciri korumasını ayarlayamadı. Hesap kaydedilmedi."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AuthBar 无法设置钥匙串保护。账户未保存。"
-          }
-        }
-      }
-    },
     "AuthBar couldn’t read all accounts from the Keychain." : {
       "localizations" : {
         "de" : {
@@ -1316,6 +1316,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AuthBar 未能从钥匙串中读取所有账户。"
+          }
+        }
+      }
+    },
+    "AuthBar couldn’t set up Keychain protection. The account wasn’t saved." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar konnte den Schlüsselbundschutz nicht einrichten. Das Konto wurde nicht gesichert."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar はキーチェーンの保護を設定できませんでした。アカウントは保存されませんでした。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar, Anahtar Zinciri korumasını ayarlayamadı. Hesap kaydedilmedi."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar 无法设置钥匙串保护。账户未保存。"
           }
         }
       }
@@ -1429,6 +1457,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在此之前，即使 Mac 进入睡眠或屏幕锁定，AuthBar 也保持打开。切换用户或退出时仍会锁定。"
+          }
+        }
+      }
+    },
+    "Authenticate to manage your accounts. Try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestätige deine Identität, um deine Konten zu verwalten. Versuche es erneut."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウントを管理するには認証が必要です。もう一度お試しください。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesaplarınızı yönetmek için kimliğinizi doğrulayın. Tekrar deneyin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请验证身份以管理账户。请重试。"
           }
         }
       }
@@ -1631,34 +1687,6 @@
         }
       }
     },
-    "Choose File…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Datei auswählen …"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ファイルを選択…"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dosya Seç…"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "选取文件…"
-          }
-        }
-      }
-    },
     "Choose a .authbar file you exported from AuthBar, then enter its passphrase. Accounts you already have are skipped." : {
       "localizations" : {
         "de" : {
@@ -1711,6 +1739,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选取 AuthBar 备份"
+          }
+        }
+      }
+    },
+    "Choose File…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datei auswählen …"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイルを選択…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dosya Seç…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选取文件…"
           }
         }
       }
@@ -2436,6 +2492,34 @@
         }
       }
     },
+    "Enter a setup key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einrichtungsschlüssel eingeben"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セットアップキーを入力"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurulum anahtarı girin"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "输入设置密钥"
+          }
+        }
+      }
+    },
     "Enter Setup Key…" : {
       "localizations" : {
         "de" : {
@@ -2464,30 +2548,30 @@
         }
       }
     },
-    "Enter a setup key" : {
+    "Export accounts" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Einrichtungsschlüssel eingeben"
+            "value" : "Konten exportieren"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "セットアップキーを入力"
+            "value" : "アカウントを書き出す"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurulum anahtarı girin"
+            "value" : "Hesapları dışa aktar"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "输入设置密钥"
+            "value" : "导出账户"
           }
         }
       }
@@ -2548,34 +2632,6 @@
         }
       }
     },
-    "Export accounts" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Konten exportieren"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アカウントを書き出す"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hesapları dışa aktar"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "导出账户"
-          }
-        }
-      }
-    },
     "Export an encrypted backup" : {
       "localizations" : {
         "de" : {
@@ -2632,30 +2688,31 @@
         }
       }
     },
-    "Exporting…" : {
+    "export your authenticator accounts" : {
+      "comment" : "Ends the system's Touch ID prompt, which starts “AuthBar is trying to”. Lowercase, no full stop.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Exportieren …"
+            "value" : "deine Authenticator-Konten exportieren"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "書き出し中…"
+            "value" : "認証アカウントの書き出し"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dışa aktarılıyor…"
+            "value" : "kimlik doğrulama hesaplarınızı dışa aktarma"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在导出…"
+            "value" : "导出你的身份验证器账户"
           }
         }
       }
@@ -2684,6 +2741,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "导出…"
+          }
+        }
+      }
+    },
+    "Exporting…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportieren …"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "書き出し中…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dışa aktarılıyor…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在导出…"
           }
         }
       }
@@ -2882,6 +2967,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "将每个二维码对准摄像头"
+          }
+        }
+      }
+    },
+    "hours" : {
+      "comment" : "Caption under the hours of a countdown, whatever the number.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stunden"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時間"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "saat"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小时"
           }
         }
       }
@@ -3168,6 +3282,35 @@
         }
       }
     },
+    "keep AuthBar open for 24 hours" : {
+      "comment" : "Ends the system's Touch ID prompt, which starts “AuthBar is trying to”. Lowercase, no full stop.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 Stunden geöffnet bleiben"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBarを24時間開いたままにする"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar’ı 24 saat açık tutma"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保持打开 24 小时"
+          }
+        }
+      }
+    },
     "Keep AuthBar open until tomorrow at %@?" : {
       "comment" : "The placeholder is a time, such as 14:32.",
       "localizations" : {
@@ -3193,34 +3336,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "要让 AuthBar 保持打开到明天 %@ 吗？"
-          }
-        }
-      }
-    },
-    "Keep Scanning" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Weiter scannen"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "スキャンを続ける"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Taramayı Sürdür"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "继续扫描"
           }
         }
       }
@@ -3278,6 +3393,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保持打开 24 小时"
+          }
+        }
+      }
+    },
+    "Keep Scanning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter scannen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スキャンを続ける"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taramayı Sürdür"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "继续扫描"
           }
         }
       }
@@ -3597,35 +3740,6 @@
         }
       }
     },
-    "Lock Now" : {
-      "comment" : "Menu item.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jetzt sperren"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今すぐロック"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Şimdi Kilitle"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "立即锁定"
-          }
-        }
-      }
-    },
     "Lock after" : {
       "localizations" : {
         "de" : {
@@ -3673,6 +3787,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Şimdi kilitle"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立即锁定"
+          }
+        }
+      }
+    },
+    "Lock Now" : {
+      "comment" : "Menu item.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt sperren"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今すぐロック"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şimdi Kilitle"
           }
         },
         "zh-Hans" : {
@@ -3884,30 +4027,31 @@
         }
       }
     },
-    "MD5-based codes are not supported." : {
+    "manage your authenticator accounts" : {
+      "comment" : "Ends the system authentication prompt for account changes. Lowercase, no full stop.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MD5-basierte Codes werden nicht unterstützt."
+            "value" : "deine Authenticator-Konten verwalten"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MD5ベースのコードには対応していません。"
+            "value" : "認証アプリのアカウントを管理"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MD5 tabanlı kodlar desteklenmiyor."
+            "value" : "kimlik doğrulayıcı hesaplarınızı yönetmek"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "不支持基于 MD5 的验证码。"
+            "value" : "管理你的身份验证器账户"
           }
         }
       }
@@ -3970,6 +4114,34 @@
         }
       }
     },
+    "MD5-based codes are not supported." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MD5-basierte Codes werden nicht unterstützt."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MD5ベースのコードには対応していません。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MD5 tabanlı kodlar desteklenmiyor."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不支持基于 MD5 的验证码。"
+          }
+        }
+      }
+    },
     "Menu bar" : {
       "comment" : "Settings heading: AuthBar’s icon in the menu bar.",
       "localizations" : {
@@ -4023,6 +4195,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "菜单栏图标"
+          }
+        }
+      }
+    },
+    "minutes" : {
+      "comment" : "Caption under the minutes of a countdown, whatever the number.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minuten"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dakika"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分钟"
           }
         }
       }
@@ -4084,6 +4285,34 @@
         }
       }
     },
+    "Move accounts to your phone" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konten auf dein Smartphone übertragen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウントをスマートフォンに移す"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesapları telefonunuza taşıyın"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将账户转移到手机"
+          }
+        }
+      }
+    },
     "Move Earlier" : {
       "comment" : "VoiceOver action: move this account one place towards the start.",
       "localizations" : {
@@ -4138,34 +4367,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "后移"
-          }
-        }
-      }
-    },
-    "Move accounts to your phone" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Konten auf dein Smartphone übertragen"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アカウントをスマートフォンに移す"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hesapları telefonunuza taşıyın"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "将账户转移到手机"
           }
         }
       }
@@ -4279,6 +4480,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未找到摄像头。"
+          }
+        }
+      }
+    },
+    "No code is available for this time. Check your Mac’s clock." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für diese Uhrzeit ist kein Code verfügbar. Überprüfe die Uhrzeit deines Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この時刻に使えるコードがありません。Macの時計を確認してください。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu saat için kullanılabilir kod yok. Mac’inizin saatini kontrol edin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此时间没有可用的验证码。请检查 Mac 的时钟。"
           }
         }
       }
@@ -4508,34 +4737,6 @@
         }
       }
     },
-    "Open Backup" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Backup öffnen"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "バックアップを開く"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yedeği Aç"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "打开备份"
-          }
-        }
-      }
-    },
     "Open a .authbar file you exported" : {
       "localizations" : {
         "de" : {
@@ -4560,6 +4761,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开你导出的 .authbar 文件"
+          }
+        }
+      }
+    },
+    "Open Backup" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup öffnen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バックアップを開く"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yedeği Aç"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开备份"
           }
         }
       }
@@ -5134,34 +5363,6 @@
         }
       }
     },
-    "Restore AuthBar Backup…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AuthBar-Backup wiederherstellen …"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AuthBarバックアップを復元…"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AuthBar Yedeğini Geri Yükle…"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "恢复 AuthBar 备份…"
-          }
-        }
-      }
-    },
     "Restore an AuthBar backup" : {
       "localizations" : {
         "de" : {
@@ -5186,6 +5387,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "恢复 AuthBar 备份"
+          }
+        }
+      }
+    },
+    "Restore AuthBar Backup…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar-Backup wiederherstellen …"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBarバックアップを復元…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar Yedeğini Geri Yükle…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢复 AuthBar 备份…"
           }
         }
       }
@@ -5246,34 +5475,6 @@
         }
       }
     },
-    "Review Now" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jetzt prüfen"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今すぐ確認"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Şimdi İncele"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "立即检查"
-          }
-        }
-      }
-    },
     "Review accounts" : {
       "localizations" : {
         "de" : {
@@ -5298,6 +5499,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "检查账户"
+          }
+        }
+      }
+    },
+    "Review Now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt prüfen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今すぐ確認"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şimdi İncele"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立即检查"
           }
         }
       }
@@ -5457,6 +5686,62 @@
         }
       }
     },
+    "Scan a setup QR code" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einrichtungs-QR-Code scannen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セットアップ用QRコードをスキャン"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurulum QR kodunu tarayın"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "扫描设置二维码"
+          }
+        }
+      }
+    },
+    "Scan each code AuthBar shows" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanne jeden Code, den AuthBar anzeigt"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBarに表示されるコードを1つずつスキャン"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar’ın gösterdiği her kodu tarayın"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "扫描 AuthBar 显示的每个二维码"
+          }
+        }
+      }
+    },
     "Scan QR code" : {
       "comment" : "Tab of the Add Account window.",
       "localizations" : {
@@ -5510,62 +5795,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "扫描设置二维码…"
-          }
-        }
-      }
-    },
-    "Scan a setup QR code" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Einrichtungs-QR-Code scannen"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "セットアップ用QRコードをスキャン"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kurulum QR kodunu tarayın"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "扫描设置二维码"
-          }
-        }
-      }
-    },
-    "Scan each code AuthBar shows" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scanne jeden Code, den AuthBar anzeigt"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AuthBarに表示されるコードを1つずつスキャン"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AuthBar’ın gösterdiği her kodu tarayın"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "扫描 AuthBar 显示的每个二维码"
           }
         }
       }
@@ -5713,6 +5942,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "搜索账户"
+          }
+        }
+      }
+    },
+    "seconds" : {
+      "comment" : "Caption under the seconds of a countdown, whatever the number.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sekunden"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "秒"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "saniye"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "秒"
           }
         }
       }
@@ -6815,6 +7073,34 @@
         }
       }
     },
+    "This account is already in AuthBar." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Konto ist bereits in AuthBar."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このアカウントはすでにAuthBarにあります。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu hesap zaten AuthBar’da."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此账户已在 AuthBar 中。"
+          }
+        }
+      }
+    },
     "This account is too large for a QR code." : {
       "localizations" : {
         "de" : {
@@ -6843,6 +7129,34 @@
         }
       }
     },
+    "This backup was made by a newer version of AuthBar. Update AuthBar to import it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Backup wurde mit einer neueren Version von AuthBar erstellt. Aktualisiere AuthBar, um es zu importieren."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このバックアップは新しいバージョンのAuthBarで作成されました。読み込むにはAuthBarをアップデートしてください。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu yedek, AuthBar’ın daha yeni bir sürümüyle oluşturulmuş. İçe aktarmak için AuthBar’ı güncelleyin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此备份由更新版本的 AuthBar 创建。请更新 AuthBar 后再导入。"
+          }
+        }
+      }
+    },
     "This export will omit unreadable accounts. Keep any earlier backups." : {
       "localizations" : {
         "de" : {
@@ -6867,6 +7181,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此次导出将跳过无法读取的账户。请保留之前的备份。"
+          }
+        }
+      }
+    },
+    "This file isn’t an AuthBar backup." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Datei ist kein AuthBar-Backup."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このファイルはAuthBarバックアップではありません。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu dosya bir AuthBar yedeği değil."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此文件不是 AuthBar 备份。"
           }
         }
       }
@@ -6951,90 +7293,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此二维码不是身份验证器的设置二维码。"
-          }
-        }
-      }
-    },
-    "This account is already in AuthBar." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dieses Konto ist bereits in AuthBar."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このアカウントはすでにAuthBarにあります。"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bu hesap zaten AuthBar’da."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此账户已在 AuthBar 中。"
-          }
-        }
-      }
-    },
-    "This backup was made by a newer version of AuthBar. Update AuthBar to import it." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dieses Backup wurde mit einer neueren Version von AuthBar erstellt. Aktualisiere AuthBar, um es zu importieren."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このバックアップは新しいバージョンのAuthBarで作成されました。読み込むにはAuthBarをアップデートしてください。"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bu yedek, AuthBar’ın daha yeni bir sürümüyle oluşturulmuş. İçe aktarmak için AuthBar’ı güncelleyin."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此备份由更新版本的 AuthBar 创建。请更新 AuthBar 后再导入。"
-          }
-        }
-      }
-    },
-    "This file isn’t an AuthBar backup." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diese Datei ist kein AuthBar-Backup."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このファイルはAuthBarバックアップではありません。"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bu dosya bir AuthBar yedeği değil."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此文件不是 AuthBar 备份。"
           }
         }
       }
@@ -7180,34 +7438,6 @@
         }
       }
     },
-    "Unknown OTP type." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unbekannter OTP-Typ."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不明なOTPタイプです。"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bilinmeyen OTP türü."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未知的 OTP 类型。"
-          }
-        }
-      }
-    },
     "Unknown algorithm." : {
       "localizations" : {
         "de" : {
@@ -7232,6 +7462,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未知的算法。"
+          }
+        }
+      }
+    },
+    "Unknown OTP type." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbekannter OTP-Typ."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不明なOTPタイプです。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilinmeyen OTP türü."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未知的 OTP 类型。"
           }
         }
       }
@@ -7261,6 +7519,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "解锁"
+          }
+        }
+      }
+    },
+    "unlock your authenticator codes" : {
+      "comment" : "Ends the system's Touch ID prompt, which starts “AuthBar is trying to”. Lowercase, no full stop.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "deine Authenticator-Codes entsperren"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "認証コードのロック解除"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "doğrulama kodlarınızın kilidini açma"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解锁你的验证码"
           }
         }
       }
@@ -7317,34 +7604,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "取消置顶"
-          }
-        }
-      }
-    },
-    "Unsupported OTP type “%@”." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nicht unterstützter OTP-Typ „%@“."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OTPタイプ“%@”には対応していません。"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@” OTP türü desteklenmiyor."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不支持的 OTP 类型“%@”。"
           }
         }
       }
@@ -7433,30 +7692,30 @@
         }
       }
     },
-    "Use Touch ID or your Mac password to see your codes." : {
+    "Unsupported OTP type “%@”." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verwende Touch ID oder dein Mac-Passwort, um deine Codes zu sehen."
+            "value" : "Nicht unterstützter OTP-Typ „%@“."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "コードを表示するには、Touch IDまたはMacのパスワードを使用してください。"
+            "value" : "OTPタイプ“%@”には対応していません。"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kodlarınızı görmek için Touch ID’yi veya Mac parolanızı kullanın."
+            "value" : "“%@” OTP türü desteklenmiyor."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用触控 ID 或 Mac 密码查看你的验证码。"
+            "value" : "不支持的 OTP 类型“%@”。"
           }
         }
       }
@@ -7485,6 +7744,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请使用至少 %lld 个字符的密码短语。"
+          }
+        }
+      }
+    },
+    "Use Touch ID or your Mac password to see your codes." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwende Touch ID oder dein Mac-Passwort, um deine Codes zu sehen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コードを表示するには、Touch IDまたはMacのパスワードを使用してください。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodlarınızı görmek için Touch ID’yi veya Mac parolanızı kullanın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用触控 ID 或 Mac 密码查看你的验证码。"
           }
         }
       }
@@ -7601,34 +7888,6 @@
         }
       }
     },
-    "Your codes stay visible without Touch ID for the next 24 hours, even after your Mac sleeps or the screen locks. Anyone who can use this Mac can read them." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deine Codes bleiben die nächsten 24 Stunden ohne Touch ID sichtbar, auch nach dem Ruhezustand deines Mac oder bei gesperrtem Bildschirm. Wer diesen Mac benutzen kann, kann sie lesen."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今後24時間は、Macがスリープしたり画面がロックされたりしたあとでも、Touch IDなしでコードが表示されます。このMacを使える人は誰でもコードを見ることができます。"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kodlarınız, Mac’iniz uyku durumuna geçtikten veya ekran kilitlendikten sonra bile önümüzdeki 24 saat boyunca Touch ID olmadan görünür kalır. Bu Mac’i kullanabilen herkes kodları okuyabilir."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "接下来的 24 小时内，无需触控 ID 即可看到你的验证码，即使 Mac 进入睡眠或屏幕锁定之后也是如此。任何能使用这台 Mac 的人都能看到它们。"
-          }
-        }
-      }
-    },
     "You’ll find it in the website’s two-factor settings, usually under “Authenticator app”." : {
       "localizations" : {
         "de" : {
@@ -7657,176 +7916,30 @@
         }
       }
     },
-    "export your authenticator accounts" : {
-      "comment" : "Ends the system's Touch ID prompt, which starts “AuthBar is trying to”. Lowercase, no full stop.",
+    "Your codes stay visible without Touch ID for the next 24 hours, even after your Mac sleeps or the screen locks. Anyone who can use this Mac can read them." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "deine Authenticator-Konten exportieren"
+            "value" : "Deine Codes bleiben die nächsten 24 Stunden ohne Touch ID sichtbar, auch nach dem Ruhezustand deines Mac oder bei gesperrtem Bildschirm. Wer diesen Mac benutzen kann, kann sie lesen."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "認証アカウントの書き出し"
+            "value" : "今後24時間は、Macがスリープしたり画面がロックされたりしたあとでも、Touch IDなしでコードが表示されます。このMacを使える人は誰でもコードを見ることができます。"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "kimlik doğrulama hesaplarınızı dışa aktarma"
+            "value" : "Kodlarınız, Mac’iniz uyku durumuna geçtikten veya ekran kilitlendikten sonra bile önümüzdeki 24 saat boyunca Touch ID olmadan görünür kalır. Bu Mac’i kullanabilen herkes kodları okuyabilir."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "导出你的身份验证器账户"
-          }
-        }
-      }
-    },
-    "hours" : {
-      "comment" : "Caption under the hours of a countdown, whatever the number.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stunden"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "時間"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "saat"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "小时"
-          }
-        }
-      }
-    },
-    "keep AuthBar open for 24 hours" : {
-      "comment" : "Ends the system's Touch ID prompt, which starts “AuthBar is trying to”. Lowercase, no full stop.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "24 Stunden geöffnet bleiben"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AuthBarを24時間開いたままにする"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AuthBar’ı 24 saat açık tutma"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "保持打开 24 小时"
-          }
-        }
-      }
-    },
-    "minutes" : {
-      "comment" : "Caption under the minutes of a countdown, whatever the number.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Minuten"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "分"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "dakika"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "分钟"
-          }
-        }
-      }
-    },
-    "seconds" : {
-      "comment" : "Caption under the seconds of a countdown, whatever the number.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sekunden"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "秒"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "saniye"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "秒"
-          }
-        }
-      }
-    },
-    "unlock your authenticator codes" : {
-      "comment" : "Ends the system's Touch ID prompt, which starts “AuthBar is trying to”. Lowercase, no full stop.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "deine Authenticator-Codes entsperren"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "認証コードのロック解除"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "doğrulama kodlarınızın kilidini açma"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "解锁你的验证码"
+            "value" : "接下来的 24 小时内，无需触控 ID 即可看到你的验证码，即使 Mac 进入睡眠或屏幕锁定之后也是如此。任何能使用这台 Mac 的人都能看到它们。"
           }
         }
       }

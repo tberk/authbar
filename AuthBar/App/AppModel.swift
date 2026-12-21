@@ -18,6 +18,11 @@ enum AuthReason {
                comment: "Ends the system's Touch ID prompt, which starts “AuthBar is trying to”. Lowercase, no full stop.")
     }
 
+    static var manage: String {
+        String(localized: "manage your authenticator accounts",
+               comment: "Ends the system authentication prompt for account changes. Lowercase, no full stop.")
+    }
+
     static var export: String {
         String(localized: "export your authenticator accounts",
                comment: "Ends the system's Touch ID prompt, which starts “AuthBar is trying to”. Lowercase, no full stop.")
@@ -59,10 +64,15 @@ final class AppModel {
     /// Set while "keep open for 24 hours" is running: the auto-lock countdown is
     /// paused until then, and sleep and screen lock don't lock. Never stored, so
     /// quitting ends it, and so does any lock.
-    private(set) var keepOpenUntil: Date?
+    private var window: KeepOpenWindow?
+    var keepOpenUntil: Date? { window?.end }
+    var keepOpenError: String?
+    private var keepOpenAttempt: KeychainSession?
+    var isStartingKeepOpen: Bool { keepOpenAttempt != nil }
 
     let settings: AppSettings
-    private let now: () -> ContinuousClock.Instant
+    private let now: @Sendable () -> ContinuousClock.Instant
+    private let wallNow: @Sendable () -> Date
     @ObservationIgnored private var idleSince: ContinuousClock.Instant?
 
     private let makeSession: () -> KeychainSession
@@ -71,7 +81,16 @@ final class AppModel {
     @ObservationIgnored private var temporarySessions: [UUID: KeychainSession] = [:]
     @ObservationIgnored private var loadRequest = 0
     @ObservationIgnored private var copyTask: Task<Void, Never>?
-    private(set) var isEditingAccounts = false
+    private var savingAccounts = false
+    var isEditingAccounts: Bool { savingAccounts || isStartingKeepOpen }
+
+    enum AccountError: LocalizedError {
+        case busy
+
+        var errorDescription: String? {
+            String(localized: "Another account operation is in progress. Try again in a moment.")
+        }
+    }
     @ObservationIgnored private var lockTask: Task<Void, Never>?
     @ObservationIgnored private var keepOpenTask: Task<Void, Never>?
     @ObservationIgnored private var activeSurfaces = 0
@@ -81,11 +100,13 @@ final class AppModel {
     @ObservationIgnored var onLock: (() -> Void)?
 
     init(settings: AppSettings = AppSettings(), clipboard: Clipboard = Clipboard(),
-         now: @escaping () -> ContinuousClock.Instant = { .now },
+         now: @escaping @Sendable () -> ContinuousClock.Instant = { .now },
+         wallNow: @escaping @Sendable () -> Date = { .now },
          makeSession: @escaping () -> KeychainSession = { KeychainSession() }) {
         self.settings = settings
         self.clipboard = clipboard
         self.now = now
+        self.wallNow = wallNow
         self.makeSession = makeSession
         settings.onLockTimeoutChange = { [weak self] in self?.armLockTimerIfIdle() }
     }
@@ -107,21 +128,34 @@ final class AppModel {
     }
     #endif
 
-    var isUnlocked: Bool { lockState == .unlocked }
+    var isUnlocked: Bool { lockState == .unlocked && window?.expired != true }
+
+    /// Keep SwiftUI getters free of side effects. Operations also check before
+    /// using a session, in case the deadline timer hasn't run yet after wake.
+    func enforceDeadline() {
+        if window?.expired == true { lock() }
+    }
+
+    private var currentSession: KeychainSession? {
+        enforceDeadline()
+        return session
+    }
+
     var isSearching: Bool { !searchText.trimmingCharacters(in: .whitespaces).isEmpty }
     var visibleAccounts: [Account] { AccountList.filter(accounts, query: searchText) }
 
     // MARK: - Locking
 
     /// Asks for Touch ID (or the Mac password) if locked. Returns true if unlocked.
-    func unlock(reason: String = AuthReason.unlock) async -> Bool {
+    func unlock() async -> Bool {
+        enforceDeadline()
         if lockState == .unlocked { return true }
         guard lockState == .locked else { return false }
         lockState = .unlocking
         let attempt = makeSession()
         session = attempt
         do {
-            try await attempt.authenticate(reason: reason)
+            try await attempt.authenticate(reason: AuthReason.unlock)
         } catch {
             guard session === attempt else { return false }
             attempt.invalidate()
@@ -140,21 +174,24 @@ final class AppModel {
         return true
     }
 
-    /// An expired authorization invalidates the entire session, including cached
-    /// codes. Late failures from an earlier session must never lock a newer one.
+    /// A revoked session, expired deadline or ordinary Keychain denial locks
+    /// the app. A late failure must never lock a newer session.
     private func withAccess<T>(to session: KeychainSession, _ operation: () async throws -> T) async throws -> T {
         do {
-            return try await operation()
+            guard currentSession === session else { throw CancellationError() }
+            let result = try await operation()
+            guard currentSession === session else { throw CancellationError() }
+            return result
         } catch KeychainError.locked {
             if self.session === session { lock() }
             throw CancellationError()
         }
     }
 
-    /// Keep-open and export each require their own, short-lived authorization.
+    /// Export requires its own, short-lived authorization.
     private func withFreshAuthentication<T>(reason: String,
                                             perform: (KeychainSession) async throws -> T) async throws -> T {
-        guard let session, isUnlocked else { throw KeychainError.locked }
+        guard let session = currentSession, isUnlocked else { throw KeychainError.locked }
         let id = UUID()
         let temporary = makeSession()
         temporarySessions[id] = temporary
@@ -163,9 +200,14 @@ final class AppModel {
             temporarySessions[id] = nil
         }
         do {
-            try await temporary.authenticate(reason: reason)
-            guard self.session === session else { throw CancellationError() }
-            return try await withAccess(to: session) { try await perform(temporary) }
+            try await temporary.authenticate(reason: reason, expiresWith: window)
+            guard currentSession === session else { throw CancellationError() }
+            // The export caller must wipe an encoded result if the window
+            // expires while encoding, so return it even after a late lock.
+            return try await perform(temporary)
+        } catch KeychainError.locked {
+            if currentSession === session { lock() }
+            throw CancellationError()
         } catch {
             guard self.session === session, !Task.isCancelled else { throw CancellationError() }
             throw error
@@ -177,12 +219,14 @@ final class AppModel {
         cancelIdleTimer()
         keepOpenTask?.cancel()
         keepOpenTask = nil
-        keepOpenUntil = nil
+        window = nil
+        keepOpenAttempt?.invalidate()
+        keepOpenAttempt = nil
         session?.invalidate()
         session = nil
         temporarySessions.values.forEach { $0.invalidate() }
         temporarySessions.removeAll()
-        isEditingAccounts = false
+        savingAccounts = false
         copyTask?.cancel()
         copyTask = nil
         codeCache.removeAll()
@@ -230,6 +274,7 @@ final class AppModel {
         let current = now()
         let start = idleSince ?? current
         idleSince = start
+        guard !isStartingKeepOpen else { return }
         let deadline = start.advanced(by: .seconds(settings.lockTimeout))
         guard deadline > current else { lock(); return }
         // A single one-shot sleep: no repeating timer while idle.
@@ -250,37 +295,72 @@ final class AppModel {
     /// Returns false if authentication was cancelled or failed.
     @discardableResult
     func startKeepOpen() async -> Bool {
-        let reason = AuthReason.keepOpen
-        if isUnlocked {
-            do {
-                try await withFreshAuthentication(reason: reason) { _ in }
-                guard isUnlocked, !Task.isCancelled else { return false }
-            } catch {
-                if !(error is CancellationError) { errorMessage = error.localizedDescription }
-                return false
+        enforceDeadline()
+        guard lockState != .unlocking, window == nil, !isStartingKeepOpen else { return false }
+        guard !savingAccounts else { keepOpenError = AccountError.busy.localizedDescription; return false }
+        keepOpenError = nil
+        let previous = session
+        if previous == nil { lockState = .unlocking }
+        let attempt = makeSession()
+        keepOpenAttempt = attempt
+        // Suspend the timer without resetting the idle interval. Cancelling
+        // setup must not grant a new idle period.
+        lockTask?.cancel()
+        lockTask = nil
+        defer {
+            if keepOpenAttempt === attempt {
+                keepOpenAttempt = nil
+                if session !== attempt {
+                    attempt.invalidate()
+                    if previous == nil { lockState = .locked }
+                    armLockTimerIfIdle()
+                }
             }
-        } else {
-            guard await unlock(reason: reason) else { return false }
         }
-        cancelIdleTimer()
-        keepOpenTask?.cancel()
-        keepOpenUntil = Date.now.addingTimeInterval(KeepOpen.duration)
-        // The continuous clock keeps running through sleep, so this fires on
-        // wake if the deadline passed meanwhile.
-        keepOpenTask = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(KeepOpen.duration))
-            guard !Task.isCancelled else { return }
-            self?.lock()
+        do {
+            try await attempt.authenticate(reason: AuthReason.keepOpen)
+            guard keepOpenAttempt === attempt else { return false }
+            let window = KeepOpenWindow(now: now, wallNow: wallNow)
+            let result = try await attempt.prepareKeepOpen(window)
+            try Task.checkCancellation()
+            guard keepOpenAttempt === attempt else { return false }
+            guard !window.expired else { throw KeychainError.locked }
+
+            previous?.invalidate()
+            copyTask?.cancel()
+            copyTask = nil
+            copiedAccountID = nil
+            codeCache.removeAll()
+            session = attempt
+            accounts = result.accounts
+            accountLoadState = result.hasUnreadableItems ? .partial : .complete
+            cancelIdleTimer()
+            lockState = .unlocked
+            self.window = window
+            keepOpenTask = Task { [weak self] in
+                try? await Task.sleep(until: window.deadline, clock: .continuous)
+                guard !Task.isCancelled else { return }
+                self?.lock()
+            }
+        } catch {
+            guard keepOpenAttempt === attempt, !Task.isCancelled else { return false }
+            if case KeychainError.locked = error { lock() }
+            if !(error is CancellationError) { keepOpenError = error.localizedDescription }
+            return false
         }
         log.info("Keeping open for 24 hours")
         return true
     }
 
-    /// Sleep, screen lock and user switching lock right away. While keeping
-    /// open, only a user switch does: the rest leave the 24 hours running.
+    var keepOpenDisplayEnd: Date? { window?.displayEnd }
+
     func systemDidLock(_ event: SystemLockObserver.Event) {
-        if event == .away, let keepOpenUntil, keepOpenUntil > .now { return }
-        lock()
+        enforceDeadline()
+        switch event {
+        case .checkDeadline: return
+        case .away where window != nil: return
+        case .away, .userSwitch: lock()
+        }
     }
 
     // MARK: - Codes
@@ -301,20 +381,20 @@ final class AppModel {
     /// Never publish that result into a different window or session.
     @discardableResult
     func loadCode(for account: Account) async -> String? {
-        guard isPanelVisible, isUnlocked, !Task.isCancelled else { return nil }
-        if let cached = cachedCode(for: account, at: .now) { return cached }
-        guard let session else { return nil }
+        guard let session = currentSession, isPanelVisible, isUnlocked, !Task.isCancelled else { return nil }
+        if let cached = cachedCode(for: account, at: wallNow()) { return cached }
         let opening = panelOpenCount
         let period = account.parameters.period
         do {
             while true {
-                let counter = TOTP.counter(at: .now, period: period)
+                let date = wallNow()
+                let counter = TOTP.counter(at: date, period: period)
                 let code = try await withAccess(to: session) {
-                    try await session.code(for: account, counter: counter)
+                    try await session.code(for: account, at: date)
                 }
                 guard !Task.isCancelled, self.session === session, isPanelVisible, panelOpenCount == opening,
                       accounts.contains(where: { $0.id == account.id }) else { return nil }
-                guard TOTP.counter(at: .now, period: period) == counter else { continue }
+                guard TOTP.counter(at: wallNow(), period: period) == counter else { continue }
                 codeCache[account.id] = (counter, code)
                 return code
             }
@@ -345,17 +425,23 @@ final class AppModel {
     // MARK: - Account management
 
     @discardableResult
-    func reloadAccounts() async -> Bool {
-        guard let session, !Task.isCancelled else { return false }
+    func reloadAccounts(allowRenewal: Bool = true) async -> Bool {
+        guard let session = currentSession, !Task.isCancelled else { return false }
         loadRequest += 1
         let request = loadRequest
         do {
-            let result = try await withAccess(to: session) { try await session.loadAccounts() }
+            let result = try await withAccess(to: session) {
+                try await session.loadAccounts(allowRenewal: allowRenewal)
+            }
             guard self.session === session, request == loadRequest, !Task.isCancelled else { return false }
             accounts = result.accounts
             accountLoadState = result.hasUnreadableItems ? .partial : .complete
             return true
         } catch {
+            // A declined prompt can also prevent the automatic refresh. Keep
+            // the prior list unless a committed write made it stale.
+            if !allowRenewal, case KeychainError.authorizationRequired = error,
+               await !session.hasUnloadedWrites { return false }
             guard self.session === session, request == loadRequest, !Task.isCancelled else { return false }
             accountLoadState = .failed
             errorMessage = error.localizedDescription
@@ -385,6 +471,7 @@ final class AppModel {
     }
 
     func delete(_ account: Account) {
+        guard !isEditingAccounts else { return }
         codeCache[account.id] = nil
         edit { try await $0.delete(account.id) }
     }
@@ -395,8 +482,8 @@ final class AppModel {
     }
 
     private func edit(_ operation: @escaping (KeychainSession) async throws -> Void) {
-        guard let session, isUnlocked, !isEditingAccounts else { return }
-        isEditingAccounts = true
+        guard let session = currentSession, isUnlocked, !isEditingAccounts else { return }
+        savingAccounts = true
         Task {
             do {
                 try await withAccess(to: session) { try await operation(session) }
@@ -405,8 +492,8 @@ final class AppModel {
                 errorMessage = error.localizedDescription
             }
             guard self.session === session else { return }
-            await reloadAccounts()
-            if self.session === session { isEditingAccounts = false }
+            await reloadAccounts(allowRenewal: false)
+            if self.session === session { savingAccounts = false }
         }
     }
 
@@ -416,7 +503,7 @@ final class AppModel {
         #if DEBUG
         if BuildInfo.isDemoCapture { return [] }
         #endif
-        guard let session, isUnlocked else { throw KeychainError.locked }
+        guard let session = currentSession, isUnlocked else { throw KeychainError.locked }
         let matches = try await withAccess(to: session) { try await session.duplicates(candidates, in: accounts) }
         guard self.session === session else { throw CancellationError() }
         return matches
@@ -425,7 +512,10 @@ final class AppModel {
     struct ImportResult { let added: Int; let skipped: Int }
 
     func importAccounts(_ candidates: [ImportCandidate]) async throws -> ImportResult {
-        guard let session, isUnlocked else { throw KeychainError.locked }
+        guard let session = currentSession, isUnlocked else { throw KeychainError.locked }
+        guard !isEditingAccounts else { throw AccountError.busy }
+        savingAccounts = true
+        defer { if self.session === session { savingAccounts = false } }
         let added: Int
         do {
             added = try await withAccess(to: session) { try await session.add(candidates) }
@@ -444,7 +534,7 @@ final class AppModel {
     private func refreshAfterImport(_ session: KeychainSession) async {
         await Task {
             guard self.session === session else { return }
-            await reloadAccounts()
+            await reloadAccounts(allowRenewal: false)
         }.value
     }
 
@@ -452,7 +542,7 @@ final class AppModel {
 
     private func export<T: Sendable>(allowPartial: Bool, wipe: (inout T) -> Void,
                                      encode: @Sendable ([ExportEntry]) throws -> T) async throws -> T {
-        guard let session, isUnlocked else { throw KeychainError.locked }
+        guard let session = currentSession, isUnlocked else { throw KeychainError.locked }
         guard !accounts.isEmpty else { throw ExportError.accountsChanged }
         guard accountLoadState.permitsExport(allowPartial: allowPartial) else { throw KeychainError.corruptItem }
         let reviewed = accounts
@@ -462,7 +552,7 @@ final class AppModel {
             let request = loadRequest
             let snapshot = try await fresh.loadAccounts()
             try Task.checkCancellation()
-            guard self.session === session else { throw CancellationError() }
+            guard currentSession === session else { throw CancellationError() }
             let state: AccountLoadState = snapshot.hasUnreadableItems ? .partial : .complete
             if request == loadRequest, accounts != snapshot.accounts || accountLoadState != state {
                 loadRequest += 1
@@ -474,7 +564,7 @@ final class AppModel {
                   accountLoadState.permitsExport(allowPartial: allowPartial) else { throw ExportError.accountsChanged }
             return try await fresh.export(snapshot.accounts, encode: encode)
         }
-        guard !Task.isCancelled, self.session === session else {
+        guard !Task.isCancelled, currentSession === session else {
             wipe(&result)
             throw CancellationError()
         }

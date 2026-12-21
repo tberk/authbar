@@ -57,10 +57,11 @@ private struct SecurityGroup: View {
             if let deadline = model.keepOpenUntil {
                 KeepOpenCountdown(deadline: deadline, lock: model.lock)
             } else if isConfirming {
-                confirmation
+                KeepOpenConfirmation(isStarting: isStarting, error: model.keepOpenError,
+                                     cancel: { isConfirming = false }, start: { isStarting = true })
             } else {
                 FormRow(label: "Keep open for 24 hours") {
-                    Button("Turn on…") { isConfirming = true }
+                    Button("Turn on…") { model.keepOpenError = nil; isConfirming = true }
                         .buttonStyle(.themeRow)
                         .accessibilityLabel("Keep open for 24 hours")
                 }
@@ -72,8 +73,15 @@ private struct SecurityGroup: View {
             if await model.startKeepOpen() { isConfirming = false }
         }
     }
+}
 
-    private var confirmation: some View {
+struct KeepOpenConfirmation: View {
+    let isStarting: Bool
+    let error: String?
+    let cancel: () -> Void
+    let start: () -> Void
+
+    var body: some View {
         VStack(alignment: .trailing, spacing: 10) {
             VStack(alignment: .leading, spacing: 5) {
                 // A window that starts now always ends tomorrow.
@@ -87,14 +95,19 @@ private struct SecurityGroup: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(12)
             .background(Theme.warnSoft, in: .rect(cornerRadius: Theme.radius(8)))
+            if let error, !isStarting { NoticeText(verbatim: error, color: Theme.danger) }
             HStack(spacing: 8) {
-                Button("Cancel") { isConfirming = false }
+                if isStarting {
+                    ProgressView().controlSize(.small).accessibilityLabel("Keep open for 24 hours")
+                }
+                Button("Cancel", action: cancel)
                     .buttonStyle(.theme)
                     .keyboardShortcut(.cancelAction)
-                Button("Keep open for 24h") { isStarting = true }
+                    .disabled(isStarting)
+                Button("Keep open for 24h", action: start)
                     .buttonStyle(.themeCaution)
+                    .disabled(isStarting)
             }
-            .disabled(isStarting)
         }
         .padding(12)
     }
@@ -105,11 +118,12 @@ private struct SecurityGroup: View {
 private struct KeepOpenCountdown: View {
     let deadline: Date
     let lock: () -> Void
+    @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        // Starting the schedule at the window's start keeps ticks on its whole seconds.
-        TimelineView(.periodic(from: deadline.addingTimeInterval(-KeepOpen.duration), by: 1)) { timeline in
+        TimelineView(.periodic(from: .now, by: 1)) { timeline in
+            let deadline = model.keepOpenDisplayEnd ?? self.deadline
             let left = KeepOpen.remaining(until: deadline, now: timeline.date)
             VStack(alignment: .leading, spacing: 12) {
                 Text("Open without Touch ID for")

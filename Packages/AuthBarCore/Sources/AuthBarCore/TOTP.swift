@@ -19,24 +19,27 @@ public enum TOTP {
     }
 
     public static func code(secret: SensitiveBytes, counter: UInt64, parameters: OTPParameters) -> String {
-        var message = counter.bigEndian
-        let messageBytes = withUnsafeBytes(of: &message) { Data($0) }
+        let key = secret.withUnsafeBytes { SymmetricKey(data: $0) }
+        return format(value(key: key, counter: counter, parameters: parameters), digits: parameters.digits)
+    }
 
-        let value: UInt32 = secret.withUnsafeBytes { keyBytes in
-            // SymmetricKey copies into its own secure storage and zeroes on release.
-            let key = SymmetricKey(data: keyBytes)
+    static func value(key: SymmetricKey, counter: UInt64, parameters: OTPParameters) -> UInt32 {
+        var message = counter.bigEndian
+        let value: UInt32 = withUnsafeBytes(of: &message) { bytes in
             switch parameters.algorithm {
-            case .sha1: return truncate(HMAC<Insecure.SHA1>.authenticationCode(for: messageBytes, using: key))
-            case .sha256: return truncate(HMAC<SHA256>.authenticationCode(for: messageBytes, using: key))
-            case .sha512: return truncate(HMAC<SHA512>.authenticationCode(for: messageBytes, using: key))
+            case .sha1: return truncate(HMAC<Insecure.SHA1>.authenticationCode(for: bytes, using: key))
+            case .sha256: return truncate(HMAC<SHA256>.authenticationCode(for: bytes, using: key))
+            case .sha512: return truncate(HMAC<SHA512>.authenticationCode(for: bytes, using: key))
             }
         }
-
         var modulo: UInt32 = 1
         for _ in 0..<parameters.digits { modulo *= 10 }
-        let otp = value % modulo
-        let digits = String(otp)
-        return String(repeating: "0", count: max(0, parameters.digits - digits.count)) + digits
+        return value % modulo
+    }
+
+    static func format(_ value: UInt32, digits: Int) -> String {
+        let text = String(value)
+        return String(repeating: "0", count: max(0, digits - text.count)) + text
     }
 
     /// Dynamic truncation (RFC 4226 §5.3).

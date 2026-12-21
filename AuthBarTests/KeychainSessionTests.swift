@@ -414,6 +414,105 @@ struct KeychainSessionTests {
         #expect(count == 3)
     }
 
+    @Test(arguments: [true, false])
+    func keepOpenReopensAfterKeychainAuthorizationExpires(alreadyUnlocked: Bool) async throws {
+        let account = Account(issuer: "Example", name: "work")
+        let expired = Atomic(false)
+        var prompts = 0
+        let now = Mutex(ContinuousClock.now)
+        let clock = Mutex(Date(timeIntervalSince1970: 1_800_000_017))
+        let model = AppModel(now: { now.withLock { $0 } }, wallNow: { clock.withLock { $0 } }, makeSession: {
+            prompts += 1
+            let oldSession = alreadyUnlocked && prompts == 1
+            return KeychainSession(context: TestContext(), store: TestStore([account]) {
+                if $0 == .read && (oldSession || expired.load(ordering: .relaxed)) {
+                    throw KeychainError.locked
+                }
+            })
+        })
+        defer { model.lock() }
+        if alreadyUnlocked { #expect(await model.unlock()) }
+        try #require(await model.startKeepOpen())
+        let deadline = try #require(model.keepOpenUntil)
+        model.surfaceDidAppear(isPanel: true)
+        #expect(await model.loadCode(for: account) != nil)
+        model.surfaceDidDisappear(isPanel: true)
+        expired.store(true, ordering: .relaxed)
+        now.withLock { $0 += .seconds(1800) }
+        clock.withLock { $0.addTimeInterval(1800) }
+        let date = clock.withLock { $0 }
+        model.systemDidLock(.away)
+        #expect(await model.unlock())
+        model.surfaceDidAppear(isPanel: true)
+        #expect(model.cachedCode(for: account, at: date) == nil)
+        let expected = TOTP.code(secret: SensitiveBytes(bytes: [1, 2, 3]), at: date, parameters: account.parameters)
+        #expect(await model.loadCode(for: account) == expected)
+        #expect(model.isUnlocked)
+        #expect(model.keepOpenUntil == deadline)
+        #expect(prompts == (alreadyUnlocked ? 2 : 1))
+        model.surfaceDidDisappear(isPanel: true)
+        now.withLock { $0 += .seconds(KeepOpen.duration - 1800) }
+        // The continuous deadline still applies if the wall clock moved back.
+        model.systemDidLock(.away)
+        #expect(!model.isUnlocked)
+        #expect(model.keepOpenUntil == nil)
+    }
+
+    @Test func failedPreparationDoesNotEnableKeepOpen() async {
+        let account = Account(issuer: "Example", name: "work")
+        let model = AppModel(makeSession: {
+            KeychainSession(context: TestContext(), store: TestStore([account]) {
+                if $0 == .read { throw KeychainError.locked }
+            })
+        })
+        #expect(await model.unlock())
+        #expect(await !model.startKeepOpen())
+        #expect(model.keepOpenUntil == nil)
+        #expect(model.lockState == .locked)
+        #expect(model.accounts.isEmpty)
+    }
+
+    @Test func lockDuringPreparationDiscardsCodes() async throws {
+        let account = Account(issuer: "Example", name: "work")
+        let gate = StoreGate()
+        gate.arm()
+        let model = AppModel(makeSession: {
+            KeychainSession(context: TestContext(), store: TestStore([account]) {
+                if $0 == .read { gate.pause() }
+            })
+        })
+        let attempt = Task { await model.startKeepOpen() }
+        try await gate.waitForCall()
+        model.lock()
+        gate.release()
+        #expect(await !attempt.value)
+        #expect(model.lockState == .locked)
+        #expect(model.keepOpenUntil == nil)
+        #expect(model.accounts.isEmpty)
+        #expect(model.errorMessage == nil)
+    }
+
+    @Test func keepOpenIncludesNewAccountsAndDropsDeletedOnes() async throws {
+        let expired = Atomic(false)
+        let session = KeychainSession(context: TestContext(), store: TestStore {
+            if $0 == .read && expired.load(ordering: .relaxed) { throw KeychainError.locked }
+        })
+        defer { session.invalidate() }
+        try await session.authenticate(reason: "test")
+        let start = Date.now
+        _ = try await session.prepareKeepOpen(KeepOpenWindow())
+        let candidate = ImportCandidate(issuer: "Example", name: "work", parameters: .standard,
+                                        secret: SensitiveBytes(bytes: [1, 2, 3]))
+        #expect(try await session.add([candidate]) == 1)
+        let account = try #require(try await session.loadAccounts().accounts.first)
+        expired.store(true, ordering: .relaxed)
+        let later = start.addingTimeInterval(3600)
+        let expected = TOTP.code(secret: SensitiveBytes(bytes: [1, 2, 3]), at: later, parameters: account.parameters)
+        #expect(try await session.code(for: account, at: later) == expected)
+        try await session.delete(account.id)
+        await #expect(throws: KeychainError.self) { try await session.code(for: account, at: later) }
+    }
+
     @Test func keepOpenRequiresFreshAuthenticationAndEndsOnUserSwitch() async {
         var count = 0
         let model = AppModel(makeSession: {
