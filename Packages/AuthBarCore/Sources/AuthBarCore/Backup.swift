@@ -15,12 +15,14 @@ import Foundation
 ///     Backup { repeated Entry entries = 1; }
 ///     Entry  { bytes secret = 1; string issuer = 2; string name = 3;
 ///              uint32 algorithm = 4 (1 SHA1, 2 SHA256, 3 SHA512);
-///              uint32 digits = 5; uint32 period = 6; bool pinned = 7; }
+///              uint32 digits = 5; uint32 period = 6; bool pinned = 7;
+///              optional uint64 home_order = 8; }
 ///
 /// Entries are written in the user's list order. Version 1 of this format must
 /// stay importable by every later AuthBar release.
 public enum Backup {
     public static let fileExtension = "authbar"
+    public static let maxFileSize = 4 * 1024 * 1024
     public static let formatVersion = 1
     public static let defaultIterations = 1_000_000
     /// Accepted when reading. The lower bound stops a doctored file from
@@ -31,6 +33,7 @@ public enum Backup {
 
     /// The app gives each case a message in the user's language.
     public enum Error: Swift.Error, Equatable {
+        case tooLarge
         case notABackup
         /// Made by a newer AuthBar than this one.
         case unsupportedVersion(Int)
@@ -66,14 +69,19 @@ public enum Backup {
                                iterations: Int = defaultIterations) throws -> Data {
         guard passphrase.count >= minimumPassphraseLength else { throw Error.passphraseTooShort }
 
+        guard acceptedIterations.contains(iterations),
+              entries.allSatisfy({ !$0.secret.isEmpty && $0.account.parameters.isValid })
+        else { throw Error.invalidContents }
         var plaintext = ProtobufWriter()
         defer { plaintext.wipe() }
-        plaintext.reserve(entries.reduce(0) { $0 + $1.secret.count + $1.account.issuer.utf8.count
-            + $1.account.name.utf8.count + 32 })
+        let contentSize = entries.reduce(0) { $0 + $1.secret.count + $1.account.issuer.utf8.count
+            + $1.account.name.utf8.count }
+        guard contentSize <= maxFileSize else { throw Error.tooLarge }
+        plaintext.reserve(contentSize + entries.count * 40)
         for entry in entries {
             var e = ProtobufWriter()
             defer { e.wipe() }
-            e.reserve(entry.secret.count + entry.account.issuer.utf8.count + entry.account.name.utf8.count + 24)
+            e.reserve(entry.secret.count + entry.account.issuer.utf8.count + entry.account.name.utf8.count + 36)
             entry.secret.withUnsafeBytes { e.field(1, bytes: $0) }
             e.field(2, string: entry.account.issuer)
             e.field(3, string: entry.account.name)
@@ -81,6 +89,7 @@ public enum Backup {
             e.field(5, varint: UInt64(entry.account.parameters.digits))
             e.field(6, varint: UInt64(entry.account.parameters.period))
             e.field(7, varint: entry.account.isPinned ? 1 : 0)
+            e.field(8, varint: UInt64(clamping: entry.account.sortIndex))
             plaintext.field(1, bytes: e.bytes)
         }
 
@@ -93,8 +102,12 @@ public enum Backup {
         envelope.sealed = combined
 
         let encoder = JSONEncoder()
-        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-        return try encoder.encode(envelope)
+        // Keep the encoded length independent of random slashes in the ciphertext.
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+        let data = try encoder.encode(envelope)
+        // Base64 and the JSON envelope count towards the same limit as the file picker.
+        guard data.count <= maxFileSize else { throw Error.tooLarge }
+        return data
     }
 
     // MARK: - Reading
@@ -127,6 +140,7 @@ public enum Backup {
     }
 
     static func envelope(from data: Data) throws -> Envelope {
+        guard data.count <= maxFileSize else { throw Error.tooLarge }
         guard let envelope = try? JSONDecoder().decode(Envelope.self, from: data),
               envelope.format == Envelope.formatName
         else { throw Error.notABackup }
@@ -158,6 +172,7 @@ public enum Backup {
         var issuer = "", name = ""
         var algorithm: UInt64 = 1, digits: UInt64 = 6, period: UInt64 = 30
         var pinned = false
+        var homeOrder: UInt64?
         while !reader.isAtEnd {
             let (field, value) = try reader.next()
             switch (field, value) {
@@ -168,6 +183,7 @@ public enum Backup {
             case (5, .varint(let v)): digits = v
             case (6, .varint(let v)): period = v
             case (7, .varint(let v)): pinned = v != 0
+            case (8, .varint(let v)): homeOrder = v
             default: continue
             }
         }
@@ -185,8 +201,10 @@ public enum Backup {
         }
         guard parameters.isValid else { return issue(.unsupportedDigitsOrPeriod) }
         guard let secret, !secret.isEmpty else { return issue(.missingSecret) }
-        return .success(ImportCandidate(issuer: issuer, name: name, parameters: parameters, secret: secret,
-                                        isPinned: pinned))
+        var candidate = ImportCandidate(issuer: issuer, name: name, parameters: parameters, secret: secret,
+                                        isPinned: pinned)
+        candidate.homeOrder = homeOrder
+        return .success(candidate)
     }
 
     // MARK: - Helpers

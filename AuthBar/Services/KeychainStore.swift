@@ -40,21 +40,40 @@ final class KeychainStore {
 
     // MARK: - Reading
 
-    func loadAccounts(context: LAContext) throws -> [Account] {
+    struct LoadResult {
+        var accounts: [Account] = []
+        var hasUnreadableItems = false
+    }
+
+    func loadAccounts(context: LAContext) throws -> LoadResult {
         var query = baseQuery(context: context)
         query[kSecMatchLimit as String] = kSecMatchLimitAll
         query[kSecReturnAttributes as String] = true
 
         var result: CFTypeRef?
         let status = try perform { SecItemCopyMatching(query.merging(self.dataProtectionAttribute) { $1 } as CFDictionary, &result) }
-        if status == errSecItemNotFound { return [] }
+        if status == errSecItemNotFound { return LoadResult() }
         try check(status)
 
+        guard let items = result as? [[String: Any]] else { throw KeychainError.corruptItem }
+        return Self.decodeAccounts(items)
+    }
+
+    /// Keep usable accounts available, but never silently omit an unreadable item.
+    static func decodeAccounts(_ items: [[String: Any]]) -> LoadResult {
         let decoder = JSONDecoder()
-        return (result as? [[String: Any]] ?? []).compactMap { item in
-            guard let meta = item[kSecAttrGeneric as String] as? Data else { return nil }
-            return try? decoder.decode(Account.self, from: meta)
+        var result = LoadResult()
+        for item in items {
+            guard let meta = item[kSecAttrGeneric as String] as? Data,
+                  let account = try? decoder.decode(Account.self, from: meta),
+                  item[kSecAttrAccount as String] as? String == account.id.uuidString,
+                  account.parameters.isValid else {
+                result.hasUnreadableItems = true
+                continue
+            }
+            result.accounts.append(account)
         }
+        return result
     }
 
     /// Fetches one secret. The caller must `wipe()` it as soon as it is used.
@@ -71,7 +90,7 @@ final class KeychainStore {
         case errSecInteractionNotAllowed, errSecAuthFailed, errSecUserCanceled: throw KeychainError.locked
         default: throw KeychainError.status(status)
         }
-        guard var data = result as? Data else { throw KeychainError.corruptItem }
+        guard var data = result as? Data, !data.isEmpty else { throw KeychainError.corruptItem }
         return SensitiveBytes(consuming: &data)
     }
 

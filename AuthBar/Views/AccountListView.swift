@@ -210,14 +210,11 @@ struct CodeView: View {
         let remaining = TOTP.secondsRemaining(at: now, period: period)
         let layout = stacked ? AnyLayout(VStackLayout(spacing: 5)) : AnyLayout(HStackLayout(spacing: 9))
         layout {
-            Text(Self.format(model.code(for: account, at: now) ?? ""))
-                .font(Theme.mono(stacked ? 13.5 : Theme.density.codeFontSize))
-                // An 8-digit code is a little wider than a tile.
-                .lineLimit(1)
-                .minimumScaleFactor(stacked ? 0.8 : 1)
-                .foregroundStyle(onAccent ? AnyShapeStyle(Theme.onAccent)
-                    : remaining <= 5 ? AnyShapeStyle(Theme.expiring) : Theme.codeStyle)
-                .themeGlow(!onAccent)
+            if model.isPanelVisible || BuildInfo.isDemoCapture {
+                CodeDigits(text: Self.format(model.code(for: account, at: now) ?? ""),
+                           onAccent: onAccent, stacked: stacked, expiring: remaining <= 5)
+                    .equatable()
+            }
             switch Theme.countdown {
             case .ring: CountdownRing(remaining: remaining, period: period, onAccent: onAccent)
             case .segments: CountdownSegments(remaining: remaining, period: period, onAccent: onAccent)
@@ -235,6 +232,63 @@ struct CodeView: View {
         guard code.count >= 6 else { return code }
         let mid = code.index(code.startIndex, offsetBy: code.count / 2)
         return code[..<mid] + " " + code[mid...]
+    }
+}
+
+/// Render only when the code or its styling changes. The countdown still ticks independently.
+private struct CodeDigits: View, Equatable {
+    let text: String
+    let onAccent: Bool
+    let stacked: Bool
+    let expiring: Bool
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.displayScale) private var scale
+    @State private var failed = false
+
+    nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.text == rhs.text && lhs.onAccent == rhs.onAccent
+            && lhs.stacked == rhs.stacked && lhs.expiring == rhs.expiring
+    }
+
+    var label: some View {
+        Text(verbatim: text)
+            .font(Theme.mono(stacked ? 13.5 : Theme.density.codeFontSize))
+            .lineLimit(1)
+            .minimumScaleFactor(stacked ? 0.8 : 1)
+            .foregroundStyle(onAccent ? AnyShapeStyle(Theme.onAccent)
+                : expiring ? AnyShapeStyle(Theme.expiring) : Theme.codeStyle)
+            .themeGlow(!onAccent)
+    }
+
+    var body: some View {
+        #if DEBUG
+        // Off-screen README captures use only the demo model and need ordinary text.
+        if BuildInfo.isDemoCapture { label } else { protectedDigits }
+        #else
+        protectedDigits
+        #endif
+    }
+
+    @ViewBuilder private var protectedDigits: some View {
+        let inset: CGFloat = Theme.glow != nil && !onAccent ? 8 : 0
+        if !failed, !text.isEmpty, let image = render(inset: inset) {
+            ProtectedImage(image: image) { failed = true }
+                .frame(maxWidth: CGFloat(image.width) / scale)
+                .frame(height: CGFloat(image.height) / scale)
+                .padding(-inset)
+                .allowsHitTesting(false)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(verbatim: text))
+        } else {
+            // Copy remains available even if a protected frame cannot be displayed.
+            Image(systemName: "eye.slash").accessibilityHidden(true)
+        }
+    }
+
+    private func render(inset: CGFloat) -> CGImage? {
+        let renderer = ImageRenderer(content: label.padding(inset).environment(\.colorScheme, colorScheme))
+        renderer.scale = scale
+        return renderer.cgImage
     }
 }
 

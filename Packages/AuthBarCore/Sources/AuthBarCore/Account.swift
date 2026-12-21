@@ -38,6 +38,8 @@ public struct ImportCandidate: Identifiable, Sendable {
     public var parameters: OTPParameters
     /// Only AuthBar backups carry pin state; other sources import unpinned.
     public var isPinned: Bool
+    /// Relative position before pinning. Older backups only carried visible order.
+    public internal(set) var homeOrder: UInt64?
     public let secret: SensitiveBytes
 
     public init(issuer: String, name: String, parameters: OTPParameters, secret: SensitiveBytes,
@@ -49,13 +51,14 @@ public struct ImportCandidate: Identifiable, Sendable {
         self.secret = secret
     }
 
-    /// Same issuer + account name (case-insensitive) and same secret.
+    /// Different code settings must survive a transfer even if the labels and key match.
     public func isDuplicate(of other: ImportCandidate) -> Bool {
-        hasSameLabel(issuer: other.issuer, name: other.name) && secret.isEqual(to: other.secret)
+        matches(issuer: other.issuer, name: other.name, parameters: other.parameters)
+            && (secret === other.secret || secret.isEqual(to: other.secret))
     }
 
-    public func hasSameLabel(issuer: String, name: String) -> Bool {
-        self.issuer.caseInsensitiveCompare(issuer) == .orderedSame
+    public func matches(issuer: String, name: String, parameters: OTPParameters) -> Bool {
+        self.parameters == parameters && self.issuer.caseInsensitiveCompare(issuer) == .orderedSame
             && self.name.caseInsensitiveCompare(name) == .orderedSame
     }
 }
@@ -87,6 +90,7 @@ public struct ImportIssue: Identifiable, Hashable, Sendable, Error {
         case missingSecret
         /// A Google Authenticator export only carries 30-second codes.
         case periodNotExportable(seconds: Int)
+        case tooLargeForQR
     }
 
     public let id = UUID()

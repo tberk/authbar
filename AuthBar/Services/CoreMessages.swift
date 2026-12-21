@@ -11,6 +11,8 @@ import Foundation
 extension Backup.Error: @retroactive LocalizedError {
     public var errorDescription: String? {
         switch self {
+        case .tooLarge:
+            String(localized: "The backup exceeds the 4 MB limit.")
         case .notABackup:
             String(localized: "This file isn’t an AuthBar backup.")
         case .unsupportedVersion:
@@ -30,6 +32,8 @@ extension Backup.Error: @retroactive LocalizedError {
 extension GoogleMigration.Error: @retroactive LocalizedError {
     public var errorDescription: String? {
         switch self {
+        case .transferTooLarge:
+            String(localized: "These accounts are too large for one QR transfer. Use an encrypted backup instead.")
         case .notMigrationURI:
             String(localized: "This QR code is not a Google Authenticator export.")
         case .invalidPayload:
@@ -86,6 +90,8 @@ extension ImportIssue.Reason {
             String(localized: "Unsupported number of digits or code period.")
         case .missingSecret:
             String(localized: "The account has no secret key.")
+        case .tooLargeForQR:
+            String(localized: "This account is too large for a QR code.")
         case .periodNotExportable(let seconds):
             String(localized: "Uses a \(seconds)-second period, which Google Authenticator exports can’t carry.")
         }

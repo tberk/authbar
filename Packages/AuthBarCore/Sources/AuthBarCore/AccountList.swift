@@ -77,6 +77,24 @@ public enum AccountList {
         return move(in: all, pinned: moving.isPinned, from: [from], to: target > from ? target + 1 : target)
     }
 
+    /// Keep candidates paired with their secrets in input order. Assign fresh local
+    /// indices in each section, never using a file-supplied number as an array index.
+    public static func imported(_ candidates: [ImportCandidate], after existing: [Account]) -> [Account] {
+        let start = nextSortIndex(existing)
+        var nextPin = (existing.filter(\.isPinned).map(pinOrder).max() ?? -1) + 1
+        var accounts = candidates.map { candidate in
+            let pin = candidate.isPinned ? nextPin : nil
+            if candidate.isPinned { nextPin += 1 }
+            return Account(issuer: candidate.issuer, name: candidate.name, parameters: candidate.parameters,
+                           isPinned: candidate.isPinned, pinIndex: pin)
+        }
+        let home = candidates.indices.sorted {
+            (candidates[$0].homeOrder ?? UInt64($0)) < (candidates[$1].homeOrder ?? UInt64($1))
+        }
+        for (rank, index) in home.enumerated() { accounts[index].sortIndex = start + rank }
+        return accounts
+    }
+
     /// Index for an account appended at the end.
     public static func nextSortIndex(_ accounts: [Account]) -> Int {
         (accounts.map(\.sortIndex).max() ?? -1) + 1

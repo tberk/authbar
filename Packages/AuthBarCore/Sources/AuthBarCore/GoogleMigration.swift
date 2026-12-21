@@ -15,6 +15,7 @@ public enum GoogleMigration {
     public enum Error: Swift.Error, Equatable {
         case notMigrationURI
         case invalidPayload
+        case transferTooLarge
     }
 
     public static func isMigrationURI(_ string: String) -> Bool {
@@ -141,6 +142,8 @@ extension GoogleMigration {
     static let maxEntriesPerCode = 10
     /// Rough payload cap per code (before base64), so long names still fit a readable QR code.
     static let maxPayloadBytes = 900
+    /// Percent-encoding can expand a small binary payload substantially.
+    static let maxURIBytes = 1800
 
     public struct Export: Sendable {
         /// ASCII `otpauth-migration://` URIs, one per QR code. They contain
@@ -152,7 +155,7 @@ extension GoogleMigration {
 
     /// Encodes accounts as a Google Authenticator "Transfer accounts" export.
     /// Does not wipe the entries' secrets.
-    public static func export(_ entries: [ExportEntry], batchID: Int32 = .random(in: 1...Int32.max)) -> Export {
+    public static func export(_ entries: [ExportEntry], batchID: Int32 = .random(in: 1...Int32.max)) throws -> Export {
         var skipped: [ImportIssue] = []
         var encoded: [ProtobufWriter] = []
         defer { for i in encoded.indices { encoded[i].wipe() } }
@@ -172,6 +175,12 @@ extension GoogleMigration {
             otp.field(4, varint: Backup.algorithmCode(account.parameters.algorithm))
             otp.field(5, varint: account.parameters.digits == 8 ? 2 : 1)
             otp.field(6, varint: 2) // TOTP
+            guard otp.bytes.count + 4 <= maxPayloadBytes else {
+                otp.wipe()
+                skipped.append(ImportIssue(label: ImportIssue.label(issuer: account.issuer, name: account.name),
+                                           reason: .tooLargeForQR))
+                continue
+            }
             encoded.append(otp)
         }
 
@@ -191,6 +200,7 @@ extension GoogleMigration {
         }
         if !current.isEmpty { batches.append(current) }
 
+        guard batches.count <= maxBatchSize else { throw Error.transferTooLarge }
         var codes: [Data] = []
         for (index, batch) in batches.enumerated() {
             var payload = ProtobufWriter()
@@ -202,6 +212,10 @@ extension GoogleMigration {
             payload.field(4, varint: UInt64(index))
             payload.field(5, varint: UInt64(UInt32(bitPattern: batchID)))
             codes.append(uri(for: payload.bytes))
+            guard codes[index].count <= maxURIBytes else {
+                for i in codes.indices { codes[i].wipe() }
+                throw Error.transferTooLarge
+            }
         }
         return Export(codes: codes, skipped: skipped)
     }

@@ -32,8 +32,17 @@ enum AuthReason {
 final class AppModel {
     enum LockState: Equatable { case locked, unlocking, unlocked }
 
+    enum AccountLoadState {
+        case complete, partial, failed
+
+        func permitsExport(allowPartial: Bool) -> Bool {
+            self == .complete || (self == .partial && allowPartial)
+        }
+    }
+
     private(set) var lockState: LockState = .locked
     private(set) var accounts: [Account] = []
+    private(set) var accountLoadState: AccountLoadState = .complete
     var searchText = ""
     var errorMessage: String?
     /// Bumped each time the panel opens so the view can refocus search.
@@ -139,6 +148,7 @@ final class AppModel {
         context = nil
         codeCache.removeAll()
         accounts = []
+        accountLoadState = .complete
         searchText = ""
         copiedAccountID = nil
         lockState = .locked
@@ -268,8 +278,11 @@ final class AppModel {
     func reloadAccounts() {
         guard let context else { return }
         do {
-            accounts = AccountList.sorted(try store.loadAccounts(context: context))
+            let result = try store.loadAccounts(context: context)
+            accounts = AccountList.sorted(result.accounts)
+            accountLoadState = result.hasUnreadableItems ? .partial : .complete
         } catch {
+            accountLoadState = .failed
             errorMessage = error.localizedDescription
         }
     }
@@ -321,12 +334,14 @@ final class AppModel {
 
     // MARK: - Importing
 
-    /// IDs of candidates that already exist (same issuer, name and secret).
+    /// IDs of candidates that already exist (same label, code settings and secret).
     func existingDuplicates(among candidates: [ImportCandidate]) -> Set<UUID> {
         guard let context else { return [] }
         var duplicates = Set<UUID>()
         for candidate in candidates {
-            for existing in accounts where candidate.hasSameLabel(issuer: existing.issuer, name: existing.name) {
+            for existing in accounts {
+                guard candidate.matches(issuer: existing.issuer, name: existing.name,
+                                        parameters: existing.parameters) else { continue }
                 guard let secret = try? store.secret(for: existing.id, context: context) else { continue }
                 defer { secret.wipe() }
                 if secret.isEqual(to: candidate.secret) { duplicates.insert(candidate.id); break }
@@ -344,16 +359,11 @@ final class AppModel {
     func importAccounts(_ candidates: [ImportCandidate]) throws -> ImportResult {
         guard let context else { throw KeychainError.locked }
         let duplicates = existingDuplicates(among: candidates)
-        var result = ImportResult()
-        var next = AccountList.nextSortIndex(accounts)
+        let pending = candidates.filter { !duplicates.contains($0.id) }
+        let imported = AccountList.imported(pending, after: accounts)
         do {
-            for candidate in candidates {
-                if duplicates.contains(candidate.id) { result.skipped += 1; continue }
-                let account = Account(issuer: candidate.issuer, name: candidate.name,
-                                      parameters: candidate.parameters, isPinned: candidate.isPinned, sortIndex: next)
+            for (account, candidate) in zip(imported, pending) {
                 try store.add(account, secret: candidate.secret, context: context)
-                next += 1
-                result.added += 1
             }
         } catch {
             // Show what did get saved, and let a retry see it as existing.
@@ -362,7 +372,7 @@ final class AppModel {
         }
         candidates.forEach { $0.secret.wipe() }
         reloadAccounts()
-        return result
+        return ImportResult(added: imported.count, skipped: candidates.count - imported.count)
     }
 
     // MARK: - Exporting
@@ -370,8 +380,12 @@ final class AppModel {
     /// Asks for Touch ID / the password again, even while unlocked, and reads
     /// every secret through that fresh context. Returns nil if the user cancels.
     /// The caller must wipe every returned secret.
-    private func authorizedExportEntries() async throws -> [ExportEntry]? {
+    private func authorizedExportEntries(allowPartial: Bool) async throws -> [ExportEntry]? {
         guard isUnlocked else { throw KeychainError.locked }
+        guard !accounts.isEmpty, accountLoadState.permitsExport(allowPartial: allowPartial) else {
+            throw KeychainError.corruptItem
+        }
+        let generation = lockGeneration
         let ctx = LAContext()
         ctx.localizedCancelTitle = String(localized: "Cancel")
         do {
@@ -383,7 +397,12 @@ final class AppModel {
         ctx.interactionNotAllowed = true
         defer { ctx.invalidate() }
         // The app may have locked while the prompt was up.
-        guard isUnlocked else { throw KeychainError.locked }
+        guard generation == lockGeneration, isUnlocked else { throw KeychainError.locked }
+        // Recheck after authentication in case a previously readable item is now missing metadata.
+        reloadAccounts()
+        guard !accounts.isEmpty, accountLoadState.permitsExport(allowPartial: allowPartial) else {
+            throw KeychainError.corruptItem
+        }
 
         var entries: [ExportEntry] = []
         do {
@@ -399,10 +418,10 @@ final class AppModel {
     }
 
     /// Encrypted backup file contents, or nil if the user cancelled authentication.
-    func makeBackup(passphrase: String) async throws -> Data? {
+    func makeBackup(passphrase: String, allowPartial: Bool) async throws -> Data? {
         // Check before prompting, so a bad passphrase doesn't cost a Touch ID.
         guard passphrase.count >= Backup.minimumPassphraseLength else { throw Backup.Error.passphraseTooShort }
-        guard let entries = try await authorizedExportEntries() else { return nil }
+        guard let entries = try await authorizedExportEntries(allowPartial: allowPartial) else { return nil }
         defer { entries.forEach { $0.secret.wipe() } }
         return try await Task.detached(priority: .userInitiated) {
             try Backup.encrypt(entries, passphrase: passphrase)
@@ -410,10 +429,10 @@ final class AppModel {
     }
 
     /// Google Authenticator transfer QR payloads, or nil if the user cancelled authentication.
-    func makeGoogleExport() async throws -> GoogleMigration.Export? {
-        guard let entries = try await authorizedExportEntries() else { return nil }
+    func makeGoogleExport(allowPartial: Bool) async throws -> GoogleMigration.Export? {
+        guard let entries = try await authorizedExportEntries(allowPartial: allowPartial) else { return nil }
         defer { entries.forEach { $0.secret.wipe() } }
-        return GoogleMigration.export(entries)
+        return try GoogleMigration.export(entries)
     }
 }
 

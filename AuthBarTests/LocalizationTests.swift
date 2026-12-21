@@ -112,9 +112,9 @@ struct LocalizationTests {
     /// would show the system's "The operation couldn’t be completed".
     @Test func everyCoreErrorHasItsOwnMessage() {
         let errors: [any Error] = [
-            Backup.Error.notABackup, Backup.Error.unsupportedVersion(2), Backup.Error.wrongPassphraseOrDamaged,
+            Backup.Error.tooLarge, Backup.Error.notABackup, Backup.Error.unsupportedVersion(2), Backup.Error.wrongPassphraseOrDamaged,
             Backup.Error.invalidContents, Backup.Error.passphraseTooShort, Backup.Error.keyDerivationFailed,
-            GoogleMigration.Error.notMigrationURI, GoogleMigration.Error.invalidPayload,
+            GoogleMigration.Error.transferTooLarge, GoogleMigration.Error.notMigrationURI, GoogleMigration.Error.invalidPayload,
             OTPAuthURI.Error.notOTPAuth, OTPAuthURI.Error.unsupportedType("hotp"),
             OTPAuthURI.Error.unsupportedType("steam"), OTPAuthURI.Error.missingSecret,
             OTPAuthURI.Error.invalidSecret, OTPAuthURI.Error.unsupportedAlgorithm("MD5"),
@@ -135,7 +135,7 @@ struct LocalizationTests {
     @Test func everyImportIssueHasItsOwnMessage() {
         let reasons: [ImportIssue.Reason] = [
             .counterBased, .unknownType, .md5Algorithm, .unknownAlgorithm, .unsupportedDigits,
-            .unsupportedDigitsOrPeriod, .missingSecret, .periodNotExportable(seconds: 60),
+            .unsupportedDigitsOrPeriod, .missingSecret, .tooLargeForQR, .periodNotExportable(seconds: 60),
         ]
         let messages = reasons.map(\.message)
         #expect(messages.allSatisfy { !$0.isEmpty })

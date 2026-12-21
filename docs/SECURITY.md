@@ -47,13 +47,17 @@ them to another Mac. Export is the only way out, and it is deliberately narrow:
   plaintext is a protobuf built in a wipeable byte buffer, never a `String`.
   Passphrases must be at least 10 characters; a forgotten one can't be recovered.
   The format is versioned and version 1 stays importable in later releases.
+  New backups include the original position of pinned accounts. Older files
+  restore in visible order. AuthBar warns about unreadable Keychain metadata
+  and requires confirmation to export only the readable accounts.
 - **QR codes**: Google Authenticator `otpauth-migration://` transfer codes, shown
   in a window with `sharingType = .none` and generated from raw bytes. They are
   dropped when you press Done, switch tabs, close the window or AuthBar locks.
-  Accounts with a period other than 30 s are left out (the format can't carry it).
+  Accounts with a period other than 30 s or too large for a code are listed
+  separately. A transfer is limited to 100 QR codes.
 - There is **no plaintext export** (no `otpauth://` list, CSV or unencrypted JSON).
 - Files are read and written only where the user picks in an Open or Save panel
-  (`files.user-selected.read-write`). Backup files over 4 MB are refused unread.
+  (`files.user-selected.read-write`). Backups over 4 MiB are refused on both export and import.
 
 ## Locking
 
@@ -80,8 +84,19 @@ them to another Mac. Export is the only way out, and it is deliberately narrow:
 - Camera permission is requested only when a scan starts. Frames are analysed in
   memory with Vision and never saved; the capture session stops when you leave
   the scanner.
-- AuthBar windows set `sharingType = .none` to keep codes out of screenshots and
-  screen sharing.
+- AuthBar keeps `sharingType = .none` for capture methods that respect it.
+  [Apple advises against relying on this setting](https://developer.apple.com/documentation/appkit/nswindow/sharingtype-swift.enum/none).
+- The digits in account rows and tiles and the QR images shown for transfer
+  use a separate AVFoundation display layer with
+  [`preventsCapture`](https://developer.apple.com/documentation/avfoundation/avsamplebufferdisplaylayer/preventscapture)
+  enabled before the first frame. If AuthBar can’t prepare the protected
+  frame, it doesn’t fall back to drawing the code on a normal layer.
+  This needs no screen recording permission. Debug documentation screenshots
+  use ordinary text for made-up accounts only.
+- This extra layer covers the digits and transfer images, not account names,
+  the scanner preview, or anything pasted into another app. Capture methods
+  vary. Stop sharing and recording before revealing codes, especially
+  transfer QR codes.
 
 ## Clipboard
 

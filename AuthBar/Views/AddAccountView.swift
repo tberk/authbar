@@ -433,9 +433,6 @@ struct ImportPreview: View {
 struct BackupImportView: View {
     let close: () -> Void
 
-    /// A hostile or wrong file shouldn't be read into memory whole.
-    private static let maxFileSize = 4 * 1024 * 1024
-
     @State private var file: (name: String, data: Data)?
     @State private var passphrase = ""
     @State private var decrypting = false
@@ -495,16 +492,28 @@ struct BackupImportView: View {
         panel.message = String(localized: "Choose an AuthBar backup")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
-            let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
-            guard size <= Self.maxFileSize else { throw Backup.Error.notABackup }
-            let data = try Data(contentsOf: url)
-            try Backup.validateHeader(data)
+            let data = try Self.readBackup(at: url)
             file = (url.lastPathComponent, data)
             notice = nil
         } catch {
             file = nil
             notice = error.localizedDescription
         }
+    }
+
+    static func readBackup(at url: URL) throws -> Data {
+        // The same URL can be selected again after the user replaces a backup.
+        var url = url
+        url.removeAllCachedResourceValues()
+        let properties = try url.resourceValues(forKeys: [.fileSizeKey, .isRegularFileKey])
+        guard properties.isRegularFile == true, let size = properties.fileSize else { throw Backup.Error.notABackup }
+        guard size <= Backup.maxFileSize else { throw Backup.Error.tooLarge }
+        // Bound the read too, in case the file grew after the size check.
+        let handle = try FileHandle(forReadingFrom: url)
+        defer { try? handle.close() }
+        let data = try handle.read(upToCount: Backup.maxFileSize + 1) ?? Data()
+        try Backup.validateHeader(data)
+        return data
     }
 
     private func decrypt() {

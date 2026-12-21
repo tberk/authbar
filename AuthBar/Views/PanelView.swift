@@ -133,6 +133,18 @@ struct PanelView: View {
     @ViewBuilder
     private var content: some View {
         let visible = model.visibleAccounts
+        VStack(spacing: 0) {
+            if model.accountLoadState != .complete {
+                AccountLoadWarning()
+            }
+            if !model.accounts.isEmpty || model.accountLoadState == .complete {
+                accountContent(visible)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func accountContent(_ visible: [Account]) -> some View {
         if model.accounts.isEmpty {
             EmptyStateView(addAccount: actions.addAccount)
         } else if visible.isEmpty {
@@ -194,6 +206,20 @@ struct PanelView: View {
             try? await Task.sleep(for: .milliseconds(450))
             actions.close()
         }
+    }
+}
+
+struct AccountLoadWarning: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        HStack(spacing: 10) {
+            NoticeText("AuthBar couldn’t read all accounts from the Keychain.")
+            Spacer(minLength: 0)
+            Button("Retry", action: model.reloadAccounts).buttonStyle(.themeRow)
+        }
+        .padding(10)
+        .background(Theme.warnSoft)
     }
 }
 

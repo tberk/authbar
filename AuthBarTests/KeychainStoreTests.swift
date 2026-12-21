@@ -12,6 +12,28 @@ struct KeychainStoreTests {
         return SecTaskCopyValueForEntitlement(task, "keychain-access-groups" as CFString, nil) != nil
     }
 
+    @Test func unreadableMetadataIsReportedAlongsideValidAccounts() throws {
+        let account = Account(issuer: "Example", name: "work")
+        func item(_ account: Account) throws -> [String: Any] {
+            [kSecAttrGeneric as String: try JSONEncoder().encode(account),
+             kSecAttrAccount as String: account.id.uuidString]
+        }
+        let good = try item(account)
+        #expect(!KeychainStore.decodeAccounts([good]).hasUnreadableItems)
+        #expect(!KeychainStore.decodeAccounts([]).hasUnreadableItems)
+        var wrongID = good
+        wrongID[kSecAttrAccount as String] = UUID().uuidString
+        var invalid = account
+        invalid.parameters.period = 0
+        let badItems: [[String: Any]] = [[:], [kSecAttrGeneric as String: Data([0])], wrongID, try item(invalid)]
+        for bad in badItems {
+            let result = KeychainStore.decodeAccounts([good, bad])
+            #expect(result.accounts == [account])
+            #expect(result.hasUnreadableItems)
+            #expect(KeychainStore.decodeAccounts([bad]).hasUnreadableItems)
+        }
+    }
+
     @Test func roundTripUpdateDelete() throws {
         let store = KeychainStore(service: "AuthBarTests.\(UUID().uuidString)")
         let context = LAContext()
@@ -22,7 +44,7 @@ struct KeychainStoreTests {
         try store.add(account, secret: key, context: context)
         defer { try? store.delete(id: account.id, context: context) }
 
-        #expect(try store.loadAccounts(context: context) == [account])
+        #expect(try store.loadAccounts(context: context).accounts == [account])
         // A build signed with keychain-access-groups must never fall back.
         #expect(store.useDataProtection == Self.hasKeychainAccessGroups)
 
@@ -49,10 +71,10 @@ struct KeychainStoreTests {
         account.name = "renamed"
         account.isPinned = true
         try store.update(account, context: context)
-        #expect(try store.loadAccounts(context: context).first?.name == "renamed")
+        #expect(try store.loadAccounts(context: context).accounts.first?.name == "renamed")
 
         try store.delete(id: account.id, context: context)
-        #expect(try store.loadAccounts(context: context).isEmpty)
+        #expect(try store.loadAccounts(context: context).accounts.isEmpty)
     }
 
     @Test func clipboardClearsOnlyOwnCode() async throws {

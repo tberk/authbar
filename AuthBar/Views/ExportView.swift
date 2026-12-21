@@ -17,7 +17,9 @@ enum ExportMode: String, CaseIterable, Identifiable {
 }
 
 struct ExportView: View {
+    @Environment(AppModel.self) private var model
     @State private var mode: ExportMode = .backup
+    @State private var allowPartial = false
     let close: () -> Void
 
     var body: some View {
@@ -28,14 +30,32 @@ struct ExportView: View {
                 .padding(.top, 8)
                 .padding(.bottom, 16)
             Group {
-                switch mode {
-                case .backup: BackupExportView(close: close)
-                case .qrCodes: QRExportView(close: close)
+                if !model.accountLoadState.permitsExport(allowPartial: allowPartial) {
+                    StepLayout {
+                        AccountLoadWarning()
+                        if model.accountLoadState == .partial && !model.accounts.isEmpty {
+                            NoticeText("This export will omit unreadable accounts. Keep any earlier backups.")
+                        }
+                    } buttons: {
+                        Spacer()
+                        Button("Cancel", action: close).buttonStyle(.theme).keyboardShortcut(.cancelAction)
+                        if model.accountLoadState == .partial && !model.accounts.isEmpty {
+                            Button("Export Readable Accounts Only") { allowPartial = true }
+                                .buttonStyle(.themeCaution)
+                        }
+                    }
+                } else {
+                    switch mode {
+                    case .backup: BackupExportView(allowPartial: allowPartial, close: close)
+                    case .qrCodes: QRExportView(allowPartial: allowPartial, close: close)
+                    }
                 }
             }
             .id(mode) // fresh state per mode; leaving the QR tab drops its codes
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
+        .onChange(of: mode) { allowPartial = false }
+        .onChange(of: model.accountLoadState) { allowPartial = false }
         .frame(width: 480, height: 600)
         .background(Theme.window)
         .foregroundStyle(Theme.fg)
@@ -47,6 +67,7 @@ struct ExportView: View {
 
 private struct BackupExportView: View {
     @Environment(AppModel.self) private var model
+    let allowPartial: Bool
     let close: () -> Void
 
     @State private var passphrase = ""
@@ -61,8 +82,10 @@ private struct BackupExportView: View {
 
     var body: some View {
         StepLayout {
-            StepHeading(title: "Export an encrypted backup",
-                        detail: "Saves all \(model.accounts.count) accounts, with their names, pins and order, to a file encrypted with your passphrase. Restore it with Add Account › Backup file, on this Mac or another one.")
+            let detail: LocalizedStringResource = allowPartial
+                ? "This export will omit unreadable accounts. Keep any earlier backups."
+                : "Saves all \(model.accounts.count) accounts, with their names, pins and order, to a file encrypted with your passphrase. Restore it with Add Account › Backup file, on this Mac or another one."
+            StepHeading(title: "Export an encrypted backup", detail: detail)
             VStack(alignment: .leading, spacing: 6) {
                 VStack(spacing: 0) {
                     FieldRow(label: "Passphrase", text: $passphrase, placeholder: String(localized: "Required"), isSecure: true)
@@ -109,7 +132,7 @@ private struct BackupExportView: View {
         Task {
             defer { working = false }
             do {
-                let result = try await model.makeBackup(passphrase: passphrase)
+                let result = try await model.makeBackup(passphrase: passphrase, allowPartial: allowPartial)
                 // The Touch ID prompt hands focus to the previous app; come back
                 // so the save panel and this window aren't left behind it.
                 host.bringToFront()
@@ -144,6 +167,7 @@ private struct BackupExportView: View {
 
 private struct QRExportView: View {
     @Environment(AppModel.self) private var model
+    let allowPartial: Bool
     let close: () -> Void
 
     @State private var export: GoogleMigration.Export?
@@ -176,7 +200,7 @@ private struct QRExportView: View {
             .padding(.vertical, 12)
             .frame(maxWidth: .infinity, alignment: .leading)
             .themeGroup()
-            NoticeText("Anyone who sees or photographs these codes can copy your accounts. Show them only to your own phone.")
+            NoticeText("Stop screen sharing and recording before showing these codes. Anyone who sees them can copy your accounts.")
             if let export, export.codes.isEmpty {
                 NoticeText("None of your accounts can be shown as QR codes.", color: Theme.danger)
                 skippedList(export.skipped)
@@ -203,6 +227,7 @@ private struct QRExportView: View {
                 }
             }
             QRCodeImage(payload: export.codes[page])
+                .id(page) // retire the previous protected frame before showing the next
                 .frame(maxWidth: .infinity)
             if !export.skipped.isEmpty {
                 NoticeText("\(export.skipped.count) accounts aren’t included. Add them on your phone by hand.")
@@ -258,7 +283,7 @@ private struct QRExportView: View {
         Task {
             defer { working = false }
             do {
-                let made = try await model.makeGoogleExport()
+                let made = try await model.makeGoogleExport(allowPartial: allowPartial)
                 // The Touch ID prompt hands focus to the previous app; come back
                 // so the codes aren't shown in a window hidden behind it.
                 host.bringToFront()
@@ -287,17 +312,21 @@ private struct QRExportView: View {
 }
 
 /// Renders a QR code from raw payload bytes, without going through a `String`.
-private struct QRCodeImage: View {
+struct QRCodeImage: View {
     let payload: Data
     @State private var image: CGImage?
+    @State private var failed = false
 
     var body: some View {
         Group {
-            if let image {
-                Image(decorative: image, scale: 1)
-                    .interpolation(.none)
-                    .resizable()
-                    .scaledToFit()
+            if let image, !failed {
+                ProtectedImage(image: image) { failed = true }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Transfer QR code")
+            } else if failed {
+                Text("This QR code couldn’t be displayed. Use an encrypted backup instead.")
+                    .foregroundStyle(.black)
+                    .padding()
             } else {
                 Color.clear
             }
@@ -306,8 +335,10 @@ private struct QRCodeImage: View {
         .padding(14)
         // Phone cameras need dark modules on a light background, whatever the theme.
         .background(.white, in: .rect(cornerRadius: Theme.radius(10)))
-        .accessibilityLabel("Transfer QR code")
-        .task(id: payload) { image = Self.render(payload) }
+        .task(id: payload) {
+            image = Self.render(payload)
+            failed = image == nil
+        }
         .onDisappear { image = nil }
     }
 

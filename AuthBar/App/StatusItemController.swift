@@ -89,7 +89,7 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
         popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
         tintPopoverChrome()
         guard let window = popover.contentViewController?.view.window else { return }
-        window.sharingType = .none // keep codes out of screen capture
+        window.sharingType = .none // best effort only, see docs/SECURITY.md
         // After a Touch ID prompt focus may have gone back to the previous app;
         // take it back so search gets typing right away.
         window.bringToFront()

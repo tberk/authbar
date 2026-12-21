@@ -1067,34 +1067,6 @@
         }
       }
     },
-    "Anyone who sees or photographs these codes can copy your accounts. Show them only to your own phone." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wer diese Codes sieht oder fotografiert, kann deine Konten kopieren. Zeige sie nur deinem eigenen Smartphone."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "これらのコードを見たり撮影したりした人は、誰でもアカウントを複製できます。自分のスマートフォンにだけ見せてください。"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bu kodları gören veya fotoğrafını çeken herkes hesaplarınızı kopyalayabilir. Kodları yalnızca kendi telefonunuza gösterin."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "任何看到或拍下这些二维码的人都能复制你的账户。请只向你自己的手机出示。"
-          }
-        }
-      }
-    },
     "Appearance" : {
       "localizations" : {
         "de" : {
@@ -1260,6 +1232,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AuthBar 无法找回忘记的密码短语。没有它，备份将无法打开。"
+          }
+        }
+      }
+    },
+    "AuthBar couldn’t read all accounts from the Keychain." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar konnte nicht alle Konten aus dem Schlüsselbund lesen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーチェーンから一部のアカウントを読み込めませんでした。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar tüm hesapları Anahtar Zinciri’nden okuyamadı."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar 未能从钥匙串中读取所有账户。"
           }
         }
       }
@@ -2544,6 +2544,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "导出加密备份"
+          }
+        }
+      }
+    },
+    "Export Readable Accounts Only" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur lesbare Konten exportieren"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込めたアカウントのみ書き出す"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca Okunabilen Hesapları Dışa Aktar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅导出可读取的账户"
           }
         }
       }
@@ -5134,6 +5162,34 @@
         }
       }
     },
+    "Retry" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再試行"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden Dene"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重试"
+          }
+        }
+      }
+    },
     "Review Now" : {
       "localizations" : {
         "de" : {
@@ -5973,6 +6029,34 @@
         }
       }
     },
+    "Stop screen sharing and recording before showing these codes. Anyone who sees them can copy your accounts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beende die Bildschirmfreigabe und -aufnahme, bevor du diese Codes anzeigst. Wer sie sieht, kann deine Konten kopieren."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コードを表示する前に画面共有と画面収録を停止してください。コードを見た人は誰でもアカウントをコピーできます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu kodları göstermeden önce ekran paylaşımını ve kaydını durdurun. Kodları gören herkes hesaplarınızı kopyalayabilir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示这些二维码前，请停止屏幕共享和录制。任何看到二维码的人都能复制你的账户。"
+          }
+        }
+      }
+    },
     "Synthwave" : {
       "comment" : "Theme name.",
       "localizations" : {
@@ -6223,6 +6307,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法加密备份。"
+          }
+        }
+      }
+    },
+    "The backup exceeds the 4 MB limit." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Backup überschreitet die Grenze von 4 MB."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バックアップが上限の4 MBを超えています。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yedek, 4 MB sınırını aşıyor."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "备份超出了 4 MB 的大小限制。"
           }
         }
       }
@@ -6587,6 +6699,118 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "主题"
+          }
+        }
+      }
+    },
+    "These accounts are too large for one QR transfer. Use an encrypted backup instead." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Konten sind für eine einzelne QR-Übertragung zu groß. Verwende stattdessen ein verschlüsseltes Backup."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一度にQRコードで転送できるサイズを超えています。暗号化したバックアップを使用してください。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu hesaplar tek seferde QR koduyla aktarılamayacak kadar büyük. Bunun yerine şifreli bir yedek kullanın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这些账户的数据量超出了一次二维码传输的上限。请改用加密备份。"
+          }
+        }
+      }
+    },
+    "This account is too large for a QR code." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Konto ist zu groß für einen QR-Code."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このアカウントはサイズが大きすぎてQRコードに収まりません。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu hesap bir QR koduna sığmayacak kadar büyük."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此账户的数据量超出单个二维码的容量。"
+          }
+        }
+      }
+    },
+    "This export will omit unreadable accounts. Keep any earlier backups." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht lesbare Konten werden beim Export ausgelassen. Bewahre frühere Backups auf."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込めないアカウントは書き出されません。以前のバックアップは保管しておいてください。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Okunamayan hesaplar dışa aktarılmayacak. Önceki yedeklerinizi saklayın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此次导出将跳过无法读取的账户。请保留之前的备份。"
+          }
+        }
+      }
+    },
+    "This QR code couldn’t be displayed. Use an encrypted backup instead." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser QR-Code konnte nicht angezeigt werden. Verwende stattdessen ein verschlüsseltes Backup."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このQRコードを表示できませんでした。暗号化したバックアップを使用してください。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu QR kodu gösterilemedi. Bunun yerine şifreli bir yedek kullanın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法显示此二维码。请改用加密备份。"
           }
         }
       }

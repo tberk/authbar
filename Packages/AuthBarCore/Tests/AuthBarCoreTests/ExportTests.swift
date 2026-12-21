@@ -92,7 +92,7 @@ struct GoogleExportTests {
             entry("GitHub", "me@example.com"),
             entry("AWS", "root", parameters: OTPParameters(algorithm: .sha256, digits: 8, period: 30)),
         ]
-        let export = GoogleMigration.export(entries, batchID: 7)
+        let export = try GoogleMigration.export(entries, batchID: 7)
         #expect(export.skipped.isEmpty)
         #expect(export.codes.count == 1)
 
@@ -108,15 +108,15 @@ struct GoogleExportTests {
         }
     }
 
-    @Test func skipsNonStandardPeriods() {
-        let export = GoogleMigration.export([entry("A", "a"), entry("B", "b", parameters: OTPParameters(period: 60))])
+    @Test func skipsNonStandardPeriods() throws {
+        let export = try GoogleMigration.export([entry("A", "a"), entry("B", "b", parameters: OTPParameters(period: 60))])
         #expect(export.skipped.map(\.label) == ["B (b)"])
         #expect(export.skipped.map(\.reason) == [.periodNotExportable(seconds: 60)])
     }
 
     @Test func splitsIntoBatchesThatReassemble() throws {
         let entries = (0..<23).map { entry("Issuer \($0)", "user\($0)@example.com") }
-        let export = GoogleMigration.export(entries)
+        let export = try GoogleMigration.export(entries)
         #expect(export.codes.count == 3)
 
         var session = MigrationSession()
@@ -125,5 +125,106 @@ struct GoogleExportTests {
         }
         #expect(session.isComplete)
         #expect(Set(session.candidates.map(\.issuer)) == Set(entries.map(\.account.issuer)))
+    }
+}
+
+extension BackupTests {
+    @Test func enforcesSizeOnReadAndWrite() throws {
+        let over = Data(repeating: 0, count: Backup.maxFileSize + 1)
+        #expect(throws: Backup.Error.tooLarge) { try Backup.validateHeader(over) }
+        #expect(throws: Backup.Error.tooLarge) { try Backup.decrypt(over, passphrase: passphrase) }
+        #expect(throws: Backup.Error.notABackup) { try Backup.validateHeader(over.dropLast()) }
+        // Check both the raw input bound and the final JSON/base64 expansion.
+        for size in [Backup.maxFileSize + 1, Backup.maxFileSize * 3 / 4] {
+            let item = entry("Example", String(repeating: "a", count: size))
+            #expect(throws: Backup.Error.tooLarge) {
+                try Backup.encrypt([item], passphrase: passphrase, iterations: fastIterations)
+            }
+        }
+    }
+
+    @Test func neverWritesAnEntryThatRestoreWouldSkip() {
+        let invalid = [entry("A", "user", secret: []), entry("B", "user", parameters: .init(digits: 7)),
+                       entry("C", "user", parameters: .init(period: -1))]
+        for item in invalid {
+            #expect(throws: Backup.Error.invalidContents) {
+                try Backup.encrypt([entry("Valid", ""), item], passphrase: passphrase, iterations: fastIterations)
+            }
+        }
+    }
+
+    @Test func rejectsUnimportableIterationCountsOnWrite() {
+        for iterations in [-1, 99_999, 10_000_001, Int.max] {
+            #expect(throws: Backup.Error.invalidContents) {
+                try Backup.encrypt([], passphrase: passphrase, iterations: iterations)
+            }
+        }
+    }
+
+    @Test func preservesPinnedAndHomeOrderIndependently() throws {
+        let entries = [entry("D", "", pinned: true, index: 9), entry("B", "", pinned: true, index: 4),
+                       entry("A", "", index: 2), entry("C", "", index: 7)]
+        let file = try Backup.encrypt(entries, passphrase: passphrase, iterations: fastIterations)
+        let candidates = try Backup.decrypt(file, passphrase: passphrase).candidates
+        let existing = Account(issuer: "Existing", name: "", isPinned: true, sortIndex: 5, pinIndex: 10)
+        let restored = AccountList.imported(candidates, after: [existing])
+        #expect(AccountList.sorted([existing] + restored).map(\.issuer) == ["Existing", "D", "B", "A", "C"])
+        let unpinned = restored.map { $0.isPinned ? AccountList.togglingPin($0, in: restored) : $0 }
+        #expect(AccountList.sorted(unpinned).map(\.issuer) == ["A", "B", "C", "D"])
+        #expect(unpinned.map(\.sortIndex).sorted() == [6, 7, 8, 9])
+    }
+
+    @Test func oldBackupsUseFileOrderAndUntrustedRanksAreRebased() throws {
+        var old = ProtobufWriter()
+        old.field(1, bytes: [1, 2, 3])
+        old.field(7, varint: 1)
+        let first = try Backup.decodeEntry(old.bytes[...]).get()
+        #expect(first.homeOrder == nil)
+        #expect(first.isPinned)
+        let second = try Backup.decodeEntry(old.bytes[...]).get()
+        #expect(AccountList.imported([first, second], after: []).map(\.sortIndex) == [0, 1])
+        old.field(8, varint: UInt64.max)
+        let last = try Backup.decodeEntry(old.bytes[...]).get()
+        #expect(AccountList.imported([last, first], after: []).map(\.sortIndex) == [1, 0])
+    }
+}
+
+extension GoogleExportTests {
+    @Test func rejectsMorePagesThanCanBeImported() throws {
+        let pages = GoogleMigration.maxBatchSize
+        let count = pages * GoogleMigration.maxEntriesPerCode
+        let entries = (0..<count).map { entry("Service", "user\($0)") }
+        let export = try GoogleMigration.export(entries)
+        #expect(export.codes.count == pages)
+        #expect(try GoogleMigration.parse(String(decoding: export.codes.last!, as: UTF8.self)).batchSize == pages)
+        #expect(throws: GoogleMigration.Error.transferTooLarge) {
+            try GoogleMigration.export(entries + [entry("Extra", "")])
+        }
+    }
+
+    @Test func reportsUnrenderableEntryAndKeepsOtherAccounts() throws {
+        let export = try GoogleMigration.export([entry("A", "user"), entry("B", String(repeating: "名", count: 800))])
+        #expect(export.skipped.map(\.reason) == [.tooLargeForQR])
+        #expect(export.codes.count == 1)
+        let batch = try GoogleMigration.parse(String(decoding: export.codes[0], as: UTF8.self))
+        #expect(batch.candidates.map(\.issuer) == ["A"])
+    }
+
+    @Test func limitsPercentEncodedSizeToo() {
+        let large = entry("Example", "user", secret: Array(repeating: 255, count: 800))
+        #expect(throws: GoogleMigration.Error.transferTooLarge) { try GoogleMigration.export([large]) }
+    }
+
+    @Test func codeSettingsArePartOfDuplicateIdentity() throws {
+        let entries = [entry("A", "user"), entry("a", "USER", parameters: .init(digits: 8)),
+                       entry("A", "user", parameters: .init(algorithm: .sha512)), entry("a", "user")]
+        let export = try GoogleMigration.export(entries)
+        var session = MigrationSession()
+        let batch = try GoogleMigration.parse(String(decoding: export.codes[0], as: UTF8.self))
+        #expect(session.add(batch) == .added)
+        #expect(session.candidates.map(\.parameters) == entries.prefix(3).map(\.account.parameters))
+        let candidate = try #require(session.candidates.first)
+        #expect(!candidate.matches(issuer: "A", name: "user", parameters: .init(period: 60)))
+        #expect(candidate.matches(issuer: "a", name: "USER", parameters: .standard))
     }
 }
