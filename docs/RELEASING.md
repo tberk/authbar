@@ -30,7 +30,8 @@ commit as `chore(release): v<version>`, then tag `v<version>`.
 GitHub release notes group Conventional Commits since the previous tag by
 type, including direct commits and commits from pull requests. The publisher
 skips merge commits and the version bump, links each change to its commit
-and credits contributors by GitHub account when available. Write commit
+and credits contributors by GitHub account when available. It omits the
+Contributors section when @tberk is the only contributor. Write commit
 subjects for readers of the changelog.
 
 ## Direct download (Developer ID, GitHub Releases, Homebrew)

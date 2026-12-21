@@ -122,6 +122,20 @@ cat > "$work/expected" <<'MARKDOWN'
 - Tuğberk Kılıç ([@tberk](https://github.com/tberk))
 MARKDOWN
 diff -u "$work/expected" "$work/result"
+# The maintainer alone needs no credits section, even with an unlinked commit.
+sed -e '3d' -e '2s/"login":"tberk"/"login":null/' "$work/commits" |
+  "$work/notes" example/app v1.2.2 v1.2.3 > "$work/solo"
+grep -q 'Keep codes visible' "$work/solo"
+if grep -Eq 'Contributors|@tberk' "$work/solo"; then
+  echo "Unexpected credits for a maintainer-only release" >&2
+  exit 1
+fi
+# A single guest still gets credit, even if their display name matches.
+"$work/notes" example/app v1.2.2 v1.2.3 > "$work/guest" <<'JSON'
+{"sha":"abc1234abc","subject":"fix: keep codes visible","login":"guest","name":"Tugberk Kilic"}
+JSON
+grep -Fxq '### ❤️ Contributors' "$work/guest"
+grep -Fq '[@guest](https://github.com/guest)' "$work/guest"
 reject "$work/notes" example/app v1.2.2 v1.2.3 < /dev/null
 reject "$work/notes" example/app v1.2.2 v1.2.3 <<< 'invalid JSON'
 echo "Release note checks passed."

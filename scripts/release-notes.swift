@@ -27,6 +27,8 @@ let sections = [
 ]
 var groups: [String: [String]] = [:]
 var contributors: [String: String] = [:]
+let maintainer = "tberk"
+let maintainerNames = ["Tuğberk Kılıç", "Tugberk Kilic"]
 let decoder = JSONDecoder()
 while let line = readLine() {
     guard let commit = try? decoder.decode(Commit.self, from: Data(line.utf8)) else {
@@ -45,12 +47,14 @@ while let line = readLine() {
     let short = commit.sha.prefix(7)
     groups[section, default: []].append("- \(title) ([\(short)](\(repo)/commit/\(commit.sha)))")
 
-    if let login = commit.login {
-        // The maintainer's Git history has both ASCII and Turkish spellings.
-        let name = login == "tberk" ? "Tuğberk Kılıç" : commit.name
-        contributors[login] = "\(name) ([@\(login)](https://github.com/\(login)))"
+    // Prefer GitHub identity. Older unlinked commits use both spellings.
+    let login = commit.login?.lowercased()
+    if login == maintainer || (login == nil && maintainerNames.contains(commit.name)) {
+        contributors[maintainer] = "Tuğberk Kılıç ([@tberk](https://github.com/tberk))"
+    } else if let login {
+        contributors[login] = "\(commit.name) ([@\(login)](https://github.com/\(login)))"
     } else {
-        contributors[commit.name] = commit.name
+        contributors["name:\(commit.name)"] = commit.name
     }
 }
 guard !groups.isEmpty else { fail("No changes found between \(previous) and \(tag).") }
@@ -60,5 +64,7 @@ for (type, heading) in sections {
     print("\n### \(heading)\n")
     print(entries.joined(separator: "\n"))
 }
-print("\n### ❤️ Contributors\n")
-for credit in contributors.values.sorted() { print("- " + credit) }
+if contributors.keys.contains(where: { $0 != maintainer }) {
+    print("\n### ❤️ Contributors\n")
+    for credit in contributors.values.sorted() { print("- " + credit) }
+}
