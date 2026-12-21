@@ -51,18 +51,31 @@ xcodegen generate --quiet
 
 echo "==> Testing"
 swift test --package-path Packages/AuthBarCore --quiet
+scripts/test-hosted.sh
 
 echo "==> Archiving AuthBar $VERSION ($MODE)"
 xcodebuild archive \
   -project AuthBar.xcodeproj -scheme AuthBar -configuration Release \
   -archivePath "$ARCHIVE" -destination 'generic/platform=macOS' \
   DEVELOPMENT_TEAM="$TEAM_ID" "${SIGN_ARGS[@]}" \
-  AUTHBAR_ENTITLEMENTS=AuthBar/AuthBar.Distribution.entitlements \
+  CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO AUTHBAR_ENTITLEMENTS=AuthBar/AuthBar.Distribution.entitlements \
   ${AUTH_ARGS[@]+"${AUTH_ARGS[@]}"}
 [[ -d "$ARCHIVE" ]] || { echo "Archive failed"; exit 1; }
 
-OPTIONS="$(mktemp -t authbar-export).plist"
+verify_app() {
+  local app="$1"
+  codesign --verify --deep --strict --verbose=2 "$app"
+  [[ "$(plutil -extract CFBundleIdentifier raw -o - "$app/Contents/Info.plist")" == "$BUNDLE_ID" ]] ||
+    { echo "Unexpected bundle identifier" >&2; exit 1; }
+  codesign -d --entitlements - --xml "$app" | swift scripts/check-release-entitlements.swift "$TEAM_ID" "$BUNDLE_ID"
+}
+
+# App Store export can upload immediately, so check the archive first.
+verify_app "$ARCHIVE/Products/Applications/AuthBar.app"
+
+OPTIONS="$(mktemp -t authbar-export)"
 trap 'rm -f "$OPTIONS"' EXIT
+plutil -create xml1 "$OPTIONS"
 if [[ "$MODE" == "developer-id" ]]; then
   METHOD=developer-id; DESTINATION=export
 else
@@ -92,10 +105,7 @@ fi
 
 APP="$EXPORT/AuthBar.app"
 echo "==> Verifying signature and entitlements"
-codesign --verify --deep --strict --verbose=2 "$APP"
-ENTITLEMENTS="$(codesign -d --entitlements - --xml "$APP" 2>/dev/null)"
-if grep -q "network" <<<"$ENTITLEMENTS"; then echo "Refusing to ship: network entitlement present"; exit 1; fi
-grep -q "get-task-allow" <<<"$ENTITLEMENTS" && { echo "Refusing to ship: get-task-allow present"; exit 1; }
+verify_app "$APP"
 
 notarize() {
   if [[ -n "${NOTARY_PROFILE:-}" ]]; then

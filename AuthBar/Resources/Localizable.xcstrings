@@ -1236,6 +1236,62 @@
         }
       }
     },
+    "AuthBar couldn’t copy the code to the clipboard. Try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar konnte den Code nicht in die Zwischenablage kopieren. Versuche es erneut."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar はコードをクリップボードにコピーできませんでした。もう一度お試しください。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar kodu panoya kopyalayamadı. Tekrar deneyin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar 无法将验证码拷贝到剪贴板。请重试。"
+          }
+        }
+      }
+    },
+    "AuthBar couldn’t set up Keychain protection. The account wasn’t saved." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar konnte den Schlüsselbundschutz nicht einrichten. Das Konto wurde nicht gesichert."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar はキーチェーンの保護を設定できませんでした。アカウントは保存されませんでした。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar, Anahtar Zinciri korumasını ayarlayamadı. Hesap kaydedilmedi."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar 无法设置钥匙串保护。账户未保存。"
+          }
+        }
+      }
+    },
     "AuthBar couldn’t read all accounts from the Keychain." : {
       "localizations" : {
         "de" : {

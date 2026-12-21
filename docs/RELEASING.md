@@ -4,6 +4,24 @@ Both channels ship the **same sandboxed target**, built with
 `AuthBar/AuthBar.Distribution.entitlements`. Signing identities and credentials
 never go in the repo; they come from your keychain or CI secrets.
 
+## Release checks
+
+Both release channels run the core and hosted macOS tests before archiving.
+The hosted tests use an ad-hoc Debug build, isolated Keychain items and a
+private clipboard so unattended runs don't need Touch ID.
+
+Before export or upload, the release script verifies the archive's signature,
+bundle ID, signing team and signed entitlements. It requires the sandbox,
+camera access, read/write access to user-selected files and a single private
+Keychain group matching the signed app ID. Additional sandbox permissions,
+network access and debugging entitlements stop the release. The Developer ID
+export is checked again after signing, before notarization.
+
+Run `scripts/test-release-checks.sh` to test these entitlement rules and CI
+profile cleanup locally with temporary fixtures. This needs no credentials.
+The CI job reuses an identical profile, rejects a conflicting one and removes
+only a profile it installed that is still the same file at cleanup.
+
 ## Version
 
 Bump `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` in `Config/Base.xcconfig`,
@@ -36,9 +54,9 @@ Locally `release.sh` uses automatic signing through your Xcode account. To sign
 the way CI does, pass `DEVELOPER_ID_PROFILE="AuthBar Developer ID"` (an installed
 Developer ID provisioning profile).
 
-`release.sh` runs the core tests, archives, exports with Developer ID, checks the
-entitlements, notarizes and staples both the app and the `.dmg`, runs a Gatekeeper
-assessment, and writes `dist/AuthBar-<version>.zip`, `.dmg` and `SHA256SUMS`.
+`release.sh` runs the release checks, exports with Developer ID, notarizes
+and staples both the app and the `.dmg`, runs a Gatekeeper assessment, and
+writes `dist/AuthBar-<version>.zip`, `.dmg` and `SHA256SUMS`.
 
 In CI, pushing a `v*` tag runs `.github/workflows/release.yml` with the secrets
 listed at the top of that file, on the `xcode-27` runner with Xcode 27.2. CI signs

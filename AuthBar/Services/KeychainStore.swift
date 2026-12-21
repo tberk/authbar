@@ -7,11 +7,14 @@ enum KeychainError: LocalizedError {
     case status(OSStatus)
     case locked
     case corruptItem
+    case protectionUnavailable
 
     var errorDescription: String? {
         switch self {
         case .locked: String(localized: "AuthBar is locked.")
         case .corruptItem: String(localized: "A stored account could not be read.")
+        case .protectionUnavailable:
+            String(localized: "AuthBar couldn’t set up Keychain protection. The account wasn’t saved.")
         case .status(let s): (SecCopyErrorMessageString(s, nil) as String?) ?? String(localized: "Keychain error \(s).")
         }
     }
@@ -28,13 +31,18 @@ enum KeychainError: LocalizedError {
 /// - There is deliberately no API that returns secrets in bulk or as text.
 final class KeychainStore: AccountStorage {
     private let service: String
+    private let createAccessControl: () -> SecAccessControl?
     /// Ad-hoc signed local builds lack the entitlement the data-protection
     /// keychain needs; they fall back to the (still sandbox-scoped, local-only)
     /// file-based keychain. Signed builds always use data protection.
     private(set) var useDataProtection = true
 
-    init(service: String = (Bundle.main.bundleIdentifier ?? "AuthBar") + ".totp") {
+    init(service: String = (Bundle.main.bundleIdentifier ?? "AuthBar") + ".totp",
+         createAccessControl: @escaping () -> SecAccessControl? = {
+             SecAccessControlCreateWithFlags(nil, kSecAttrAccessibleWhenUnlockedThisDeviceOnly, .userPresence, nil)
+         }) {
         self.service = service
+        self.createAccessControl = createAccessControl
     }
 
     // MARK: - Reading
@@ -50,7 +58,7 @@ final class KeychainStore: AccountStorage {
         query[kSecReturnAttributes as String] = true
 
         var result: CFTypeRef?
-        let status = try perform { SecItemCopyMatching(query.merging(self.dataProtectionAttribute) { $1 } as CFDictionary, &result) }
+        let status = perform { SecItemCopyMatching(query.merging(self.dataProtectionAttribute) { $1 } as CFDictionary, &result) }
         if status == errSecItemNotFound { return LoadResult() }
         try check(status)
 
@@ -83,7 +91,7 @@ final class KeychainStore: AccountStorage {
         query[kSecReturnData as String] = true
 
         var result: CFTypeRef?
-        let status = try perform { SecItemCopyMatching(query.merging(self.dataProtectionAttribute) { $1 } as CFDictionary, &result) }
+        let status = perform { SecItemCopyMatching(query.merging(self.dataProtectionAttribute) { $1 } as CFDictionary, &result) }
         switch status {
         case errSecSuccess: break
         case errSecInteractionNotAllowed, errSecAuthFailed, errSecUserCanceled: throw KeychainError.locked
@@ -107,8 +115,8 @@ final class KeychainStore: AccountStorage {
 
         let status = try perform {
             var attrs = attributes.merging(self.dataProtectionAttribute) { $1 }
-            if self.useDataProtection, let access = SecAccessControlCreateWithFlags(
-                nil, kSecAttrAccessibleWhenUnlockedThisDeviceOnly, .userPresence, nil) {
+            if self.useDataProtection {
+                guard let access = self.createAccessControl() else { throw KeychainError.protectionUnavailable }
                 attrs[kSecAttrAccessControl as String] = access
             } else {
                 attrs[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
@@ -123,7 +131,7 @@ final class KeychainStore: AccountStorage {
         var query = baseQuery(context: context)
         query[kSecAttrAccount as String] = account.id.uuidString
         let changes: [String: Any] = [kSecAttrGeneric as String: try JSONEncoder().encode(account)]
-        let status = try perform {
+        let status = perform {
             SecItemUpdate(query.merging(self.dataProtectionAttribute) { $1 } as CFDictionary, changes as CFDictionary)
         }
         try check(status)
@@ -132,7 +140,7 @@ final class KeychainStore: AccountStorage {
     func delete(id: UUID, context: LAContext) throws {
         var query = baseQuery(context: context)
         query[kSecAttrAccount as String] = id.uuidString
-        let status = try perform { SecItemDelete(query.merging(self.dataProtectionAttribute) { $1 } as CFDictionary) }
+        let status = perform { SecItemDelete(query.merging(self.dataProtectionAttribute) { $1 } as CFDictionary) }
         if status != errSecItemNotFound { try check(status) }
     }
 
@@ -151,13 +159,24 @@ final class KeychainStore: AccountStorage {
         useDataProtection ? [kSecUseDataProtectionKeychain as String: true] : [:]
     }
 
-    /// Runs a keychain call, switching to the file-based keychain once if the
-    /// build is not entitled to the data-protection keychain.
-    private func perform(_ call: () -> OSStatus) throws -> OSStatus {
-        let status = call()
-        if status == errSecMissingEntitlement, useDataProtection {
+    /// Never change stores on an entitlement error in a provisioned build.
+    /// A failed entitlement lookup must not authorize the local fallback either.
+    private static let allowsLoginKeychain: Bool = {
+        guard let task = SecTaskCreateFromSelf(nil) else { return false }
+        let values = SecTaskCopyValuesForEntitlements(task, ["keychain-access-groups"] as CFArray, nil)
+        return permitsLoginKeychain(entitlements: values as? [String: Any])
+    }()
+
+    static func permitsLoginKeychain(entitlements: [String: Any]?) -> Bool {
+        guard let entitlements else { return false }
+        return entitlements["keychain-access-groups"] == nil
+    }
+
+    private func perform(_ call: () throws -> OSStatus) rethrows -> OSStatus {
+        let status = try call()
+        if status == errSecMissingEntitlement, useDataProtection, Self.allowsLoginKeychain {
             useDataProtection = false
-            return call()
+            return try call()
         }
         return status
     }

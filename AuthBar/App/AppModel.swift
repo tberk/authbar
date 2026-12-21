@@ -303,7 +303,11 @@ final class AppModel {
         copyTask?.cancel()
         copyTask = Task {
             guard let code = await loadCode(for: account), !Task.isCancelled else { return }
-            clipboard.copy(code)
+            guard clipboard.copy(code) else {
+                copiedAccountID = nil
+                errorMessage = String(localized: "AuthBar couldn’t copy the code to the clipboard. Try again.")
+                return
+            }
             copiedAccountID = account.id
             onCopied()
         }

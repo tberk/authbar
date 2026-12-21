@@ -128,6 +128,35 @@ struct KeychainSessionTests {
         #expect(model.copiedAccountID == nil)
     }
 
+    @Test func failedClipboardWriteKeepsPanelOpenAndAllowsRetry() async throws {
+        let pb = NSPasteboard.withUniqueName()
+        defer { pb.releaseGlobally() }
+        var attempts = 0
+        let clipboard = Clipboard(pasteboard: pb) { board, item in
+            attempts += 1
+            return attempts > 1 && board.writeObjects([item])
+        }
+        let account = Account(issuer: "Sample", name: "work")
+        let model = AppModel(clipboard: clipboard, makeSession: {
+            KeychainSession(context: TestContext(), store: TestStore([account]))
+        })
+        #expect(await model.unlock())
+        defer { model.lock() }
+        model.surfaceDidAppear(isPanel: true)
+        model.copyCode(for: account) { Issue.record("Reported a failed write as copied") }
+        for _ in 0..<100 where model.errorMessage == nil { try await Task.sleep(for: .milliseconds(10)) }
+        #expect(model.errorMessage != nil)
+        #expect(model.copiedAccountID == nil)
+        #expect(pb.string(forType: .string) == nil)
+        model.errorMessage = nil
+        var copied = false
+        model.copyCode(for: account) { copied = true }
+        for _ in 0..<100 where !copied { try await Task.sleep(for: .milliseconds(10)) }
+        #expect(copied)
+        #expect(model.copiedAccountID == account.id)
+        #expect(model.errorMessage == nil)
+    }
+
     @Test func copiesCurrentCodeAndClearsCacheOnLock() async throws {
         let pb = NSPasteboard.withUniqueName()
         defer { pb.releaseGlobally() }
