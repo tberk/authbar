@@ -129,7 +129,7 @@ struct PanelView: View {
             .help("More")
             .accessibilityLabel("More")
         }
-        .padding(.leading, 10)
+        .padding(.leading, 12)
         .padding(.trailing, 8)
         .padding(.top, 10)
         .padding(.bottom, 8)
@@ -161,7 +161,7 @@ struct PanelView: View {
                 .id(model.keepOpenUntil) // Restart code loads when setup replaces the session.
                 .disabled(model.isEditingAccounts)
                 // Kept faint so the rows stay easy to read.
-                .background { ThemeBackdrop(intensity: 0.3, paused: !model.isPanelVisible) }
+                .background { ThemeBackdrop(intensity: Theme.backdrop?.contentIntensity ?? 0, paused: !model.isPanelVisible) }
         }
     }
 
@@ -202,7 +202,7 @@ struct PanelFooter: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .font(Theme.font(Theme.isMonospaced ? 11 : 11.5)) // monospaced runs wide, so it drops a full point
+            .font(Theme.font(11.5))
             .foregroundStyle(Theme.fg2)
             .lineLimit(1)
             .minimumScaleFactor(0.8) // a long translation shrinks a little before it is cut short
@@ -243,7 +243,7 @@ private struct LockedView: View {
                 .overlay { RoundedRectangle(cornerRadius: Theme.radius(14)).strokeBorder(Theme.edge) }
                 .accessibilityHidden(true)
             VStack(spacing: 5) {
-                Text("AuthBar is locked").font(Theme.font(15, weight: .semibold))
+                Text("AuthBar is locked").font(Theme.titleFont(15))
                 Text("Use Touch ID or your Mac password to see your codes.")
                     .font(Theme.font(12.5))
                     .foregroundStyle(Theme.fg2)
@@ -288,7 +288,7 @@ struct NoMatchesView: View {
                 .foregroundStyle(Theme.fg2)
                 .padding(.bottom, 6)
                 .accessibilityHidden(true)
-            Text("No matches").font(Theme.font(14, weight: .semibold))
+            Text("No matches").font(Theme.titleFont(14))
             Text("Nothing matches “\(query.trimmingCharacters(in: .whitespaces))”.")
                 .font(Theme.font(12.5))
                 .foregroundStyle(Theme.fg2)
@@ -304,7 +304,7 @@ struct EmptyStateView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             VStack(alignment: .leading, spacing: 6) {
-                Text("No accounts yet").font(Theme.font(15, weight: .semibold))
+                Text("No accounts yet").font(Theme.titleFont(15))
                 Text("Move your accounts over from Google Authenticator, or add one by QR code or setup key.")
                     .font(Theme.font(12.5))
                     .foregroundStyle(Theme.fg2)
@@ -354,15 +354,18 @@ private struct ActionRow: View {
                     Text(subtitle)
                         .font(Theme.font(11.5))
                         .foregroundStyle(prominent ? Theme.onAccent2 : Theme.fg2)
-                        .lineLimit(Theme.isMonospaced ? 2 : 1) // monospaced subtitles wrap
+                        .lineLimit(2) // some translations need a second line
                         .multilineTextAlignment(.leading)
                 }
                 Spacer(minLength: 0)
             }
             .foregroundStyle(prominent ? Theme.onAccent : Theme.fg)
             .padding(.horizontal, 12)
-            .frame(height: Theme.isMonospaced ? 64 : 56)
-            .background(prominent ? Theme.accent : Theme.surface, in: .rect(cornerRadius: Theme.radius(10)))
+            .padding(.vertical, 6)
+            .frame(minHeight: 56)
+            .background {
+                RoundedRectangle(cornerRadius: Theme.radius(10)).fill(prominent ? Theme.accent : Theme.surface).cardShadow()
+            }
             .overlay {
                 if !prominent { RoundedRectangle(cornerRadius: Theme.radius(10)).strokeBorder(Theme.line) }
             }

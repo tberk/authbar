@@ -18,7 +18,7 @@ struct AboutSettings: View {
                     .accessibilityHidden(true)
                 VStack(spacing: 3) {
                     // The app's name is the same in every language.
-                    Text(verbatim: "AuthBar").font(Theme.font(17, weight: .semibold))
+                    Text(verbatim: "AuthBar").font(Theme.titleFont(17))
                     if BuildInfo.isDevelopment {
                         Text("Development build", comment: "About pane: shown under the app name in local Debug builds.")
                             .font(Theme.font(11.5, weight: .semibold))
@@ -41,7 +41,7 @@ struct AboutSettings: View {
                         Text(Self.version).font(Theme.font(13).monospacedDigit()).foregroundStyle(Theme.fg2)
                     }
                     .padding(.horizontal, 12)
-                    .frame(height: 40)
+                    .frame(height: 44)
                     .accessibilityElement(children: .combine)
                     ThemeDivider()
                     LinkRow(label: "Website", url: AppLinks.website)
@@ -98,7 +98,7 @@ private struct LinkRow: View {
             .accessibilityValue(Text(verbatim: Self.address(of: url)))
         }
         .padding(.horizontal, 12)
-        .frame(height: 40)
+        .frame(height: 44)
     }
 
     /// The address without its scheme: "github.com/tberk/authbar".

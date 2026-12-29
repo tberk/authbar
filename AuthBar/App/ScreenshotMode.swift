@@ -8,6 +8,9 @@ import SwiftUI
 ///
 ///     AuthBar.app/Contents/MacOS/AuthBar -screenshots <output-directory>
 ///
+/// Add `-screenshotThemes matrix,amber` to render only some of the themes, and
+/// `-layout list` or `-density compact` for the other ways to list the accounts.
+///
 /// Run it through `scripts/screenshots.sh`, which builds an unsandboxed copy
 /// so the files can land in the repository.
 @MainActor
@@ -19,6 +22,16 @@ enum ScreenshotMode {
     }
 
     private static let scale: CGFloat = 2
+    private static let settingsSuite = "authbar.screenshots.\(ProcessInfo.processInfo.processIdentifier)"
+
+    /// Default settings of its own, so the images don't depend on the user's.
+    static func settings() -> AppSettings { AppSettings(defaults: UserDefaults(suiteName: settingsSuite)!) }
+
+    /// Every theme, or those named by `-screenshotThemes`. System would only repeat Light or Dark.
+    private static var themes: [AppTheme] {
+        let names = UserDefaults.standard.string(forKey: "screenshotThemes")?.split(separator: ",").map(String.init)
+        return AppTheme.allCases.filter { $0 != .system && names?.contains($0.rawValue) != false }
+    }
 
     static func run(model: AppModel, output: URL) async {
         try? FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
@@ -27,12 +40,9 @@ enum ScreenshotMode {
         let noAction = PanelActions(addAccount: { _ in }, openSettings: {}, exportAccounts: {}, startKeepOpen: {}, extendKeepOpen: {},
                                     lock: {}, unlock: {}, quit: {}, close: {})
 
-        let savedTheme = model.settings.theme
-        let savedPane = model.settings.settingsPane
-        // System would only repeat Light or Dark.
-        for theme in AppTheme.allCases where theme != .system {
-            // Codes are live; each theme waits for a fresh window so no countdown is caught expiring.
-            while !(25...29).contains(TOTP.secondsRemaining(at: .now, period: 30)) {
+        for theme in themes {
+            // Codes are live; each theme starts with enough time left that no countdown is caught expiring.
+            while !(10...29).contains(TOTP.secondsRemaining(at: .now, period: 30)) {
                 try? await Task.sleep(for: .milliseconds(250))
             }
             model.settings.theme = theme
@@ -84,8 +94,7 @@ enum ScreenshotMode {
                               to: output.appendingPathComponent("settings-\(pane.rawValue)-\(suffix).png"))
             }
         }
-        model.settings.theme = savedTheme
-        model.settings.settingsPane = savedPane
+        UserDefaults.standard.removePersistentDomain(forName: settingsSuite)
         print("Wrote screenshots to \(output.path)")
         NSApp.terminate(nil)
     }
@@ -105,11 +114,15 @@ enum ScreenshotMode {
         window.isReleasedWhenClosed = false
         window.setFrameOrigin(NSPoint(x: -20_000, y: -20_000))
         window.orderFrontRegardless()
-        if title != nil {
-            NSApp.activate(ignoringOtherApps: true)
-            window.makeKeyAndOrderFront(nil)
+        if title == nil {
+            try? await Task.sleep(for: .milliseconds(700))
+        } else if await !focus(window) {
+            print("\(url.lastPathComponent) shows an inactive window: another app kept the focus.")
         }
-        try? await Task.sleep(for: .milliseconds(700))
+        // Hiding the last window gives the focus back to another app, so the
+        // previous one stays until this one has it.
+        previousWindow?.orderOut(nil)
+        previousWindow = window
 
         let target = title == nil ? host.view : (window.contentView?.superview ?? host.view)
         target.layoutSubtreeIfNeeded()
@@ -128,7 +141,21 @@ enum ScreenshotMode {
         } catch {
             print("Could not write \(url.lastPathComponent): \(error.localizedDescription)")
         }
-        window.orderOut(nil)
+    }
+
+    private static var previousWindow: NSWindow?
+
+    /// Makes the window the active one and checks that it still is once its content has
+    /// settled, because an inactive window has grey buttons. Only one app has the focus,
+    /// so runs whose windows end up in the README or the App Store can't work side by side.
+    private static func focus(_ window: NSWindow) async -> Bool {
+        for _ in 0..<5 {
+            NSApp.activate(ignoringOtherApps: true)
+            window.makeKeyAndOrderFront(nil)
+            try? await Task.sleep(for: .milliseconds(700))
+            if NSApp.isActive, window.isKeyWindow { return true }
+        }
+        return false
     }
 
     // MARK: Demo data (random secrets, made-up account names)

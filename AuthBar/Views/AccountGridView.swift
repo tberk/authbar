@@ -3,7 +3,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 /// The panel's accounts as a grid of square tiles. A tile shows the account's
-/// monogram and title; hovering it swaps those for the code and countdown.
+/// monogram and title; hovering it swaps the monogram for the code and countdown.
 /// `menu` builds a tile's context menu, shared with the list layout.
 struct AccountGridView<Menu: View>: View {
     @Environment(AppModel.self) private var model
@@ -41,8 +41,8 @@ struct AccountGridView<Menu: View>: View {
                     }
                 }
             }
-            .padding(.horizontal, 8)
-            .padding(.bottom, 8)
+            .padding(.horizontal, 12) // in line with the search field and the bottom bar
+            .padding(.bottom, 12)
         }
         // A drag that ended outside the grid never reports back; don't let it linger.
         .onChange(of: model.isPanelVisible) {
@@ -153,8 +153,8 @@ private struct TileDropDelegate: DropDelegate {
     }
 }
 
-/// One account as a square. The title gives way to the code while the tile is
-/// hovered, or while it is the top search match.
+/// One account as a square. The monogram and account name give way to the code
+/// while the tile is hovered, or while it is the top search match.
 struct AccountTile: View {
     @Environment(AppModel.self) private var model
     let account: Account
@@ -166,8 +166,8 @@ struct AccountTile: View {
 
     private static let monogramSize: CGFloat = 26
     private static let monogramRadius: CGFloat = 7
-    private static let titleFontSize: CGFloat = 11
-    private static let subtitleFontSize: CGFloat = 9.5
+    private static let titleFontSize: CGFloat = 11.5
+    private static let subtitleFontSize: CGFloat = 10
 
     private var isCopied: Bool { model.copiedAccountID == account.id }
 
@@ -177,6 +177,8 @@ struct AccountTile: View {
         #endif
         return isHovered
     }
+
+    private var showsCode: Bool { !isCopied && (showsHover || isTopMatch) }
 
     /// The accent-filled tile: the hovered one, or the top match while
     /// searching, where a hovered tile only gets a wash (see `AccountRow`).
@@ -194,14 +196,19 @@ struct AccountTile: View {
         return Color.clear
             .aspectRatio(1, contentMode: .fit)
             .overlay {
-                VStack(spacing: 5) {
+                VStack(spacing: showsCode ? 3 : 5) {
                     if isCopied {
                         CopiedMark(size: Self.monogramSize, cornerRadius: Self.monogramRadius, fontSize: 12)
                         Text("Copied")
                             .font(Theme.font(Self.titleFontSize, weight: .semibold))
                             .foregroundStyle(Theme.ok)
-                    } else if showsHover || isTopMatch {
+                    } else if showsCode {
                         // Only these tiles compute a code and tick once a second.
+                        // The title stays, so it is clear whose code this is.
+                        Text(account.displayTitle)
+                            .font(Theme.font(10.5, weight: .medium))
+                            .foregroundStyle(isFilled ? Theme.onAccent2 : Theme.fg2)
+                            .lineLimit(1)
                         CodeView(account: account, onAccent: isFilled, stacked: true)
                     } else {
                         MonogramTile(title: account.displayTitle, size: Self.monogramSize,
@@ -211,6 +218,7 @@ struct AccountTile: View {
                                 .font(Theme.font(Self.titleFontSize, weight: .semibold))
                                 .foregroundStyle(Theme.fg)
                                 .lineLimit(1)
+                                .minimumScaleFactor(0.9)
                             // Usually cut short, but enough to tell apart two
                             // accounts at the same issuer; the tooltip has it in full.
                             if !account.displaySubtitle.isEmpty {
@@ -225,7 +233,7 @@ struct AccountTile: View {
                 }
                 .padding(.horizontal, 5)
             }
-            .background { shape.fill(Theme.surface).overlay { shape.fill(fill) }.themeGlow(isFilled, radius: 6) }
+            .background { shape.fill(Theme.surface).cardShadow().overlay { shape.fill(fill) }.themeGlow(isFilled, radius: 6) }
             .overlay {
                 if isDropTarget {
                     shape.strokeBorder(Theme.accentText, lineWidth: 2)

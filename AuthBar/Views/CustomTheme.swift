@@ -9,8 +9,9 @@ import AppKit
 struct CustomTheme: Sendable {
     /// The AppKit appearance behind it, for menus, alerts and system controls.
     let isDark: Bool
-    /// Sets all text in the system monospaced face, half a point smaller.
-    var isMonospaced = false
+    /// Sets headings and initials in the system monospaced face, like the codes. Labels and
+    /// notes keep the system font: monospaced, they are hard to read at these sizes.
+    var monospacesTitles = false
     /// The largest corner radius, for a squarer look. `nil` keeps the standard corners.
     var cornerCap: CGFloat?
     /// Drops the soft shadows and outlines the switch instead.
@@ -151,105 +152,106 @@ extension CustomTheme {
 }
 
 extension CustomTheme {
-    /// Phosphor green on near-black, monospaced, squarer corners, over digital rain.
-    /// The codes and the selected account glow like a lit tube, and the selection
-    /// is outlined, so the only solid green is a button or a switch.
+    /// Phosphor green on a dark green-grey with monospaced titles, over digital rain.
+    /// The codes and the selected account glow softly, and the selection is
+    /// outlined, so the only solid green is a button or a switch.
     static let matrix = CustomTheme(
         isDark: true,
-        isMonospaced: true,
-        cornerCap: 3,
+        monospacesTitles: true,
+        cornerCap: 6,
         isFlat: true,
         capitalizesHeadings: true,
         hasUniformTiles: true,
         searchPrompt: ">",
         backdrop: .rain,
-        glow: ThemeColor(0x00FF41, 0.45),
+        glow: ThemeColor(0x3FE07A, 0.28),
         outlinesSelection: true,
         menuBarTint: MenuBarTint(light: [0x0B7A2C], dark: [0x2EFF62]),
         palette: ThemePalette(
-            panel: 0x020703,
-            window: 0x020703,
-            surface: 0x061209,
-            field: 0x08160C,
-            fieldEdge: 0x16502A,
-            switchOff: 0x08160C,
-            line: 0x0F3018,
-            edge: 0x16502A,
-            hover: ThemeColor(0x00FF41, 0.08),
-            // Pale like the leading glyph of a rain column, with the trail's green below it.
-            fg: 0xCCFFD8,
-            fg2: 0x4CC46A,
-            accent: 0x00E83E,
-            onAccent: 0x011A07,
-            onAccent2: 0x043A12,
+            panel: 0x0A110D,
+            window: 0x080E0A,
+            surface: 0x111B15,
+            field: 0x131F18,
+            fieldEdge: 0x24402F,
+            switchOff: 0x16231B,
+            line: 0x1D3225,
+            edge: 0x2E523B,
+            hover: ThemeColor(0x5BEB8C, 0.08),
+            // Nearly white with a hint of green: small text in a saturated green is tiring to read.
+            fg: 0xE4F5E9,
+            fg2: 0x93BFA1,
+            accent: 0x3FD873,
+            onAccent: 0x04190B,
+            onAccent2: 0x0B3A1C,
             onAccentWash: ThemeColor(0x000000, 0.16),
             onAccentTrack: ThemeColor(0x000000, 0.20),
-            accentText: 0x2EFF62,
-            focus: ThemeColor(0x00FF41, 0.25),
-            segOn: 0x00E83E,
-            segOnFg: 0x011A07,
-            button: ThemeColor(0x000000, 0),
-            buttonEdge: 0x1E7A3C,
-            warn: 0xFFD24A,
+            accentText: 0x5BEB8C,
+            focus: ThemeColor(0x5BEB8C, 0.25),
+            segOn: 0x23573A,
+            segOnFg: 0xE9FFF0,
+            button: 0x17251C,
+            buttonEdge: 0x315840,
+            warn: 0xF5CF6B,
             onWarn: 0x2A2408,
-            warnSoft: 0x2A2408,
-            ok: 0x8CFFAA,
-            okSoft: 0x0B2B15,
-            expiring: 0xFFD24A,
-            danger: 0xFF7A7A,
+            warnSoft: 0x2A2510,
+            ok: 0x9AF5B6,
+            okSoft: 0x14331F,
+            expiring: 0xF5CF6B,
+            danger: 0xFF8A8A,
             camera: 0x000000,
-            viewfinder: 0x00FF41
+            viewfinder: 0x5BEB8C
         )
     )
 }
 
 extension CustomTheme {
-    /// An amber phosphor monitor: one warm hue on near-black, monospaced, with a faint glow.
+    /// An amber phosphor monitor: one warm hue on dark brown with monospaced titles and a faint glow.
     static let amber = CustomTheme(
         isDark: true,
-        isMonospaced: true,
-        cornerCap: 2,
+        monospacesTitles: true,
+        cornerCap: 5,
         isFlat: true,
         capitalizesHeadings: true,
         hasUniformTiles: true,
         searchPrompt: "$",
         backdrop: .scanlines,
-        glow: ThemeColor(0xFFB000, 0.55),
+        glow: ThemeColor(0xFFB000, 0.28),
+        outlinesSelection: true,
         countdown: .segments,
         menuBarTint: MenuBarTint(light: [0x8F5300], dark: [0xFFB000]),
         palette: ThemePalette(
-            panel: 0x0D0803,
-            window: 0x0D0803,
-            surface: 0x160E05,
-            field: 0x1A1106,
-            fieldEdge: 0x5A3A0C,
-            switchOff: 0x1A1106,
-            line: 0x3A2608,
-            edge: 0x5A3A0C,
-            hover: ThemeColor(0xFFB000, 0.10),
-            fg: 0xFFD08A,
-            fg2: 0xC08430,
-            accent: 0xFFB000,
-            onAccent: 0x1F1300,
-            onAccent2: 0x4A2F00,
+            panel: 0x14100A,
+            window: 0x110D08,
+            surface: 0x1E1810,
+            field: 0x221B11,
+            fieldEdge: 0x453620,
+            switchOff: 0x2A2115,
+            line: 0x33291A,
+            edge: 0x5A4526,
+            hover: ThemeColor(0xFFC552, 0.08),
+            fg: 0xFBEBD0,
+            fg2: 0xC9AC7E,
+            accent: 0xF5B02E,
+            onAccent: 0x1F1400,
+            onAccent2: 0x4A3200,
             onAccentWash: ThemeColor(0x000000, 0.16),
             onAccentTrack: ThemeColor(0x000000, 0.20),
-            accentText: 0xFFBF3D,
-            focus: ThemeColor(0xFFB000, 0.25),
-            segOn: 0xFFB000,
-            segOnFg: 0x1F1300,
-            button: ThemeColor(0x000000, 0),
-            buttonEdge: 0x7A5010,
+            accentText: 0xFFC552,
+            focus: ThemeColor(0xFFC552, 0.25),
+            segOn: 0x5C4219,
+            segOnFg: 0xFFF3DC,
+            button: 0x2A2115,
+            buttonEdge: 0x5E4828,
             warn: 0xFFE27A,
             onWarn: 0x2A2005,
-            warnSoft: 0x2A2005,
+            warnSoft: 0x2E260F,
             ok: 0xFFE2A8,
-            okSoft: 0x33210A,
+            okSoft: 0x3A2A10,
             // Everything here is amber, so a code about to expire turns red instead.
-            expiring: 0xFF6A3D,
-            danger: 0xFF7A6B,
+            expiring: 0xFF8055,
+            danger: 0xFF8A7A,
             camera: 0x000000,
-            viewfinder: 0xFFB000
+            viewfinder: 0xFFC552
         )
     )
 

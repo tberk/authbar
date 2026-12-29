@@ -273,7 +273,7 @@ enum Theme {
 
     /// Custom themes bring their own accent and ignore the one picked in Settings.
     static var usesAccent: Bool { custom == nil }
-    static var isMonospaced: Bool { custom?.isMonospaced ?? false }
+    static var monospacesTitles: Bool { custom?.monospacesTitles ?? false }
     static var isFlat: Bool { custom?.isFlat ?? false }
     static var cornerCap: CGFloat? { custom?.cornerCap }
     static var capitalizesHeadings: Bool { custom?.capitalizesHeadings ?? false }
@@ -309,17 +309,21 @@ enum Theme {
     }
 
     /// The menu bar panel.
-    static var panelNS: NSColor { nsColor(light: rgb(0xF5F5F7), dark: rgb(0x252527), custom: \.panel) }
+    static var panelNS: NSColor { nsColor(light: rgb(0xF6F6F8), dark: rgb(0x17171A), custom: \.panel) }
 
     /// The Add Account, Export and Settings windows, a shade deeper than the panel.
-    static var windowNS: NSColor { nsColor(light: rgb(0xF0F0F2), dark: rgb(0x1E1E20), custom: \.window) }
+    static var windowNS: NSColor { nsColor(light: rgb(0xF2F2F5), dark: rgb(0x121214), custom: \.window) }
 
     static var panel: Color { Color(nsColor: panelNS) }
     static var window: Color { Color(nsColor: windowNS) }
     /// Grouped cards that sit on the panel or a window.
-    static var surface: Color { color(light: rgb(0xFFFFFF), dark: rgb(0x2C2C2F), custom: \.surface) }
+    static var surface: Color { color(light: rgb(0xFFFFFF), dark: rgb(0x222226), custom: \.surface) }
+    /// Lifts a card off the background in Light. Dark backgrounds swallow shadows, so there the surface does it.
+    static var cardShadow: Color {
+        custom == nil ? Color(nsColor: dynamic(light: rgb(0x000000, 0.07), dark: rgb(0x000000, 0))) : .clear
+    }
     /// Search field, segmented control track and other recessed controls.
-    static var field: Color { color(light: rgb(0x000000, 0.06), dark: rgb(0xFFFFFF, 0.08), custom: \.field) }
+    static var field: Color { color(light: rgb(0x000000, 0.055), dark: rgb(0xFFFFFF, 0.08), custom: \.field) }
     /// Track of a switch that is off.
     static var switchOff: Color { color(light: rgb(0x000000, 0.16), dark: rgb(0xFFFFFF, 0.2), custom: \.switchOff) }
     static var fieldEdge: Color { color(light: rgb(0x000000, 0), dark: rgb(0x000000, 0), custom: \.fieldEdge) }
@@ -331,7 +335,7 @@ enum Theme {
 
     static var fg: Color { Color(nsColor: fgNS) }
     static var fgNS: NSColor { nsColor(light: rgb(0x1D1D1F), dark: rgb(0xF5F5F7), custom: \.fg) }
-    static var fg2: Color { color(light: rgb(0x636366), dark: rgb(0xA8A8AD), custom: \.fg2) }
+    static var fg2: Color { color(light: rgb(0x58585D), dark: rgb(0xB0B0B6), custom: \.fg2) }
 
     /// Accent as a fill: the selected row and the default button.
     static var accent: Color {
@@ -354,7 +358,7 @@ enum Theme {
         return color(light: rgb(p.fillLight, 0.28), dark: rgb(p.textDark, 0.30), custom: \.focus)
     }
 
-    static var segOn: Color { color(light: rgb(0xFFFFFF), dark: rgb(0x5E5E63), custom: \.segOn) }
+    static var segOn: Color { color(light: rgb(0xFFFFFF), dark: rgb(0x505056), custom: \.segOn) }
     static var segOnFg: Color { color(light: rgb(0x1D1D1F), dark: rgb(0xFFFFFF), custom: \.segOnFg) }
     static var button: Color { color(light: rgb(0xFFFFFF), dark: rgb(0xFFFFFF, 0.10), custom: \.button) }
     static var buttonEdge: Color { color(light: rgb(0x000000, 0.14), dark: rgb(0xFFFFFF, 0.08), custom: \.buttonEdge) }
@@ -416,9 +420,9 @@ enum Theme {
         }
         let p = accentChoice.palette
         return switch theme {
-        case .system: (c(0xF5F5F7), c(0x252527), AnyShapeStyle(c(p.fillLight)), c(0x9A9AA0))
-        case .light: (c(0xF5F5F7), c(0xF5F5F7), AnyShapeStyle(c(p.fillLight)), c(0xC4C4CA))
-        default: (c(0x252527), c(0x252527), AnyShapeStyle(c(p.fillDark)), c(0x5A5A60))
+        case .system: (c(0xF6F6F8), c(0x17171A), AnyShapeStyle(c(p.fillLight)), c(0x9A9AA0))
+        case .light: (c(0xF6F6F8), c(0xF6F6F8), AnyShapeStyle(c(p.fillLight)), c(0xC4C4CA))
+        default: (c(0x17171A), c(0x17171A), AnyShapeStyle(c(p.fillDark)), c(0x5A5A60))
         }
     }
 
@@ -428,9 +432,12 @@ enum Theme {
         return Color(nsColor: dynamic(light: rgb(p.fillLight), dark: rgb(p.fillDark)))
     }
 
-    /// Text font. A monospaced theme sets everything in the system monospaced face, half a point smaller.
-    static func font(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
-        isMonospaced ? .system(size: size - 0.5, weight: weight, design: .monospaced) : .system(size: size, weight: weight)
+    /// Text font: the system font in every theme.
+    static func font(_ size: CGFloat, weight: Font.Weight = .regular) -> Font { .system(size: size, weight: weight) }
+
+    /// Headings and initials. Some custom themes set them in the monospaced face, half a point smaller.
+    static func titleFont(_ size: CGFloat, weight: Font.Weight = .semibold) -> Font {
+        monospacesTitles ? mono(size - 0.5, weight: weight) : font(size, weight: weight)
     }
 
     static func mono(_ size: CGFloat, weight: Font.Weight = .semibold) -> Font {
@@ -475,17 +482,22 @@ struct ThemeButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
 
     func makeBody(configuration: Configuration) -> some View {
+        // A disabled button drops its fill: faded, the label on it would be unreadable.
+        let isFilled = prominent && isEnabled
         configuration.label
             .font(Theme.font(13, weight: prominent ? .semibold : .regular))
-            .foregroundStyle(prominent ? (caution ? Theme.onWarn : Theme.onAccent) : Theme.fg)
+            .foregroundStyle(isFilled ? (caution ? Theme.onWarn : Theme.onAccent) : isEnabled ? Theme.fg : Theme.fg2)
             .padding(.horizontal, prominent ? 14 : 12)
             .frame(height: height)
-            .background(prominent ? (caution ? Theme.warn : Theme.accent) : Theme.button,
+            .background(isFilled ? (caution ? Theme.warn : Theme.accent) : isEnabled ? Theme.button : Theme.field,
                         in: .rect(cornerRadius: Theme.radius(7)))
             .overlay {
-                if !prominent { RoundedRectangle(cornerRadius: Theme.radius(7)).strokeBorder(Theme.buttonEdge) }
+                if !isFilled {
+                    RoundedRectangle(cornerRadius: Theme.radius(7))
+                        .strokeBorder(isEnabled ? Theme.buttonEdge : Theme.fieldEdge)
+                }
             }
-            .opacity(isEnabled ? (configuration.isPressed ? 0.75 : 1) : 0.4)
+            .opacity(configuration.isPressed ? 0.75 : 1)
             .contentShape(.rect(cornerRadius: Theme.radius(7)))
     }
 }
@@ -496,6 +508,11 @@ extension ButtonStyle where Self == ThemeButtonStyle {
     static var themeCaution: ThemeButtonStyle { ThemeButtonStyle(prominent: true, caution: true) }
     /// The smaller button at the end of a form row.
     static var themeRow: ThemeButtonStyle { ThemeButtonStyle(height: 26) }
+}
+
+/// Just the label. Unlike `.plain`, it leaves a disabled label alone, for controls that dim themselves.
+private struct BareButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View { configuration.label }
 }
 
 /// 30 pt square hit area for a header icon, with a hover wash.
@@ -564,7 +581,7 @@ struct SegmentedControl<Value: Hashable>: View {
                         }
                         .contentShape(.rect(cornerRadius: Theme.radius(5)))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(BareButtonStyle())
                 .accessibilityLabel(option.label)
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
@@ -575,10 +592,9 @@ struct SegmentedControl<Value: Hashable>: View {
     }
 
     /// A disabled control dims itself rather than being faded as a whole:
-    /// fading the selected segment's fill would leave its label, dark on a
-    /// bright fill in Matrix and Amber, dark on a dark fill.
+    /// fading the labels along with the fill behind them makes them unreadable.
     private func labelColor(isSelected: Bool) -> Color {
-        guard isEnabled else { return isSelected ? Theme.fg2 : Theme.fg2.opacity(0.6) }
+        guard isEnabled else { return isSelected ? Theme.fg2 : Theme.fg2.opacity(0.7) }
         return isSelected ? Theme.segOnFg : Theme.fg
     }
 }
@@ -643,7 +659,7 @@ struct FieldRow: View {
             .frame(maxWidth: .infinity)
             .overlay(alignment: .trailing) {
                 if text.isEmpty {
-                    Text(verbatim: placeholder).font(font).foregroundStyle(Theme.fg2).lineLimit(1)
+                    Text(verbatim: placeholder).font(font).foregroundStyle(Theme.fg2.opacity(0.7)).lineLimit(1)
                         .allowsHitTesting(false).accessibilityHidden(true)
                 }
             }
@@ -660,7 +676,7 @@ struct StepHeading: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
-            Text(title).font(Theme.font(17, weight: .semibold)).accessibilityAddTraits(.isHeader)
+            Text(title).font(Theme.titleFont(17)).accessibilityAddTraits(.isHeader)
             if let detail { Text(detail).font(Theme.font(12.5)).foregroundStyle(Theme.fg2).fixedSize(horizontal: false, vertical: true) }
         }
         .padding(.horizontal, 4)
@@ -681,8 +697,8 @@ struct SectionLabel: View {
             // Capitalised by the system for the user's language: Turkish, for
             // one, has its own capital of "i".
             .textCase(Theme.capitalizesHeadings ? .uppercase : nil)
-            .font(Theme.font(size, weight: .semibold))
-            .tracking(Theme.capitalizesHeadings ? 0.9 : 0)
+            .font(Theme.titleFont(size))
+            .tracking(Theme.capitalizesHeadings ? 0.6 : 0)
             .foregroundStyle(Theme.fg2)
             .accessibilityAddTraits(.isHeader)
     }
@@ -716,7 +732,7 @@ struct MonogramTile: View {
         let colors = Theme.tileColors(for: title)
         let radius = Theme.radius(cornerRadius)
         Text(title.trimmingCharacters(in: .whitespaces).prefix(1).uppercased())
-            .font(Theme.font(fontSize, weight: .semibold))
+            .font(Theme.titleFont(fontSize))
             .foregroundStyle(onAccent ? Theme.onAccent : colors.foreground)
             .frame(width: size, height: size)
             .background(onAccent ? Theme.onAccentWash : colors.background, in: .rect(cornerRadius: radius))
@@ -749,9 +765,12 @@ struct CopiedMark: View {
 extension View {
     /// Rounded card used to group related rows.
     func themeGroup() -> some View {
-        background(Theme.surface, in: .rect(cornerRadius: Theme.radius(10)))
+        background { RoundedRectangle(cornerRadius: Theme.radius(10)).fill(Theme.surface).cardShadow() }
             .overlay { RoundedRectangle(cornerRadius: Theme.radius(10)).strokeBorder(Theme.line) }
     }
+
+    /// The soft shadow under a card in Light.
+    func cardShadow() -> some View { shadow(color: Theme.cardShadow, radius: 1.5, y: 1) }
 
     func themeNote() -> some View {
         font(Theme.font(11.5))
@@ -769,23 +788,22 @@ extension View {
 }
 
 /// A 38×22 switch: accent track with a round white knob. Flat themes colour the
-/// knob from the palette and outline the track; a corner cap squares both.
+/// knob from the palette and outline the track.
 struct ThemeSwitchStyle: ToggleStyle {
     func makeBody(configuration: Configuration) -> some View {
         let isOn = configuration.isOn
         let knob: Color = Theme.isFlat ? (isOn ? Theme.onAccent : Theme.fg2) : .white
-        let trackRadius = Theme.radius(11)
         HStack(spacing: 16) {
             configuration.label
-            RoundedRectangle(cornerRadius: Theme.cornerCap == nil ? 9 : max(trackRadius - 1, 0))
+            Circle()
                 .fill(knob)
                 .shadow(color: .black.opacity(Theme.isFlat ? 0 : 0.25), radius: 1, y: 1)
                 .frame(width: 18, height: 18)
                 .padding(2)
                 .frame(width: 38, height: 22, alignment: isOn ? .trailing : .leading)
-                .background(isOn ? Theme.accent : Theme.switchOff, in: .rect(cornerRadius: trackRadius))
+                .background(isOn ? Theme.accent : Theme.switchOff, in: .capsule)
                 .overlay {
-                    if Theme.isFlat, !isOn { RoundedRectangle(cornerRadius: trackRadius).strokeBorder(Theme.edge) }
+                    if Theme.isFlat, !isOn { Capsule().strokeBorder(Theme.edge) }
                 }
                 .animation(.easeOut(duration: 0.15), value: isOn)
         }

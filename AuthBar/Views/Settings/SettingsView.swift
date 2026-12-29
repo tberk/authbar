@@ -122,14 +122,14 @@ private struct SettingsTab: View {
                     .frame(height: 22)
                     .accessibilityHidden(true)
                 Text(pane.title)
-                    .font(Theme.font(11, weight: isSelected ? .semibold : .regular))
+                    .font(Theme.font(11.5, weight: isSelected ? .semibold : .regular))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
             .foregroundStyle(isSelected ? Theme.accentStyle : AnyShapeStyle(Theme.fg2))
             .padding(.horizontal, 6)
             .padding(.vertical, 6)
-            .frame(minWidth: 68)
+            .frame(minWidth: 78) // equally wide, unless a translation needs more
             .background(isSelected ? Theme.field : isHovered ? Theme.hover : .clear,
                         in: .rect(cornerRadius: Theme.radius(8)))
             .overlay {

@@ -148,7 +148,7 @@ extension NSWindow {
               let label = titlebar.subviews.first(where: { $0.identifier == Self.centeredTitleID }) as? NSTextField
         else { return }
         label.stringValue = title
-        label.font = Theme.isMonospaced ? .monospacedSystemFont(ofSize: 12.5, weight: .semibold)
+        label.font = Theme.monospacesTitles ? .monospacedSystemFont(ofSize: 12.5, weight: .semibold)
                                         : .systemFont(ofSize: 13, weight: .semibold)
         label.textColor = Theme.fgNS
     }

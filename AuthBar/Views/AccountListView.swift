@@ -163,7 +163,12 @@ struct AccountRow: View {
         .padding(.horizontal, isCompact ? 6 : 8)
         .frame(height: density.rowHeight)
         .background {
-            RoundedRectangle(cornerRadius: Theme.radius(8)).fill(rowBackground).themeGlow(isFilled, radius: 6)
+            let shape = RoundedRectangle(cornerRadius: Theme.radius(8))
+            ZStack {
+                // Hides the backdrop: a digit of the Matrix rain must not fall next to a code.
+                if isSelected, Theme.backdrop != nil { shape.fill(Theme.panel) }
+                shape.fill(rowBackground).themeGlow(isFilled, radius: 6)
+            }
         }
         .overlay {
             let shape = RoundedRectangle(cornerRadius: Theme.radius(8))
@@ -340,7 +345,8 @@ struct CountdownSegments: View {
     let period: Int
     var onAccent = false
 
-    private static let count = 10
+    /// Few enough to leave room for the account name; five seconds each at the usual 30.
+    private static let count = 6
 
     var body: some View {
         let color = onAccent ? Theme.onAccent : remaining <= 5 ? Theme.expiring : Theme.accentText
@@ -351,7 +357,7 @@ struct CountdownSegments: View {
                 ForEach(0..<Self.count, id: \.self) { index in
                     Rectangle()
                         .fill(index < lit ? color : onAccent ? Theme.onAccentTrack : Theme.edge)
-                        .frame(width: 3, height: 9)
+                        .frame(width: 2.5, height: 9)
                 }
             }
             Text(verbatim: "\(remaining)")
