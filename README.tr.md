@@ -20,7 +20,6 @@
 
 <p align="center">
   <a href="https://github.com/tberk/authbar/releases/latest"><img src="https://img.shields.io/github/v/release/tberk/authbar?label=release" alt="Son sürüm"></a>
-  <a href="https://github.com/tberk/authbar/actions/workflows/ci.yml"><img src="https://github.com/tberk/authbar/actions/workflows/ci.yml/badge.svg" alt="CI durumu"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/tberk/authbar" alt="MIT lisansı"></a>
 </p>
 
@@ -115,6 +114,12 @@ Sonraki sürümler `brew upgrade` ile gelir.
 Şifrelenmiş bir `.authbar` yedeği oluşturun veya hesaplarınızı telefonunuzdaki
 Google Authenticator’a taşıyın; servislerinizin kurtarma kodlarını da güvenli
 bir yerde saklayın.
+
+## Geliştirme
+
+AuthBar’ın bakımını tek bir kişi yapar ve testleri birleştirmeden önce kendi
+Mac’inde çalıştırır. Pull request’ler için CI yoktur; bu yüzden lütfen bir tane
+açmadan önce [testleri](CONTRIBUTING.md#tests) çalıştırın.
 
 ## Lisans
 

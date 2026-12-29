@@ -20,7 +20,6 @@
 
 <p align="center">
   <a href="https://github.com/tberk/authbar/releases/latest"><img src="https://img.shields.io/github/v/release/tberk/authbar?label=release" alt="最新リリース"></a>
-  <a href="https://github.com/tberk/authbar/actions/workflows/ci.yml"><img src="https://github.com/tberk/authbar/actions/workflows/ci.yml/badge.svg" alt="CIの状況"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/tberk/authbar" alt="MITライセンス"></a>
 </p>
 
@@ -97,6 +96,10 @@ Homebrewから先にサードパーティのcaskを信頼するよう求めら�
 
 暗号化された`.authbar`バックアップを作成するか、アカウントをスマートフォンのGoogle
 Authenticatorに移し、各サービスの復旧コードを安全な場所に保管してください。
+
+## 開発
+
+AuthBarは1人でメンテナンスしており、テストはマージ前にローカルで実行しています。プルリクエストではCIが動作しないため、作成する前に[テスト](CONTRIBUTING.md#tests)を実行してください。
 
 ## ライセンス
 

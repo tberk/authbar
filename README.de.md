@@ -20,7 +20,6 @@
 
 <p align="center">
   <a href="https://github.com/tberk/authbar/releases/latest"><img src="https://img.shields.io/github/v/release/tberk/authbar?label=release" alt="Neueste Version"></a>
-  <a href="https://github.com/tberk/authbar/actions/workflows/ci.yml"><img src="https://github.com/tberk/authbar/actions/workflows/ci.yml/badge.svg" alt="CI-Status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/tberk/authbar" alt="MIT-Lizenz"></a>
 </p>
 
@@ -115,6 +114,12 @@ Versionen kommen mit `brew upgrade`.
 Erstelle ein verschlüsseltes `.authbar`-Backup oder übertrage deine Konten in
 Google Authenticator auf deinem Smartphone, und bewahre die
 Wiederherstellungscodes deiner Dienste an einem sicheren Ort auf.
+
+## Entwicklung
+
+AuthBar wird von einer Person gepflegt, die die Tests vor jedem Merge lokal
+ausführt. Für Pull Requests gibt es keine CI. Führe deshalb bitte
+[die Tests](CONTRIBUTING.md#tests) aus, bevor du einen öffnest.
 
 ## Lizenz
 

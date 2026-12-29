@@ -20,7 +20,6 @@
 
 <p align="center">
   <a href="https://github.com/tberk/authbar/releases/latest"><img src="https://img.shields.io/github/v/release/tberk/authbar?label=release" alt="最新版本"></a>
-  <a href="https://github.com/tberk/authbar/actions/workflows/ci.yml"><img src="https://github.com/tberk/authbar/actions/workflows/ci.yml/badge.svg" alt="CI 状态"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/tberk/authbar" alt="MIT 许可证"></a>
 </p>
 
@@ -98,6 +97,10 @@ brew install --cask tberk/tap/authbar
 
 请创建一份加密的 `.authbar` 备份，或把账户转移到手机上的 Google
 Authenticator，并把各项服务的恢复代码保存在安全的地方。
+
+## 开发
+
+AuthBar 由一人维护，合并前会在本地运行测试。拉取请求没有 CI，因此请在提交前先运行[测试](CONTRIBUTING.md#tests)。
 
 ## 许可证
 
