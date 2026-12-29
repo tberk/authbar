@@ -28,9 +28,9 @@ Security comes first, then performance.
   Keychain item, not in UserDefaults or files.
 - Secrets never leave the Keychain except through an export the user starts
   (below). There is no API that returns secrets as text.
-- For normal use, AuthBar fetches a secret for one code. For a confirmed
-  24-hour session it computes one bounded batch per account, as described
-  below. It immediately wipes each secret after computation
+- For normal use, AuthBar fetches a secret for one code. When a 24-hour
+  session starts or is extended, it computes one bounded batch per account, as
+  described below. It immediately wipes each secret after computation
   (`SensitiveBytes` zeroes with `memset_s` and HMAC keys use CryptoKit's
   `SymmetricKey`). Swift `String`s from QR payloads and the manual-entry field
   can't be reliably zeroed; they're dropped as soon as they're parsed.
@@ -83,14 +83,25 @@ them to another Mac. Export is the only way out, and it is deliberately narrow:
   The Settings window shows no secrets and does not hold the timer off.
   Changing the timeout counts time already spent idle and locks immediately
   if the new deadline has passed.
-- "Keep open for 24 hours" (Settings › Security) pauses that timeout for one
-  day. It is off by default, asks for a confirmation and then Touch ID / the
-  password even while unlocked, and is held only in memory: quitting ends it,
-  and so do Lock Now and fast user switching. While it runs, sleep, display
-  sleep, screen lock and the screensaver do not lock AuthBar.
-- After that fresh authentication, AuthBar prepares the codes whose periods
-  overlap the 24-hour window. New accounts get only the remaining time. Each
-  batch is sealed in memory with AES-GCM and a random, in-memory key. Display
+- "Keep open for 24 hours" (the bottom of the panel, or Settings › Security)
+  pauses that timeout for one day. It is off by default. Settings asks for a
+  confirmation each time, the panel shows a warning the first time.
+- Starting it asks for Touch ID / the password even while unlocked, unless
+  AuthBar was unlocked, or the mode confirmed, within the last 3 minutes. Then
+  the authenticated session is used again. Any lock, sleep, display sleep,
+  screen lock and the screensaver end those 3 minutes early, and skipping the
+  prompt doesn't renew them. If the Keychain refuses the earlier
+  authentication, AuthBar asks again. The trade-off: someone who reaches the
+  Mac within 3 minutes of an unlock, before AuthBar locks, can turn the mode on.
+- "Extend 24h" adds another day under the same rules. It is available once 24
+  hours or less are left, so there are never more than 48 hours left. If it
+  fails or is cancelled, the earlier deadline stays.
+- The mode is held only in memory: quitting ends it, and so do Lock Now and
+  fast user switching. While it runs, sleep, display sleep, screen lock and the
+  screensaver do not lock AuthBar.
+- Once authenticated, AuthBar prepares the codes whose periods overlap the
+  window, at most 48 hours. Extending prepares a new batch in place of the old
+  one. New accounts get only the remaining time. Each batch is sealed in memory with AES-GCM and a random, in-memory key. Display
   and copy can then use the current code without another Keychain read.
   Closing the panel clears displayed codes. Deleting an account drops its
   batch, and locking revokes access and drops all batches and keys.
@@ -100,9 +111,10 @@ them to another Mac. Export is the only way out, and it is deliberately narrow:
   Account management and exports still require Keychain access.
 - During setup, AuthBar blocks concurrent edits and imports and suspends the
   idle timer. Cancelling restores the original idle deadline. The session ends
-  at the earlier of the displayed deadline and 24 hours of elapsed time,
-  including sleep. A clock correction that leaves the prepared periods makes
-  the code unavailable until time returns to a covered period. Display and
+  at the earlier of the displayed deadline and the granted hours of elapsed
+  time, including sleep. An extension counts from the shorter of the two, so
+  changing the Mac's clock can't add up to more than 48 hours. A clock
+  correction that leaves the prepared periods makes the code unavailable until time returns to a covered period. Display and
   copy never fall back to reading the secret in this mode.
 - If Keychain authorization expires during account management, AuthBar asks
   for a fresh authentication and retries the rejected operation once.

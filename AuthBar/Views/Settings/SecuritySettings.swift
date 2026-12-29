@@ -20,16 +20,6 @@ struct SecuritySettings: View {
     }
 }
 
-/// "30 sec", "2 min" in the user's language: short enough for the choices to sit on the row.
-private func shortDuration(_ seconds: Int) -> String {
-    Duration.seconds(seconds).formatted(.units(allowed: [.minutes, .seconds], width: .abbreviated))
-}
-
-/// "14:32", or "2:32 PM" where the Mac uses the 12-hour clock.
-private func clockTime(_ date: Date) -> String {
-    date.formatted(date: .omitted, time: .shortened)
-}
-
 /// The Security group: the lock timeout, then "keep open for 24 hours" as a row,
 /// its inline confirmation, or its countdown while it runs.
 private struct SecurityGroup: View {
@@ -136,12 +126,9 @@ private struct KeepOpenCountdown: View {
                 }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text("\(Self.spoken(left)) left",
-                                         comment: "VoiceOver: the time left, such as “23 hours, 59 minutes left”."))
+                                         comment: "The time left, such as “6h 42m left” in the panel or “23 hours, 59 minutes left” in VoiceOver."))
                 HStack {
-                    // Whole sentences, so each language can place the day and the time itself.
-                    Text(KeepOpen.endsToday(deadline, now: timeline.date)
-                        ? "Locks today at \(clockTime(deadline))"
-                        : "Locks tomorrow at \(clockTime(deadline))")
+                    Text(KeepOpen.lockTime(deadline, now: timeline.date))
                         .font(Theme.font(12))
                         .foregroundStyle(Theme.fg2)
                     Spacer()

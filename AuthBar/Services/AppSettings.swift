@@ -74,6 +74,12 @@ final class AppSettings {
         return theme.custom?.menuBarTint ?? Theme.accentChoice.menuBarTint
     }
 
+    /// The panel warns once before "keep open" is first turned on from its bottom
+    /// bar. Settings has its own confirmation, shown every time.
+    var hasSeenKeepOpenWarning: Bool {
+        didSet { defaults.set(hasSeenKeepOpenWarning, forKey: "hasSeenKeepOpenWarning") }
+    }
+
     /// The Settings pane that was open last, shown again the next time.
     var settingsPane: SettingsPane {
         didSet { defaults.set(settingsPane.rawValue, forKey: "settingsPane") }
@@ -99,6 +105,7 @@ final class AppSettings {
         density = storedDensity
         menuBarIcon = defaults.string(forKey: "menuBarIcon").flatMap(MenuBarIcon.init) ?? .shield
         menuBarIconUsesColor = defaults.bool(forKey: "menuBarIconUsesColor")
+        hasSeenKeepOpenWarning = defaults.bool(forKey: "hasSeenKeepOpenWarning")
         settingsPane = defaults.string(forKey: "settingsPane").flatMap(SettingsPane.init) ?? .general
         launchAtLogin = SMAppService.mainApp.status == .enabled
         Theme.apply(storedTheme)

@@ -1,6 +1,7 @@
 import AppKit
 import AuthBarCore
 import SwiftUI
+import Synchronization
 import Testing
 @testable import AuthBar
 
@@ -29,7 +30,7 @@ struct SettingsWindowTests {
         model.surfaceDidAppear(isPanel: true)
         try #require(await model.loadCode(for: account) != nil)
         let actions = PanelActions(addAccount: { _ in }, openSettings: {}, exportAccounts: {},
-                                   lock: {}, unlock: {}, quit: {}, close: {})
+                                   startKeepOpen: {}, extendKeepOpen: {}, lock: {}, unlock: {}, quit: {}, close: {})
         for theme in AppTheme.allCases {
             Theme.apply(theme)
             let states = VStack(spacing: 10) {
@@ -65,6 +66,64 @@ struct SettingsWindowTests {
             view.cacheDisplay(in: view.bounds, to: bitmap)
             let data = try #require(bitmap.representation(using: .png, properties: [:]))
             Attachment.record(data, named: "keep-open-\(theme.rawValue).png")
+        }
+    }
+
+    /// Every state of the panel's bottom bar, in every theme. Attaches a picture
+    /// of each theme; run with `-testLanguage` to check a translation.
+    @Test func keepOpenBarFitsEveryTheme() async throws {
+        let saved = Theme.choice
+        defer { Theme.apply(saved) }
+        let actions = PanelActions(addAccount: { _ in }, openSettings: {}, exportAccounts: {},
+                                   startKeepOpen: {}, extendKeepOpen: {}, lock: {}, unlock: {}, quit: {}, close: {})
+        /// `hoursAgo` is when the window started, so the bar shows what is left today.
+        func model(hoursAgo: Double?, extended: Bool = false) async throws -> AppModel {
+            let offset = Mutex(-(hoursAgo ?? 0) * 3600)
+            let model = AppModel(now: { .now + .seconds(offset.withLock { $0 }) },
+                                 wallNow: { .now.addingTimeInterval(offset.withLock { $0 }) },
+                                 makeSession: { KeychainSession(context: TestContext(), store: TestStore()) })
+            model.surfaceDidAppear(isPanel: true)
+            try #require(await model.unlock())
+            if hoursAgo != nil { try #require(await model.startKeepOpen()) }
+            if extended { try #require(await model.extendKeepOpen()) }
+            offset.withLock { $0 = 0 }
+            return model
+        }
+        let idle = try await model(hoursAgo: nil)
+        let running = try await model(hoursAgo: 17.3)
+        let low = try await model(hoursAgo: 23.3)
+        let extended = try await model(hoursAgo: 0.2, extended: true)
+        defer { [idle, running, low, extended].forEach { $0.lock() } }
+        for theme in AppTheme.allCases {
+            Theme.apply(theme)
+            func bar(_ model: AppModel, isConfirming: Bool = false) -> some View {
+                KeepOpenBar(actions: actions, isConfirming: isConfirming)
+                    .modifier(PanelFooter())
+                    .frame(width: PanelView.size.width)
+                    .background(Theme.panel)
+                    .environment(model)
+            }
+            let view = NSHostingView(rootView: VStack(spacing: 8) {
+                bar(idle)
+                bar(idle, isConfirming: true)
+                bar(running)
+                bar(low)
+                bar(extended)
+            }.padding(8).background(.gray).tint(Theme.accent))
+            let window = NSWindow(contentRect: NSRect(origin: .zero, size: view.fittingSize),
+                                  styleMask: .borderless, backing: .buffered, defer: false)
+            window.isReleasedWhenClosed = false
+            window.contentView = view
+            window.setFrameOrigin(NSPoint(x: -20_000, y: -20_000))
+            window.orderFrontRegardless()
+            defer { window.close() }
+            try await Task.sleep(for: .milliseconds(100))
+            view.layoutSubtreeIfNeeded()
+            #expect(view.fittingSize == CGSize(width: PanelView.size.width + 16, height: 5 * 54 + 4 * 8 + 16))
+            let bitmap = try #require(view.bitmapImageRepForCachingDisplay(in: view.bounds))
+            view.cacheDisplay(in: view.bounds, to: bitmap)
+            let data = try #require(bitmap.representation(using: .png, properties: [:]))
+            Attachment.record(data, named: "keep-open-bar-\(theme.rawValue).png")
         }
     }
 

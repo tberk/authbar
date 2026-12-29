@@ -37,7 +37,7 @@
       }
     },
     "%@ left" : {
-      "comment" : "VoiceOver: the time left, such as “23 hours, 59 minutes left”.",
+      "comment" : "The time left, such as “6h 42m left” in the panel or “23 hours, 59 minutes left” in VoiceOver.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -763,6 +763,34 @@
         }
       }
     },
+    "Add 24 hours" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 Stunden hinzufügen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24時間追加"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 saat ekle"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "增加 24 小时"
+          }
+        }
+      }
+    },
     "Add account" : {
       "localizations" : {
         "de" : {
@@ -922,6 +950,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已添加 %1$lld 个，跳过 %2$lld 个重复项"
+          }
+        }
+      }
+    },
+    "Added 24h" : {
+      "comment" : "Shown for a moment in place of the “Extend 24h” button, once it has worked. Keep it short.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlängert"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "延長しました"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uzatıldı"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已延长"
           }
         }
       }
@@ -1091,6 +1148,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "另一项账户操作正在进行中。请稍后再试。"
+          }
+        }
+      }
+    },
+    "Anyone at this Mac can read your codes for 24 hours." : {
+      "comment" : "Warning at the bottom of the panel, beside the Cancel and “Keep open” buttons. Up to three short lines.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Codes sind hier 24 Std. für jeden lesbar."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24時間、このMacを使える人は誰でもコードを見ることができます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu Mac’i kullanan herkes 24 saat boyunca kodlarınızı okuyabilir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 小时内，任何能使用这台 Mac 的人都能看到你的验证码。"
           }
         }
       }
@@ -1824,64 +1910,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "30 秒后从剪贴板清除"
-          }
-        }
-      }
-    },
-    "Click a row to copy" : {
-      "comment" : "Hint at the bottom of the panel. Keep it short.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zum Kopieren Zeile anklicken"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "行をクリックしてコピー"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopyalamak için satıra tıklayın"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "点按一行即可拷贝"
-          }
-        }
-      }
-    },
-    "Click a tile to copy" : {
-      "comment" : "Hint at the bottom of the panel. Keep it short.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zum Kopieren Kachel anklicken"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "タイルをクリックしてコピー"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopyalamak için kutuya tıklayın"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "点按卡片即可拷贝"
           }
         }
       }
@@ -2773,6 +2801,35 @@
         }
       }
     },
+    "Extend 24h" : {
+      "comment" : "Button at the bottom of the panel that adds 24 hours to the time left. Keep it short.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+ 24 Std."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24時間延長"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 saat uzat"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "延长 24 小时"
+          }
+        }
+      }
+    },
     "Found %lld" : {
       "comment" : "Heading: how many accounts were found in what was scanned.",
       "localizations" : {
@@ -3311,6 +3368,35 @@
         }
       }
     },
+    "keep AuthBar open for another 24 hours" : {
+      "comment" : "Ends the system's Touch ID prompt, which starts “AuthBar is trying to”. Lowercase, no full stop.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "weitere 24 Stunden geöffnet bleiben"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBarをさらに24時間開いたままにする"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar’ı 24 saat daha açık tutma"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再保持打开 24 小时"
+          }
+        }
+      }
+    },
     "Keep AuthBar open until tomorrow at %@?" : {
       "comment" : "The placeholder is a time, such as 14:32.",
       "localizations" : {
@@ -3336,6 +3422,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "要让 AuthBar 保持打开到明天 %@ 吗？"
+          }
+        }
+      }
+    },
+    "Keep open" : {
+      "comment" : "Button (verb) that confirms keeping AuthBar open for 24 hours. Keep it short.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offen lassen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開いておく"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Açık tut"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保持打开"
+          }
+        }
+      }
+    },
+    "Keep open 24h" : {
+      "comment" : "Button at the bottom of the panel. Keep it short.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 Std. offen lassen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24時間開いておく"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 saat açık tut"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保持打开 24 小时"
           }
         }
       }
@@ -3449,6 +3593,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请将备份存放在安全的地方，例如外置硬盘或密码管理器。"
+          }
+        }
+      }
+    },
+    "Kept open" : {
+      "comment" : "Shown for a moment in place of the button that keeps AuthBar open for 24 hours, once it is on. Keep it short.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bleibt offen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オンにしました"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Açık tutuluyor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已保持打开"
           }
         }
       }
@@ -3913,6 +4086,70 @@
         }
       }
     },
+    "Locks %@ at %@" : {
+      "comment" : "The placeholders are a weekday and a time, such as “Locks Thursday at 14:32”.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sperrt am %1$@ um %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Locks %1$@ at %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@の%2$@にロック"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kilitlenme: %1$@ %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@ 锁定"
+          }
+        }
+      }
+    },
+    "Locks after %@" : {
+      "comment" : "Bottom of the panel, above “Once this panel closes”. The placeholder is a short time, such as “2 min”.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sperrt nach %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@後にロック"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sonra kilitlenir"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@后锁定"
+          }
+        }
+      }
+    },
     "Locks again on sleep, screen lock or user switch" : {
       "localizations" : {
         "de" : {
@@ -3959,7 +4196,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bugün saat %@ olunca kilitlenir"
+            "value" : "Kilitlenme: bugün %@"
           }
         },
         "zh-Hans" : {
@@ -3988,7 +4225,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yarın saat %@ olunca kilitlenir"
+            "value" : "Kilitlenme: yarın %@"
           }
         },
         "zh-Hans" : {
@@ -4705,6 +4942,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在手机上打开你的身份验证器 App"
+          }
+        }
+      }
+    },
+    "Once this panel closes" : {
+      "comment" : "Bottom of the panel, below “Locks after 2 min”. Keep it short.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach dem Schließen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このパネルを閉じたあと"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu panel kapandıktan sonra"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭此面板后"
           }
         }
       }
@@ -7884,6 +8150,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "网站"
+          }
+        }
+      }
+    },
+    "You can extend again once 24 hours or less are left." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst wieder verlängern, sobald höchstens 24 Stunden übrig sind."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "残り24時間以下になると、再び延長できます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 saat veya daha az kaldığında yeniden uzatabilirsiniz."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "剩余时间不超过 24 小时后，可再次延长。"
           }
         }
       }

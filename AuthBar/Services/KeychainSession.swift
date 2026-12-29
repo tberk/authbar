@@ -130,11 +130,21 @@ actor KeychainSession {
         }
     }
 
+    /// Starts or replaces the keep-open window. This may be the session already
+    /// in use, so a failure leaves its earlier window and codes as they were.
     func prepareKeepOpen(_ window: KeepOpenWindow) throws -> KeychainStore.LoadResult {
+        let previous = (window: self.window, codes: keptCodes)
         self.window = window
-        let result = try readAccounts()
-        try prepare(result.accounts, in: window)
-        return result
+        keptCodes = [:] // codes prepared for an earlier window end too soon
+        do {
+            let result = try readAccounts()
+            try prepare(result.accounts, in: window)
+            return result
+        } catch {
+            self.window = previous.window
+            keptCodes = previous.codes
+            throw error
+        }
     }
 
     /// Build the complete replacement before publishing it. A metadata retry

@@ -18,6 +18,11 @@ enum AuthReason {
                comment: "Ends the system's Touch ID prompt, which starts “AuthBar is trying to”. Lowercase, no full stop.")
     }
 
+    static var extendKeepOpen: String {
+        String(localized: "keep AuthBar open for another 24 hours",
+               comment: "Ends the system's Touch ID prompt, which starts “AuthBar is trying to”. Lowercase, no full stop.")
+    }
+
     static var manage: String {
         String(localized: "manage your authenticator accounts",
                comment: "Ends the system authentication prompt for account changes. Lowercase, no full stop.")
@@ -69,6 +74,12 @@ final class AppModel {
     var keepOpenError: String?
     private var keepOpenAttempt: KeychainSession?
     var isStartingKeepOpen: Bool { keepOpenAttempt != nil }
+
+    /// How long after Touch ID "keep open" can be started or extended without asking again.
+    static let authenticationGracePeriod: Duration = .seconds(3 * 60)
+    /// When the user last unlocked AuthBar or confirmed "keep open". Cleared by
+    /// any lock, and when the Mac sleeps or its screen locks.
+    @ObservationIgnored private var authenticatedAt: ContinuousClock.Instant?
 
     let settings: AppSettings
     private let now: @Sendable () -> ContinuousClock.Instant
@@ -166,6 +177,7 @@ final class AppModel {
         }
         // A lock or a newer unlock always wins, even while metadata is loading.
         guard session === attempt else { return false }
+        authenticatedAt = now()
         await reloadAccounts()
         guard session === attempt else { return false }
         guard !Task.isCancelled else { lock(); return false }
@@ -217,6 +229,7 @@ final class AppModel {
     func lock() {
         guard lockState != .locked else { return }
         cancelIdleTimer()
+        authenticatedAt = nil
         keepOpenTask?.cancel()
         keepOpenTask = nil
         window = nil
@@ -287,21 +300,41 @@ final class AppModel {
 
     // MARK: - Keep open
 
-    /// Keeps AuthBar unlocked for 24 hours instead of the usual timeout. Always
-    /// asks for Touch ID (or the Mac password) first, even while unlocked, so
-    /// nobody can switch it on at a Mac that was left open for a moment.
+    /// Keeps AuthBar unlocked for 24 hours instead of the usual timeout.
     /// It runs through sleep and screen lock; a user switch and Lock Now still
     /// lock, and end it.
     /// Returns false if authentication was cancelled or failed.
     @discardableResult
     func startKeepOpen() async -> Bool {
         enforceDeadline()
-        guard lockState != .unlocking, window == nil, !isStartingKeepOpen else { return false }
+        guard window == nil else { return false }
+        return await prepareKeepOpen(reason: AuthReason.keepOpen) { [now, wallNow] in
+            KeepOpenWindow(now: now, wallNow: wallNow)
+        }
+    }
+
+    /// Adds another 24 hours to a running window, never past `KeepOpen.limit`.
+    /// If it fails or is cancelled, the window keeps its earlier deadline.
+    @discardableResult
+    func extendKeepOpen() async -> Bool {
+        enforceDeadline()
+        guard canExtendKeepOpen else { return false }
+        return await prepareKeepOpen(reason: AuthReason.extendKeepOpen) { [weak self] in self?.window?.extended() }
+    }
+
+    var canExtendKeepOpen: Bool { window?.canExtend ?? false }
+
+    /// Asks for Touch ID (or the Mac password) even while unlocked, so nobody can
+    /// switch this on at a Mac that was left open. Only an authentication from
+    /// the last few minutes stands in for it. Once authenticated, `makeWindow`
+    /// says how long to stay open.
+    private func prepareKeepOpen(reason: String, makeWindow: () -> KeepOpenWindow?) async -> Bool {
+        guard lockState != .unlocking, !isStartingKeepOpen else { return false }
         guard !savingAccounts else { keepOpenError = AccountError.busy.localizedDescription; return false }
         keepOpenError = nil
         let previous = session
         if previous == nil { lockState = .unlocking }
-        let attempt = makeSession()
+        var attempt = makeSessionForKeepOpen(reusing: previous)
         keepOpenAttempt = attempt
         // Suspend the timer without resetting the idle interval. Cancelling
         // setup must not grant a new idle period.
@@ -313,20 +346,38 @@ final class AppModel {
                 if session !== attempt {
                     attempt.invalidate()
                     if previous == nil { lockState = .locked }
-                    armLockTimerIfIdle()
                 }
+                armLockTimerIfIdle() // does nothing while a window is running
             }
         }
         do {
-            try await attempt.authenticate(reason: AuthReason.keepOpen)
-            guard keepOpenAttempt === attempt else { return false }
-            let window = KeepOpenWindow(now: now, wallNow: wallNow)
-            let result = try await attempt.prepareKeepOpen(window)
-            try Task.checkCancellation()
-            guard keepOpenAttempt === attempt else { return false }
+            var prepared: (window: KeepOpenWindow, result: KeychainStore.LoadResult)?
+            if attempt === previous {
+                do {
+                    guard let window = makeWindow() else { return false }
+                    prepared = (window, try await attempt.prepareKeepOpen(window))
+                } catch KeychainError.locked {
+                    // The Keychain no longer accepts the earlier authentication, so ask again.
+                    guard keepOpenAttempt === attempt else { return false }
+                    try Task.checkCancellation()
+                    authenticatedAt = nil
+                    attempt = makeSession()
+                    keepOpenAttempt = attempt
+                }
+            }
+            if prepared == nil {
+                try await attempt.authenticate(reason: reason)
+                enforceDeadline() // a running window may have ended during the prompt
+                guard keepOpenAttempt === attempt else { return false }
+                authenticatedAt = now()
+                guard let window = makeWindow() else { return false }
+                prepared = (window, try await attempt.prepareKeepOpen(window))
+                try Task.checkCancellation()
+            }
+            guard keepOpenAttempt === attempt, let (window, result) = prepared else { return false }
             guard !window.expired else { throw KeychainError.locked }
 
-            previous?.invalidate()
+            if previous !== attempt { previous?.invalidate() }
             copyTask?.cancel()
             copyTask = nil
             copiedAccountID = nil
@@ -337,6 +388,7 @@ final class AppModel {
             cancelIdleTimer()
             lockState = .unlocked
             self.window = window
+            keepOpenTask?.cancel()
             keepOpenTask = Task { [weak self] in
                 try? await Task.sleep(until: window.deadline, clock: .continuous)
                 guard !Task.isCancelled else { return }
@@ -344,21 +396,34 @@ final class AppModel {
             }
         } catch {
             guard keepOpenAttempt === attempt, !Task.isCancelled else { return false }
-            if case KeychainError.locked = error { lock() }
+            // A failed extension leaves the running window and its codes alone.
+            if case KeychainError.locked = error, window == nil { lock() }
             if !(error is CancellationError) { keepOpenError = error.localizedDescription }
             return false
         }
-        log.info("Keeping open for 24 hours")
+        log.info("Keeping open")
         return true
     }
 
+    /// The session in use if the user authenticated moments ago, otherwise a new
+    /// one that has to ask.
+    private func makeSessionForKeepOpen(reusing current: KeychainSession?) -> KeychainSession {
+        guard let current, isUnlocked, let authenticatedAt,
+              authenticatedAt.duration(to: now()) < Self.authenticationGracePeriod else { return makeSession() }
+        return current
+    }
+
     var keepOpenDisplayEnd: Date? { window?.displayEnd }
+    /// How much of the window is left, from 1 when it starts or is extended down to 0.
+    var keepOpenFractionLeft: Double { window?.fractionLeft ?? 0 }
 
     func systemDidLock(_ event: SystemLockObserver.Event) {
         enforceDeadline()
         switch event {
         case .checkDeadline: return
-        case .away where window != nil: return
+        case .away where window != nil:
+            // Someone else may be at the Mac when it wakes.
+            authenticatedAt = nil
         case .away, .userSwitch: lock()
         }
     }

@@ -141,8 +141,9 @@ struct KeepOpenSessionTests {
         #expect(model.isUnlocked)
     }
 
-    @Test(arguments: [true, false])
-    func preparationExcludesMutationsAndPreservesIdleTime(cancel: Bool) async throws {
+    /// `recent` reuses the unlocked session; otherwise a second one asks first.
+    @Test(arguments: [true, false], [true, false])
+    func preparationExcludesMutationsAndPreservesIdleTime(cancel: Bool, recent: Bool) async throws {
         let gate = StoreGate()
         let clock = Mutex(ContinuousClock.now)
         var attempts = 0
@@ -154,12 +155,17 @@ struct KeepOpenSessionTests {
             })
         })
         defer { model.lock() }
+        if !recent { model.surfaceDidAppear() }
         try #require(await model.unlock())
+        if !recent {
+            clock.withLock { $0 += AppModel.authenticationGracePeriod }
+            model.surfaceDidDisappear()
+        }
         gate.arm()
         let setup = Task { await model.startKeepOpen() }
         try await gate.waitForCall()
         #expect(await !model.startKeepOpen())
-        #expect(attempts == 2)
+        #expect(attempts == (recent ? 1 : 2))
         model.delete(account)
         await #expect(throws: AppModel.AccountError.self) { try await model.importAccounts([candidate()]) }
         clock.withLock { $0 += .seconds(301) }
@@ -279,5 +285,165 @@ struct KeepOpenSessionTests {
         #expect(model.keepOpenUntil == nil)
         model.surfaceDidAppear(isPanel: true)
         #expect(await model.loadCode(for: account) != nil)
+    }
+
+    // MARK: Extending
+
+    /// A model whose two clocks move together, counting the prompts it shows.
+    private final class Fixture: Sendable {
+        let mono = Mutex(ContinuousClock.now)
+        let wall = Mutex(Date(timeIntervalSince1970: 1_800_000_017))
+        let prompts = Mutex(0)
+        /// Makes the next prompts fail as if the user cancelled.
+        let denies = Atomic(false)
+        let readFailure = Mutex<KeychainError?>(nil)
+
+        @MainActor func model(_ accounts: [Account]) -> AppModel {
+            AppModel(now: { self.mono.withLock { $0 } }, wallNow: { self.wall.withLock { $0 } }, makeSession: {
+                KeychainSession(context: TestContext {
+                    self.prompts.withLock { $0 += 1 }
+                    if self.denies.load(ordering: .relaxed) { throw LAError(.userCancel) }
+                    return true
+                }, store: TestStore(accounts) {
+                    if $0 == .read, let error = self.readFailure.withLock({ $0 }) { throw error }
+                })
+            })
+        }
+
+        func advance(_ seconds: TimeInterval) {
+            mono.withLock { $0 += .seconds(seconds) }
+            wall.withLock { $0.addTimeInterval(seconds) }
+        }
+
+        var date: Date { wall.withLock { $0 } }
+        var promptCount: Int { prompts.withLock { $0 } }
+    }
+
+    @Test func recentUnlockStartsAndExtendsWithoutAnotherPrompt() async throws {
+        let fixture = Fixture()
+        let model = fixture.model([account])
+        defer { model.lock() }
+        model.surfaceDidAppear(isPanel: true)
+        try #require(await model.unlock())
+        fixture.advance(179)
+        #expect(await model.startKeepOpen())
+        #expect(model.keepOpenUntil == fixture.date.addingTimeInterval(KeepOpen.duration))
+        #expect(fixture.promptCount == 1)
+        // Neither starting nor extending renews the grace period.
+        fixture.advance(1)
+        #expect(await model.extendKeepOpen())
+        #expect(fixture.promptCount == 2)
+        #expect(model.isUnlocked)
+    }
+
+    @Test func extensionAddsADayOfCodesAndStopsAtTheLimit() async throws {
+        let fixture = Fixture()
+        let model = fixture.model([account])
+        defer { model.lock() }
+        try #require(await model.startKeepOpen())
+        fixture.advance(18 * 3600)
+        #expect(await model.extendKeepOpen())
+        let end = fixture.date.addingTimeInterval(30 * 3600)
+        #expect(model.keepOpenUntil == end)
+        // 30 hours are left, so another 24 would pass 48.
+        #expect(!model.canExtendKeepOpen)
+        #expect(await !model.extendKeepOpen())
+        #expect(fixture.promptCount == 2)
+        #expect(model.keepOpenUntil == end)
+
+        fixture.advance(29 * 3600) // well past the first deadline
+        model.enforceDeadline()
+        model.surfaceDidAppear(isPanel: true)
+        let expected = TOTP.code(secret: SensitiveBytes(bytes: [1, 2, 3]), at: fixture.date, parameters: .standard)
+        #expect(await model.loadCode(for: account) == expected)
+        fixture.advance(3600)
+        model.enforceDeadline()
+        #expect(model.lockState == .locked)
+    }
+
+    @Test func changingTheClockCannotStackExtensionsPastTheLimit() async throws {
+        let fixture = Fixture()
+        let model = fixture.model([account])
+        defer { model.lock() }
+        try #require(await model.startKeepOpen())
+        #expect(await model.extendKeepOpen())
+        // Set the Mac's clock a day ahead to make room for one more, then back again.
+        fixture.wall.withLock { $0.addTimeInterval(KeepOpen.duration) }
+        #expect(await model.extendKeepOpen())
+        fixture.wall.withLock { $0.addTimeInterval(-KeepOpen.duration) }
+        fixture.mono.withLock { $0 += .seconds(KeepOpen.limit) }
+        model.enforceDeadline()
+        #expect(model.lockState == .locked)
+    }
+
+    @Test func sleepOrScreenLockEndsTheGracePeriod() async throws {
+        let fixture = Fixture()
+        let model = fixture.model([account])
+        defer { model.lock() }
+        try #require(await model.startKeepOpen())
+        model.systemDidLock(.away)
+        #expect(await model.extendKeepOpen())
+        #expect(fixture.promptCount == 2)
+    }
+
+    @Test func lockEndsTheGracePeriod() async throws {
+        let fixture = Fixture()
+        let model = fixture.model([account])
+        defer { model.lock() }
+        try #require(await model.unlock())
+        model.lock()
+        #expect(await model.startKeepOpen())
+        #expect(fixture.promptCount == 2)
+    }
+
+    /// Without a recent unlock the extension runs in a new session, with one in
+    /// the session already in use. Neither may lose the running window.
+    @Test(arguments: [true, false])
+    func failedExtensionKeepsTheRunningWindow(recent: Bool) async throws {
+        let fixture = Fixture()
+        let model = fixture.model([account])
+        defer { model.lock() }
+        try #require(await model.startKeepOpen())
+        let deadline = model.keepOpenUntil
+        if !recent { fixture.advance(3600) }
+        fixture.readFailure.withLock { $0 = .corruptItem }
+        #expect(await !model.extendKeepOpen())
+        #expect(model.keepOpenError == KeychainError.corruptItem.localizedDescription)
+        #expect(fixture.promptCount == (recent ? 1 : 2))
+        #expect(model.keepOpenUntil == deadline)
+        model.surfaceDidAppear(isPanel: true)
+        #expect(await model.loadCode(for: account) != nil)
+    }
+
+    @Test func cancelledOrRejectedExtensionKeepsTheRunningWindow() async throws {
+        let fixture = Fixture()
+        let model = fixture.model([account])
+        defer { model.lock() }
+        try #require(await model.startKeepOpen())
+        let deadline = model.keepOpenUntil
+        fixture.advance(3600)
+        fixture.denies.store(true, ordering: .relaxed)
+        #expect(await !model.extendKeepOpen())
+        #expect(model.keepOpenError == nil)
+        #expect(model.keepOpenUntil == deadline)
+        // The prompt succeeds, but the Keychain still refuses the secrets.
+        fixture.denies.store(false, ordering: .relaxed)
+        fixture.readFailure.withLock { $0 = .locked }
+        #expect(await !model.extendKeepOpen())
+        #expect(model.isUnlocked)
+        #expect(model.keepOpenUntil == deadline)
+        model.surfaceDidAppear(isPanel: true)
+        #expect(await model.loadCode(for: account) != nil)
+    }
+
+    @Test func extensionNeedsARunningWindow() async throws {
+        let fixture = Fixture()
+        let model = fixture.model([account])
+        defer { model.lock() }
+        #expect(await !model.extendKeepOpen())
+        try #require(await model.unlock())
+        #expect(await !model.extendKeepOpen())
+        #expect(model.keepOpenUntil == nil)
+        #expect(fixture.promptCount == 1)
     }
 }
