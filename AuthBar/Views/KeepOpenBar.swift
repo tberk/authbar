@@ -6,16 +6,16 @@ import SwiftUI
 struct KeepOpenBar: View {
     let actions: PanelActions
     @Environment(AppModel.self) private var model
-    /// The warning takes the bar over the first time, until it is answered.
-    @State private var isConfirming = false
+    /// The warning takes the bar over the first time, until it is answered. The
+    /// panel's search field needs to know, as it holds the keyboard.
+    @Binding var isConfirming: Bool
+    /// Ignores the second click of a double click after the warning appears or
+    /// goes, which would land on a button that wasn't there for the first.
+    @State private var isSettling = false
+    static var settleTime = NSEvent.doubleClickInterval // tests on a busy machine need longer
     /// Briefly takes the button's place once it has worked. It also catches the
     /// second click of a double click, which would otherwise extend a new window.
     @State private var done: LocalizedStringResource?
-
-    init(actions: PanelActions, isConfirming: Bool = false) {
-        self.actions = actions
-        _isConfirming = State(initialValue: isConfirming)
-    }
 
     var body: some View {
         Group {
@@ -37,6 +37,13 @@ struct KeepOpenBar: View {
                 : LocalizedStringResource("Added 24h", comment: "Shown for a moment in place of the “Extend 24h” button, once it has worked. Keep it short.")
         }
         .onChange(of: model.isPanelVisible) { isConfirming = false }
+        .onDisappear { isConfirming = false } // search or a copied code took the bar's place
+        .allowsHitTesting(!isSettling)
+        .task(id: isSettling) {
+            guard isSettling else { return }
+            do { try await Task.sleep(for: .seconds(Self.settleTime)) } catch { return }
+            isSettling = false
+        }
         .task(id: done) {
             guard done != nil else { return }
             do { try await Task.sleep(for: .seconds(1.8)) } catch { return }
@@ -49,13 +56,13 @@ struct KeepOpenBar: View {
     private var idle: some View {
         row {
             Text("Locks after \(shortDuration(model.settings.lockTimeout))",
-                 comment: "Bottom of the panel, above “Once this panel closes”. The placeholder is a short time, such as “2 min”.")
+                 comment: "Bottom of the panel, above “When not in use”. The placeholder is a short time, such as “2 min”.")
                 .font(Theme.font(13, weight: .semibold))
                 .foregroundStyle(Theme.fg)
-            Text("Once this panel closes", comment: "Bottom of the panel, below “Locks after 2 min”. Keep it short.")
+            Text("When not in use", comment: "Bottom of the panel, below “Locks after 2 min”. AuthBar isn’t in use once its panel and windows are closed. Keep it short.")
         } buttons: {
             Button {
-                if model.settings.hasSeenKeepOpenWarning { actions.startKeepOpen() } else { isConfirming = true }
+                if model.settings.hasSeenKeepOpenWarning { actions.startKeepOpen() } else { confirm(true) }
             } label: {
                 Text("Keep open 24h", comment: "Button at the bottom of the panel. Keep it short.")
             }
@@ -73,17 +80,22 @@ struct KeepOpenBar: View {
                 .foregroundStyle(Theme.warn)
                 .lineLimit(3)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            Button("Cancel") { isConfirming = false }
+            Button("Cancel") { confirm(false) }
                 .buttonStyle(BarButtonStyle())
             Button {
                 model.settings.hasSeenKeepOpenWarning = true
-                isConfirming = false
+                confirm(false)
                 actions.startKeepOpen()
             } label: {
                 Text("Keep open", comment: "Button (verb) that confirms keeping AuthBar open for 24 hours. Keep it short.")
             }
             .buttonStyle(BarButtonStyle(caution: true))
         }
+    }
+
+    private func confirm(_ isConfirming: Bool) {
+        self.isConfirming = isConfirming
+        isSettling = true
     }
 
     private func running(until end: Date, now: Date) -> some View {

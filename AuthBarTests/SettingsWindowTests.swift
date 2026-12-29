@@ -5,6 +5,11 @@ import Synchronization
 import Testing
 @testable import AuthBar
 
+/// A borderless window that can still take the keyboard.
+private final class KeyWindow: NSWindow {
+    override var canBecomeKey: Bool { true }
+}
+
 @MainActor
 struct SettingsWindowTests {
     /// The raw values are stored in user defaults, so renaming one would forget the last pane.
@@ -97,7 +102,7 @@ struct SettingsWindowTests {
         for theme in AppTheme.allCases {
             Theme.apply(theme)
             func bar(_ model: AppModel, isConfirming: Bool = false) -> some View {
-                KeepOpenBar(actions: actions, isConfirming: isConfirming)
+                KeepOpenBar(actions: actions, isConfirming: .constant(isConfirming))
                     .modifier(PanelFooter())
                     .frame(width: PanelView.size.width)
                     .background(Theme.panel)
@@ -125,6 +130,75 @@ struct SettingsWindowTests {
             let data = try #require(bitmap.representation(using: .png, properties: [:]))
             Attachment.record(data, named: "keep-open-bar-\(theme.rawValue).png")
         }
+    }
+
+    /// The first-use warning takes a second look: neither the double click that
+    /// opened it nor Return in the search field may act behind it.
+    @Test func firstUseWarningIgnoresDoubleClickAndReturn() async throws {
+        let suite = "AuthBarTests.keepOpenWarning"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        let settleTime = KeepOpenBar.settleTime
+        KeepOpenBar.settleTime = 2
+        defer {
+            KeepOpenBar.settleTime = settleTime
+            defaults.removePersistentDomain(forName: suite)
+        }
+        let settings = AppSettings(defaults: defaults)
+        let model = AppModel(settings: settings, clipboard: Clipboard(pasteboard: .withUniqueName()), makeSession: {
+            KeychainSession(context: TestContext(), store: TestStore([Account(issuer: "Example", name: "work")]))
+        })
+        defer { model.lock() }
+        model.surfaceDidAppear(isPanel: true)
+        try #require(await model.unlock())
+        var starts = 0
+        var locks = 0
+        let actions = PanelActions(addAccount: { _ in }, openSettings: {}, exportAccounts: {}, startKeepOpen: { starts += 1 },
+                                   extendKeepOpen: {}, lock: { locks += 1 }, unlock: {}, quit: {}, close: {})
+        let window = KeyWindow(contentRect: NSRect(origin: .zero, size: PanelView.size),
+                               styleMask: .borderless, backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.contentView = NSHostingView(rootView: PanelView(actions: actions).environment(model))
+        window.setFrameOrigin(NSPoint(x: -20_000, y: -20_000))
+        window.makeKeyAndOrderFront(nil)
+        defer { window.close() }
+        try await Task.sleep(for: .milliseconds(300))
+
+        func click(_ x: CGFloat) async throws {
+            for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
+                let event = try #require(NSEvent.mouseEvent(
+                    with: type, location: NSPoint(x: x, y: 27), modifierFlags: [],
+                    timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window.windowNumber,
+                    context: nil, eventNumber: 0, clickCount: 1, pressure: 1))
+                window.sendEvent(event)
+            }
+            try await Task.sleep(for: .milliseconds(120))
+        }
+        func press(_ key: String, code: UInt16) async throws {
+            let event = try #require(NSEvent.keyEvent(
+                with: .keyDown, location: .zero, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
+                windowNumber: window.windowNumber, context: nil, characters: key, charactersIgnoringModifiers: key,
+                isARepeat: false, keyCode: code))
+            window.sendEvent(event)
+            try await Task.sleep(for: .milliseconds(200))
+        }
+
+        try await click(270) // "Keep open 24h" shows the warning
+        try await click(270) // and the second click of a double click is ignored
+        #expect(starts == 0)
+        #expect(!settings.hasSeenKeepOpenWarning)
+        try await press("\r", code: 36)
+        #expect(model.copiedAccountID == nil)
+
+        try await Task.sleep(for: .seconds(KeepOpenBar.settleTime))
+        try await click(300) // "Keep open" confirms
+        try await click(315) // the lock button is there now
+        #expect(starts == 1)
+        #expect(locks == 0)
+        #expect(settings.hasSeenKeepOpenWarning)
+        // The same key works again once the warning is gone, so the check above means something.
+        try await press("\r", code: 36)
+        for _ in 0..<100 where model.copiedAccountID == nil { try await Task.sleep(for: .milliseconds(20)) }
+        #expect(model.copiedAccountID != nil)
     }
 
     /// The window is as tall as the pane it shows, changes height at its bottom

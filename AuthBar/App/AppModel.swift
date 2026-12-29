@@ -80,6 +80,13 @@ final class AppModel {
     /// When the user last unlocked AuthBar or confirmed "keep open". Cleared by
     /// any lock, and when the Mac sleeps or its screen locks.
     @ObservationIgnored private var authenticatedAt: ContinuousClock.Instant?
+    /// The same for the session "keep open" is still preparing. It counts only
+    /// once that session is in use.
+    @ObservationIgnored private var attemptAuthenticatedAt: ContinuousClock.Instant?
+    /// Set while the system asks for Touch ID to start or extend "keep open".
+    @ObservationIgnored private var keepOpenPrompt: KeychainSession?
+    /// That prompt closed the panel, rather than the user, so it should come back.
+    @ObservationIgnored private(set) var panelClosedByPrompt = false
 
     let settings: AppSettings
     private let now: @Sendable () -> ContinuousClock.Instant
@@ -230,6 +237,7 @@ final class AppModel {
         guard lockState != .locked else { return }
         cancelIdleTimer()
         authenticatedAt = nil
+        attemptAuthenticatedAt = nil
         keepOpenTask?.cancel()
         keepOpenTask = nil
         window = nil
@@ -257,6 +265,7 @@ final class AppModel {
     /// of them is on screen; the Settings window doesn't count.
     func surfaceDidAppear(isPanel: Bool = false) {
         activeSurfaces += 1
+        panelClosedByPrompt = false
         if isPanel { panelOpenCount += 1; isPanelVisible = true }
         cancelIdleTimer()
     }
@@ -265,6 +274,7 @@ final class AppModel {
         activeSurfaces = max(0, activeSurfaces - 1)
         if isPanel {
             isPanelVisible = false
+            panelClosedByPrompt = keepOpenPrompt != nil
             copyTask?.cancel()
             copyTask = nil
             codeCache.removeAll()
@@ -332,7 +342,8 @@ final class AppModel {
         guard lockState != .unlocking, !isStartingKeepOpen else { return false }
         guard !savingAccounts else { keepOpenError = AccountError.busy.localizedDescription; return false }
         keepOpenError = nil
-        let previous = session
+        panelClosedByPrompt = false
+        var previous = session
         if previous == nil { lockState = .unlocking }
         var attempt = makeSessionForKeepOpen(reusing: previous)
         keepOpenAttempt = attempt
@@ -343,6 +354,7 @@ final class AppModel {
         defer {
             if keepOpenAttempt === attempt {
                 keepOpenAttempt = nil
+                attemptAuthenticatedAt = nil
                 if session !== attempt {
                     attempt.invalidate()
                     if previous == nil { lockState = .locked }
@@ -351,33 +363,55 @@ final class AppModel {
             }
         }
         do {
-            var prepared: (window: KeepOpenWindow, result: KeychainStore.LoadResult)?
+            var prepared: (window: KeepOpenWindow, batch: (result: KeychainStore.LoadResult, previous: KeychainSession.KeepOpenState))?
             if attempt === previous {
                 do {
                     guard let window = makeWindow() else { return false }
                     prepared = (window, try await attempt.prepareKeepOpen(window))
                 } catch KeychainError.locked {
-                    // The Keychain no longer accepts the earlier authentication, so ask again.
+                    // The Keychain no longer accepts the earlier authentication, so ask
+                    // again. As with any refusal that locks AuthBar first, unless it is
+                    // already being kept open.
+                    enforceDeadline()
                     guard keepOpenAttempt === attempt else { return false }
-                    try Task.checkCancellation()
                     authenticatedAt = nil
+                    if window == nil {
+                        lock()
+                        previous = nil
+                        try Task.checkCancellation()
+                        lockState = .unlocking
+                    }
                     attempt = makeSession()
                     keepOpenAttempt = attempt
                 }
             }
             if prepared == nil {
-                try await attempt.authenticate(reason: reason)
+                keepOpenPrompt = attempt
+                do {
+                    defer { if keepOpenPrompt === attempt { keepOpenPrompt = nil } }
+                    try await attempt.authenticate(reason: reason)
+                }
                 enforceDeadline() // a running window may have ended during the prompt
                 guard keepOpenAttempt === attempt else { return false }
-                authenticatedAt = now()
+                attemptAuthenticatedAt = now()
                 guard let window = makeWindow() else { return false }
                 prepared = (window, try await attempt.prepareKeepOpen(window))
-                try Task.checkCancellation()
             }
-            guard keepOpenAttempt === attempt, let (window, result) = prepared else { return false }
+            // Or while the codes were prepared: a window that has ended can't be extended.
+            enforceDeadline()
+            guard keepOpenAttempt === attempt, let (window, batch) = prepared else { return false }
+            if Task.isCancelled {
+                // The session may stay in use, so it needs its earlier codes back.
+                await attempt.restoreKeepOpen(batch.previous)
+                return false
+            }
             guard !window.expired else { throw KeychainError.locked }
 
-            if previous !== attempt { previous?.invalidate() }
+            if previous !== attempt {
+                previous?.invalidate()
+                authenticatedAt = attemptAuthenticatedAt
+            }
+            let result = batch.result
             copyTask?.cancel()
             copyTask = nil
             copiedAccountID = nil
@@ -395,9 +429,13 @@ final class AppModel {
                 self?.lock()
             }
         } catch {
+            enforceDeadline()
             guard keepOpenAttempt === attempt, !Task.isCancelled else { return false }
+            var error = error
             // A failed extension leaves the running window and its codes alone.
-            if case KeychainError.locked = error, window == nil { lock() }
+            if case KeychainError.locked = error {
+                if window == nil { lock() } else { error = KeychainError.extensionRefused }
+            }
             if !(error is CancellationError) { keepOpenError = error.localizedDescription }
             return false
         }
@@ -424,6 +462,7 @@ final class AppModel {
         case .away where window != nil:
             // Someone else may be at the Mac when it wakes.
             authenticatedAt = nil
+            attemptAuthenticatedAt = nil
         case .away, .userSwitch: lock()
         }
     }

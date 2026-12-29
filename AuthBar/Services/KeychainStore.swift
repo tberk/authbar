@@ -7,6 +7,7 @@ enum KeychainError: LocalizedError {
     case status(OSStatus)
     case locked
     case authorizationRequired
+    case extensionRefused
     case codeUnavailable
     case corruptItem
     case protectionUnavailable
@@ -15,6 +16,8 @@ enum KeychainError: LocalizedError {
         switch self {
         case .locked: String(localized: "AuthBar is locked.")
         case .authorizationRequired: String(localized: "Authenticate to manage your accounts. Try again.")
+        case .extensionRefused:
+            String(localized: "AuthBar couldn’t add 24 hours. The time you had left hasn’t changed. Try again.")
         case .codeUnavailable: String(localized: "No code is available for this time. Check your Mac’s clock.")
         case .corruptItem: String(localized: "A stored account could not be read.")
         case .protectionUnavailable:

@@ -218,7 +218,7 @@ HOW TO USE IT (no login, no demo account needed)
 - + > Scan Setup QR Code uses the Mac camera to read an otpauth:// QR code from any website's two-factor setup page. + > Import from Google Authenticator reads the transfer QR codes from Google Authenticator's Transfer accounts > Export screen.
 - ... (More) > Export Accounts saves an encrypted .authbar backup (asks for Touch ID and a passphrase) or shows transfer QR codes for a phone. + > Restore AuthBar Backup opens that file again.
 - ... > Settings has five panes. General: launch at login, account layout and the menu bar icon. Appearance: theme (System, Light, Dark, Matrix, Amber Terminal, Synthwave) and accent colour. Security: lock timeout, and Keep open for 24 hours (asks for Touch ID or the password, unless AuthBar was unlocked in the last 3 minutes). The bottom of the panel starts it too, shows the time left and can extend it, up to 48 hours. Backup: export and import. About: version and links.
-- The app also locks when the Mac sleeps or the screen locks.
+- The app also locks when the Mac sleeps or the screen locks, except while Keep open for 24 hours is running.
 No sample files are needed; the setup key above is enough to try every feature.
 
 EXTERNAL SERVICES

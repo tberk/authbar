@@ -140,7 +140,7 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
 
     /// Starts or extends "keep open" from the panel's bottom bar. As with
     /// unlocking, the system prompt can dismiss the panel, so bring it back with
-    /// the new time, or with what went wrong.
+    /// the new time, or with what went wrong. If the user closed it, it stays closed.
     private func keepOpenFromPanel(_ change: (AppModel) async -> Bool) async {
         let succeeded = await change(model)
         if let error = model.keepOpenError {
@@ -149,7 +149,7 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
         } else if !succeeded {
             return
         }
-        guard model.isUnlocked, !popover.isShown else { return }
+        guard model.isUnlocked, model.panelClosedByPrompt, !popover.isShown else { return }
         await openPanel()
     }
 

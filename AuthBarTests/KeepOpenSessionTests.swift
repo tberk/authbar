@@ -297,15 +297,26 @@ struct KeepOpenSessionTests {
         /// Makes the next prompts fail as if the user cancelled.
         let denies = Atomic(false)
         let readFailure = Mutex<KeychainError?>(nil)
+        /// The Keychain turns the session down until the next successful prompt.
+        let refusesUntilPrompted = Atomic(false)
+        let gate = Mutex<StoreGate?>(nil)
+        let reads = Mutex(0)
+        let onPrompt = Mutex<(@MainActor @Sendable () -> Void)?>(nil)
 
         @MainActor func model(_ accounts: [Account]) -> AppModel {
             AppModel(now: { self.mono.withLock { $0 } }, wallNow: { self.wall.withLock { $0 } }, makeSession: {
                 KeychainSession(context: TestContext {
                     self.prompts.withLock { $0 += 1 }
+                    if let action = self.onPrompt.withLock({ $0 }) { await action() }
                     if self.denies.load(ordering: .relaxed) { throw LAError(.userCancel) }
+                    self.refusesUntilPrompted.store(false, ordering: .relaxed)
                     return true
                 }, store: TestStore(accounts) {
-                    if $0 == .read, let error = self.readFailure.withLock({ $0 }) { throw error }
+                    guard $0 == .read else { return }
+                    self.reads.withLock { $0 += 1 }
+                    self.gate.withLock { $0 }?.pause()
+                    if self.refusesUntilPrompted.load(ordering: .relaxed) { throw KeychainError.locked }
+                    if let error = self.readFailure.withLock({ $0 }) { throw error }
                 })
             })
         }
@@ -434,6 +445,163 @@ struct KeepOpenSessionTests {
         #expect(model.keepOpenUntil == deadline)
         model.surfaceDidAppear(isPanel: true)
         #expect(await model.loadCode(for: account) != nil)
+    }
+
+    /// Outside a window, a refusal locks AuthBar like any other, even if the
+    /// prompt that follows is cancelled.
+    @Test(arguments: [true, false])
+    func refusedReuseLocksBeforeAskingAgain(cancel: Bool) async throws {
+        let fixture = Fixture()
+        let model = fixture.model([account])
+        defer { model.lock() }
+        var locks = 0
+        model.onLock = { locks += 1 }
+        try #require(await model.unlock())
+        model.surfaceDidAppear(isPanel: true)
+        try #require(await model.loadCode(for: account) != nil)
+        fixture.refusesUntilPrompted.store(true, ordering: .relaxed)
+        fixture.denies.store(cancel, ordering: .relaxed)
+        #expect(await model.startKeepOpen() == !cancel)
+        #expect(fixture.promptCount == 2)
+        #expect(locks == 1)
+        #expect(model.lockState == (cancel ? .locked : .unlocked))
+        #expect((model.keepOpenUntil == nil) == cancel)
+        if cancel {
+            #expect(model.accounts.isEmpty)
+            #expect(model.cachedCode(for: account, at: fixture.date) == nil)
+        }
+    }
+
+    @Test func refusedReuseKeepsTheRunningWindow() async throws {
+        let fixture = Fixture()
+        let model = fixture.model([account])
+        defer { model.lock() }
+        try #require(await model.startKeepOpen())
+        let deadline = model.keepOpenUntil
+        fixture.refusesUntilPrompted.store(true, ordering: .relaxed)
+        fixture.denies.store(true, ordering: .relaxed)
+        #expect(await !model.extendKeepOpen())
+        #expect(fixture.promptCount == 2)
+        #expect(model.isUnlocked)
+        #expect(model.keepOpenUntil == deadline)
+    }
+
+    /// The deadline passes while the codes for the extension are being prepared.
+    @Test(arguments: [true, false], [true, false])
+    func extensionCannotReviveAnEndedWindow(recent: Bool, refused: Bool) async throws {
+        let gate = StoreGate()
+        let fixture = Fixture()
+        fixture.gate.withLock { $0 = gate }
+        let model = fixture.model([account])
+        defer { model.lock() }
+        try #require(await model.startKeepOpen())
+        // Only the wall clock moves, so a recent unlock still counts as recent.
+        fixture.wall.withLock { $0.addTimeInterval(KeepOpen.duration - 2) }
+        if !recent { fixture.mono.withLock { $0 += .seconds(3600) } }
+        gate.arm()
+        let change = Task { await model.extendKeepOpen() }
+        try await gate.waitForCall()
+        fixture.wall.withLock { $0.addTimeInterval(3) }
+        fixture.refusesUntilPrompted.store(refused, ordering: .relaxed)
+        gate.release()
+        #expect(await !change.value)
+        #expect(fixture.promptCount == (recent ? 1 : 2)) // never a prompt for a window that is over
+        #expect(model.lockState == .locked)
+        #expect(model.keepOpenUntil == nil)
+    }
+
+    /// The session that was authenticated is gone, so the one still in use can't
+    /// claim a recent authentication.
+    @Test(arguments: [KeychainError.corruptItem, .locked])
+    func failedExtensionDoesNotStartAGracePeriod(_ error: KeychainError) async throws {
+        let fixture = Fixture()
+        let model = fixture.model([account])
+        defer { model.lock() }
+        try #require(await model.startKeepOpen())
+        fixture.advance(3600)
+        fixture.readFailure.withLock { $0 = error }
+        #expect(await !model.extendKeepOpen())
+        #expect(fixture.promptCount == 2)
+        if case .locked = error {
+            #expect(model.keepOpenError == KeychainError.extensionRefused.localizedDescription)
+        }
+        fixture.readFailure.withLock { $0 = nil }
+        #expect(await model.extendKeepOpen())
+        #expect(fixture.promptCount == 3)
+    }
+
+    @Test func sleepWhileExtendingEndsTheGracePeriod() async throws {
+        let gate = StoreGate()
+        let fixture = Fixture()
+        fixture.gate.withLock { $0 = gate }
+        let model = fixture.model([account])
+        defer { model.lock() }
+        try #require(await model.startKeepOpen())
+        fixture.advance(KeepOpen.duration - 3600)
+        gate.arm()
+        let change = Task { await model.extendKeepOpen() }
+        try await gate.waitForCall()
+        model.systemDidLock(.away)
+        gate.release()
+        try #require(await change.value)
+        fixture.advance(60)
+        fixture.wall.withLock { $0.addTimeInterval(3600) } // make room for one more
+        #expect(await model.extendKeepOpen())
+        #expect(fixture.promptCount == 3)
+    }
+
+    /// Cancelled once the session has finished but before the app has its answer,
+    /// as when the Settings window closes at that moment.
+    @Test(arguments: [true, false])
+    func lateCancellationLeavesTheSessionAsItWas(extending: Bool) async throws {
+        let gate = StoreGate()
+        let fixture = Fixture()
+        fixture.gate.withLock { $0 = gate }
+        let model = fixture.model([account])
+        defer { model.lock() }
+        if extending { try #require(await model.startKeepOpen()) } else { try #require(await model.unlock()) }
+        let deadline = model.keepOpenUntil
+        gate.arm()
+        let change = Task { await (extending ? model.extendKeepOpen() : model.startKeepOpen()) }
+        try await gate.waitForCall()
+        gate.release()
+        usleep(200_000) // holds the main actor while the session finishes
+        change.cancel()
+        #expect(await !change.value)
+        #expect(model.isUnlocked)
+        #expect(!model.isEditingAccounts)
+        #expect(model.keepOpenUntil == deadline)
+        // Codes come from the window that was running, or straight from the Keychain.
+        let reads = fixture.reads.withLock { $0 }
+        model.surfaceDidAppear(isPanel: true)
+        #expect(await model.loadCode(for: account) != nil)
+        #expect(fixture.reads.withLock { $0 } == reads + (extending ? 0 : 1))
+    }
+
+    /// Only a panel the system prompt closed comes back by itself.
+    @Test func onlyThePromptMarksThePanelForReopening() async throws {
+        let fixture = Fixture()
+        let model = fixture.model([account])
+        defer { model.lock() }
+        model.surfaceDidAppear(isPanel: true)
+        try #require(await model.unlock())
+        let gate = StoreGate()
+        fixture.gate.withLock { $0 = gate }
+        gate.arm()
+        let start = Task { await model.startKeepOpen() }
+        try await gate.waitForCall()
+        model.surfaceDidDisappear(isPanel: true) // the user pressed Escape
+        gate.release()
+        try #require(await start.value)
+        #expect(!model.panelClosedByPrompt)
+
+        model.surfaceDidAppear(isPanel: true)
+        fixture.advance(3600)
+        fixture.onPrompt.withLock { $0 = { model.surfaceDidDisappear(isPanel: true) } }
+        #expect(await model.extendKeepOpen())
+        #expect(model.panelClosedByPrompt)
+        model.surfaceDidAppear(isPanel: true)
+        #expect(!model.panelClosedByPrompt)
     }
 
     @Test func extensionNeedsARunningWindow() async throws {

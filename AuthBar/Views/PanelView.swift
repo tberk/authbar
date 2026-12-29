@@ -19,6 +19,8 @@ struct PanelView: View {
     @Environment(AppModel.self) private var model
     let actions: PanelActions
     @FocusState private var searchFocused: Bool
+    /// The first-use warning for "keep open" is waiting in the bottom bar.
+    @State private var isConfirmingKeepOpen = false
 
     var body: some View {
         @Bindable var model = model
@@ -72,7 +74,10 @@ struct PanelView: View {
                     .focused($searchFocused)
                     .disabled(!model.isUnlocked)
                     .onSubmit(copyFirstMatch)
-                    .onKeyPress(.escape) { actions.close(); return .handled }
+                    .onKeyPress(.escape) {
+                        if isConfirmingKeepOpen { isConfirmingKeepOpen = false } else { actions.close() }
+                        return .handled
+                    }
             }
             .padding(.horizontal, 9)
             .frame(height: 32)
@@ -178,14 +183,15 @@ struct PanelView: View {
                 Spacer()
                 HStack(spacing: 6) { KeyCap("esc"); Text("Close") }
             } else {
-                KeepOpenBar(actions: actions)
+                KeepOpenBar(actions: actions, isConfirming: $isConfirmingKeepOpen)
             }
         }
         .modifier(PanelFooter())
     }
 
     private func copyFirstMatch() {
-        guard let first = model.visibleAccounts.first, !model.isEditingAccounts else { return }
+        // Return must not copy a code while a question is on screen.
+        guard !isConfirmingKeepOpen, let first = model.visibleAccounts.first, !model.isEditingAccounts else { return }
         model.copyCode(for: first, onCopied: actions.close)
     }
 }

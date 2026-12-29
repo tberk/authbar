@@ -4122,7 +4122,7 @@
       }
     },
     "Locks after %@" : {
-      "comment" : "Bottom of the panel, above “Once this panel closes”. The placeholder is a short time, such as “2 min”.",
+      "comment" : "Bottom of the panel, above “When not in use”. The placeholder is a short time, such as “2 min”.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4942,35 +4942,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在手机上打开你的身份验证器 App"
-          }
-        }
-      }
-    },
-    "Once this panel closes" : {
-      "comment" : "Bottom of the panel, below “Locks after 2 min”. Keep it short.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nach dem Schließen"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このパネルを閉じたあと"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bu panel kapandıktan sonra"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "关闭此面板后"
           }
         }
       }
@@ -8234,6 +8205,63 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "接下来的 24 小时内，无需触控 ID 即可看到你的验证码，即使 Mac 进入睡眠或屏幕锁定之后也是如此。任何能使用这台 Mac 的人都能看到它们。"
+          }
+        }
+      }
+    },
+    "When not in use" : {
+      "comment" : "Bottom of the panel, below “Locks after 2 min”. AuthBar isn’t in use once its panel and windows are closed. Keep it short.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei Inaktivität"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用していないとき"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kullanılmadığında"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不使用时"
+          }
+        }
+      }
+    },
+    "AuthBar couldn’t add 24 hours. The time you had left hasn’t changed. Try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar konnte die 24 Stunden nicht hinzufügen. Deine verbleibende Zeit ist unverändert. Versuche es erneut."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24時間を追加できませんでした。残り時間は変わっていません。もう一度お試しください。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar 24 saat ekleyemedi. Kalan süreniz değişmedi. Tekrar deneyin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AuthBar 无法延长 24 小时。剩余时间没有变化。请重试。"
           }
         }
       }
