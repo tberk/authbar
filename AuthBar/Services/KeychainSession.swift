@@ -130,11 +130,33 @@ actor KeychainSession {
         }
     }
 
-    func prepareKeepOpen(_ window: KeepOpenWindow) throws -> KeychainStore.LoadResult {
+    /// The window and sealed codes in use before `prepareKeepOpen` replaced them.
+    struct KeepOpenState: Sendable {
+        fileprivate let window: KeepOpenWindow?
+        fileprivate let codes: [UUID: KeepOpen.Codes]
+    }
+
+    /// Starts or replaces the keep-open window. This may be the session already
+    /// in use, so a failure leaves its earlier window and codes as they were. If
+    /// the caller drops the result, it has to put `previous` back itself.
+    func prepareKeepOpen(_ window: KeepOpenWindow) throws -> (result: KeychainStore.LoadResult, previous: KeepOpenState) {
+        let previous = KeepOpenState(window: self.window, codes: keptCodes)
         self.window = window
-        let result = try readAccounts()
-        try prepare(result.accounts, in: window)
-        return result
+        keptCodes = [:] // codes prepared for an earlier window end too soon
+        do {
+            let result = try readAccounts()
+            try prepare(result.accounts, in: window)
+            return (result, previous)
+        } catch {
+            restoreKeepOpen(previous)
+            throw error
+        }
+    }
+
+    func restoreKeepOpen(_ state: KeepOpenState) {
+        guard !revoked.load(ordering: .relaxed) else { return } // its codes are gone for good
+        window = state.window
+        keptCodes = state.codes
     }
 
     /// Build the complete replacement before publishing it. A metadata retry

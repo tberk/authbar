@@ -5,6 +5,8 @@ struct PanelActions {
     var addAccount: (AddAccountMode) -> Void
     var openSettings: () -> Void
     var exportAccounts: () -> Void
+    var startKeepOpen: () -> Void
+    var extendKeepOpen: () -> Void
     var lock: () -> Void
     var unlock: () -> Void
     var quit: () -> Void
@@ -17,6 +19,8 @@ struct PanelView: View {
     @Environment(AppModel.self) private var model
     let actions: PanelActions
     @FocusState private var searchFocused: Bool
+    /// The first-use warning for "keep open" is waiting in the bottom bar.
+    @State private var isConfirmingKeepOpen = false
 
     var body: some View {
         @Bindable var model = model
@@ -70,7 +74,10 @@ struct PanelView: View {
                     .focused($searchFocused)
                     .disabled(!model.isUnlocked)
                     .onSubmit(copyFirstMatch)
-                    .onKeyPress(.escape) { actions.close(); return .handled }
+                    .onKeyPress(.escape) {
+                        if isConfirmingKeepOpen { isConfirmingKeepOpen = false } else { actions.close() }
+                        return .handled
+                    }
             }
             .padding(.horizontal, 9)
             .frame(height: 32)
@@ -176,31 +183,31 @@ struct PanelView: View {
                 Spacer()
                 HStack(spacing: 6) { KeyCap("esc"); Text("Close") }
             } else {
-                Button(action: actions.lock) {
-                    Label("Lock now", systemImage: "lock")
-                        .font(Theme.font(11.5, weight: .semibold))
-                        .foregroundStyle(Theme.fg)
-                        .padding(.horizontal, 6)
-                        .frame(height: 24)
-                        .contentShape(.rect(cornerRadius: Theme.radius(6)))
-                }
-                .buttonStyle(.plain)
-                .padding(.leading, -6)
-                Spacer()
-                Text(model.settings.layout == .tiles ? "Click a tile to copy" : "Click a row to copy")
+                KeepOpenBar(actions: actions, isConfirming: $isConfirmingKeepOpen)
             }
         }
-        .font(Theme.font(Theme.isMonospaced ? 11 : 11.5)) // monospaced runs wide, so it drops a full point
-        .foregroundStyle(Theme.fg2)
-        .lineLimit(1)
-        .minimumScaleFactor(0.8) // a long translation shrinks a little before it is cut short
-        .padding(.horizontal, 12)
-        .frame(height: 36)
+        .modifier(PanelFooter())
     }
 
     private func copyFirstMatch() {
-        guard let first = model.visibleAccounts.first, !model.isEditingAccounts else { return }
+        // Return must not copy a code while a question is on screen.
+        guard !isConfirmingKeepOpen, let first = model.visibleAccounts.first, !model.isEditingAccounts else { return }
         model.copyCode(for: first, onCopied: actions.close)
+    }
+}
+
+/// The strip along the bottom of the panel.
+struct PanelFooter: ViewModifier {
+    static let inset: CGFloat = 12
+
+    func body(content: Content) -> some View {
+        content
+            .font(Theme.font(Theme.isMonospaced ? 11 : 11.5)) // monospaced runs wide, so it drops a full point
+            .foregroundStyle(Theme.fg2)
+            .lineLimit(1)
+            .minimumScaleFactor(0.8) // a long translation shrinks a little before it is cut short
+            .padding(.horizontal, Self.inset)
+            .frame(height: 54) // the same in every state, so the list above never moves
     }
 }
 

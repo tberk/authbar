@@ -31,6 +31,8 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
                 addAccount: { [weak self] mode in self?.openAddAccount(mode) },
                 openSettings: { [weak self] in self?.openSettings() },
                 exportAccounts: { [weak self] in self?.openExport() },
+                startKeepOpen: { [weak self] in Task { await self?.keepOpenFromPanel { await $0.startKeepOpen() } } },
+                extendKeepOpen: { [weak self] in Task { await self?.keepOpenFromPanel { await $0.extendKeepOpen() } } },
                 lock: { [weak self] in self?.lockNow() },
                 unlock: { [weak self] in Task { await self?.unlockFromPanel() } },
                 quit: { NSApp.terminate(nil) },
@@ -133,6 +135,21 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
     /// transient panel, so bring it back once authentication succeeds.
     private func unlockFromPanel() async {
         guard await model.unlock(), !popover.isShown else { return }
+        await openPanel()
+    }
+
+    /// Starts or extends "keep open" from the panel's bottom bar. As with
+    /// unlocking, the system prompt can dismiss the panel, so bring it back with
+    /// the new time, or with what went wrong. If the user closed it, it stays closed.
+    private func keepOpenFromPanel(_ change: (AppModel) async -> Bool) async {
+        let succeeded = await change(model)
+        if let error = model.keepOpenError {
+            model.keepOpenError = nil
+            model.errorMessage = error
+        } else if !succeeded {
+            return
+        }
+        guard model.isUnlocked, model.panelClosedByPrompt, !popover.isShown else { return }
         await openPanel()
     }
 

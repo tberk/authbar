@@ -513,13 +513,16 @@ struct KeychainSessionTests {
         await #expect(throws: KeychainError.self) { try await session.code(for: account, at: later) }
     }
 
-    @Test func keepOpenRequiresFreshAuthenticationAndEndsOnUserSwitch() async {
+    @Test func keepOpenRequiresRecentAuthenticationAndEndsOnUserSwitch() async {
         var count = 0
-        let model = AppModel(makeSession: {
+        let now = Mutex(ContinuousClock.now)
+        let model = AppModel(now: { now.withLock { $0 } }, makeSession: {
             count += 1
             return KeychainSession(context: TestContext(), store: TestStore())
         })
+        model.surfaceDidAppear(isPanel: true) // holds off the auto-lock
         #expect(await model.unlock())
+        now.withLock { $0 += AppModel.authenticationGracePeriod }
         #expect(await model.startKeepOpen())
         #expect(count == 2)
         model.systemDidLock(.away)
@@ -534,7 +537,8 @@ struct KeychainSessionTests {
         let (started, start) = AsyncStream.makeStream(of: Void.self)
         let (responses, response) = AsyncStream.makeStream(of: Bool.self)
         var first = true
-        let model = AppModel(makeSession: {
+        let now = Mutex(ContinuousClock.now)
+        let model = AppModel(now: { now.withLock { $0 } }, makeSession: {
             defer { first = false }
             let context = first ? TestContext() : TestContext {
                 start.yield()
@@ -543,7 +547,9 @@ struct KeychainSessionTests {
             }
             return KeychainSession(context: context, store: TestStore())
         })
+        model.surfaceDidAppear(isPanel: true) // holds off the auto-lock
         #expect(await model.unlock())
+        now.withLock { $0 += AppModel.authenticationGracePeriod }
         let attempt = Task { await model.startKeepOpen() }
         var events = started.makeAsyncIterator()
         await events.next()

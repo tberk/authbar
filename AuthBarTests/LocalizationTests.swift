@@ -44,6 +44,7 @@ struct LocalizationTests {
         #expect(String(localized: "unlock your authenticator codes", bundle: de) == "deine Authenticator-Codes entsperren")
         #expect(String(localized: "export your authenticator accounts", bundle: de) == "deine Authenticator-Konten exportieren")
         #expect(String(localized: "keep AuthBar open for 24 hours", bundle: de) == "24 Stunden geöffnet bleiben")
+        #expect(String(localized: "keep AuthBar open for another 24 hours", bundle: de) == "weitere 24 Stunden geöffnet bleiben")
     }
 
     /// Chinese has one form for every count, and its own word order.
@@ -64,6 +65,7 @@ struct LocalizationTests {
         #expect(String(localized: "unlock your authenticator codes", bundle: zh) == "解锁你的验证码")
         #expect(String(localized: "export your authenticator accounts", bundle: zh) == "导出你的身份验证器账户")
         #expect(String(localized: "keep AuthBar open for 24 hours", bundle: zh) == "保持打开 24 小时")
+        #expect(String(localized: "keep AuthBar open for another 24 hours", bundle: zh) == "再保持打开 24 小时")
     }
 
     /// Turkish keeps the noun singular after a number, and puts the verb last.
@@ -85,6 +87,7 @@ struct LocalizationTests {
         #expect(String(localized: "unlock your authenticator codes", bundle: tr) == "doğrulama kodlarınızın kilidini açma")
         #expect(String(localized: "export your authenticator accounts", bundle: tr) == "kimlik doğrulama hesaplarınızı dışa aktarma")
         #expect(String(localized: "keep AuthBar open for 24 hours", bundle: tr) == "AuthBar’ı 24 saat açık tutma")
+        #expect(String(localized: "keep AuthBar open for another 24 hours", bundle: tr) == "AuthBar’ı 24 saat daha açık tutma")
     }
 
     /// Japanese has one form for every count, and puts the total before the part.
@@ -106,6 +109,7 @@ struct LocalizationTests {
         #expect(String(localized: "unlock your authenticator codes", bundle: ja) == "認証コードのロック解除")
         #expect(String(localized: "export your authenticator accounts", bundle: ja) == "認証アカウントの書き出し")
         #expect(String(localized: "keep AuthBar open for 24 hours", bundle: ja) == "AuthBarを24時間開いたままにする")
+        #expect(String(localized: "keep AuthBar open for another 24 hours", bundle: ja) == "AuthBarをさらに24時間開いたままにする")
     }
 
     /// AuthBarCore's errors carry no text. Without the app's wording, a view

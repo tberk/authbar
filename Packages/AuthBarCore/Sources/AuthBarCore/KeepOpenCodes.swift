@@ -15,7 +15,7 @@ extension KeepOpen {
                      checkAccess: () throws -> Void = {}) throws {
             guard parameters.isValid, !secret.isEmpty, start < end,
                   start.timeIntervalSince1970 >= 0, end <= .distantFuture,
-                  end <= start.addingTimeInterval(KeepOpen.duration) else { return nil }
+                  end <= start.addingTimeInterval(KeepOpen.limit) else { return nil }
             self.parameters = parameters
             self.end = end
             let first = TOTP.counter(at: start, period: parameters.period)
