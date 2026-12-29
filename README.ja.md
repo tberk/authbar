@@ -38,7 +38,7 @@
 macOS 27以降が必要です。
 
 **Mac App Store：**[AuthBarを入手](https://apps.apple.com/app/authbar/id6840666276?mt=12)できます。
-アップデートはApp Storeがインストールします。Appleが各バージョンを審査するため、新しいバージョンの公開はGitHubより少し遅れることがあります。
+Appleが各バージョンを審査するため、新しいバージョンの公開はGitHubより少し遅れることがあります。
 
 **ダウンロード：**[最新リリース](https://github.com/tberk/authbar/releases/latest)から
 `.dmg`を入手し、AuthBarを「アプリケーション」フォルダにドラッグして開きます。ビルドは署名と公証を受けており、各リリースにはSHA-256チェックサムが記載されています。
@@ -96,14 +96,7 @@ Homebrewから先にサードパーティのcaskを信頼するよう求めら�
 > Macを紛失したりリセットしたりすると、アカウントは失われます。
 
 暗号化された`.authbar`バックアップを作成するか、アカウントをスマートフォンのGoogle
-Authenticatorに移し、各サービスの復旧コードを安全な場所に保管してください。セキュリティモデルの全体は
-[docs/SECURITY.md](docs/SECURITY.md)（英語）で説明しています。
-
-## コントリビュート
-
-[CONTRIBUTING.md](CONTRIBUTING.md)（英語）では、ソースからのビルド、テストの実行、プロジェクトの構成を説明しています。脆弱性を報告する場合は、公開のissueを作成せず、
-[docs/SECURITY.md](docs/SECURITY.md#reporting-a-vulnerability)
-の手順に従ってください。
+Authenticatorに移し、各サービスの復旧コードを安全な場所に保管してください。
 
 ## ライセンス
 

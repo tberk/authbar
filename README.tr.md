@@ -40,8 +40,8 @@ görüntüleri İngilizcedir.
 macOS 27 veya daha yenisini gerektirir.
 
 **Mac App Store:** [AuthBar’ı edinin](https://apps.apple.com/app/authbar/id6840666276?mt=12).
-Güncellemeleri App Store sizin için yükler. Apple her sürümü incelediği için
-yeni sürümler orada GitHub’dakinden biraz daha geç yayımlanabilir.
+Apple her sürümü incelediği için yeni sürümler orada GitHub’dakinden biraz daha
+geç yayımlanabilir.
 
 **İndirme:** `.dmg` dosyasını
 [son sürümden](https://github.com/tberk/authbar/releases/latest) indirin,
@@ -114,15 +114,7 @@ Sonraki sürümler `brew upgrade` ile gelir.
 
 Şifrelenmiş bir `.authbar` yedeği oluşturun veya hesaplarınızı telefonunuzdaki
 Google Authenticator’a taşıyın; servislerinizin kurtarma kodlarını da güvenli
-bir yerde saklayın. Güvenlik modelinin tamamı
-[docs/SECURITY.md](docs/SECURITY.md) belgesinde anlatılır.
-
-## Katkıda bulunma
-
-[CONTRIBUTING.md](CONTRIBUTING.md); kaynaktan derlemeyi, testleri çalıştırmayı
-ve proje düzenini anlatır. Bir güvenlik açığı bildirmek için
-[docs/SECURITY.md](docs/SECURITY.md#reporting-a-vulnerability) belgesini izleyin
-ve herkese açık bir issue açmayın.
+bir yerde saklayın.
 
 ## Lisans
 

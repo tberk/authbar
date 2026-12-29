@@ -1,9 +1,7 @@
 # App Store listing: Turkish
 
-Text for App Store Connect, locale `tr`. Translated from
-[listing.md](listing.md): change both together. Character limits are in
-parentheses. Everything not listed here (URLs, categories, review notes) is the
-same for every language. The name stays AuthBar.
+Locale `tr`. Everything not listed here, including the name, is the same as in
+[listing.md](listing.md).
 
 ### Subtitle (30)
 
@@ -63,9 +61,7 @@ AuthBar yalnızca menü çubuğunda yaşar: Dock simgesi yok, ana pencere yok. �
 AuthBar açık kaynaklıdır: github.com/tberk/authbar
 ```
 
-## Version 1.4.0
-
-### What's New (4000)
+### What's New in 1.4.0 (4000)
 
 ```
 1.0’dan bu yana ilk güncelleme: yeni bir görünüm, yeni temalar ve AuthBar’ı gün boyu açık tutma seçeneği.

@@ -1,13 +1,12 @@
 # App Store listing
 
-Live at <https://apps.apple.com/app/authbar/id6840666276?mt=12>.
+Text to paste into App Store Connect for
+<https://apps.apple.com/app/authbar/id6840666276?mt=12>. Apple's character limits
+are in parentheses.
 
-Text to paste into App Store Connect for the macOS app. Character limits are
-Apple's and are noted in parentheses.
-
-Translations, on the App Store from 1.4.0: [German](listing.de.md),
+Change the translations together with this file: [German](listing.de.md),
 [Turkish](listing.tr.md), [Japanese](listing.ja.md) and
-[Simplified Chinese](listing.zh-Hans.md). Change them together with this file.
+[Simplified Chinese](listing.zh-Hans.md).
 
 ## App information
 
@@ -29,35 +28,30 @@ Translations, on the App Store from 1.4.0: [German](listing.de.md),
 | --- | --- |
 | Privacy Policy URL | https://github.com/tberk/authbar/blob/main/docs/PRIVACY.md |
 | Support URL | https://github.com/tberk/authbar/issues |
-| Marketing URL (optional) | https://github.com/tberk/authbar |
+| Marketing URL (optional) | https://authbar.tberk.com |
 
 ## App Privacy
 
-Choose **"No, we do not collect data from this app."** The result is
-"Data Not Collected". This matches `AuthBar/Resources/PrivacyInfo.xcprivacy`.
+Choose **"No, we do not collect data from this app."** Keep this answer, the
+[privacy policy](../PRIVACY.md) and `AuthBar/Resources/PrivacyInfo.xcprivacy` in
+step.
 
 ## Pricing
 
-Free (price tier 0), in all regions. AuthBar is open source, so there are no
-In-App Purchases or subscriptions, and no Paid Apps agreement is needed.
+Free (price tier 0), in all regions, with no In-App Purchases or subscriptions.
 
-## Version 1.0
-
-### Promotional text (170)
+## Promotional text (170)
 
 Your two-factor codes, one click away in the menu bar. Touch ID to open, secrets
 in this Mac's Keychain, no network access, no accounts, no tracking.
 
-### Keywords (100, comma-separated, no spaces after commas)
+## Keywords (100, comma-separated, no spaces after commas)
 
 ```
 authenticator,2fa,totp,two-factor,mfa,otp,one-time password,security,touch id,keychain,menu bar
 ```
 
-### Description (4000)
-
-Kept current: this is the text for the next version, not only for 1.0. Don't mix
-it up with the review notes at the end of this file, which are for Apple only.
+## Description (4000)
 
 ```
 AuthBar keeps your two-factor codes in the Mac menu bar. Click the icon, unlock with Touch ID, and copy a code with one click. No phone to find, no window to dig out.
@@ -97,118 +91,11 @@ AuthBar lives only in the menu bar: no Dock icon, no main window. It can start a
 AuthBar is open source: github.com/tberk/authbar
 ```
 
-### What's New
+## What's New in 1.4.0 (4000)
 
-```
-First release.
-```
-
-## Version 1.0.1
-
-Promotional text, keywords and description are unchanged from 1.0.
-
-### What's New (4000)
-
-```
-Fixes windows that could open behind other apps:
-• Importing accounts from another authenticator app: the scanner window now always opens in front, including right after you allow camera access. Before, the camera could turn on while the window stayed hidden behind another app.
-• Export: after Touch ID, the Export window comes back to the front, so transfer QR codes and the save panel are no longer hidden.
-• Unlocking from the menu bar icon now lets you start typing in search right away.
-```
-
-## Version 1.1.0
-
-Promotional text, keywords and description are unchanged from 1.0.
-
-### What's New (4000)
-
-```
-A new look, and more ways to make AuthBar yours.
-
-New design
-• The menu bar panel and the Add Account, Export and Settings windows are redesigned in all three themes: Light, Dark and Matrix.
-• The selected account is highlighted in your accent colour, and each account gets its own colour tile so it's easier to spot.
-• The Light theme now applies to the panel even when your menu bar is dark.
-
-New in Settings › Appearance
-• Accent colour: pick one of six colours, or match your macOS accent. Matrix keeps its green.
-• Account list: choose comfortable or compact rows.
-• Menu bar icon: choose from five icons.
-```
-
-## Version 1.1.1
-
-Promotional text, keywords and description are unchanged from 1.0.
-
-### What's New (4000)
-
-```
-Security and reliability fixes:
-• Auto-lock now also runs while the Settings window is open. Before, leaving Settings open kept AuthBar unlocked.
-• If your Mac locks or goes to sleep while AuthBar is asking for Touch ID, AuthBar now stays locked.
-• Importing accounts: if saving fails part-way, trying again now saves the remaining accounts correctly. Before, a second try could add accounts that showed wrong codes.
-• Importing from Google Authenticator: a damaged or invalid transfer QR code can no longer make AuthBar stop responding.
-```
-
-## Version 1.2.0
-
-Promotional text, keywords and description are unchanged from 1.0.
-
-### What's New (4000)
-
-```
-Keep AuthBar open for 24 hours
-
-• New in Settings › Security: keep AuthBar unlocked for 24 hours, for a long session at a Mac you trust.
-• AuthBar asks you to confirm with Touch ID or your password first, then shows a countdown with a Lock Now button.
-• While it runs, auto-lock is paused, and sleep, screen lock and the screensaver no longer lock AuthBar.
-• Switching users, Lock Now and quitting AuthBar still lock it and end the 24 hours.
-```
-
-## Version 1.3.0
-
-Promotional text and keywords are unchanged from 1.0. The description's "MAKE IT
-YOURS" paragraph now names the two new themes, a new "LANGUAGES" paragraph lists
-the languages, and screenshot 5 shows the new themes.
-
-### What's New (4000)
-
-```
-Two new themes, tiles for your accounts, and four new languages
-
-New themes in Settings › Appearance
-• Amber Terminal: glowing amber codes on a phosphor screen with scanlines, and a countdown made of blocks.
-• Synthwave: pink-to-cyan neon codes over a glowing grid and a starry sky.
-• Like Matrix, both are always dark and keep their own colours, so the accent colour doesn't apply to them. Their animated backgrounds pause when Reduce Motion is on.
-• Matrix is refined: deeper digital rain, glowing codes and a darker background.
-
-Tiles
-• Accounts now show as tiles, so more of them fit in the panel. Hover a tile to see its code, click to copy.
-• Prefer the list? Switch back in Settings › General › Layout.
-
-Menu bar icon
-• Three new icons in the style of the Matrix, Amber Terminal and Synthwave themes, for any theme.
-• Colour icon, in Settings › General, paints the icon in your theme's colours. It's off by default, and Increase Contrast keeps the icon monochrome.
-
-Languages
-• AuthBar is now available in German, Simplified Chinese, Turkish and Japanese, and follows the language of your Mac.
-
-Settings
-• Settings is now split into General, Appearance, Security, Backup and About panes, and reopens the last one you used.
-• About shows the version, links to the website and source code, and how your secrets are kept.
-
-Fixes
-• Pinning and unpinning an account no longer moves other accounts. An unpinned account returns to where it was before it was pinned.
-```
-
-## Version 1.4.0
-
-The first App Store update since 1.0, so What's New covers every release in
-between. Promotional text and keywords are unchanged. Replace the description
-with the one above: 1.0 went live with the review notes pasted in its place.
-Upload all five screenshots again.
-
-### What's New (4000)
+The first App Store update since 1.0. Replace the description with the one above:
+1.0 went live with the review notes pasted in its place. Upload all five
+screenshots again.
 
 ```
 The first update since 1.0, with a new look, new themes and a way to keep AuthBar open all day.
@@ -238,16 +125,9 @@ Security and reliability
 
 ## Screenshots
 
-Upload `docs/app-store/screenshots/01-…05-*.png` in order (2880×1800, accepted
-for Mac). They are rendered by `swift scripts/make-readme-images.swift` from the
-demo captures made by `scripts/screenshots.sh`.
-
-For another language, pass it to both scripts. The images land in
-`build.noindex/app-store/<language>/` and aren't committed:
-
-```bash
-scripts/screenshots.sh de && swift scripts/make-readme-images.swift de
-```
+Upload the images in `docs/app-store/screenshots/` in order. See
+[Screenshots](../../CONTRIBUTING.md#screenshots) to render them, also in other
+languages.
 
 ## App Review information
 

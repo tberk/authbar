@@ -1,9 +1,7 @@
 # App Store listing: German
 
-Text for App Store Connect, locale `de-DE`. Translated from
-[listing.md](listing.md): change both together. Character limits are in
-parentheses. Everything not listed here (URLs, categories, review notes) is the
-same for every language. The name stays AuthBar.
+Locale `de-DE`. Everything not listed here, including the name, is the same as in
+[listing.md](listing.md).
 
 ### Subtitle (30)
 
@@ -63,9 +61,7 @@ AuthBar lebt nur in der Menüleiste: kein Symbol im Dock, kein Hauptfenster. Auf
 AuthBar ist Open Source: github.com/tberk/authbar
 ```
 
-## Version 1.4.0
-
-### What's New (4000)
+### What's New in 1.4.0 (4000)
 
 ```
 Das erste Update seit 1.0: neues Aussehen, neue Designs und eine Möglichkeit, AuthBar den ganzen Tag geöffnet zu lassen.

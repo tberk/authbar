@@ -40,8 +40,8 @@ Bildschirmfotos unten.
 Erfordert macOS 27 oder neuer.
 
 **Mac App Store:** [AuthBar laden](https://apps.apple.com/app/authbar/id6840666276?mt=12).
-Updates installiert der App Store für dich. Neue Versionen können dort etwas
-später erscheinen als auf GitHub, weil Apple jede einzelne prüft.
+Neue Versionen können dort etwas später erscheinen als auf GitHub, weil Apple
+jede einzelne prüft.
 
 **Download:** Lade die `.dmg` aus der
 [neuesten Version](https://github.com/tberk/authbar/releases/latest), ziehe
@@ -115,16 +115,6 @@ Versionen kommen mit `brew upgrade`.
 Erstelle ein verschlüsseltes `.authbar`-Backup oder übertrage deine Konten in
 Google Authenticator auf deinem Smartphone, und bewahre die
 Wiederherstellungscodes deiner Dienste an einem sicheren Ort auf.
-[docs/SECURITY.md](docs/SECURITY.md) beschreibt das gesamte Sicherheitsmodell
-(auf Englisch).
-
-## Mitwirken
-
-[CONTRIBUTING.md](CONTRIBUTING.md) erklärt (auf Englisch), wie du aus dem
-Quellcode baust, die Tests ausführst und wie das Projekt aufgebaut ist. Um eine
-Sicherheitslücke zu melden, folge
-[docs/SECURITY.md](docs/SECURITY.md#reporting-a-vulnerability) und eröffne kein
-öffentliches Issue.
 
 ## Lizenz
 

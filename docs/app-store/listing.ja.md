@@ -1,9 +1,7 @@
 # App Store listing: Japanese
 
-Text for App Store Connect, locale `ja`. Translated from
-[listing.md](listing.md): change both together. Character limits are in
-parentheses. Everything not listed here (URLs, categories, review notes) is the
-same for every language. The name stays AuthBar.
+Locale `ja`. Everything not listed here, including the name, is the same as in
+[listing.md](listing.md).
 
 ### Subtitle (30)
 
@@ -63,9 +61,7 @@ AuthBarはメニューバーだけで動作します。Dockアイコンもメイ
 AuthBarはオープンソースです：github.com/tberk/authbar
 ```
 
-## Version 1.4.0
-
-### What's New (4000)
+### What's New in 1.4.0 (4000)
 
 ```
 1.0以来、初めてのアップデートです。デザインを一新し、新しいテーマと、AuthBarを一日中開いたままにできる機能を追加しました。

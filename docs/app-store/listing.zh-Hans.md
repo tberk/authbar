@@ -1,9 +1,7 @@
 # App Store listing: Simplified Chinese
 
-Text for App Store Connect, locale `zh-Hans`. Translated from
-[listing.md](listing.md): change both together. Character limits are in
-parentheses. Everything not listed here (URLs, categories, review notes) is the
-same for every language. The name stays AuthBar.
+Locale `zh-Hans`. Everything not listed here, including the name, is the same as in
+[listing.md](listing.md).
 
 ### Subtitle (30)
 
@@ -63,9 +61,7 @@ AuthBar 只存在于菜单栏中：没有程序坞图标，没有主窗口。它
 AuthBar 是开源软件：github.com/tberk/authbar
 ```
 
-## Version 1.4.0
-
-### What's New (4000)
+### What's New in 1.4.0 (4000)
 
 ```
 自 1.0 以来的首次更新：全新外观、新主题，还可以让 AuthBar 全天保持打开。

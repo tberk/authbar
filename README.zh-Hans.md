@@ -38,7 +38,7 @@ App 和网站提供简体中文版。链接的安全、隐私和贡献文档为�
 需要 macOS 27 或更高版本。
 
 **Mac App Store**：[获取 AuthBar](https://apps.apple.com/app/authbar/id6840666276?mt=12)。
-更新由 App Store 自动安装。由于 Apple 会审核每个版本，新版本在那里的发布时间可能比 GitHub 稍晚。
+由于 Apple 会审核每个版本，新版本在那里的发布时间可能比 GitHub 稍晚。
 
 **下载**：从[最新版本](https://github.com/tberk/authbar/releases/latest)下载
 `.dmg`，将 AuthBar 拖入“应用程序”文件夹，然后打开它。所有构建版本均已签名并经过公证，每个版本都附有
@@ -97,14 +97,7 @@ brew install --cask tberk/tap/authbar
 > Mac，这些账户就没有了。
 
 请创建一份加密的 `.authbar` 备份，或把账户转移到手机上的 Google
-Authenticator，并把各项服务的恢复代码保存在安全的地方。[docs/SECURITY.md](docs/SECURITY.md)
-说明了完整的安全模型（英文）。
-
-## 参与贡献
-
-[CONTRIBUTING.md](CONTRIBUTING.md)（英文）说明了如何从源代码构建、运行测试，以及项目的结构。如需报告安全漏洞，请按照
-[docs/SECURITY.md](docs/SECURITY.md#reporting-a-vulnerability)
-操作，不要创建公开的 issue。
+Authenticator，并把各项服务的恢复代码保存在安全的地方。
 
 ## 许可证
 
