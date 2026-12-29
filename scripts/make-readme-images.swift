@@ -1,6 +1,11 @@
 // Composes the README cover, framed screenshot sets and App Store screenshots
 // from the raw captures.
 // Usage: scripts/screenshots.sh && swift scripts/make-readme-images.swift
+//        scripts/screenshots.sh de && swift scripts/make-readme-images.swift de
+//
+// With a language, only the App Store screenshots are rendered, from that
+// language's captures, into build.noindex/app-store/<language>. They aren't
+// committed: render them again for each release.
 //
 // Writes docs/app-store/screenshots/0N-*.png (2880×1800, Mac App Store size), and into docs/images:
 //   cover.png                      2560×1280 hero / marketing image
@@ -12,16 +17,113 @@ import AppKit
 import SwiftUI
 
 let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
-let shots = root.appendingPathComponent("docs/images/screenshots")
+let language = CommandLine.arguments.dropFirst().first
+let shots = root.appendingPathComponent(language.map { "build.noindex/Screenshots/\($0)" } ?? "docs/images/screenshots")
 let out = root.appendingPathComponent("docs/images")
-let appStoreOut = root.appendingPathComponent("docs/app-store/screenshots")
+let appStoreOut = root.appendingPathComponent(language.map { "build.noindex/app-store/\($0)" } ?? "docs/app-store/screenshots")
+
+/// The words on the cover and the App Store slides, in the terms the app uses.
+struct SlideText {
+    typealias Copy = (title: String, detail: String)
+    var headline: String
+    var tagline: String
+    var chips: [String]
+    var importChip: String
+    var clock: String
+    var copy: Copy
+    var bring: Copy
+    var privacy: Copy
+    var themes: Copy
+
+    static let english = SlideText(
+        headline: "Two-factor codes,\none click away.",
+        tagline: "A private TOTP authenticator that lives in your Mac’s menu bar.",
+        chips: ["Touch ID", "Keychain only", "No network"],
+        importChip: "Imports from Google Authenticator",
+        clock: "Sun 29 Nov  9:41",
+        copy: ("Hover, click, done.",
+               "Hover an account to see its code. Click to copy it, or type to search and press Return."),
+        bring: ("Bring your accounts.",
+                "Import Google Authenticator exports, scan a setup QR code, enter a setup key or restore an encrypted backup."),
+        privacy: ("Private by design.",
+                  "Touch ID to open. Locks on sleep and screen lock. Secrets stay in this Mac’s Keychain, and AuthBar never connects to the network."),
+        themes: ("Six themes.",
+                 "Follow the system, pick Light or Dark, or go further with Matrix, Amber Terminal and Synthwave."))
+
+    static let translations: [String: SlideText] = [
+        "de": SlideText(
+            headline: "Zwei-Faktor-Codes,\neinen Klick entfernt.",
+            tagline: "Ein privater TOTP-Authenticator in der Menüleiste deines Mac.",
+            chips: ["Touch ID", "Nur im Schlüsselbund", "Kein Netzwerk"],
+            importChip: "Importiert aus Google Authenticator",
+            clock: "So. 29. Nov.  9:41",
+            copy: ("Zeigen, klicken, fertig.",
+                   "Zeige auf ein Konto, um den Code zu sehen. Klicke zum Kopieren oder tippe, um zu suchen."),
+            bring: ("Bring deine Konten mit.",
+                    "Importiere aus Google Authenticator, scanne einen Einrichtungs-QR-Code, gib einen Einrichtungsschlüssel ein oder stelle ein verschlüsseltes Backup wieder her."),
+            privacy: ("Von Grund auf privat.",
+                      "Öffnen mit Touch ID. Sperrt bei Ruhezustand und Bildschirmsperre. Geheimschlüssel bleiben im Schlüsselbund dieses Mac, und AuthBar verbindet sich nie mit dem Netzwerk."),
+            themes: ("Sechs Designs.",
+                     "Folge dem System, wähle Hell oder Dunkel oder geh weiter mit Matrix, Amber Terminal und Synthwave.")),
+        "tr": SlideText(
+            headline: "İki faktörlü kodlar,\nbir tık uzağınızda.",
+            tagline: "Mac’inizin menü çubuğunda, gizliliğe önem veren bir TOTP uygulaması.",
+            chips: ["Touch ID", "Yalnızca Anahtar Zinciri", "Ağ erişimi yok"],
+            importChip: "Google Authenticator’dan içe aktarır",
+            clock: "29 Kas Paz  9:41",
+            copy: ("Üzerine gelin, tıklayın, tamam.",
+                   "Kodu görmek için hesabın üzerine gelin. Kopyalamak için tıklayın ya da yazarak arayıp Return’e basın."),
+            bring: ("Hesaplarınızı getirin.",
+                    "Google Authenticator’dan aktarın, kurulum QR kodu tarayın, kurulum anahtarı girin veya şifrelenmiş bir yedeği geri yükleyin."),
+            privacy: ("Gizlilik ön planda.",
+                      "Touch ID ile açılır. Uykuda ve ekran kilidinde kilitlenir. Gizli anahtarlar bu Mac’in Anahtar Zinciri’nde kalır ve AuthBar ağa asla bağlanmaz."),
+            themes: ("Altı tema.",
+                     "Sistemi izleyin, Açık veya Koyu’yu seçin ya da Matrix, Amber Terminal ve Synthwave ile fark yaratın.")),
+        "ja": SlideText(
+            headline: "2要素認証コードを、\nワンクリックで。",
+            tagline: "Macのメニューバーで使う、プライバシー重視のTOTP認証アプリ。",
+            chips: ["Touch ID", "キーチェーンのみ", "ネットワーク接続なし"],
+            importChip: "Google Authenticatorから読み込み",
+            clock: "11月29日(日)  9:41",
+            copy: ("ポインタを合わせて、クリック。",
+                   "合わせるとコードを表示、クリックでコピー。入力して検索し、Returnキーでもコピーできます。"),
+            bring: ("アカウントを\nまとめて移行。",
+                    "Google Authenticatorからの読み込み、セットアップ用QRコードのスキャン、セットアップキーの入力、暗号化バックアップの復元に対応。"),
+            privacy: ("プライバシーを\n第一に設計。",
+                      "Touch IDで開き、スリープや画面ロックでロック。シークレットはこのMacのキーチェーンに保存され、AuthBarがネットワークに接続することはありません。"),
+            themes: ("6つのテーマ。",
+                     "システムに合わせる、ライトやダークを選ぶ、あるいはMatrix、Amber Terminal、Synthwaveで個性的に。")),
+        "zh-Hans": SlideText(
+            headline: "双重认证验证码，\n点按即得。",
+            tagline: "常驻 Mac 菜单栏、注重隐私的 TOTP 验证器。",
+            chips: ["触控 ID", "仅存于钥匙串", "无网络访问"],
+            importChip: "可从 Google Authenticator 导入",
+            clock: "11月29日 周日  9:41",
+            copy: ("悬停，点按，完成。",
+                   "悬停在账户上查看验证码。点按即可拷贝，或键入搜索后按下 Return 键。"),
+            bring: ("带上你的账户。",
+                    "从 Google Authenticator 导入，扫描设置二维码，输入设置密钥，或恢复加密备份。"),
+            privacy: ("为隐私而设计。",
+                      "用触控 ID 打开，睡眠和屏幕锁定时自动锁定。密钥保存在这台 Mac 的钥匙串中，AuthBar 从不连接网络。"),
+            themes: ("六款主题。",
+                     "跟随系统，选择浅色或深色，或用 Matrix、Amber Terminal 和 Synthwave 更进一步。")),
+    ]
+}
+
+let text: SlideText = {
+    guard let language else { return .english }
+    guard let translation = SlideText.translations[language] else {
+        fatalError("No App Store slide text for \(language).")
+    }
+    return translation
+}()
 
 // MARK: - Helpers
 
 func shot(_ name: String) -> NSImage {
     guard let image = NSImage(contentsOf: shots.appendingPathComponent(name)),
           let rep = image.representations.first else {
-        fatalError("Missing \(name). Run scripts/screenshots.sh first.")
+        fatalError("Missing \(name). Run scripts/screenshots.sh \(language ?? "") first.")
     }
     // Captures are @2x; size the image in points.
     image.size = NSSize(width: rep.pixelsWide / 2, height: rep.pixelsHigh / 2)
@@ -249,33 +351,33 @@ struct Cover: View {
                     .foregroundStyle(.white)
             }
             .padding(.leading, -8)
-            Text("Two-factor codes,\none click away.")
+            Text(text.headline)
                 .font(.system(size: 40, weight: .semibold))
                 .tracking(-0.6)
                 .lineSpacing(2)
                 .foregroundStyle(.white.opacity(0.94))
                 .padding(.top, 30)
-            Text("A private TOTP authenticator that lives in your Mac’s menu bar.")
+            Text(text.tagline)
                 .font(.system(size: 19))
                 .foregroundStyle(Color(hex: 0xC9CBF2))
                 .padding(.top, 16)
             HStack(spacing: 10) {
-                chip("touchid", "Touch ID")
-                chip("key.fill", "Keychain only")
-                chip("wifi.slash", "No network")
+                chip("touchid", text.chips[0])
+                chip("key.fill", text.chips[1])
+                chip("wifi.slash", text.chips[2])
             }
             .padding(.top, 34)
-            chip("square.and.arrow.down", "Imports from Google Authenticator")
+            chip("square.and.arrow.down", text.importChip)
                 .padding(.top, 10)
         }
         .frame(width: 600, alignment: .leading)
     }
 
-    private func chip(_ symbol: String, _ text: String) -> some View {
+    private func chip(_ symbol: String, _ label: String) -> some View {
         HStack(spacing: 8) {
             Image(systemName: symbol).font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(Color(hex: 0xA0A2FF))
-            Text(text).font(.system(size: 15, weight: .semibold)).foregroundStyle(.white.opacity(0.92))
+            Text(label).font(.system(size: 15, weight: .semibold)).foregroundStyle(.white.opacity(0.92))
         }
         .padding(.horizontal, 14)
         .frame(height: 36)
@@ -299,7 +401,7 @@ struct Cover: View {
                 .frame(width: 34)
             }
             .offset(x: iconX + 17)
-            Text("Sun 29 Nov  9:41")
+            Text(text.clock)
                 .font(.system(size: 13.5, weight: .medium))
                 .offset(x: iconX + 161)
             HStack(spacing: 0) {
@@ -402,8 +504,7 @@ func renderAppStore() {
     // 1. Hero: the cover, re-laid out at 16:10.
     render(Cover(size: Slide<EmptyView>.size), to: "01-menu-bar.png", in: appStoreOut)
 
-    render(Slide(title: "Hover, click, done.",
-                 detail: "Hover an account to see its code. Click to copy it, or type to search and press Return.",
+    render(Slide(title: text.copy.title, detail: text.copy.detail,
                  layout: .top) {
         HStack(alignment: .top, spacing: 40) {
             Framed(image: shot("panel-dark.png"), dark: true)
@@ -412,8 +513,7 @@ func renderAppStore() {
         }
     }, to: "02-copy.png", in: appStoreOut)
 
-    render(Slide(title: "Bring your accounts.",
-                 detail: "Import Google Authenticator exports, scan a setup QR code, enter a setup key or restore an encrypted backup.") {
+    render(Slide(title: text.bring.title, detail: text.bring.detail) {
         ZStack(alignment: .topLeading) {
             Framed(image: shot("manual-dark.png"), radius: 16, dark: true)
                 .scaleEffect(0.82, anchor: .topLeading)
@@ -423,8 +523,7 @@ func renderAppStore() {
         .frame(width: 700, height: 740, alignment: .topLeading)
     }, to: "03-import.png", in: appStoreOut)
 
-    render(Slide(title: "Private by design.",
-                 detail: "Touch ID to open. Locks on sleep and screen lock. Secrets stay in this Mac’s Keychain, and AuthBar never connects to the network.") {
+    render(Slide(title: text.privacy.title, detail: text.privacy.detail) {
         HStack(alignment: .center, spacing: 40) {
             Framed(image: shot("locked-dark.png"), dark: true)
             Framed(image: shot("settings-security-dark.png"), radius: 16, dark: true)
@@ -440,8 +539,7 @@ func renderAppStore() {
     let spacing: CGFloat = 36
     let scale: CGFloat = 0.74
     let rowWidth = panel.width * CGFloat(themes.count) + spacing * CGFloat(themes.count - 1)
-    render(Slide(title: "Six themes.",
-                 detail: "Follow the system, pick Light or Dark, or go further with Matrix, Amber Terminal and Synthwave.",
+    render(Slide(title: text.themes.title, detail: text.themes.detail,
                  layout: .top) {
         HStack(alignment: .top, spacing: spacing) {
             ForEach(themes, id: \.file) { theme in
@@ -490,6 +588,7 @@ extension Color {
 // MARK: - Main
 
 MainActor.assumeIsolated {
+    guard language == nil else { return renderAppStore() }
     render(Cover(), to: "cover.png")
     render(Cover(), to: "social-preview.png", scale: 1)
     for dark in [false, true] {
