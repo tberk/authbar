@@ -72,7 +72,7 @@ private struct ThemeThumbnail: View {
                     .font(Theme.font(12, weight: isSelected ? .semibold : .regular))
                     .foregroundStyle(isSelected ? Theme.fg : Theme.fg2)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.8) // the monospaced themes set the longest name a little smaller
+                    .minimumScaleFactor(0.8)
             }
             .contentShape(.rect)
         }

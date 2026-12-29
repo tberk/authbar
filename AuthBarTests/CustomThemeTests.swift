@@ -16,6 +16,7 @@ struct CustomThemeTests {
         ("fg2 on panel", \.fg2, \.panel),
         ("fg2 on window", \.fg2, \.window),
         ("fg2 on surface", \.fg2, \.surface),
+        ("fg2 on field", \.fg2, \.field),
         ("accentText on panel", \.accentText, \.panel),
         ("accentText on surface", \.accentText, \.surface),
         ("onAccent on accent", \.onAccent, \.accent),

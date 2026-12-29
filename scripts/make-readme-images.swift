@@ -7,7 +7,8 @@
 // language's captures, into build.noindex/app-store/<language>. They aren't
 // committed: render them again for each release.
 //
-// Writes docs/app-store/screenshots/0N-*.png (2880×1800, Mac App Store size), and into docs/images:
+// Writes docs/app-store/screenshots/0N-*.png (2880×1800, Mac App Store size), site/og.png
+// (the website's link preview, the same image as social-preview.png), and into docs/images:
 //   cover.png                      2560×1280 hero / marketing image
 //   social-preview.png             1280×640 for GitHub's social preview setting
 //   panel-{light,dark}.png         the menu bar panel in three states
@@ -47,8 +48,8 @@ struct SlideText {
                 "Import Google Authenticator exports, scan a setup QR code, enter a setup key or restore an encrypted backup."),
         privacy: ("Private by design.",
                   "Touch ID to open. Locks on sleep and screen lock. Secrets stay in this Mac’s Keychain, and AuthBar never connects to the network."),
-        themes: ("Six themes.",
-                 "Follow the system, pick Light or Dark, or go further with Matrix, Amber Terminal and Synthwave."))
+        themes: ("Seven themes.",
+                 "Follow the system, pick Light or Dark, or go further with OLED, Matrix, Amber Terminal and Synthwave."))
 
     static let translations: [String: SlideText] = [
         "de": SlideText(
@@ -63,8 +64,8 @@ struct SlideText {
                     "Importiere aus Google Authenticator, scanne einen Einrichtungs-QR-Code, gib einen Einrichtungsschlüssel ein oder stelle ein verschlüsseltes Backup wieder her."),
             privacy: ("Von Grund auf privat.",
                       "Öffnen mit Touch ID. Sperrt bei Ruhezustand und Bildschirmsperre. Geheimschlüssel bleiben im Schlüsselbund dieses Mac, und AuthBar verbindet sich nie mit dem Netzwerk."),
-            themes: ("Sechs Designs.",
-                     "Folge dem System, wähle Hell oder Dunkel oder geh weiter mit Matrix, Amber Terminal und Synthwave.")),
+            themes: ("Sieben Designs.",
+                     "Folge dem System, wähle Hell oder Dunkel oder geh weiter mit OLED, Matrix, Amber Terminal und Synthwave.")),
         "tr": SlideText(
             headline: "İki faktörlü kodlar,\nbir tık uzağınızda.",
             tagline: "Mac’inizin menü çubuğunda, gizliliğe önem veren bir TOTP uygulaması.",
@@ -77,8 +78,8 @@ struct SlideText {
                     "Google Authenticator’dan aktarın, kurulum QR kodu tarayın, kurulum anahtarı girin veya şifrelenmiş bir yedeği geri yükleyin."),
             privacy: ("Gizlilik ön planda.",
                       "Touch ID ile açılır. Uykuda ve ekran kilidinde kilitlenir. Gizli anahtarlar bu Mac’in Anahtar Zinciri’nde kalır ve AuthBar ağa asla bağlanmaz."),
-            themes: ("Altı tema.",
-                     "Sistemi izleyin, Açık veya Koyu’yu seçin ya da Matrix, Amber Terminal ve Synthwave ile fark yaratın.")),
+            themes: ("Yedi tema.",
+                     "Sistemi izleyin, Açık veya Koyu’yu seçin ya da OLED, Matrix, Amber Terminal ve Synthwave ile fark yaratın.")),
         "ja": SlideText(
             headline: "2要素認証コードを、\nワンクリックで。",
             tagline: "Macのメニューバーで使う、プライバシー重視のTOTP認証アプリ。",
@@ -91,8 +92,8 @@ struct SlideText {
                     "Google Authenticatorからの読み込み、セットアップ用QRコードのスキャン、セットアップキーの入力、暗号化バックアップの復元に対応。"),
             privacy: ("プライバシーを\n第一に設計。",
                       "Touch IDで開き、スリープや画面ロックでロック。シークレットはこのMacのキーチェーンに保存され、AuthBarがネットワークに接続することはありません。"),
-            themes: ("6つのテーマ。",
-                     "システムに合わせる、ライトやダークを選ぶ、あるいはMatrix、Amber Terminal、Synthwaveで個性的に。")),
+            themes: ("7つのテーマ。",
+                     "システムに合わせる、ライトやダークを選ぶ、あるいはOLED、Matrix、Amber Terminal、Synthwaveで個性的に。")),
         "zh-Hans": SlideText(
             headline: "双重认证验证码，\n点按即得。",
             tagline: "常驻 Mac 菜单栏、注重隐私的 TOTP 验证器。",
@@ -105,8 +106,8 @@ struct SlideText {
                     "从 Google Authenticator 导入，扫描设置二维码，输入设置密钥，或恢复加密备份。"),
             privacy: ("为隐私而设计。",
                       "用触控 ID 打开，睡眠和屏幕锁定时自动锁定。密钥保存在这台 Mac 的钥匙串中，AuthBar 从不连接网络。"),
-            themes: ("六款主题。",
-                     "跟随系统，选择浅色或深色，或用 Matrix、Amber Terminal 和 Synthwave 更进一步。")),
+            themes: ("七款主题。",
+                     "跟随系统，选择浅色或深色，或用 OLED、Matrix、Amber Terminal 和 Synthwave 更进一步。")),
     ]
 }
 
@@ -265,13 +266,13 @@ struct ThemeSet: View {
         panel: ("OLED", "Pure black, with each account in its own colour"),
         locked: ("Lights out", "Touch ID to switch the codes back on"))
     static let matrix = Style(
-        file: "matrix", backdrop: Color(hex: 0x020703), glow: Color(hex: 0x00FF41),
-        title: Color(hex: 0x00FF41), detail: Color(hex: 0x00FF41).opacity(0.6), design: .monospaced,
+        file: "matrix", backdrop: Color(hex: 0x040A06), glow: Color(hex: 0x3FD873),
+        title: Color(hex: 0x5BEB8C), detail: Color(hex: 0x93BFA1), design: .monospaced,
         panel: ("Wake up, Neo", "Your codes, in falling green rain"),
         locked: ("Follow the white rabbit", "Touch ID to jack back in"))
     static let amber = Style(
-        file: "amber", backdrop: Color(hex: 0x0A0602), glow: Color(hex: 0xFFB000),
-        title: Color(hex: 0xFFB000), detail: Color(hex: 0xFFB000).opacity(0.6), design: .monospaced,
+        file: "amber", backdrop: Color(hex: 0x0A0602), glow: Color(hex: 0xF5B02E),
+        title: Color(hex: 0xFFC552), detail: Color(hex: 0xC9AC7E), design: .monospaced,
         panel: ("Amber Terminal", "Glowing codes on a phosphor screen"),
         locked: ("Login required", "Touch ID to get back to the prompt"))
     static let synthwave = Style(
@@ -429,7 +430,7 @@ struct Cover: View {
         let image = shot("panel-dark.png")
         let x = iconX - image.size.width / 2 + 60
         return VStack(spacing: 0) {
-            Triangle().fill(Color(hex: 0x17181E))
+            Triangle().fill(Color(hex: 0x17171A))
                 .frame(width: 22, height: 10)
                 .offset(x: iconX - x - image.size.width / 2)
             Framed(image: image, radius: 14, dark: true, shadow: 1.4)
@@ -535,14 +536,14 @@ func renderAppStore() {
         }
     }, to: "04-private.png", in: appStoreOut)
 
-    // Five panels don't fit side by side at full size, so the row is scaled down.
+    // Six panels don't fit side by side at full size, so the row is scaled down.
     let themes: [(file: String, glow: Color?)] = [
-        ("light", nil), ("dark", nil), ("matrix", ThemeSet.matrix.glow),
+        ("light", nil), ("dark", nil), ("oled", nil), ("matrix", ThemeSet.matrix.glow),
         ("amber", ThemeSet.amber.glow), ("synthwave", ThemeSet.synthwave.glow),
     ]
     let panel = shot("panel-dark.png").size
     let spacing: CGFloat = 36
-    let scale: CGFloat = 0.74
+    let scale: CGFloat = 0.615
     let rowWidth = panel.width * CGFloat(themes.count) + spacing * CGFloat(themes.count - 1)
     render(Slide(title: text.themes.title, detail: text.themes.detail,
                  layout: .top) {
@@ -596,6 +597,7 @@ MainActor.assumeIsolated {
     guard language == nil else { return renderAppStore() }
     render(Cover(), to: "cover.png")
     render(Cover(), to: "social-preview.png", scale: 1)
+    render(Cover(), to: "og.png", scale: 1, in: root.appendingPathComponent("site"))
     for dark in [false, true] {
         let suffix = dark ? "dark" : "light"
         render(PanelSet(dark: dark), to: "panel-\(suffix).png")

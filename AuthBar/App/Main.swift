@@ -14,7 +14,11 @@ enum Main {
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    #if DEBUG
+    private let model = ScreenshotMode.outputDirectory == nil ? AppModel() : AppModel(settings: ScreenshotMode.settings())
+    #else
     private let model = AppModel()
+    #endif
     private var statusController: StatusItemController?
     private var windows: WindowCoordinator?
     private var lockObserver: SystemLockObserver?

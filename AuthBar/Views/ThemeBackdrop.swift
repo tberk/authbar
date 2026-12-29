@@ -11,6 +11,15 @@ enum Backdrop: Sendable {
 
     /// Rain runs behind the whole lock screen, so the prompt is boxed to stay readable.
     var boxesLockPrompt: Bool { self == .rain }
+
+    /// The opacity behind the accounts. The rain is made of characters, so it is the
+    /// faintest: any stronger and it mixes with the names in front of it.
+    var contentIntensity: Double {
+        switch self {
+        case .rain: 0.14
+        case .scanlines, .grid: 0.24
+        }
+    }
 }
 
 /// The current theme's backdrop, or nothing if it has none. Decorative: it is
@@ -139,12 +148,12 @@ private struct Scanlines: View {
             for y in stride(from: CGFloat(0), to: size.height, by: Self.pitch) {
                 lines.addRect(CGRect(x: 0, y: y, width: size.width, height: 1))
             }
-            context.fill(lines, with: .color(Theme.accent.opacity(0.055 * strength)))
+            context.fill(lines, with: .color(Theme.accent.opacity(0.035 * strength)))
 
             let travel = Double(size.height + Self.bandHeight)
             let top = CGFloat((time * Self.bandSpeed).truncatingRemainder(dividingBy: travel)) - Self.bandHeight
             let band = CGRect(x: 0, y: top, width: size.width, height: Self.bandHeight)
-            let glow = Theme.accent.opacity(0.09 * strength)
+            let glow = Theme.accent.opacity(0.07 * strength)
             context.fill(Path(band), with: .linearGradient(Gradient(colors: [.clear, glow, .clear]),
                                                            startPoint: CGPoint(x: 0, y: band.minY),
                                                            endPoint: CGPoint(x: 0, y: band.maxY)))
