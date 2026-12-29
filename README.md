@@ -75,7 +75,7 @@ with `brew upgrade`.
   with Google Authenticator transfer QR codes.
 - **Careful with the clipboard.** Copied codes are hidden from clipboard
   managers, kept off Universal Clipboard and cleared after 30 seconds.
-- **Themes:** System, Light, Dark, Matrix, Amber Terminal and Synthwave.
+- **Themes:** System, Light, Dark, OLED, Matrix, Amber Terminal and Synthwave.
 
 <details>
 <summary>More screenshots</summary>
@@ -85,6 +85,8 @@ with `brew upgrade`.
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/windows-dark.png">
   <img src="docs/images/windows-light.png" alt="Reviewing accounts found in a Google Authenticator export, and the Settings window">
 </picture>
+
+<img src="docs/images/oled.png" alt="The OLED theme: accounts outlined in their own colours on pure black, and the lock screen">
 
 <img src="docs/images/matrix.png" alt="The Matrix theme: green monospaced codes over falling digital rain, and the lock screen">
 

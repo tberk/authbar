@@ -6,13 +6,14 @@ import SwiftUI
 /// Each colour resolves for the current theme: light, dark or a custom theme's palette.
 /// The appearance the user picked in Settings. `system` follows the Mac.
 enum AppTheme: String, CaseIterable, Sendable {
-    case system, light, dark, matrix, amber, synthwave
+    case system, light, dark, oled, matrix, amber, synthwave
 
     var label: String {
         switch self {
         case .system: String(localized: "System")
         case .light: String(localized: "Light")
         case .dark: String(localized: "Dark")
+        case .oled: String(localized: "OLED", comment: "Theme name.")
         case .matrix: String(localized: "Matrix")
         case .amber: String(localized: "Amber Terminal")
         case .synthwave: String(localized: "Synthwave")
@@ -23,6 +24,7 @@ enum AppTheme: String, CaseIterable, Sendable {
     var custom: CustomTheme? {
         switch self {
         case .system, .light, .dark: nil
+        case .oled: .oled
         case .matrix: .matrix
         case .amber: .amber
         case .synthwave: .synthwave
@@ -276,6 +278,8 @@ enum Theme {
     static var cornerCap: CGFloat? { custom?.cornerCap }
     static var capitalizesHeadings: Bool { custom?.capitalizesHeadings ?? false }
     static var hasUniformTiles: Bool { custom?.hasUniformTiles ?? false }
+    /// The accounts are outlines in their own colours, without fills.
+    static var outlinesAccounts: Bool { custom?.outlineHues != nil }
     static var searchPrompt: String? { custom?.searchPrompt }
     static var backdrop: Backdrop? { custom?.backdrop }
     static var outlinesSelection: Bool { custom?.outlinesSelection ?? false }
@@ -293,6 +297,10 @@ enum Theme {
     static var codeStyle: AnyShapeStyle { accentGradient ?? AnyShapeStyle(fg) }
     /// The countdown and the outline of a selected account: the accent text colour, or the theme's gradient.
     static var accentStyle: AnyShapeStyle { accentGradient ?? AnyShapeStyle(accentText) }
+    /// The same for one account, which has its own colour in a theme that outlines the accounts.
+    static func accentStyle(for title: String) -> AnyShapeStyle {
+        outlinesAccounts ? AnyShapeStyle(tileColors(for: title).foreground) : accentStyle
+    }
 
     /// Switches the theme and the AppKit appearance behind it (menus, alerts, system controls).
     static func apply(_ theme: AppTheme) {
@@ -371,7 +379,7 @@ enum Theme {
     }
 
     /// Background and letter colours (light, then dark) for the account tiles.
-    private static let tileHues: [(UInt32, UInt32, UInt32, UInt32)] = [
+    static let tileHues: [(UInt32, UInt32, UInt32, UInt32)] = [
         (0xE3E3E8, 0x3A3A3C, 0x3A3A3E, 0xE5E5EA), // grey
         (0xDCEAFE, 0x0B4FB3, 0x1C3558, 0x9CC7FF), // blue
         (0xFDE8D3, 0x8F4300, 0x4A2F14, 0xFFC08A), // orange
@@ -387,7 +395,9 @@ enum Theme {
         if hasUniformTiles { return (surface, accentText) }
         // `hashValue` changes on every launch, so use a fixed hash.
         let hash = title.lowercased().unicodeScalars.reduce(UInt32(5381)) { ($0 &* 33) &+ $1.value }
-        let hue = tileHues[Int(hash % UInt32(tileHues.count))]
+        let index = Int(hash % UInt32(tileHues.count))
+        if let outlineHues = custom?.outlineHues { return (.clear, Color(nsColor: rgb(outlineHues[index]))) }
+        let hue = tileHues[index]
         return (Color(nsColor: dynamic(light: rgb(hue.0), dark: rgb(hue.2))),
                 Color(nsColor: dynamic(light: rgb(hue.1), dark: rgb(hue.3))))
     }
@@ -713,7 +723,25 @@ struct MonogramTile: View {
             .overlay {
                 // Uniform tiles have no tint to set them apart, so they are outlined.
                 if Theme.hasUniformTiles && !onAccent { RoundedRectangle(cornerRadius: radius).strokeBorder(Theme.edge) }
+                if Theme.outlinesAccounts { RoundedRectangle(cornerRadius: radius).strokeBorder(colors.foreground.opacity(0.45)) }
             }
+            .accessibilityHidden(true)
+    }
+}
+
+/// The checkmark that takes the monogram's place once a code is copied.
+struct CopiedMark: View {
+    let size: CGFloat
+    let cornerRadius: CGFloat
+    let fontSize: CGFloat
+
+    var body: some View {
+        let isBare = Theme.outlinesAccounts
+        Image(systemName: "checkmark")
+            .font(Theme.font(isBare ? fontSize + 4 : fontSize, weight: .bold))
+            .foregroundStyle(isBare ? Theme.ok : Theme.okSoft)
+            .frame(width: size, height: size)
+            .background(isBare ? .clear : Theme.ok, in: .rect(cornerRadius: Theme.radius(cornerRadius)))
             .accessibilityHidden(true)
     }
 }

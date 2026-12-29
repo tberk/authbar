@@ -53,7 +53,7 @@ Hiçbir şey eşzamanlanmadığı için AuthBar yedeklemeyi kolaylaştırır:
 Her dışa aktarma işleminde yeniden Touch ID istenir.
 
 KENDİ TARZINIZA UYDURUN
-Sistem görünümünü izleyin veya bir tema seçin: Açık, Koyu, yeşil kodları ve yağan dijital yağmuruyla Matrix, parlayan fosfor ekranıyla Amber Terminal ya da ışıldayan bir ızgara üzerindeki neon kodlarıyla Synthwave.
+Sistem görünümünü izleyin veya bir tema seçin: Açık, Koyu, tam siyah üzerinde renkli çerçeveleriyle OLED, yeşil kodları ve yağan dijital yağmuruyla Matrix, parlayan fosfor ekranıyla Amber Terminal ya da ışıldayan bir ızgara üzerindeki neon kodlarıyla Synthwave.
 
 DİLLER
 Türkçe, İngilizce, Almanca, Basitleştirilmiş Çince ve Japonca.

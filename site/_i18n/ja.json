@@ -28,7 +28,7 @@
   "specNetwork": "ネットワーク",
   "specNetworkText": "なし。アカウントも、同期も、トラッキングもありません。",
   "specThemes": "テーマ",
-  "specThemesText": "システム、ライト、ダーク、Matrix、Amber Terminal、Synthwave。",
+  "specThemesText": "システム、ライト、ダーク、OLED、Matrix、Amber Terminal、Synthwave。",
   "specNeeds": "要件",
   "specNeedsText": "macOS 27以降。",
   "demoCopiedStatus": "{name}のコードをコピーしました（デモ）",

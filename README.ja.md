@@ -67,7 +67,7 @@ Homebrewから先にサードパーティのcaskを信頼するよう求めら�
 - **整理**は、ピン固定、名称変更、削除、ドラッグでの並べ替えで。
 - **バックアップ**は暗号化された`.authbar`ファイルに。Google Authenticatorの移行用QRコードで、アカウントをスマートフォンに移すこともできます。
 - **クリップボードにも配慮。** コピーしたコードはクリップボードマネージャから隠され、ユニバーサルクリップボードには送られず、30秒後に消去されます。
-- **テーマ：** システム、ライト、ダーク、Matrix、Amber Terminal、Synthwave。
+- **テーマ：** システム、ライト、ダーク、OLED、Matrix、Amber Terminal、Synthwave。
 
 <details>
 <summary>その他のスクリーンショット</summary>
@@ -77,6 +77,8 @@ Homebrewから先にサードパーティのcaskを信頼するよう求めら�
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/windows-dark.png">
   <img src="docs/images/windows-light.png" alt="Google Authenticatorの書き出しから見つかったアカウントの確認と、設定ウインドウ">
 </picture>
+
+<img src="docs/images/oled.png" alt="OLEDテーマ：真っ黒な背景にそれぞれの色の枠線で表示されるアカウントと、ロック画面">
 
 <img src="docs/images/matrix.png" alt="Matrixテーマ：降り注ぐデジタルレインの上に表示される緑色の等幅コードと、ロック画面">
 

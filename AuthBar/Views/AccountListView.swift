@@ -131,12 +131,7 @@ struct AccountRow: View {
         let isCompact = density == .compact
         return HStack(spacing: isCompact ? 8 : 10) {
             if isCopied {
-                Image(systemName: "checkmark")
-                    .font(Theme.font(density.tileFontSize, weight: .bold))
-                    .foregroundStyle(Theme.okSoft)
-                    .frame(width: density.tileSize, height: density.tileSize)
-                    .background(Theme.ok, in: .rect(cornerRadius: Theme.radius(density.tileRadius)))
-                    .accessibilityHidden(true)
+                CopiedMark(size: density.tileSize, cornerRadius: density.tileRadius, fontSize: density.tileFontSize)
             } else {
                 MonogramTile(title: account.displayTitle, size: density.tileSize, cornerRadius: density.tileRadius,
                              fontSize: density.tileFontSize, onAccent: isFilled)
@@ -171,9 +166,11 @@ struct AccountRow: View {
             RoundedRectangle(cornerRadius: Theme.radius(8)).fill(rowBackground).themeGlow(isFilled, radius: 6)
         }
         .overlay {
+            let shape = RoundedRectangle(cornerRadius: Theme.radius(8))
             if isSelected, !isFilled {
-                RoundedRectangle(cornerRadius: Theme.radius(8)).strokeBorder(Theme.accentStyle, lineWidth: 1.5)
-                    .themeGlow()
+                shape.strokeBorder(Theme.accentStyle(for: account.displayTitle), lineWidth: 1.5).themeGlow()
+            } else if isCopied, Theme.outlinesAccounts {
+                shape.strokeBorder(Theme.ok, lineWidth: 1.5)
             }
         }
         // The gap between rows belongs to the hit area, so hover never drops out between them.
@@ -192,6 +189,7 @@ struct AccountRow: View {
     private var rowBackground: Color {
         if isCopied { return Theme.okSoft }
         if isFilled { return Theme.accent }
+        if isSelected, Theme.outlinesAccounts { return .clear } // the outline is enough
         return showsHover || isSelected ? Theme.hover : .clear
     }
 }
@@ -218,7 +216,8 @@ struct CodeView: View {
                     .id(TOTP.counter(at: now, period: period)) // Retry a failed protected frame with each new code.
             }
             switch Theme.countdown {
-            case .ring: CountdownRing(remaining: remaining, period: period, onAccent: onAccent)
+            case .ring: CountdownRing(remaining: remaining, period: period, onAccent: onAccent,
+                                      style: Theme.accentStyle(for: account.displayTitle))
             case .segments: CountdownSegments(remaining: remaining, period: period, onAccent: onAccent)
             }
         }
@@ -311,10 +310,12 @@ struct CountdownRing: View {
     let remaining: Int
     let period: Int
     var onAccent = false
+    /// The ring's colour until the last seconds, off an accent fill.
+    let style: AnyShapeStyle
 
     var body: some View {
         let color = onAccent ? AnyShapeStyle(Theme.onAccent)
-            : remaining <= 5 ? AnyShapeStyle(Theme.expiring) : Theme.accentStyle
+            : remaining <= 5 ? AnyShapeStyle(Theme.expiring) : style
         ZStack {
             Circle().stroke(onAccent ? Theme.onAccentTrack : Theme.edge, lineWidth: 2.2)
             Circle()

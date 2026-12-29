@@ -53,7 +53,7 @@ Weil nichts synchronisiert wird, macht AuthBar Backups einfach:
 Jeder Export fragt erneut nach Touch ID.
 
 GANZ NACH DEINEM GESCHMACK
-Folge dem Erscheinungsbild des Systems oder wähle ein Design: Hell, Dunkel, Matrix mit grünen Codes und digitalem Regen, Amber Terminal mit leuchtendem Phosphorbildschirm oder Synthwave mit Neon-Codes über einem leuchtenden Raster.
+Folge dem Erscheinungsbild des Systems oder wähle ein Design: Hell, Dunkel, OLED mit farbigen Umrissen auf reinem Schwarz, Matrix mit grünen Codes und digitalem Regen, Amber Terminal mit leuchtendem Phosphorbildschirm oder Synthwave mit Neon-Codes über einem leuchtenden Raster.
 
 SPRACHEN
 Deutsch, Englisch, vereinfachtes Chinesisch, Türkisch und Japanisch.
