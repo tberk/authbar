@@ -31,7 +31,7 @@ jobs:
         with:
           # git describe needs the preceding release tag.
           fetch-depth: 0
-      # The tag push doesn't wait for CI, so don't ship a build whose tests fail.
+      # Fails early: scripts/release.sh runs all the tests, but only after signing is set up.
       - name: Core tests (RFC 6238 vectors, parsers)
         run: swift test --package-path Packages/AuthBarCore
       - name: Install tools

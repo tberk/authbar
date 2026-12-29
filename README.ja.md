@@ -20,7 +20,6 @@
 
 <p align="center">
   <a href="https://github.com/tberk/authbar/releases/latest"><img src="https://img.shields.io/github/v/release/tberk/authbar?label=release" alt="最新リリース"></a>
-  <a href="https://github.com/tberk/authbar/actions/workflows/ci.yml"><img src="https://github.com/tberk/authbar/actions/workflows/ci.yml/badge.svg" alt="CIの状況"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/tberk/authbar" alt="MITライセンス"></a>
 </p>
 

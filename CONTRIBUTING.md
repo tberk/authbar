@@ -42,7 +42,11 @@ xcodebuild -scheme AuthBar -derivedDataPath build.noindex/DerivedData -allowProv
 scripts/sync-strings.sh --check                         # the string catalog matches the code
 swift scripts/check-strings.swift                       # every translation is complete
 swift scripts/build-site.swift build.noindex/site       # the website builds in every language
+scripts/test-release-checks.sh                          # the release checks catch bad builds
 ```
+
+Run them before you open or merge a pull request. GitHub only builds the website,
+when a pull request changes it.
 
 ## Project layout
 
@@ -62,7 +66,8 @@ swift scripts/build-site.swift build.noindex/site       # the website builds in 
 - Follow Apple's Human Interface Guidelines and native macOS conventions,
   including keyboard shortcuts and accessibility.
 - Put logic that needs no UI or I/O in `AuthBarCore`.
-- AuthBar has no network access, and CI fails if a network entitlement is added.
+- AuthBar has no network access. Release builds with a network entitlement are
+  refused.
 
 ## Translations
 
