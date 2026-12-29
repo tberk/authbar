@@ -115,12 +115,6 @@ Erstelle ein verschlüsseltes `.authbar`-Backup oder übertrage deine Konten in
 Google Authenticator auf deinem Smartphone, und bewahre die
 Wiederherstellungscodes deiner Dienste an einem sicheren Ort auf.
 
-## Entwicklung
-
-AuthBar wird von einer Person gepflegt, die die Tests vor jedem Merge lokal
-ausführt. Für Pull Requests gibt es keine CI. Führe deshalb bitte
-[die Tests](CONTRIBUTING.md#tests) aus, bevor du einen öffnest.
-
 ## Lizenz
 
 [MIT](LICENSE)
