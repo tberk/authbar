@@ -115,6 +115,12 @@ Sonraki sürümler `brew upgrade` ile gelir.
 Google Authenticator’a taşıyın; servislerinizin kurtarma kodlarını da güvenli
 bir yerde saklayın.
 
+## Geliştirme
+
+AuthBar’ın bakımını tek bir kişi yapar ve testleri birleştirmeden önce kendi
+Mac’inde çalıştırır. Pull request’ler için CI yoktur; bu yüzden lütfen bir tane
+açmadan önce [testleri](CONTRIBUTING.md#tests) çalıştırın.
+
 ## Lisans
 
 [MIT](LICENSE)
