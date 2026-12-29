@@ -68,7 +68,7 @@ brew install --cask tberk/tap/authbar
 - **整理**：置顶、重新命名、删除和拖移。
 - **备份**到加密的 `.authbar` 文件，或用 Google Authenticator 转移二维码把账户转移到手机。
 - **谨慎对待剪贴板**。拷贝的验证码会对剪贴板管理器隐藏，不进入通用剪贴板，并在 30 秒后清除。
-- **主题**：系统、浅色、深色、Matrix、Amber Terminal 和 Synthwave。
+- **主题**：系统、浅色、深色、OLED、Matrix、Amber Terminal 和 Synthwave。
 
 <details>
 <summary>更多截图</summary>
@@ -78,6 +78,8 @@ brew install --cask tberk/tap/authbar
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/windows-dark.png">
   <img src="docs/images/windows-light.png" alt="检查 Google Authenticator 导出中的账户，以及设置窗口">
 </picture>
+
+<img src="docs/images/oled.png" alt="OLED 主题：纯黑背景上以各自颜色描边的账户，以及锁定屏幕">
 
 <img src="docs/images/matrix.png" alt="Matrix 主题：下落的数字雨上方的绿色等宽验证码，以及锁定屏幕">
 

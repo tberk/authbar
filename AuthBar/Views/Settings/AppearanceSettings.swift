@@ -6,10 +6,10 @@ struct AppearanceSettings: View {
 
     var body: some View {
         let settings = model.settings
-        SettingsSection(note: "System follows your Mac. Matrix, Amber Terminal and Synthwave are always dark and keep their own colours.") {
+        SettingsSection(note: "System follows your Mac. OLED, Matrix, Amber Terminal and Synthwave are always dark and keep their own colours.") {
             VStack(spacing: 0) {
-                // Three to a row: the standard themes, then the custom ones.
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10, alignment: .top), count: 3),
+                // Four to a row: the plain themes, then the ones with a style of their own.
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6, alignment: .top), count: 4),
                           spacing: 12) {
                     ForEach(AppTheme.allCases, id: \.self) { theme in
                         ThemeThumbnail(theme: theme, isSelected: settings.theme == theme) { settings.theme = theme }
@@ -71,6 +71,8 @@ private struct ThemeThumbnail: View {
                 Text(theme.label)
                     .font(Theme.font(12, weight: isSelected ? .semibold : .regular))
                     .foregroundStyle(isSelected ? Theme.fg : Theme.fg2)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8) // the monospaced themes set the longest name a little smaller
             }
             .contentShape(.rect)
         }

@@ -82,7 +82,7 @@ Versionen kommen mit `brew upgrade`.
 - **Sorgsam mit der Zwischenablage.** Kopierte Codes werden vor
   Zwischenablage-Managern verborgen, aus der allgemeinen Zwischenablage
   herausgehalten und nach 30 Sekunden gelöscht.
-- **Designs:** System, Hell, Dunkel, Matrix, Amber Terminal und Synthwave.
+- **Designs:** System, Hell, Dunkel, OLED, Matrix, Amber Terminal und Synthwave.
 
 <details>
 <summary>Weitere Bildschirmfotos</summary>
@@ -92,6 +92,8 @@ Versionen kommen mit `brew upgrade`.
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/windows-dark.png">
   <img src="docs/images/windows-light.png" alt="Prüfen der Konten aus einem Google Authenticator-Export und das Einstellungsfenster">
 </picture>
+
+<img src="docs/images/oled.png" alt="Das Design OLED: Konten mit Umrissen in eigenen Farben auf reinem Schwarz und der Sperrbildschirm">
 
 <img src="docs/images/matrix.png" alt="Das Design Matrix: grüne Codes in Festbreitenschrift über fallendem digitalem Regen und der Sperrbildschirm">
 

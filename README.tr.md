@@ -82,7 +82,7 @@ Sonraki sürümler `brew upgrade` ile gelir.
   Authenticator aktarma QR kodlarıyla telefonunuza taşıyın.
 - **Panoya özen gösterir.** Kopyalanan kodlar pano yöneticilerinden gizlenir,
   Evrensel Pano’ya gönderilmez ve 30 saniye sonra silinir.
-- **Temalar:** Sistem, Açık, Koyu, Matrix, Amber Terminal ve Synthwave.
+- **Temalar:** Sistem, Açık, Koyu, OLED, Matrix, Amber Terminal ve Synthwave.
 
 <details>
 <summary>Diğer ekran görüntüleri</summary>
@@ -92,6 +92,8 @@ Sonraki sürümler `brew upgrade` ile gelir.
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/windows-dark.png">
   <img src="docs/images/windows-light.png" alt="Google Authenticator dışa aktarımında bulunan hesapların incelenmesi ve Ayarlar penceresi">
 </picture>
+
+<img src="docs/images/oled.png" alt="OLED teması: tam siyah üzerinde kendi renkleriyle çerçevelenmiş hesaplar ve kilit ekranı">
 
 <img src="docs/images/matrix.png" alt="Matrix teması: yağan dijital yağmurun üzerinde yeşil, eş aralıklı kodlar ve kilit ekranı">
 

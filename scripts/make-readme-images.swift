@@ -12,7 +12,7 @@
 //   social-preview.png             1280×640 for GitHub's social preview setting
 //   panel-{light,dark}.png         the menu bar panel in three states
 //   windows-{light,dark}.png       Google import review and Settings
-//   {matrix,amber,synthwave}.png   custom theme teasers: codes and lock screen
+//   {oled,matrix,amber,synthwave}.png  custom theme teasers: codes and lock screen
 import AppKit
 import SwiftUI
 
@@ -259,6 +259,11 @@ struct ThemeSet: View {
         let locked: (title: String, detail: String)
     }
 
+    static let oled = Style(
+        file: "oled", backdrop: Color(hex: 0x1C1C1E), glow: .white,
+        title: .white, detail: .white.opacity(0.6), design: .default,
+        panel: ("OLED", "Pure black, with each account in its own colour"),
+        locked: ("Lights out", "Touch ID to switch the codes back on"))
     static let matrix = Style(
         file: "matrix", backdrop: Color(hex: 0x020703), glow: Color(hex: 0x00FF41),
         title: Color(hex: 0x00FF41), detail: Color(hex: 0x00FF41).opacity(0.6), design: .monospaced,
@@ -596,7 +601,7 @@ MainActor.assumeIsolated {
         render(PanelSet(dark: dark), to: "panel-\(suffix).png")
         render(WindowSet(dark: dark), to: "windows-\(suffix).png")
     }
-    for style in [ThemeSet.matrix, ThemeSet.amber, ThemeSet.synthwave] {
+    for style in [ThemeSet.oled, ThemeSet.matrix, ThemeSet.amber, ThemeSet.synthwave] {
         render(ThemeSet(style: style), to: "\(style.file).png")
     }
     renderAppStore()

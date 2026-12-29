@@ -28,7 +28,7 @@
   "specNetwork": "网络",
   "specNetworkText": "无。没有账户，没有同步，没有跟踪。",
   "specThemes": "主题",
-  "specThemesText": "系统、浅色、深色、Matrix、Amber Terminal 和 Synthwave。",
+  "specThemesText": "系统、浅色、深色、OLED、Matrix、Amber Terminal 和 Synthwave。",
   "specNeeds": "要求",
   "specNeedsText": "macOS 27 或更高版本。",
   "demoCopiedStatus": "已拷贝 {name} 的验证码（演示）",

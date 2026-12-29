@@ -31,7 +31,7 @@ struct CustomThemeTests {
     ]
 
     @Test func onlyTheStandardThemesFollowTheAccent() {
-        #expect(Self.themes == [.matrix, .amber, .synthwave])
+        #expect(Self.themes == [.oled, .matrix, .amber, .synthwave])
         #expect([AppTheme.system, .light, .dark].allSatisfy { $0.custom == nil })
     }
 
@@ -45,6 +45,29 @@ struct CustomThemeTests {
                 let ratio = Self.contrast(stop, background)
                 #expect(ratio >= 4.5, "\(theme.label): a gradient stop is \(ratio):1")
             }
+        }
+    }
+
+    /// An outline colour writes the account's initial and its countdown, so it has to be readable as text.
+    @MainActor @Test(arguments: themes)
+    func outlineHuesAreReadable(theme: AppTheme) throws {
+        let custom = try #require(theme.custom)
+        guard let hues = custom.outlineHues else { return }
+        #expect(hues.count == Theme.tileHues.count, "\(theme.label): every tint needs an outline colour")
+        for hue in hues {
+            #expect(hue.alpha == 1, "\(theme.label): outline colours must be opaque")
+            for background in [custom.palette.panel, custom.palette.surface] {
+                let ratio = Self.contrast(hue, background)
+                #expect(ratio >= 4.5, "\(theme.label): an outline colour is \(ratio):1")
+            }
+        }
+    }
+
+    /// OLED pixels are off only in pure black, so nothing large may be a dark grey instead.
+    @Test func oledIsPureBlack() {
+        let palette = CustomTheme.oled.palette
+        for color in [palette.panel, palette.window, palette.surface, palette.field, palette.okSoft, palette.camera] {
+            #expect(color == 0x000000)
         }
     }
 

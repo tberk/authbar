@@ -196,11 +196,7 @@ struct AccountTile: View {
             .overlay {
                 VStack(spacing: 5) {
                     if isCopied {
-                        Image(systemName: "checkmark")
-                            .font(Theme.font(12, weight: .bold))
-                            .foregroundStyle(Theme.okSoft)
-                            .frame(width: Self.monogramSize, height: Self.monogramSize)
-                            .background(Theme.ok, in: .rect(cornerRadius: Theme.radius(Self.monogramRadius)))
+                        CopiedMark(size: Self.monogramSize, cornerRadius: Self.monogramRadius, fontSize: 12)
                         Text("Copied")
                             .font(Theme.font(Self.titleFontSize, weight: .semibold))
                             .foregroundStyle(Theme.ok)
@@ -234,7 +230,9 @@ struct AccountTile: View {
                 if isDropTarget {
                     shape.strokeBorder(Theme.accentText, lineWidth: 2)
                 } else if isSelected, !isFilled {
-                    shape.strokeBorder(Theme.accentStyle, lineWidth: 1.5).themeGlow()
+                    shape.strokeBorder(Theme.accentStyle(for: account.displayTitle), lineWidth: 1.5).themeGlow()
+                } else if isCopied, Theme.outlinesAccounts {
+                    shape.strokeBorder(Theme.ok, lineWidth: 1.5)
                 } else if !isSelected && !isCopied {
                     shape.strokeBorder(Theme.line)
                 }
@@ -259,6 +257,7 @@ struct AccountTile: View {
     private var fill: Color {
         if isCopied { return Theme.okSoft }
         if isFilled { return Theme.accent }
+        if isSelected, Theme.outlinesAccounts { return .clear } // the outline is enough
         return showsHover || isSelected ? Theme.hover : .clear
     }
 

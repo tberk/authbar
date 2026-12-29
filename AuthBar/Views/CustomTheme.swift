@@ -19,6 +19,9 @@ struct CustomTheme: Sendable {
     var capitalizesHeadings = false
     /// Gives every account tile the same outlined look instead of a tint per account.
     var hasUniformTiles = false
+    /// Draws the accounts as outlines on a bare background. Each has a colour of its own from
+    /// these, one for each of the tints in `Theme.tileHues`, for its monogram, countdown and selection.
+    var outlineHues: [ThemeColor]?
     /// Stands in for the magnifier in the search field, e.g. a shell prompt.
     var searchPrompt: String?
     /// The moving picture behind the account list and the lock screen.
@@ -99,6 +102,52 @@ struct ThemePalette: Sendable {
 
     let camera: ThemeColor
     let viewfinder: ThemeColor
+}
+
+extension CustomTheme {
+    /// Pure black for OLED screens, where black pixels are off. Grey hairlines and white
+    /// do the work of fills, and the only colour is each account's own outline.
+    static let oled = CustomTheme(
+        isDark: true,
+        isFlat: true,
+        // Grey, blue, orange, teal, purple, indigo and red, as in `Theme.tileHues`.
+        outlineHues: [0xD1D1D6, 0x5CABFF, 0xFFA85C, 0x3FD9C7, 0xC68CFF, 0x8F94FF, 0xFF766F],
+        outlinesSelection: true,
+        menuBarTint: MenuBarTint(light: [0x1D1D1F], dark: [0xFFFFFF]),
+        palette: ThemePalette(
+            panel: 0x000000,
+            window: 0x000000,
+            surface: 0x000000,
+            field: 0x000000,
+            fieldEdge: 0x2C2C2F,
+            switchOff: 0x000000,
+            line: 0x262629,
+            edge: 0x353538,
+            hover: ThemeColor(0xFFFFFF, 0.08),
+            fg: 0xFFFFFF,
+            fg2: 0x98989E,
+            accent: 0xFFFFFF,
+            onAccent: 0x000000,
+            onAccent2: 0x4A4A4E,
+            onAccentWash: ThemeColor(0x000000, 0.12),
+            onAccentTrack: ThemeColor(0x000000, 0.16),
+            accentText: 0xFFFFFF,
+            focus: ThemeColor(0xFFFFFF, 0.22),
+            segOn: 0x2C2C2F,
+            segOnFg: 0xFFFFFF,
+            button: 0x000000,
+            buttonEdge: 0x3E3E42,
+            warn: 0xFFC266,
+            onWarn: 0x2A1D05,
+            warnSoft: 0x1F1607,
+            ok: 0x4FE07F,
+            okSoft: 0x000000,
+            expiring: 0xFFC266,
+            danger: 0xFF8585,
+            camera: 0x000000,
+            viewfinder: 0xFFFFFF
+        )
+    )
 }
 
 extension CustomTheme {

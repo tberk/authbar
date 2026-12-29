@@ -4890,6 +4890,35 @@
         }
       }
     },
+    "OLED" : {
+      "comment" : "Theme name.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OLED"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OLED"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OLED"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OLED"
+          }
+        }
+      }
+    },
     "On your phone, open **Google Authenticator**" : {
       "localizations" : {
         "de" : {
@@ -6666,30 +6695,30 @@
         }
       }
     },
-    "System follows your Mac. Matrix, Amber Terminal and Synthwave are always dark and keep their own colours." : {
+    "System follows your Mac. OLED, Matrix, Amber Terminal and Synthwave are always dark and keep their own colours." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„System“ folgt deinem Mac. Matrix, Amber Terminal und Synthwave sind immer dunkel und behalten ihre eigenen Farben."
+            "value" : "„System“ folgt deinem Mac. OLED, Matrix, Amber Terminal und Synthwave sind immer dunkel und behalten ihre eigenen Farben."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“システム”はMacの外観に従います。Matrix、Amber Terminal、Synthwaveは常にダークで、独自の色を使います。"
+            "value" : "“システム”はMacの外観に従います。OLED、Matrix、Amber Terminal、Synthwaveは常にダークで、独自の色を使います。"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“Sistem”, Mac’inizin görünümünü izler. Matrix, Amber Terminal ve Synthwave her zaman koyudur ve kendi renklerini korur."
+            "value" : "“Sistem”, Mac’inizin görünümünü izler. OLED, Matrix, Amber Terminal ve Synthwave her zaman koyudur ve kendi renklerini korur."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“系统”会跟随你的 Mac。Matrix、Amber Terminal 和 Synthwave 始终为深色，并保留各自的颜色。"
+            "value" : "“系统”会跟随你的 Mac。OLED、Matrix、Amber Terminal 和 Synthwave 始终为深色，并保留各自的颜色。"
           }
         }
       }
