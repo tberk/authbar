@@ -5,6 +5,10 @@ Live at <https://apps.apple.com/app/authbar/id6840666276?mt=12>.
 Text to paste into App Store Connect for the macOS app. Character limits are
 Apple's and are noted in parentheses.
 
+Translations, on the App Store from 1.4.0: [German](listing.de.md),
+[Turkish](listing.tr.md), [Japanese](listing.ja.md) and
+[Simplified Chinese](listing.zh-Hans.md). Change them together with this file.
+
 ## App information
 
 | Field | Value |
@@ -237,6 +241,13 @@ Security and reliability
 Upload `docs/app-store/screenshots/01-…05-*.png` in order (2880×1800, accepted
 for Mac). They are rendered by `swift scripts/make-readme-images.swift` from the
 demo captures made by `scripts/screenshots.sh`.
+
+For another language, pass it to both scripts. The images land in
+`build.noindex/app-store/<language>/` and aren't committed:
+
+```bash
+scripts/screenshots.sh de && swift scripts/make-readme-images.swift de
+```
 
 ## App Review information
 

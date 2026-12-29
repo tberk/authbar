@@ -113,7 +113,7 @@ translations, so the name never wraps onto two lines.
 
 ### Adding a language
 
-One pull request per language, covering all three:
+One pull request per language, covering all four:
 
 1. **App.** Open the project in Xcode, select `Localizable.xcstrings`, add the
    language and translate every string; then do the same in
@@ -127,6 +127,10 @@ One pull request per language, covering all three:
    The page is built to `/<language>/`, and every page links to the others.
 3. **README.** Translate `README.md` to `README.<language>.md` beside it, and
    link the languages to each other in a line at the top of each README.
+4. **App Store.** Translate `docs/app-store/listing.md` to
+   `docs/app-store/listing.<language>.md` (subtitle, promotional text, keywords
+   and description) and add the slide text to `SlideText` in
+   `scripts/make-readme-images.swift`.
 
 Use the language codes Apple does: `de`, `zh-Hans`, `tr`, `ja`.
 

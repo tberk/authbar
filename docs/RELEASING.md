@@ -118,6 +118,10 @@ later than the GitHub release.
    screenshots, paste the review notes into App Review Information and pick the
    uploaded build once it has finished processing. Check that the review notes
    didn't end up in the description, then submit for review.
+
+   For each translation (`app-store/listing.<language>.md`), add its language to
+   the version, translate What's New, and upload screenshots rendered in that
+   language (see [app-store/listing.md](app-store/listing.md#screenshots)).
 4. When the version is live, check the public page.
 
 The privacy policy URL points at [PRIVACY.md](PRIVACY.md). Keep it in step with
