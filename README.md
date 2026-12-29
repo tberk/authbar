@@ -107,12 +107,6 @@ Make an encrypted `.authbar` backup or move your accounts into Google
 Authenticator on your phone, and keep your services' recovery codes somewhere
 safe.
 
-## Development
-
-AuthBar is maintained by one person, who runs the tests locally before merging.
-There is no CI on pull requests, so please run
-[the tests](CONTRIBUTING.md#tests) before you open one.
-
 ## License
 
 [MIT](LICENSE)

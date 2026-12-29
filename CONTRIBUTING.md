@@ -45,8 +45,9 @@ swift scripts/build-site.swift build.noindex/site       # the website builds in 
 scripts/test-release-checks.sh                          # the release checks catch bad builds
 ```
 
-Run them before you open or merge a pull request. GitHub only builds the website,
-when a pull request changes it.
+AuthBar is maintained by one person, who runs these locally before merging. There
+is no CI on pull requests apart from the website build, so please run them before
+you open one.
 
 ## Project layout
 
