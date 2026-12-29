@@ -1,5 +1,7 @@
 # App Store listing
 
+Live at <https://apps.apple.com/app/authbar/id6840666276?mt=12>.
+
 Text to paste into App Store Connect for the macOS app. Character limits are
 Apple's and are noted in parentheses.
 
@@ -50,6 +52,9 @@ authenticator,2fa,totp,two-factor,mfa,otp,one-time password,security,touch id,ke
 
 ### Description (4000)
 
+Kept current: this is the text for the next version, not only for 1.0. Don't mix
+it up with the review notes at the end of this file, which are for Apple only.
+
 ```
 AuthBar keeps your two-factor codes in the Mac menu bar. Click the icon, unlock with Touch ID, and copy a code with one click. No phone to find, no window to dig out.
 
@@ -65,10 +70,11 @@ BRING YOUR ACCOUNTS
 
 PRIVATE BY DESIGN
 • Touch ID or your Mac password to open. AuthBar locks again after a timeout you choose (30 seconds to 5 minutes), and right away when your Mac sleeps, the screen locks or you switch users.
+• Need codes all day at a Mac you trust? Keep AuthBar open for 24 hours, and extend it when you need longer. Off by default.
 • Secrets are stored only in this Mac's Keychain, marked device-only, so they never sync to iCloud.
 • No network access at all. No accounts, no analytics, no tracking.
 • Copied codes are hidden from clipboard managers, kept off Universal Clipboard, and cleared after 30 seconds.
-• AuthBar windows are hidden from screenshots and screen sharing.
+• Codes are protected from screenshots and screen sharing where macOS supports it.
 
 BACKUPS YOU CONTROL
 Because nothing syncs, AuthBar makes backups easy:
@@ -191,6 +197,41 @@ Fixes
 • Pinning and unpinning an account no longer moves other accounts. An unpinned account returns to where it was before it was pinned.
 ```
 
+## Version 1.4.0
+
+The first App Store update since 1.0, so What's New covers every release in
+between. Promotional text and keywords are unchanged. Replace the description
+with the one above: 1.0 went live with the review notes pasted in its place.
+Upload all five screenshots again.
+
+### What's New (4000)
+
+```
+The first update since 1.0, with a new look, new themes and a way to keep AuthBar open all day.
+
+Keep open for 24 hours
+• Working at a Mac you trust? Keep AuthBar unlocked for 24 hours. Start it from the bottom of the panel or in Settings › Security. It's off by default.
+• The panel shows how much time is left. Extend by another 24 hours when a day or less remains.
+• Lock Now, switching users and quitting AuthBar always end it.
+
+New design
+• Accounts now show as tiles, so more of them fit in the panel. Prefer the list? Switch back in Settings › General.
+• Two new themes: Amber Terminal and Synthwave. Matrix has deeper digital rain and glowing codes.
+• Choose an accent colour and a menu bar icon.
+• Settings is split into clear panes.
+
+Languages
+• Now in German, Simplified Chinese, Turkish and Japanese.
+
+Security and reliability
+• Codes and transfer QR codes have extra protection against screen capture.
+• Auto-lock keeps running while Settings is open.
+• AuthBar stays locked if your Mac locks or sleeps during a Touch ID prompt.
+• Imports recover safely if saving is interrupted, and damaged QR codes are rejected.
+• AuthBar warns you before exporting an incomplete account list.
+• The scanner and Export windows no longer open behind other apps.
+```
+
 ## Screenshots
 
 Upload `docs/app-store/screenshots/01-…05-*.png` in order (2880×1800, accepted
@@ -207,7 +248,7 @@ demo captures made by `scripts/screenshots.sh`.
 AuthBar has no user accounts, no login, no user-generated content shared with others, and no paid content or In-App Purchases. It is free and open source: github.com/tberk/authbar
 
 PURPOSE AND AUDIENCE
-AuthBar is a two-factor authenticator (TOTP, RFC 6238) for the Mac menu bar. It is for anyone who signs in to websites with two-factor codes on their Mac, such as developers, IT staff and everyday users who use an authenticator app. Normally they have to find their phone and type the code over. AuthBar shows the codes in the menu bar behind Touch ID, so a code is one click away and copied to the clipboard. Secrets stay in this Mac's Keychain, device-only, and the app never connects to the network.
+AuthBar is a two-factor authenticator (TOTP, RFC 6238) for the Mac menu bar. It is for anyone who signs in to websites with two-factor codes on their Mac, such as developers, IT staff and everyday users. AuthBar shows the codes in the menu bar behind Touch ID, so a code is one click away and copied to the clipboard. Secrets stay in this Mac's Keychain, device-only, and the app never connects to the network.
 
 HOW TO USE IT (no login, no demo account needed)
 - AuthBar is a menu bar app (LSUIElement): there is no Dock icon or main window. After launching, click the shield icon in the menu bar.
@@ -236,5 +277,5 @@ User-selected files: used only for backup files the user picks in an Open or Sav
 The app collects no data.
 
 SCREEN CAPTURE
-AuthBar's panel and windows are excluded from screen capture (NSWindow.sharingType = .none) so two-factor codes never appear in screenshots, screen recordings or screen sharing. Screenshots or recordings taken during review will show the app as blank. This is intended.
+AuthBar asks macOS to exclude its panel and windows from screen capture (NSWindow.sharingType = .none) and draws codes on a capture-protected layer. Screenshots or recordings taken during review may show the app or its codes as blank. This is intended.
 ```

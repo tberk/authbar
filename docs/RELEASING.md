@@ -95,9 +95,14 @@ notability requirements.
 
 ## Mac App Store
 
-1. Create the app record in App Store Connect with the bundle ID from `Config/Base.xcconfig`.
-   The name, subtitle, description, keywords, URLs, privacy answers and review
-   notes are in [app-store/listing.md](app-store/listing.md). The screenshots are in
+AuthBar is [on the Mac App Store](https://apps.apple.com/app/authbar/id6840666276?mt=12)
+(Apple ID `6840666276`). Each version goes through App Review and can go live
+later than the GitHub release.
+
+1. Add the version's What's New text to [app-store/listing.md](app-store/listing.md),
+   covering everything since the last version on the App Store, and update the
+   description and review notes if the app changed. The name, subtitle, keywords,
+   URLs and privacy answers are in the same file. The screenshots are in
    `docs/app-store/screenshots/` and are rendered with the README images by
    `swift scripts/make-readme-images.swift`.
 2. Build and upload:
@@ -107,8 +112,13 @@ notability requirements.
    ```
 
    `UPLOAD=0` exports locally instead of uploading.
-3. In App Store Connect, pick the uploaded build for the version, paste the
-   review notes from [app-store/listing.md](app-store/listing.md) and submit for review.
+   Every upload needs a new `CURRENT_PROJECT_VERSION`.
+3. In App Store Connect, add a macOS version with the same number as
+   `MARKETING_VERSION`. Fill in What's New and the description, replace the
+   screenshots, paste the review notes into App Review Information and pick the
+   uploaded build once it has finished processing. Check that the review notes
+   didn't end up in the description, then submit for review.
+4. When the version is live, check the public page.
 
 The privacy policy URL points at [PRIVACY.md](PRIVACY.md). Keep it in step with
 `AuthBar/Resources/PrivacyInfo.xcprivacy` if the app ever starts handling data.

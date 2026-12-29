@@ -14,7 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/tberk/authbar/releases/latest"><img src="https://img.shields.io/badge/Download_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS"></a>
+  <a href="https://apps.apple.com/app/authbar/id6840666276?mt=12"><img src="https://img.shields.io/badge/Mac_App_Store-0A84FF?style=for-the-badge&logo=appstore&logoColor=white" alt="Get AuthBar on the Mac App Store"></a>
+  <a href="https://github.com/tberk/authbar/releases/latest"><img src="https://img.shields.io/badge/Download_.dmg-3A3A3C?style=for-the-badge&logo=apple&logoColor=white" alt="Download .dmg"></a>
 </p>
 
 <p align="center">
@@ -33,6 +34,10 @@
 ## Install
 
 Requires macOS 27 or later.
+
+**Mac App Store:** [get AuthBar](https://apps.apple.com/app/authbar/id6840666276?mt=12).
+The App Store installs updates for you. New versions can arrive there a little
+later than on GitHub, because Apple reviews each one.
 
 **Download:** get the `.dmg` from the
 [latest release](https://github.com/tberk/authbar/releases/latest), drag AuthBar
@@ -59,6 +64,8 @@ with `brew upgrade`.
 - **Menu bar only.** No Dock icon, no main window. Click the icon for a compact panel.
 - **Touch ID or your Mac password** to open. Locks after a short timeout and
   right away on sleep, screen lock or user switch.
+- **Keep open for 24 hours** when you need codes all day at a Mac you trust.
+  Start or extend it from the panel. It's off by default.
 - **Hover to reveal, click to copy.** Type to search, press Return to copy the
   first match.
 - **Add accounts** from a Google Authenticator export, a setup QR code or a

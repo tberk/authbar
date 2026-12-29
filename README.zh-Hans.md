@@ -14,7 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/tberk/authbar/releases/latest"><img src="https://img.shields.io/badge/下载_macOS_版-0A84FF?style=for-the-badge&logo=apple&logoColor=white" alt="下载 macOS 版"></a>
+  <a href="https://apps.apple.com/app/authbar/id6840666276?mt=12"><img src="https://img.shields.io/badge/Mac_App_Store-0A84FF?style=for-the-badge&logo=appstore&logoColor=white" alt="在 Mac App Store 获取 AuthBar"></a>
+  <a href="https://github.com/tberk/authbar/releases/latest"><img src="https://img.shields.io/badge/下载_.dmg-3A3A3C?style=for-the-badge&logo=apple&logoColor=white" alt="下载 .dmg"></a>
 </p>
 
 <p align="center">
@@ -35,6 +36,9 @@ App 和网站提供简体中文版。链接的安全、隐私和贡献文档为�
 ## 安装
 
 需要 macOS 27 或更高版本。
+
+**Mac App Store**：[获取 AuthBar](https://apps.apple.com/app/authbar/id6840666276?mt=12)。
+更新由 App Store 自动安装。由于 Apple 会审核每个版本，新版本在那里的发布时间可能比 GitHub 稍晚。
 
 **下载**：从[最新版本](https://github.com/tberk/authbar/releases/latest)下载
 `.dmg`，将 AuthBar 拖入“应用程序”文件夹，然后打开它。所有构建版本均已签名并经过公证，每个版本都附有
@@ -58,6 +62,7 @@ brew install --cask tberk/tap/authbar
 
 - **只在菜单栏中**。没有程序坞图标，没有主窗口。点按图标即可打开一个小巧的面板。
 - **用触控 ID 或 Mac 密码**打开。短时间后自动锁定，并在睡眠、屏幕锁定或切换用户时立即锁定。
+- **保持打开 24 小时**：在你信任的 Mac 上需要全天使用验证码时，可从面板开始或延长。默认关闭。
 - **悬停显示，点按拷贝**。键入即可搜索，按下 Return 键拷贝首个匹配项。
 - **添加账户**：从 Google Authenticator 导出、设置二维码或设置密钥添加。
 - **整理**：置顶、重新命名、删除和拖移。

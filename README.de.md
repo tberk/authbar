@@ -14,7 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/tberk/authbar/releases/latest"><img src="https://img.shields.io/badge/Für_macOS_laden-0A84FF?style=for-the-badge&logo=apple&logoColor=white" alt="Für macOS laden"></a>
+  <a href="https://apps.apple.com/app/authbar/id6840666276?mt=12"><img src="https://img.shields.io/badge/Mac_App_Store-0A84FF?style=for-the-badge&logo=appstore&logoColor=white" alt="AuthBar im Mac App Store laden"></a>
+  <a href="https://github.com/tberk/authbar/releases/latest"><img src="https://img.shields.io/badge/.dmg_laden-3A3A3C?style=for-the-badge&logo=apple&logoColor=white" alt=".dmg laden"></a>
 </p>
 
 <p align="center">
@@ -37,6 +38,10 @@ Bildschirmfotos unten.
 ## Installieren
 
 Erfordert macOS 27 oder neuer.
+
+**Mac App Store:** [AuthBar laden](https://apps.apple.com/app/authbar/id6840666276?mt=12).
+Updates installiert der App Store für dich. Neue Versionen können dort etwas
+später erscheinen als auf GitHub, weil Apple jede einzelne prüft.
 
 **Download:** Lade die `.dmg` aus der
 [neuesten Version](https://github.com/tberk/authbar/releases/latest), ziehe
@@ -64,6 +69,9 @@ Versionen kommen mit `brew upgrade`.
   auf das Symbol öffnet ein kompaktes Panel.
 - **Touch ID oder dein Mac-Passwort** zum Öffnen. Sperrt nach kurzer Zeit und
   sofort bei Ruhezustand, Bildschirmsperre oder Benutzerwechsel.
+- **24 Stunden geöffnet lassen,** wenn du an einem Mac, dem du vertraust, den
+  ganzen Tag Codes brauchst. Im Panel starten oder verlängern. Standardmäßig
+  ausgeschaltet.
 - **Zeigen zum Einblenden, klicken zum Kopieren.** Tippe, um zu suchen, und
   drücke den Zeilenschalter, um den ersten Treffer zu kopieren.
 - **Konten hinzufügen** aus einem Google Authenticator-Export, per

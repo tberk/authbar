@@ -14,7 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/tberk/authbar/releases/latest"><img src="https://img.shields.io/badge/macOS_için_indir-0A84FF?style=for-the-badge&logo=apple&logoColor=white" alt="macOS için indir"></a>
+  <a href="https://apps.apple.com/app/authbar/id6840666276?mt=12"><img src="https://img.shields.io/badge/Mac_App_Store-0A84FF?style=for-the-badge&logo=appstore&logoColor=white" alt="AuthBar’ı Mac App Store’dan indirin"></a>
+  <a href="https://github.com/tberk/authbar/releases/latest"><img src="https://img.shields.io/badge/.dmg_indir-3A3A3C?style=for-the-badge&logo=apple&logoColor=white" alt=".dmg indir"></a>
 </p>
 
 <p align="center">
@@ -37,6 +38,10 @@ görüntüleri İngilizcedir.
 ## Yükleme
 
 macOS 27 veya daha yenisini gerektirir.
+
+**Mac App Store:** [AuthBar’ı edinin](https://apps.apple.com/app/authbar/id6840666276?mt=12).
+Güncellemeleri App Store sizin için yükler. Apple her sürümü incelediği için
+yeni sürümler orada GitHub’dakinden biraz daha geç yayımlanabilir.
 
 **İndirme:** `.dmg` dosyasını
 [son sürümden](https://github.com/tberk/authbar/releases/latest) indirin,
@@ -65,6 +70,8 @@ Sonraki sürümler `brew upgrade` ile gelir.
   bir panel için simgeye tıklayın.
 - Açmak için **Touch ID veya Mac parolanız.** Kısa bir süre sonra, ayrıca uyku,
   ekran kilidi veya kullanıcı değişikliğinde hemen kilitlenir.
+- Güvendiğiniz bir Mac’te gün boyu kod gerekiyorsa **24 saat açık tutun.**
+  Panelden başlatın veya uzatın. Varsayılan olarak kapalıdır.
 - **Görmek için üzerine gelin, kopyalamak için tıklayın.** Aramak için yazın,
   ilk eşleşmeyi kopyalamak için Return’e basın.
 - Google Authenticator dışa aktarımından, kurulum QR kodundan veya kurulum

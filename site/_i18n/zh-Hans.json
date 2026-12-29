@@ -8,6 +8,8 @@
   "navPrivacy": "隐私",
   "headline": "菜单栏里的 2FA 验证码。",
   "lead": "点按图标，用触控 ID 解锁，拷贝验证码。离线、开源、免费。",
+  "appStore": "Mac App Store",
+  "appStoreLabel": "在 Mac App Store 获取 AuthBar",
   "download": "下载 .dmg",
   "copyCommand": "拷贝 Homebrew 命令",
   "copyCommandLabel": "拷贝 Homebrew 命令：",

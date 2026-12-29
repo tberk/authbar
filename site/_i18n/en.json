@@ -8,6 +8,8 @@
   "navPrivacy": "privacy",
   "headline": "2FA codes in your menu bar.",
   "lead": "Click the icon, unlock with Touch ID, copy the code. Offline, open source, and free.",
+  "appStore": "Mac App Store",
+  "appStoreLabel": "Get AuthBar on the Mac App Store",
   "download": "Download .dmg",
   "copyCommand": "Copy the Homebrew command",
   "copyCommandLabel": "Copy the Homebrew command: ",

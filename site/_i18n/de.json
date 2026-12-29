@@ -8,6 +8,8 @@
   "navPrivacy": "datenschutz",
   "headline": "2FA-Codes in deiner Menüleiste.",
   "lead": "Symbol anklicken, mit Touch ID entsperren, Code kopieren. Offline, Open Source und kostenlos.",
+  "appStore": "Mac App Store",
+  "appStoreLabel": "AuthBar im Mac App Store laden",
   "download": ".dmg laden",
   "copyCommand": "Homebrew-Befehl kopieren",
   "copyCommandLabel": "Homebrew-Befehl kopieren: ",

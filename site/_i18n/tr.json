@@ -8,6 +8,8 @@
   "navPrivacy": "gizlilik",
   "headline": "2FA kodları menü çubuğunuzda.",
   "lead": "Simgeye tıklayın, Touch ID ile kilidi açın, kodu kopyalayın. Çevrimdışı, açık kaynaklı ve ücretsiz.",
+  "appStore": "Mac App Store",
+  "appStoreLabel": "AuthBar’ı Mac App Store’dan indirin",
   "download": ".dmg indir",
   "copyCommand": "Homebrew komutunu kopyala",
   "copyCommandLabel": "Homebrew komutunu kopyala: ",

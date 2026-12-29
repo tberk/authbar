@@ -14,7 +14,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/tberk/authbar/releases/latest"><img src="https://img.shields.io/badge/macOS版をダウンロード-0A84FF?style=for-the-badge&logo=apple&logoColor=white" alt="macOS版をダウンロード"></a>
+  <a href="https://apps.apple.com/app/authbar/id6840666276?mt=12"><img src="https://img.shields.io/badge/Mac_App_Store-0A84FF?style=for-the-badge&logo=appstore&logoColor=white" alt="Mac App StoreでAuthBarを入手"></a>
+  <a href="https://github.com/tberk/authbar/releases/latest"><img src="https://img.shields.io/badge/.dmgをダウンロード-3A3A3C?style=for-the-badge&logo=apple&logoColor=white" alt=".dmgをダウンロード"></a>
 </p>
 
 <p align="center">
@@ -35,6 +36,9 @@
 ## インストール
 
 macOS 27以降が必要です。
+
+**Mac App Store：**[AuthBarを入手](https://apps.apple.com/app/authbar/id6840666276?mt=12)できます。
+アップデートはApp Storeがインストールします。Appleが各バージョンを審査するため、新しいバージョンの公開はGitHubより少し遅れることがあります。
 
 **ダウンロード：**[最新リリース](https://github.com/tberk/authbar/releases/latest)から
 `.dmg`を入手し、AuthBarを「アプリケーション」フォルダにドラッグして開きます。ビルドは署名と公証を受けており、各リリースにはSHA-256チェックサムが記載されています。
@@ -57,6 +61,7 @@ Homebrewから先にサードパーティのcaskを信頼するよう求めら�
 
 - **メニューバーだけ。** Dockアイコンもメインウインドウもありません。アイコンをクリックすると、コンパクトなパネルが開きます。
 - **Touch IDまたはMacのパスワード**で開きます。短い時間が経つとロックされ、スリープ、画面ロック、ユーザ切り替えのときはすぐにロックされます。
+- **24時間開いたままにする**ことも可能。信頼できるMacで一日中コードが必要なときに、パネルから開始、延長できます。デフォルトではオフです。
 - **ポインタを合わせて表示、クリックでコピー。** 入力して検索し、Returnキーで最初の一致をコピーできます。
 - **アカウントの追加**は、Google Authenticatorの書き出し、セットアップ用QRコード、セットアップキーから。
 - **整理**は、ピン固定、名称変更、削除、ドラッグでの並べ替えで。

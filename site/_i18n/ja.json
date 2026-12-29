@@ -8,6 +8,8 @@
   "navPrivacy": "プライバシー",
   "headline": "メニューバーに2FAコードを。",
   "lead": "アイコンをクリックし、Touch IDでロックを解除して、コードをコピー。オフライン、オープンソース、無料。",
+  "appStore": "Mac App Store",
+  "appStoreLabel": "Mac App StoreでAuthBarを入手",
   "download": ".dmgをダウンロード",
   "copyCommand": "Homebrewコマンドをコピー",
   "copyCommandLabel": "Homebrewコマンドをコピー：",
