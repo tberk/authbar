@@ -66,7 +66,7 @@ Homebrewから先にサードパーティのcaskを信頼するよう求めら�
 - **整理**は、ピン固定、名称変更、削除、ドラッグでの並べ替えで。
 - **バックアップ**は暗号化された`.authbar`ファイルに。Google Authenticatorの移行用QRコードで、アカウントをスマートフォンに移すこともできます。
 - **クリップボードにも配慮。** コピーしたコードはクリップボードマネージャから隠され、ユニバーサルクリップボードには送られず、30秒後に消去されます。
-- **テーマ：** システム、ライト、ダーク、OLED、Matrix、Amber Terminal、Synthwave。
+- **テーマ：** システム、ライト、ダーク、OLED、Matrix、Phosphor、Synthwave。
 
 <details>
 <summary>その他のスクリーンショット</summary>
@@ -81,7 +81,7 @@ Homebrewから先にサードパーティのcaskを信頼するよう求めら�
 
 <img src="docs/images/matrix.png" alt="Matrixテーマ：降り注ぐデジタルレインの上に表示される緑色の等幅コードと、ロック画面">
 
-<img src="docs/images/amber.png" alt="Amber Terminalテーマ：走査線の上で光るアンバー色の等幅コードと、ロック画面">
+<img src="docs/images/amber.png" alt="Phosphorテーマ：走査線の上で光るアンバー色の等幅コードと、ロック画面">
 
 <img src="docs/images/synthwave.png" alt="Synthwaveテーマ：ネオングリッドの上に表示されるピンクからシアンへのグラデーションのコードと、ロック画面">
 

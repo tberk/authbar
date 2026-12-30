@@ -31,6 +31,12 @@ struct CustomThemeTests {
         ("danger on panel", \.danger, \.panel),
     ]
 
+    /// The raw values are stored in user defaults, so renaming one would reset the user's pick.
+    @Test func rawValuesAreStable() {
+        #expect(AppTheme.allCases.map(\.rawValue)
+            == ["system", "light", "dark", "oled", "matrix", "amber", "synthwave"])
+    }
+
     @Test func onlyTheStandardThemesFollowTheAccent() {
         #expect(Self.themes == [.oled, .matrix, .amber, .synthwave])
         #expect([AppTheme.system, .light, .dark].allSatisfy { $0.custom == nil })

@@ -81,7 +81,7 @@ Sonraki sürümler `brew upgrade` ile gelir.
   Authenticator aktarma QR kodlarıyla telefonunuza taşıyın.
 - **Panoya özen gösterir.** Kopyalanan kodlar pano yöneticilerinden gizlenir,
   Evrensel Pano’ya gönderilmez ve 30 saniye sonra silinir.
-- **Temalar:** Sistem, Açık, Koyu, OLED, Matrix, Amber Terminal ve Synthwave.
+- **Temalar:** Sistem, Açık, Koyu, OLED, Matrix, Phosphor ve Synthwave.
 
 <details>
 <summary>Diğer ekran görüntüleri</summary>
@@ -96,7 +96,7 @@ Sonraki sürümler `brew upgrade` ile gelir.
 
 <img src="docs/images/matrix.png" alt="Matrix teması: yağan dijital yağmurun üzerinde yeşil, eş aralıklı kodlar ve kilit ekranı">
 
-<img src="docs/images/amber.png" alt="Amber Terminal teması: tarama çizgilerinin üzerinde parlayan kehribar rengi, eş aralıklı kodlar ve kilit ekranı">
+<img src="docs/images/amber.png" alt="Phosphor teması: tarama çizgilerinin üzerinde parlayan kehribar rengi, eş aralıklı kodlar ve kilit ekranı">
 
 <img src="docs/images/synthwave.png" alt="Synthwave teması: neon bir ızgaranın üzerinde pembeden camgöbeğine geçişli kodlar ve kilit ekranı">
 

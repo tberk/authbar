@@ -74,7 +74,7 @@ with `brew upgrade`.
   with Google Authenticator transfer QR codes.
 - **Careful with the clipboard.** Copied codes are hidden from clipboard
   managers, kept off Universal Clipboard and cleared after 30 seconds.
-- **Themes:** System, Light, Dark, OLED, Matrix, Amber Terminal and Synthwave.
+- **Themes:** System, Light, Dark, OLED, Matrix, Phosphor and Synthwave.
 
 <details>
 <summary>More screenshots</summary>
@@ -89,7 +89,7 @@ with `brew upgrade`.
 
 <img src="docs/images/matrix.png" alt="The Matrix theme: green monospaced codes over falling digital rain, and the lock screen">
 
-<img src="docs/images/amber.png" alt="The Amber Terminal theme: glowing amber monospaced codes over scanlines, and the lock screen">
+<img src="docs/images/amber.png" alt="The Phosphor theme: glowing amber monospaced codes over scanlines, and the lock screen">
 
 <img src="docs/images/synthwave.png" alt="The Synthwave theme: pink-to-cyan gradient codes over a neon grid, and the lock screen">
 

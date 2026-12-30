@@ -81,7 +81,7 @@ Versionen kommen mit `brew upgrade`.
 - **Sorgsam mit der Zwischenablage.** Kopierte Codes werden vor
   Zwischenablage-Managern verborgen, aus der allgemeinen Zwischenablage
   herausgehalten und nach 30 Sekunden gelöscht.
-- **Designs:** System, Hell, Dunkel, OLED, Matrix, Amber Terminal und Synthwave.
+- **Designs:** System, Hell, Dunkel, OLED, Matrix, Phosphor und Synthwave.
 
 <details>
 <summary>Weitere Bildschirmfotos</summary>
@@ -96,7 +96,7 @@ Versionen kommen mit `brew upgrade`.
 
 <img src="docs/images/matrix.png" alt="Das Design Matrix: grüne Codes in Festbreitenschrift über fallendem digitalem Regen und der Sperrbildschirm">
 
-<img src="docs/images/amber.png" alt="Das Design Amber Terminal: leuchtend bernsteinfarbene Codes in Festbreitenschrift über Scanlinien und der Sperrbildschirm">
+<img src="docs/images/amber.png" alt="Das Design Phosphor: leuchtend bernsteinfarbene Codes in Festbreitenschrift über Scanlinien und der Sperrbildschirm">
 
 <img src="docs/images/synthwave.png" alt="Das Design Synthwave: Codes mit Verlauf von Pink zu Cyan über einem Neonraster und der Sperrbildschirm">
 

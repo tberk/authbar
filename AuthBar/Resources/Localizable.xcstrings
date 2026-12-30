@@ -1095,35 +1095,6 @@
         }
       }
     },
-    "Amber Terminal" : {
-      "comment" : "Theme name.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Amber Terminal"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Amber Terminal"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Amber Terminal"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Amber Terminal"
-          }
-        }
-      }
-    },
     "Another account operation is in progress. Try again in a moment." : {
       "localizations" : {
         "de" : {
@@ -3945,7 +3916,7 @@
       }
     },
     "Lock with terminal prompt" : {
-      "comment" : "Menu bar icon choice, in the style of the Amber Terminal theme.",
+      "comment" : "Menu bar icon choice, in the style of the Phosphor theme.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -5113,6 +5084,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "周期"
+          }
+        }
+      }
+    },
+    "Phosphor" : {
+      "comment" : "Theme name, after the glowing coating in old amber screens. Not translated.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phosphor"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phosphor"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phosphor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phosphor"
           }
         }
       }

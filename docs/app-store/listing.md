@@ -81,7 +81,7 @@ Because nothing syncs, AuthBar makes backups easy:
 Every export asks for Touch ID again.
 
 MAKE IT YOURS
-Follow the system appearance, or pick a theme: Light, Dark, OLED with colour outlines on pure black, Matrix with green codes and falling digital rain, Amber Terminal with a glowing phosphor screen, or Synthwave with neon codes over a glowing grid.
+Follow the system appearance, or pick a theme: Light, Dark, OLED with colour outlines on pure black, Matrix with green codes and falling digital rain, Phosphor with a glowing amber screen, or Synthwave with neon codes over a glowing grid.
 
 LANGUAGES
 English, German, Simplified Chinese, Turkish and Japanese.
@@ -149,7 +149,7 @@ HOW TO USE IT (no login, no demo account needed)
 - Right-click a tile to pin, rename or delete it. Drag tiles to reorder. Settings > General switches between tiles, a list and a compact list.
 - + > Scan Setup QR Code uses the Mac camera to read an otpauth:// QR code from any website's two-factor setup page. + > Import from Google Authenticator reads the transfer QR codes from Google Authenticator's Transfer accounts > Export screen.
 - Click the gear for Settings. Backup > Export accounts saves an encrypted .authbar backup (asks for Touch ID and a passphrase) or shows transfer QR codes for a phone. + > Restore AuthBar Backup opens that file again.
-- Settings has four panes. General: launch at login, account layout, lock timeout, and Keep open for 24 hours (asks for Touch ID or the password, unless AuthBar was unlocked in the last 3 minutes). The bottom of the panel starts it too, shows the time left and can extend it, up to 48 hours. Appearance: theme (System, Light, Dark, OLED, Matrix, Amber Terminal, Synthwave), accent colour, and the menu bar icon and its colours. Backup: export and import. About: version, links and Quit.
+- Settings has four panes. General: launch at login, account layout, lock timeout, and Keep open for 24 hours (asks for Touch ID or the password, unless AuthBar was unlocked in the last 3 minutes). The bottom of the panel starts it too, shows the time left and can extend it, up to 48 hours. Appearance: theme (System, Light, Dark, OLED, Matrix, Phosphor, Synthwave), accent colour, and the menu bar icon and its colours. Backup: export and import. About: version, links and Quit.
 - The app also locks when the Mac sleeps or the screen locks, except while Keep open for 24 hours is running.
 No sample files are needed; the setup key above is enough to try every feature.
 
