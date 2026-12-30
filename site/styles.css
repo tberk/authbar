@@ -1,39 +1,39 @@
 /* The app's themes. The panel's colours are those of AuthBar/Views/Theme.swift and CustomTheme.swift,
-   under the same names; the rest colour the page around it. Without a data-theme the page follows
-   the visitor's light or dark setting. */
+   under the same names; the rest colour the page around it. Light is the base, and what a browser
+   without JavaScript shows. */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* The page: the desktop behind the panel, and the menu bar on top of it */
-  --ground: light-dark(#0064E1, #122E73);
+  --ground: #0064E1;
   --toolbar: #0064E1;
-  --shape: light-dark(#0059CB, #0F2763);
-  --bar: light-dark(rgba(0, 20, 70, 0.24), rgba(0, 0, 0, 0.28));
+  --shape: #0059CB;
+  --bar: rgba(0, 20, 70, 0.24);
   --ink: #FFFFFF;
-  --ink2: light-dark(#E6F0FF, #D3DEF8);
+  --ink2: #E6F0FF;
   --cta: #FFFFFF;
   --on-cta: #0B3E94;
   --cta-edge: rgba(255, 255, 255, 0.55);
-  --band: light-dark(#FFFFFF, #17171A);
+  --band: #FFFFFF;
 
   /* The panel */
-  --panel: light-dark(#F6F6F8, #17171A);
-  --panel-edge: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12));
+  --panel: #F6F6F8;
+  --panel-edge: rgba(0, 0, 0, 0.1);
   --shadow: rgba(0, 8, 40, 0.38);
-  --surface: light-dark(#FFFFFF, #222226);
-  --field: light-dark(rgba(0, 0, 0, 0.055), rgba(255, 255, 255, 0.08));
+  --surface: #FFFFFF;
+  --field: rgba(0, 0, 0, 0.055);
   --field-edge: transparent;
-  --line: light-dark(rgba(0, 0, 0, 0.09), rgba(255, 255, 255, 0.1));
-  --fg: light-dark(#1D1D1F, #F5F5F7);
-  --fg2: light-dark(#58585D, #B0B0B6);
-  --accent-text: light-dark(#0058C8, #6CB4FF);
-  --focus: light-dark(rgba(0, 100, 225, 0.28), rgba(108, 180, 255, 0.3));
-  --ok: light-dark(#1B6B30, #6FDD8B);
-  --ok-soft: light-dark(#DDF3E2, #1C3A26);
+  --line: rgba(0, 0, 0, 0.09);
+  --fg: #1D1D1F;
+  --fg2: #58585D;
+  --accent-text: #0058C8;
+  --focus: rgba(0, 100, 225, 0.28);
+  --ok: #1B6B30;
+  --ok-soft: #DDF3E2;
 
   /* The active tile */
-  --active: light-dark(#0064E1, #0A64DC);
+  --active: #0064E1;
   --on-active: #FFFFFF;
   --on-active2: rgba(255, 255, 255, 0.88);
   --outline: transparent;
@@ -42,6 +42,10 @@
   --expiring: #FFFFFF;
   --glow: transparent;
 
+  /* A match that is previewed beside the active one */
+  --hover: rgba(0, 0, 0, 0.055);
+  --expiring-preview: #8F4300;
+
   --radius: 18px;
   --tile-radius: 10px;
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
@@ -49,8 +53,13 @@
   --title: var(--sans);
 }
 
-[data-theme="light"] { color-scheme: light; }
-[data-theme="dark"] { color-scheme: dark; --toolbar: #122E73; }
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #122E73; --toolbar: #122E73; --shape: #0F2763; --bar: rgba(0, 0, 0, 0.28); --ink2: #D3DEF8; --band: #17171A;
+  --panel: #17171A; --panel-edge: rgba(255, 255, 255, 0.12); --surface: #222226; --field: rgba(255, 255, 255, 0.08);
+  --line: rgba(255, 255, 255, 0.1); --fg: #F5F5F7; --fg2: #B0B0B6; --accent-text: #6CB4FF; --focus: rgba(108, 180, 255, 0.3);
+  --ok: #6FDD8B; --ok-soft: #1C3A26; --active: #0A64DC; --hover: rgba(255, 255, 255, 0.07); --expiring-preview: #FFC266;
+}
 
 [data-theme="oled"] {
   color-scheme: dark;
@@ -59,7 +68,7 @@
   --panel: #000000; --panel-edge: #353538; --surface: #000000; --field: #000000; --field-edge: #2C2C2F;
   --line: #262629; --fg: #FFFFFF; --fg2: #98989E; --accent-text: #FFFFFF; --focus: rgba(255, 255, 255, 0.22);
   --ok: #4FE07F; --ok-soft: #000000;
-  --active: #000000; --on-active2: #98989E; --track: #353538; --expiring: #FFC266;
+  --active: #000000; --on-active2: #98989E; --track: #353538; --expiring: #FFC266; --expiring-preview: var(--expiring); --hover: rgba(255, 255, 255, 0.08);
 }
 
 [data-theme="matrix"] {
@@ -70,7 +79,7 @@
   --line: #1D3225; --fg: #E4F5E9; --fg2: #93BFA1; --accent-text: #5BEB8C; --focus: rgba(91, 235, 140, 0.25);
   --ok: #9AF5B6; --ok-soft: #14331F;
   --active: #17291D; --on-active: #E4F5E9; --on-active2: #93BFA1; --outline: #5BEB8C; --countdown: #5BEB8C;
-  --track: #2E523B; --expiring: #F5CF6B; --glow: rgba(63, 224, 122, 0.28);
+  --track: #2E523B; --expiring: #F5CF6B; --expiring-preview: var(--expiring); --hover: rgba(91, 235, 140, 0.08); --glow: rgba(63, 224, 122, 0.28);
   --radius: 8px; --tile-radius: 7px; --title: var(--mono);
 }
 
@@ -82,7 +91,7 @@
   --line: #33291A; --fg: #FBEBD0; --fg2: #C9AC7E; --accent-text: #FFC552; --focus: rgba(255, 197, 82, 0.25);
   --ok: #FFE2A8; --ok-soft: #3A2A10;
   --active: #302615; --on-active: #FBEBD0; --on-active2: #C9AC7E; --outline: #FFC552; --countdown: #FFC552;
-  --track: #5A4526; --expiring: #FF8055; --glow: rgba(255, 176, 0, 0.28);
+  --track: #5A4526; --expiring: #FF8055; --expiring-preview: var(--expiring); --hover: rgba(255, 197, 82, 0.08); --glow: rgba(255, 176, 0, 0.28);
   --radius: 8px; --tile-radius: 6px; --title: var(--mono);
 }
 
@@ -94,7 +103,7 @@
   --line: #34205A; --fg: #F4EBFF; --fg2: #A994D6; --accent-text: #4DE8FF; --focus: rgba(77, 232, 255, 0.3);
   --ok: #5CF2B0; --ok-soft: #12382E;
   --active: #351444; --on-active: #F4EBFF; --on-active2: #A994D6; --countdown: #4DE8FF;
-  --track: #4A2E7A; --expiring: #FFD166; --glow: rgba(255, 60, 172, 0.6);
+  --track: #4A2E7A; --expiring: #FFD166; --expiring-preview: var(--expiring); --hover: rgba(255, 60, 172, 0.1); --glow: rgba(255, 60, 172, 0.6);
   --neon: linear-gradient(90deg, #FF5CB8, #B98CFF, #4DE8FF);
 }
 
@@ -161,6 +170,9 @@ main.wrap { position: relative; display: flex; justify-content: space-between; g
   fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke;
 }
 
+/* Room for the horizon below the text */
+[data-theme="synthwave"] .pitch { padding-bottom: 136px; }
+
 /* Menu bar */
 
 .menubar { position: relative; background: var(--bar); font-size: 15px; }
@@ -195,6 +207,7 @@ h1 {
   font-weight: 600; text-decoration: none;
 }
 .cta:hover { opacity: 0.92; }
+.cta:focus-visible { outline-color: var(--ink); } /* its own text colour is as dark as the page */
 .cta-secondary { background: var(--ground); border-color: var(--cta-edge); color: var(--ink); }
 .cta-secondary:hover { border-color: var(--ink); opacity: 1; }
 
@@ -208,6 +221,11 @@ h1 {
 .brew .icon-check, .brew.is-copied .icon-copy { display: none; }
 .brew.is-copied .icon-check { display: block; }
 .needs { font-size: 15px; color: var(--ink2); }
+
+/* Without JavaScript the panel is a picture of the app, so everything that works it goes. */
+:root:not(.js) :is(.tray, .search, .note, .themes) { display: none; }
+:root:not(.js) .panel::before { display: none; }
+:root:not(.js) .tile { cursor: default; }
 
 /* Demo: the app's panel at about five quarters of its size */
 
@@ -281,12 +299,24 @@ h1 {
 .who b { font-size: 14px; font-weight: 600; }
 .who small { margin-top: 1px; font-size: 12px; color: var(--fg2); }
 
-[data-hue="grey"] { --hue-soft: light-dark(#E3E3E8, #3A3A3E); --hue: light-dark(#3A3A3C, #E5E5EA); }
-[data-hue="blue"] { --hue-soft: light-dark(#DCEAFE, #1C3558); --hue: light-dark(#0B4FB3, #9CC7FF); }
-[data-hue="teal"] { --hue-soft: light-dark(#D8F1EE, #173F3B); --hue: light-dark(#0B5F58, #8FE3DA); }
-[data-hue="purple"] { --hue-soft: light-dark(#EFE2FB, #3A2553); --hue: light-dark(#6B2BA8, #D9B3FF); }
-[data-hue="indigo"] { --hue-soft: light-dark(#E2E4FC, #272A5C); --hue: light-dark(#3A3FB0, #B4B8FF); }
-[data-hue="red"] { --hue-soft: light-dark(#FCE1E0, #4F2120); --hue: light-dark(#A3211B, #FFAAA5); }
+[data-hue="grey"] { --hue-soft: #E3E3E8; --hue: #3A3A3C; }
+[data-hue="blue"] { --hue-soft: #DCEAFE; --hue: #0B4FB3; }
+[data-hue="teal"] { --hue-soft: #D8F1EE; --hue: #0B5F58; }
+[data-hue="purple"] { --hue-soft: #EFE2FB; --hue: #6B2BA8; }
+[data-hue="indigo"] { --hue-soft: #E2E4FC; --hue: #3A3FB0; }
+[data-hue="red"] { --hue-soft: #FCE1E0; --hue: #A3211B; }
+[data-theme="dark"] [data-hue="grey"] { --hue-soft: #3A3A3E; --hue: #E5E5EA; }
+[data-theme="dark"] [data-hue="blue"] { --hue-soft: #1C3558; --hue: #9CC7FF; }
+[data-theme="dark"] [data-hue="teal"] { --hue-soft: #173F3B; --hue: #8FE3DA; }
+[data-theme="dark"] [data-hue="purple"] { --hue-soft: #3A2553; --hue: #D9B3FF; }
+[data-theme="dark"] [data-hue="indigo"] { --hue-soft: #272A5C; --hue: #B4B8FF; }
+[data-theme="dark"] [data-hue="red"] { --hue-soft: #4F2120; --hue: #FFAAA5; }
+
+/* A previewed match shows its code on a wash instead of the accent colour. */
+.is-preview {
+  --on-active: var(--fg); --on-active2: var(--fg2); --countdown: var(--accent-text); --track: var(--panel-edge);
+  background: linear-gradient(var(--hover), var(--hover)), var(--surface);
+}
 
 /* In OLED each account is an outline in its own colour. */
 [data-theme="oled"] [data-hue="grey"] { --hue: #D1D1D6; }
@@ -306,9 +336,9 @@ h1 {
 /* The active tile swaps its monogram and names for the code and countdown. The names stay readable
    to screen readers. A copied tile shows a check mark. */
 .face-code, .face-copied { display: none; flex-direction: column; align-items: center; width: 100%; }
-:is(.is-active, .is-copied) .mono { display: none; }
-:is(.is-active, .is-copied) .who { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.is-active .face-code, .is-copied .face-copied { display: flex; }
+:is(.is-active, .is-preview, .is-copied) .mono { display: none; }
+:is(.is-active, .is-preview, .is-copied) .who { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:is(.is-active, .is-preview) .face-code, .is-copied .face-copied { display: flex; }
 
 .tile.is-active {
   border: 1.5px solid var(--outline); background: var(--active) padding-box;
@@ -317,7 +347,7 @@ h1 {
 [data-theme="synthwave"] .tile.is-active {
   border-color: transparent; background: linear-gradient(var(--active), var(--active)) padding-box, var(--neon) border-box;
 }
-:is(:root:not([data-theme]), [data-theme="light"], [data-theme="dark"]) .tile.is-active { background: var(--active); border-color: var(--active); }
+:root:not([data-theme="oled"], [data-theme="matrix"], [data-theme="phosphor"], [data-theme="synthwave"]) .tile.is-active { background: var(--active); border-color: var(--active); }
 
 .issuer { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; font-weight: 500; color: var(--on-active2); }
 .code { margin-top: 5px; font: 600 17px/1.2 var(--mono); letter-spacing: -0.03em; white-space: nowrap; color: var(--on-active); text-shadow: 0 0 5px var(--glow); }
@@ -349,6 +379,7 @@ h1 {
 
 /* The last seconds of a code. On the solid blue tile of Light and Dark it stays white. */
 .is-expiring { --countdown: var(--expiring); --on-active: var(--expiring); }
+.is-expiring .is-preview { --countdown: var(--expiring-preview); --on-active: var(--expiring-preview); }
 [data-theme="oled"] .is-expiring .tile { --countdown: var(--expiring); }
 [data-theme="synthwave"] .is-expiring :is(.code, .secs) { background: none; color: var(--expiring); }
 [data-theme="synthwave"] .is-expiring .ring-left { stroke: var(--expiring); }
@@ -434,13 +465,16 @@ h2 { font-size: 36px; line-height: 1.12; font-weight: 700; letter-spacing: -0.02
   .who small { font-size: 11px; }
   .issuer { font-size: 12px; }
   .code { margin-top: 3px; font-size: 15px; }
+  .face-copied { font-size: 13px; }
   .ring { height: 28px; margin-top: 3px; }
   .ring svg { width: 28px; height: 28px; }
   /* Three and four, as in the app's Settings */
   .themes { grid-template-columns: repeat(12, minmax(0, 1fr)); margin-inline: 0; }
   .themes button { grid-column: span 3; font-size: 13px; }
   .themes button:nth-child(-n + 3) { grid-column: span 4; }
-  [data-theme="synthwave"] .scene-grid { height: 188px; } /* the horizon stays above both rows */
+  /* The horizon stays above both rows, and below the text. */
+  [data-theme="synthwave"] .scene-grid { height: 188px; }
+  [data-theme="synthwave"] .pitch { padding-bottom: 212px; }
   .facts .wrap { grid-template-columns: minmax(0, 1fr); padding-top: 56px; padding-bottom: 48px; }
 }
 
@@ -455,6 +489,7 @@ h2 { font-size: 36px; line-height: 1.12; font-weight: 700; letter-spacing: -0.02
   .demo { flex: none; width: 100%; max-width: 432px; margin: 0 auto; padding-bottom: 32px; }
   .panel { margin-top: 0; }
   [data-theme="synthwave"] .scene-grid { height: 180px; }
+  [data-theme="synthwave"] .pitch { padding-bottom: 32px; }
   .panel::before { display: none; }
   .panel.is-closed { visibility: visible; } /* the icon that opens it again is gone */
   .tile { aspect-ratio: auto; height: 88px; }
@@ -466,7 +501,20 @@ h2 { font-size: 36px; line-height: 1.12; font-weight: 700; letter-spacing: -0.02
   .tiles { gap: 6px; }
   .tile { padding: 0 3px; }
   .code { font-size: min(15px, 4vw); }
+  .face-copied { font-size: min(13px, 3.1vw); }
   h2 { font-size: 30px; }
   .facts dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .facts dl > div { padding: 16px 0; border-top: 1px solid var(--line); }
+}
+
+/* Windows contrast themes and the like replace the colours and drop shadows. */
+
+@media (forced-colors: active) {
+  .scene, .panel::before { display: none; }
+  .panel, .search { border: 1px solid; }
+  .search:focus-within, .themes [aria-pressed="true"] .swatch { outline: 3px solid Highlight; outline-offset: 2px; }
+  .swatch { forced-color-adjust: none; }
+  .tile.is-active { outline: 2px solid Highlight; }
+  .facts dt svg, .ring-left { stroke: currentColor; }
+  .ring-track { stroke: GrayText; }
 }

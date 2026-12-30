@@ -16,7 +16,7 @@
   "copied": "Kopyalandı",
   "copiedLabel": "Kopyalandı: ",
   "specOpen": "Açma",
-  "specOpenText": "Touch ID veya Mac parolanız. Uykuda kilitlenir.",
+  "specOpenText": "Touch ID veya Mac parolanız. Varsayılan olarak uykuda kilitlenir.",
   "specCopy": "Kopyalama",
   "specCopyText": "Üzerine gelin, tıklayın. Ya da yazıp Return’e basın.",
   "specImport": "İçe aktarma",

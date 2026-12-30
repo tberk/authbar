@@ -1,76 +1,10 @@
-// AuthBar site: the themes, the copy button and the demo panel.
+// AuthBar site: the copy button and the demo panel. The themes are in theme.js.
 // The demo's accounts and codes are made up; nothing here is a real secret.
 (function () {
   'use strict';
 
   var FLASH_MS = 1600;
   var RING_LENGTH = 62.83; // circumference of the r=10 countdown ring
-
-  // Themes. This part runs before the page is drawn, so a saved theme never flashes in late.
-  // Without a data-theme the page follows the visitor's light or dark setting, like System in the app.
-
-  var THEMES = ['light', 'dark', 'oled', 'matrix', 'phosphor', 'synthwave'];
-  var root = document.documentElement;
-  var toolbarColors = document.querySelectorAll('meta[name="theme-color"]');
-  var systemColors = Array.prototype.map.call(toolbarColors, function (meta) { return meta.content; });
-
-  // Kept in this browser only, so the theme survives a reload and a change of language.
-  function savedTheme() {
-    try { return localStorage.getItem('theme'); } catch (e) { return null; }
-  }
-
-  function saveTheme(theme) {
-    try {
-      if (theme === 'system') localStorage.removeItem('theme'); else localStorage.setItem('theme', theme);
-    } catch (e) { /* Storage is blocked: the theme lasts until the page closes. */ }
-  }
-
-  function applyTheme(theme) {
-    if (THEMES.indexOf(theme) === -1) theme = 'system';
-    if (theme === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', theme);
-    document.querySelectorAll('[data-set-theme]').forEach(function (button) {
-      button.setAttribute('aria-pressed', String(button.getAttribute('data-set-theme') === theme));
-    });
-    var rain = document.querySelector('[data-rain]');
-    if (theme === 'matrix' && rain && !rain.firstChild) makeItRain(rain);
-    colorToolbar(theme);
-  }
-
-  // The browser's own toolbar takes the page's colour.
-  function colorToolbar(theme) {
-    if (!document.body) return; // the stylesheet may still be on its way
-    var ground = getComputedStyle(root).getPropertyValue('--toolbar').trim();
-    toolbarColors.forEach(function (meta, i) { meta.content = theme === 'system' ? systemColors[i] : ground; });
-  }
-
-  // Columns of katakana and digits for Matrix, always the same ones.
-  function makeItRain(rain) {
-    var glyphs = 'アカサタナハマヤラ0123456789ウキスツヌ';
-    for (var i = 0; i < 34; i++) {
-      var column = document.createElement('span');
-      for (var j = 0; j < 30; j++) column.textContent += glyphs[(i * 7 + j * 11 + i * j) % glyphs.length];
-      column.style.height = 90 + (i * 167) % 560 + 'px';
-      rain.appendChild(column);
-    }
-  }
-
-  applyTheme(savedTheme());
-  document.addEventListener('DOMContentLoaded', function () {
-    applyTheme(savedTheme());
-    document.querySelectorAll('[data-set-theme]').forEach(function (button) {
-      button.addEventListener('click', function () {
-        var theme = button.getAttribute('data-set-theme');
-        saveTheme(theme);
-        applyTheme(theme);
-      });
-    });
-    setUpCopyButton();
-    setUpDemo();
-  });
-  // Going back to a page the browser kept in memory: the theme may have changed since.
-  window.addEventListener('pageshow', function (event) {
-    if (event.persisted) applyTheme(savedTheme());
-  });
 
   // Copy button for the Homebrew command
 
@@ -124,7 +58,9 @@
     var tiles = Array.prototype.slice.call(demo.querySelectorAll('.tile'));
     var faces = demo.querySelector('[data-demo-code]').content;
 
-    var state = { active: tiles[0], copied: null, query: '' };
+    // While searching, the first match is the active tile, which Return copies. The pointer or the
+    // keyboard can preview another match's code beside it, as in the app.
+    var state = { active: tiles[0], preview: null, copied: null, query: '' };
     var flashTimer;
 
     tiles.forEach(function (tile) {
@@ -148,6 +84,7 @@
         var shown = visible.indexOf(tile) !== -1;
         tile.hidden = !shown;
         tile.classList.toggle('is-active', tile === active && tile !== state.copied);
+        tile.classList.toggle('is-preview', Boolean(state.query) && tile === state.preview && tile !== active && tile !== state.copied);
         tile.classList.toggle('is-copied', tile === state.copied);
         tile.querySelector('[data-code]').textContent = codeFor(tile.getAttribute('data-name'), win);
         tile.querySelector('[data-secs]').textContent = left;
@@ -182,12 +119,18 @@
 
     tiles.forEach(function (tile) {
       var select = function () {
-        if (state.query) return;
-        state.active = tile;
+        if (state.query) state.preview = tile; else state.active = tile;
+        render();
+      };
+      var deselect = function () {
+        if (state.preview !== tile) return;
+        state.preview = null;
         render();
       };
       tile.addEventListener('mouseenter', select);
       tile.addEventListener('focus', select);
+      tile.addEventListener('mouseleave', deselect);
+      tile.addEventListener('blur', deselect);
       tile.addEventListener('click', function () { copy(tile); });
     });
 
@@ -197,7 +140,11 @@
       if (query && !state.query) list.style.minHeight = list.getBoundingClientRect().height + 'px';
       if (!query) list.style.minHeight = '';
       state.query = query;
+      state.preview = null;
       render();
+      // Tell screen readers how many accounts match.
+      var result = !query ? '' : empty.hidden ? sections[0].textContent : empty.textContent;
+      if (status.textContent !== result) status.textContent = result;
     });
     search.addEventListener('keydown', function (event) {
       if (event.key !== 'Enter' || event.isComposing) return;
@@ -210,8 +157,8 @@
       var isOpen = panel.classList.toggle('is-closed') === false;
       toggle.setAttribute('aria-expanded', String(isOpen));
     });
-    var day = new Intl.DateTimeFormat(root.lang, { weekday: 'short', day: 'numeric', month: 'short' });
-    var time = new Intl.DateTimeFormat(root.lang, { hour: 'numeric', minute: '2-digit' });
+    var day = new Intl.DateTimeFormat(document.documentElement.lang, { weekday: 'short', day: 'numeric', month: 'short' });
+    var time = new Intl.DateTimeFormat(document.documentElement.lang, { hour: 'numeric', minute: '2-digit' });
 
     function tick() {
       var now = new Date();
@@ -221,4 +168,7 @@
     tick();
     setInterval(tick, 1000);
   }
+
+  setUpCopyButton();
+  setUpDemo();
 })();

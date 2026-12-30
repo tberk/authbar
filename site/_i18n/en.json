@@ -16,7 +16,7 @@
   "copied": "Copied",
   "copiedLabel": "Copied: ",
   "specOpen": "Open",
-  "specOpenText": "Touch ID or your Mac password. Locks on sleep.",
+  "specOpenText": "Touch ID or your Mac password. Locks on sleep by default.",
   "specCopy": "Copy",
   "specCopyText": "Hover, click. Or type and press Return.",
   "specImport": "Import",

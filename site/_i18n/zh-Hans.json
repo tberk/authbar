@@ -16,7 +16,7 @@
   "copied": "已拷贝",
   "copiedLabel": "已拷贝：",
   "specOpen": "打开",
-  "specOpenText": "触控 ID 或 Mac 密码。睡眠时锁定。",
+  "specOpenText": "触控 ID 或 Mac 密码。默认在睡眠时锁定。",
   "specCopy": "拷贝",
   "specCopyText": "悬停，点按。或者键入后按下 Return 键。",
   "specImport": "导入",

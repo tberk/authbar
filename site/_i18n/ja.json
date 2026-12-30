@@ -16,7 +16,7 @@
   "copied": "コピー済み",
   "copiedLabel": "コピー済み：",
   "specOpen": "開く",
-  "specOpenText": "Touch IDまたはMacのパスワード。スリープ時にロック。",
+  "specOpenText": "Touch IDまたはMacのパスワード。標準ではスリープ時にロック。",
   "specCopy": "コピー",
   "specCopyText": "ポインタを合わせてクリック。または入力してReturnキー。",
   "specImport": "読み込み",

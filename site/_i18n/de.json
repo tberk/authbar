@@ -16,7 +16,7 @@
   "copied": "Kopiert",
   "copiedLabel": "Kopiert: ",
   "specOpen": "Öffnen",
-  "specOpenText": "Touch ID oder dein Mac-Passwort. Sperrt im Ruhezustand.",
+  "specOpenText": "Touch ID oder dein Mac-Passwort. Sperrt standardmäßig im Ruhezustand.",
   "specCopy": "Kopieren",
   "specCopyText": "Zeigen, klicken. Oder tippen und den Zeilenschalter drücken.",
   "specImport": "Import",
