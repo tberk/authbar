@@ -1,7 +1,7 @@
 import AuthBarCore
 import SwiftUI
 
-/// The Security pane: when AuthBar locks, and the 24-hour exception to it.
+/// The end of the General pane: when AuthBar locks, and the 24-hour exception to it.
 struct SecuritySettings: View {
     @Environment(AppModel.self) private var model
 
@@ -18,7 +18,7 @@ struct SecuritySettings: View {
         // themselves stay put: replacing the second one would cancel the start it is waiting for.
         let isKeptOpen = model.keepOpenUntil != nil
         VStack(spacing: 18) {
-            SettingsSection(note: isKeptOpen ? nil : note) { LockTimeoutRow() }
+            SettingsSection("Security", note: isKeptOpen ? nil : note) { LockTimeoutRow() }
             SettingsSection(warning: warning, note: isKeptOpen ? note : nil) { KeepOpenGroup() }
         }
     }

@@ -7,7 +7,7 @@ enum AppLinks {
 }
 
 /// The About pane: what AuthBar is, its version, where to find it on the web,
-/// and what it does with secrets.
+/// what it does with secrets, and a way to quit.
 struct AboutSettings: View {
     var body: some View {
         VStack(spacing: 16) {
@@ -57,6 +57,9 @@ struct AboutSettings: View {
                 .padding(.horizontal, 12)
                 .padding(.vertical, 10)
             }
+            // Also in the menu bar icon's right-click menu, which is easy to miss.
+            Button("Quit AuthBar") { NSApp.terminate(nil) }
+                .buttonStyle(.themeRow)
             if let copyright = Bundle.main.infoDictionary?["NSHumanReadableCopyright"] as? String {
                 Text(verbatim: copyright).themeNote()
             }

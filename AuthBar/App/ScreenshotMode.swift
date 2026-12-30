@@ -37,8 +37,8 @@ enum ScreenshotMode {
         try? FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
         let demo = demoAccounts()
         let hovered = demo.first { $0.0.issuer == "GitHub" }?.0.id
-        let noAction = PanelActions(addAccount: { _ in }, openSettings: {}, exportAccounts: {}, startKeepOpen: {}, extendKeepOpen: {},
-                                    lock: {}, unlock: {}, quit: {}, close: {})
+        let noAction = PanelActions(addAccount: { _ in }, openSettings: {}, startKeepOpen: {}, extendKeepOpen: {},
+                                    lock: {}, unlock: {}, close: {})
 
         for theme in themes {
             // Codes are live; each theme starts with enough time left that no countdown is caught expiring.
@@ -78,7 +78,8 @@ enum ScreenshotMode {
                               ImportPreview(candidates: importCandidates(), issues: importIssues(),
                                             onBack: {}, close: {})
                           }
-                              .frame(width: 480, height: 600)
+                              .frame(width: 480)
+                              .fitsWindow()
                               .background(Theme.window)
                               .foregroundStyle(Theme.fg)
                               .tint(Theme.accent),

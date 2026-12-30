@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The General pane: starting with the Mac, and how the panel lists accounts.
+/// The General pane: starting with the Mac, how the panel lists accounts, and when AuthBar locks.
 struct GeneralSettings: View {
     @Environment(AppModel.self) private var model
     @Environment(\.colorScheme) private var colorScheme
@@ -36,6 +36,8 @@ struct GeneralSettings: View {
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel("Account layout")
             }
+            // Last, so nothing below it moves when its confirmation or countdown opens.
+            SecuritySettings()
         }
         .onAppear { settings.refreshLaunchAtLogin() }
     }

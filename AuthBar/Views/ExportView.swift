@@ -28,7 +28,7 @@ struct ExportView: View {
                 .accessibilityLabel("How to export")
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
-                .padding(.bottom, 16)
+                .padding(.bottom, 12)
             Group {
                 if !model.accountLoadState.permitsExport(allowPartial: allowPartial) {
                     StepLayout {
@@ -52,11 +52,11 @@ struct ExportView: View {
                 }
             }
             .id(mode) // fresh state per mode; leaving the QR tab drops its codes
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
         .onChange(of: mode) { allowPartial = false }
         .onChange(of: model.accountLoadState) { allowPartial = false }
-        .frame(width: 480, height: 600)
+        .frame(width: 480)
+        .fitsWindow()
         .background(Theme.window)
         .foregroundStyle(Theme.fg)
         .tint(Theme.accent)
@@ -251,20 +251,22 @@ private struct QRExportView: View {
     }
 
     private func skippedList(_ issues: [ImportIssue]) -> some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 6) {
-                ForEach(issues) { issue in
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(issue.displayLabel).font(Theme.font(12, weight: .semibold)).lineLimit(1)
-                        Text(issue.reason.message).themeNote()
+        HeightLimit(maxHeight: 110) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 6) {
+                    ForEach(issues) { issue in
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(issue.displayLabel).font(Theme.font(12, weight: .semibold)).lineLimit(1)
+                            Text(issue.reason.message).themeNote()
+                        }
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 10)
+            .scrollBounceBehavior(.basedOnSize)
         }
-        .frame(maxHeight: 110)
         .themeGroup()
     }
 

@@ -106,9 +106,9 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
         window.bringToFront()
     }
 
-    /// Settings grows at its bottom edge when a taller pane opens, which may reach past the display.
+    /// Every window grows at its bottom edge when it has more to show, which may reach past the display.
     func windowDidResize(_ notification: Notification) {
-        guard let window = notification.object as? NSWindow, window === settingsWindow,
+        guard let window = notification.object as? NSWindow,
               let visible = Display.holdingTitleBar(of: window)?.visibleFrame else { return }
         let origin = window.frame.raised(into: visible).origin
         if origin != window.frame.origin { window.setFrameOrigin(origin) }

@@ -16,7 +16,16 @@ private final class KeyWindow: NSWindow {
 struct SettingsWindowTests {
     /// The raw values are stored in user defaults, so renaming one would forget the last pane.
     @Test func rawValuesAreStable() {
-        #expect(SettingsPane.allCases.map(\.rawValue) == ["general", "appearance", "security", "backup", "about"])
+        #expect(SettingsPane.allCases.map(\.rawValue) == ["general", "appearance", "backup", "about"])
+    }
+
+    /// Security was a pane of its own before it moved into General.
+    @Test func aPaneThatIsGoneOpensGeneral() throws {
+        let suite = "AuthBarTests.settingsPane"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        defaults.set("security", forKey: "settingsPane")
+        #expect(AppSettings(defaults: defaults).settingsPane == .general)
     }
 
     /// The About pane's links open in the browser, so they must be web pages, over TLS.
@@ -36,8 +45,8 @@ struct SettingsWindowTests {
         try #require(await model.startKeepOpen())
         model.surfaceDidAppear(isPanel: true)
         try #require(await model.loadCode(for: account) != nil)
-        let actions = PanelActions(addAccount: { _ in }, openSettings: {}, exportAccounts: {},
-                                   startKeepOpen: {}, extendKeepOpen: {}, lock: {}, unlock: {}, quit: {}, close: {})
+        let actions = PanelActions(addAccount: { _ in }, openSettings: {},
+                                   startKeepOpen: {}, extendKeepOpen: {}, lock: {}, unlock: {}, close: {})
         for theme in AppTheme.allCases {
             Theme.apply(theme)
             let states = VStack(spacing: 10) {
@@ -81,8 +90,8 @@ struct SettingsWindowTests {
     @Test func keepOpenBarFitsEveryTheme() async throws {
         let saved = Theme.choice
         defer { Theme.apply(saved) }
-        let actions = PanelActions(addAccount: { _ in }, openSettings: {}, exportAccounts: {},
-                                   startKeepOpen: {}, extendKeepOpen: {}, lock: {}, unlock: {}, quit: {}, close: {})
+        let actions = PanelActions(addAccount: { _ in }, openSettings: {},
+                                   startKeepOpen: {}, extendKeepOpen: {}, lock: {}, unlock: {}, close: {})
         /// `hoursAgo` is when the window started, so the bar shows what is left today.
         func model(hoursAgo: Double?, extended: Bool = false) async throws -> AppModel {
             let offset = Mutex(-(hoursAgo ?? 0) * 3600)
@@ -154,8 +163,8 @@ struct SettingsWindowTests {
         try #require(await model.unlock())
         var starts = 0
         var locks = 0
-        let actions = PanelActions(addAccount: { _ in }, openSettings: {}, exportAccounts: {}, startKeepOpen: { starts += 1 },
-                                   extendKeepOpen: {}, lock: { locks += 1 }, unlock: {}, quit: {}, close: {})
+        let actions = PanelActions(addAccount: { _ in }, openSettings: {}, startKeepOpen: { starts += 1 },
+                                   extendKeepOpen: {}, lock: { locks += 1 }, unlock: {}, close: {})
         let window = KeyWindow(contentRect: NSRect(origin: .zero, size: PanelView.size),
                                styleMask: .borderless, backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false
@@ -240,6 +249,41 @@ struct SettingsWindowTests {
         #expect(Set(heights.values).count == SettingsPane.allCases.count, "\(heights)")
     }
 
+    /// The Add Account and Export windows are as tall as what they show, and a long import scrolls.
+    @Test func addAndExportFollowTheirContent() async throws {
+        let model = AppModel(makeSession: {
+            KeychainSession(context: TestContext(), store: TestStore([Account(issuer: "Example", name: "work")]))
+        })
+        defer { model.lock() }
+        model.surfaceDidAppear(isPanel: true)
+        try #require(await model.unlock())
+        func height(of view: some View) async throws -> CGFloat {
+            let window = NSWindow(contentViewController: NSHostingController(rootView: view.environment(model)))
+            window.styleMask = [.titled, .closable]
+            window.isReleasedWhenClosed = false
+            window.setFrameOrigin(NSPoint(x: -20_000, y: -20_000))
+            window.orderFrontRegardless()
+            defer { window.close() }
+            return try await settledHeight(of: window)
+        }
+        func preview(_ count: Int) -> some View {
+            ImportPreview(candidates: (0..<count).map {
+                ImportCandidate(issuer: "Example \($0)", name: "home", parameters: .standard,
+                                secret: SensitiveBytes(bytes: [1, 2, 3]))
+            }, issues: [], onBack: nil, close: {})
+            .frame(width: 480)
+            .fitsWindow()
+        }
+        let restore = try await height(of: AddAccountView(initialMode: .backup, close: {}))
+        let manual = try await height(of: AddAccountView(initialMode: .manual, close: {}))
+        let export = try await height(of: ExportView(close: {}))
+        #expect(restore > 150 && restore < export && export < manual && manual < 620, "\(restore) \(export) \(manual)")
+        let one = try await height(of: preview(1))
+        let three = try await height(of: preview(3))
+        #expect(abs(three - one - 2 * 49) < 1, "two more rows and their dividers: \(one) \(three)")
+        #expect(try await height(of: preview(200)) < 600)
+    }
+
     /// A taller pane may not push the window's bottom edge off the display.
     @Test func windowStaysOnTheDisplay() async throws {
         let (theme, accent, density) = (Theme.choice, ThemeState.shared.accent, Theme.density)
@@ -275,7 +319,7 @@ struct SettingsWindowTests {
         defer { SecondClickGuard.settleTime = settleTime }
         let edge = try leftEdge()
         let display = NSRect(x: edge.x - 1000, y: edge.y, width: 1000, height: 750)
-        try await withSettings(on: .security, displays: [display]) { model, window in
+        try await withSettings(on: .general, displays: [display]) { model, window in
             window.setFrameOrigin(NSPoint(x: edge.x - 440, y: display.minY))
             let short = try await settledHeight(of: window)
             @MainActor func click(_ point: NSPoint) async throws {

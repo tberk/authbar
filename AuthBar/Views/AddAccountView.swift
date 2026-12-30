@@ -32,7 +32,7 @@ struct AddAccountView: View {
                 .accessibilityLabel("How to add")
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
-                .padding(.bottom, 16)
+                .padding(.bottom, 12)
             Group {
                 switch mode {
                 case .googleImport: GoogleImportView(close: close)
@@ -42,9 +42,9 @@ struct AddAccountView: View {
                 }
             }
             .id(mode) // fresh state (and camera session) per mode
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
-        .frame(width: 480, height: 600)
+        .frame(width: 480)
+        .fitsWindow()
         .background(Theme.window)
         .foregroundStyle(Theme.fg)
         .tint(Theme.accent)
@@ -52,15 +52,20 @@ struct AddAccountView: View {
 }
 
 /// Content above a right-aligned row of buttons, the layout every add-account step shares.
+/// On a display too short for both, the content scrolls and the buttons stay in view.
 struct StepLayout<Content: View, Buttons: View>: View {
     @ViewBuilder var content: () -> Content
     @ViewBuilder var buttons: () -> Buttons
 
     var body: some View {
         VStack(spacing: 0) {
-            VStack(alignment: .leading, spacing: 16, content: content)
-                .padding(.horizontal, 20)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16, content: content)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 4) // keeps card shadows from clipping
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .scrollBounceBehavior(.basedOnSize)
             HStack(spacing: 8, content: buttons)
                 .padding(.horizontal, 20)
                 .padding(.top, 14)
@@ -331,17 +336,20 @@ struct ImportPreview: View {
     var body: some View {
         StepLayout {
             StepHeading(title: result == nil ? "Review accounts" : "Import finished")
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    if !candidates.isEmpty {
-                        group(duplicates?.isEmpty == true ? "\(candidates.count) ready to add" : "Found \(candidates.count)",
-                              items: candidates) { candidateRow($0) }
+            HeightLimit(maxHeight: 400) { // a long list scrolls
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        if !candidates.isEmpty {
+                            group(duplicates?.isEmpty == true ? "\(candidates.count) ready to add" : "Found \(candidates.count)",
+                                  items: candidates) { candidateRow($0) }
+                        }
+                        if !issues.isEmpty {
+                            group("\(issues.count) can’t be imported", items: issues) { issueRow($0) }
+                        }
                     }
-                    if !issues.isEmpty {
-                        group("\(issues.count) can’t be imported", items: issues) { issueRow($0) }
-                    }
+                    .padding(1) // keeps the group outlines from clipping
                 }
-                .padding(1) // keeps the group outlines from clipping
+                .scrollBounceBehavior(.basedOnSize)
             }
             if let error { NoticeText(verbatim: error, color: Theme.danger) }
         } buttons: {
