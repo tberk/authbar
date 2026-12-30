@@ -474,7 +474,8 @@ struct SettingsWindowTests {
             }
             button.y += 9 // from its bottom edge to its middle, where people click
             #expect(try await settledHeight(of: window) > short)
-            #expect(abs(window.frame.minY - display.minY) < 0.5, "it grew upwards: \(window.frame), was \(short)")
+            // On a display that isn't Retina, rounding to whole points can leave it a point off.
+            #expect(abs(window.frame.minY - display.minY) <= 1, "it grew upwards: \(window.frame), was \(short)")
             try await click(button)
             try await Task.sleep(for: .milliseconds(200))
             #expect(model.keepOpenUntil == nil)
