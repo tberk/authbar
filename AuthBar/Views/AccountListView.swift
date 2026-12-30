@@ -16,7 +16,7 @@ struct AccountListView: View {
             if model.settings.layout == .tiles {
                 AccountGridView(accounts: accounts, onCopied: onCopied) { accountMenu(for: $0) }
             } else {
-                list
+                list.disabled(model.isEditingAccounts)
             }
         }
         .alert("Rename Account", isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
@@ -231,9 +231,17 @@ struct CodeView: View {
             guard model.isPanelVisible else { return }
             for await _ in MenuProofTicks.every(1) { now = Date() }
         }
-        .task(id: model.isPanelVisible ? TOTP.counter(at: now, period: period) : nil) {
+        .task(id: model.isPanelVisible ? CodeLoad(counter: TOTP.counter(at: now, period: period),
+                                                  keepOpenUntil: model.keepOpenUntil) : nil) {
             if model.isPanelVisible { await model.loadCode(for: account) }
         }
+    }
+
+    /// What the code on screen was loaded for. Starting or extending "keep open" replaces the
+    /// session and drops its codes, so the code has to load again before the next one is due.
+    private struct CodeLoad: Equatable {
+        let counter: UInt64
+        let keepOpenUntil: Date?
     }
 
     /// "123 456" / "1234 5678" for readability.

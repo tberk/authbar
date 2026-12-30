@@ -212,6 +212,139 @@ struct SettingsWindowTests {
         #expect(model.copiedAccountID != nil)
     }
 
+    enum PanelStyle: CaseIterable { case tiles, list, compactList }
+
+    /// Starting and extending "keep open" replaces the session behind the list. Building the list
+    /// again, or hiding its scroll bar meanwhile, makes the codes flash and change size.
+    @Test(arguments: PanelStyle.allCases)
+    func keepOpenLeavesTheListInPlace(_ style: PanelStyle) async throws {
+        try await withPanel(style) { model, window in
+            let view = try #require(window.contentView)
+            let list = try #require(scrollView(in: view))
+            list.contentView.scroll(to: NSPoint(x: 0, y: 120))
+            list.reflectScrolledClipView(list.contentView)
+            try await Task.sleep(for: .milliseconds(200))
+            let visible = list.contentView.bounds
+            try #require(visible.minY > 0)
+            try #require(list.hasVerticalScroller)
+
+            @MainActor func expectNoChange(during operation: @escaping @MainActor () async -> Bool) async throws {
+                let result = Task { await operation() }
+                for _ in 0..<60 {
+                    try #require(scrollView(in: view) === list, "the list was built again")
+                    try #require(list.hasVerticalScroller, "the scroll bar went away")
+                    try #require(list.contentView.bounds == visible)
+                    try await Task.sleep(for: .milliseconds(5))
+                }
+                #expect(await result.value)
+            }
+            try await expectNoChange { await model.startKeepOpen() }
+            try await expectNoChange { await model.extendKeepOpen() }
+        }
+    }
+
+    #if DEBUG
+    @Test(arguments: PanelStyle.allCases)
+    func keepOpenLoadsTheVisibleCodeAgain(_ style: PanelStyle) async throws {
+        try await withPanel(style) { model, _ in
+            let account = try #require(model.visibleAccounts.first)
+            @MainActor func expectCode() async throws {
+                for _ in 0..<100 where model.cachedCode(for: account, at: .now) == nil {
+                    try await Task.sleep(for: .milliseconds(20))
+                }
+                #expect(model.cachedCode(for: account, at: .now) != nil)
+                #expect(model.errorMessage == nil)
+            }
+            model.demoHoveredID = account.id
+            try await expectCode()
+            // Right after unlocking, the same session goes on.
+            try #require(await model.startKeepOpen())
+            #expect(model.cachedCode(for: account, at: .now) == nil)
+            try await expectCode()
+            // The screen was locked in between, so a new session takes over.
+            model.systemDidLock(.away)
+            try #require(await model.extendKeepOpen())
+            #expect(model.cachedCode(for: account, at: .now) == nil)
+            try await expectCode()
+            // Ending it locks AuthBar.
+            model.lock()
+            #expect(model.cachedCode(for: account, at: .now) == nil)
+            try #require(await model.unlock())
+            try await expectCode()
+        }
+    }
+    #endif
+
+    /// The tiles stay on screen while "keep open" is set up, but don't react. Only the tiles: the
+    /// rows of a `List` never see a made-up click.
+    @Test func tilesIgnoreClicksDuringSetup() async throws {
+        let gate = StoreGate()
+        try await withPanel(.tiles, beforeRead: { gate.pause() }) { model, window in
+            @MainActor func clickFirstTile() async throws {
+                for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
+                    let event = try #require(NSEvent.mouseEvent(
+                        with: type, location: NSPoint(x: 50, y: 445), modifierFlags: [],
+                        timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window.windowNumber,
+                        context: nil, eventNumber: 0, clickCount: 1, pressure: 1))
+                    window.sendEvent(event)
+                }
+            }
+            gate.arm()
+            let start = Task { await model.startKeepOpen() }
+            try await gate.waitForCall()
+            try await Task.sleep(for: .milliseconds(100)) // for the panel to catch up
+            try await clickFirstTile()
+            gate.release()
+            #expect(await start.value)
+            try await Task.sleep(for: .milliseconds(200))
+            #expect(model.copiedAccountID == nil)
+            // The same click works once setup is over, so the check above means something.
+            try await clickFirstTile()
+            for _ in 0..<100 where model.copiedAccountID == nil { try await Task.sleep(for: .milliseconds(20)) }
+            #expect(model.copiedAccountID != nil)
+        }
+    }
+
+    /// Shows the unlocked panel out of sight, with more accounts than fit and its own preferences.
+    private func withPanel(_ style: PanelStyle, beforeRead: @escaping @Sendable () -> Void = {},
+                           _ body: @MainActor (AppModel, NSWindow) async throws -> Void) async throws {
+        let (theme, accent, density) = (Theme.choice, ThemeState.shared.accent, Theme.density)
+        let suite = "AuthBarTests.keepOpenPanel.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer {
+            defaults.removePersistentDomain(forName: suite)
+            Theme.apply(theme)
+            Theme.apply(accent: accent)
+            Theme.apply(density: density)
+        }
+        let settings = AppSettings(defaults: defaults)
+        settings.layout = style == .tiles ? .tiles : .list
+        settings.density = style == .compactList ? .compact : .comfortable
+        // A long period, so that a code hardly ever runs out and loads again by itself during a test.
+        let accounts = (0..<60).map { Account(issuer: "Example \($0)", name: "work", parameters: .init(period: 300)) }
+        let model = AppModel(settings: settings, clipboard: Clipboard(pasteboard: .withUniqueName()), makeSession: {
+            KeychainSession(context: TestContext(), store: TestStore(accounts) { if $0 == .read { beforeRead() } })
+        })
+        defer { model.lock() }
+        try #require(await model.unlock())
+        model.surfaceDidAppear(isPanel: true)
+        let actions = PanelActions(addAccount: { _ in }, openSettings: {}, startKeepOpen: {},
+                                   extendKeepOpen: {}, lock: {}, unlock: {}, close: {})
+        let window = KeyWindow(contentRect: NSRect(origin: .zero, size: PanelView.size),
+                               styleMask: .borderless, backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.contentView = NSHostingView(rootView: PanelView(actions: actions).environment(model))
+        window.setFrameOrigin(NSPoint(x: -20_000, y: -20_000))
+        window.makeKeyAndOrderFront(nil)
+        defer { window.close() }
+        try await Task.sleep(for: .milliseconds(300))
+        try await body(model, window)
+    }
+
+    private func scrollView(in view: NSView) -> NSScrollView? {
+        (view as? NSScrollView) ?? view.subviews.lazy.compactMap { scrollView(in: $0) }.first
+    }
+
     /// The window is as tall as the pane it shows, changes height at its bottom
     /// edge so the tabs stay under the pointer, and is named after the pane.
     @Test func windowFollowsItsPane() async throws {
