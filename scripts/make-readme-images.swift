@@ -49,7 +49,7 @@ struct SlideText {
         privacy: ("Private by design.",
                   "Touch ID to open. Locks on sleep and screen lock. Secrets stay in this Mac’s Keychain, and AuthBar never connects to the network."),
         themes: ("Seven themes.",
-                 "Follow the system, pick Light or Dark, or go further with OLED, Matrix, Amber Terminal and Synthwave."))
+                 "Follow the system, pick Light or Dark, or go further with OLED, Matrix, Phosphor and Synthwave."))
 
     static let translations: [String: SlideText] = [
         "de": SlideText(
@@ -65,7 +65,7 @@ struct SlideText {
             privacy: ("Von Grund auf privat.",
                       "Öffnen mit Touch ID. Sperrt bei Ruhezustand und Bildschirmsperre. Geheimschlüssel bleiben im Schlüsselbund dieses Mac, und AuthBar verbindet sich nie mit dem Netzwerk."),
             themes: ("Sieben Designs.",
-                     "Folge dem System, wähle Hell oder Dunkel oder geh weiter mit OLED, Matrix, Amber Terminal und Synthwave.")),
+                     "Folge dem System, wähle Hell oder Dunkel oder geh weiter mit OLED, Matrix, Phosphor und Synthwave.")),
         "tr": SlideText(
             headline: "İki faktörlü kodlar,\nbir tık uzağınızda.",
             tagline: "Mac’inizin menü çubuğunda, gizliliğe önem veren bir TOTP uygulaması.",
@@ -79,7 +79,7 @@ struct SlideText {
             privacy: ("Gizlilik ön planda.",
                       "Touch ID ile açılır. Uykuda ve ekran kilidinde kilitlenir. Gizli anahtarlar bu Mac’in Anahtar Zinciri’nde kalır ve AuthBar ağa asla bağlanmaz."),
             themes: ("Yedi tema.",
-                     "Sistemi izleyin, Açık veya Koyu’yu seçin ya da OLED, Matrix, Amber Terminal ve Synthwave ile fark yaratın.")),
+                     "Sistemi izleyin, Açık veya Koyu’yu seçin ya da OLED, Matrix, Phosphor ve Synthwave ile fark yaratın.")),
         "ja": SlideText(
             headline: "2要素認証コードを、\nワンクリックで。",
             tagline: "Macのメニューバーで使う、プライバシー重視のTOTP認証アプリ。",
@@ -93,7 +93,7 @@ struct SlideText {
             privacy: ("プライバシーを\n第一に設計。",
                       "Touch IDで開き、スリープや画面ロックでロック。シークレットはこのMacのキーチェーンに保存され、AuthBarがネットワークに接続することはありません。"),
             themes: ("7つのテーマ。",
-                     "システムに合わせる、ライトやダークを選ぶ、あるいはOLED、Matrix、Amber Terminal、Synthwaveで個性的に。")),
+                     "システムに合わせる、ライトやダークを選ぶ、あるいはOLED、Matrix、Phosphor、Synthwaveで個性的に。")),
         "zh-Hans": SlideText(
             headline: "双重认证验证码，\n点按即得。",
             tagline: "常驻 Mac 菜单栏、注重隐私的 TOTP 验证器。",
@@ -107,7 +107,7 @@ struct SlideText {
             privacy: ("为隐私而设计。",
                       "用触控 ID 打开，睡眠和屏幕锁定时自动锁定。密钥保存在这台 Mac 的钥匙串中，AuthBar 从不连接网络。"),
             themes: ("七款主题。",
-                     "跟随系统，选择浅色或深色，或用 OLED、Matrix、Amber Terminal 和 Synthwave 更进一步。")),
+                     "跟随系统，选择浅色或深色，或用 OLED、Matrix、Phosphor 和 Synthwave 更进一步。")),
     ]
 }
 
@@ -273,7 +273,7 @@ struct ThemeSet: View {
     static let amber = Style(
         file: "amber", backdrop: Color(hex: 0x0A0602), glow: Color(hex: 0xF5B02E),
         title: Color(hex: 0xFFC552), detail: Color(hex: 0xC9AC7E), design: .monospaced,
-        panel: ("Amber Terminal", "Glowing codes on a phosphor screen"),
+        panel: ("Phosphor", "Glowing amber codes over scanlines"),
         locked: ("Login required", "Touch ID to get back to the prompt"))
     static let synthwave = Style(
         file: "synthwave", backdrop: Color(hex: 0x0D0619), glow: Color(hex: 0xFF4FA8),

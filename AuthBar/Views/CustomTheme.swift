@@ -153,7 +153,7 @@ extension CustomTheme {
 }
 
 extension CustomTheme {
-    /// Phosphor green on a dark green-grey with monospaced titles, over digital rain.
+    /// Bright green on a dark green-grey with monospaced titles, over digital rain.
     /// The codes and the selected account glow softly, and the selection is
     /// outlined, so the only solid green is a button or a switch.
     static let matrix = CustomTheme(

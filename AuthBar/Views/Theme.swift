@@ -4,7 +4,8 @@ import SwiftUI
 
 /// Design tokens and the small shared pieces every AuthBar surface is built from.
 /// Each colour resolves for the current theme: light, dark or a custom theme's palette.
-/// The appearance the user picked in Settings. `system` follows the Mac.
+/// The appearance the user picked in Settings. `system` follows the Mac. The raw values are saved,
+/// so `amber` keeps its name although the theme is now called Phosphor.
 enum AppTheme: String, CaseIterable, Sendable {
     case system, light, dark, oled, matrix, amber, synthwave
 
@@ -15,7 +16,7 @@ enum AppTheme: String, CaseIterable, Sendable {
         case .dark: String(localized: "Dark")
         case .oled: String(localized: "OLED", comment: "Theme name.")
         case .matrix: String(localized: "Matrix")
-        case .amber: String(localized: "Amber Terminal")
+        case .amber: String(localized: "Phosphor", comment: "Theme name, after the glowing coating in old amber screens. Not translated.")
         case .synthwave: String(localized: "Synthwave")
         }
     }

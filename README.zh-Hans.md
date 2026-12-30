@@ -67,7 +67,7 @@ brew install --cask tberk/tap/authbar
 - **整理**：置顶、重新命名、删除和拖移。
 - **备份**到加密的 `.authbar` 文件，或用 Google Authenticator 转移二维码把账户转移到手机。
 - **谨慎对待剪贴板**。拷贝的验证码会对剪贴板管理器隐藏，不进入通用剪贴板，并在 30 秒后清除。
-- **主题**：系统、浅色、深色、OLED、Matrix、Amber Terminal 和 Synthwave。
+- **主题**：系统、浅色、深色、OLED、Matrix、Phosphor 和 Synthwave。
 
 <details>
 <summary>更多截图</summary>
@@ -82,7 +82,7 @@ brew install --cask tberk/tap/authbar
 
 <img src="docs/images/matrix.png" alt="Matrix 主题：下落的数字雨上方的绿色等宽验证码，以及锁定屏幕">
 
-<img src="docs/images/amber.png" alt="Amber Terminal 主题：扫描线上方发光的琥珀色等宽验证码，以及锁定屏幕">
+<img src="docs/images/amber.png" alt="Phosphor 主题：扫描线上方发光的琥珀色等宽验证码，以及锁定屏幕">
 
 <img src="docs/images/synthwave.png" alt="Synthwave 主题：霓虹网格上方由粉色渐变到青色的验证码，以及锁定屏幕">
 

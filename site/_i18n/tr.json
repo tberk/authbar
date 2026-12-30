@@ -28,7 +28,7 @@
   "specNetwork": "ağ",
   "specNetworkText": "Yok. Hesap yok, eşzamanlama yok, izleme yok.",
   "specThemes": "temalar",
-  "specThemesText": "Sistem, Açık, Koyu, OLED, Matrix, Amber Terminal ve Synthwave.",
+  "specThemesText": "Sistem, Açık, Koyu, OLED, Matrix, Phosphor ve Synthwave.",
   "specNeeds": "gereksinim",
   "specNeedsText": "macOS 27 veya daha yenisi.",
   "demoCopiedStatus": "{name} kodu kopyalandı (demo)",
