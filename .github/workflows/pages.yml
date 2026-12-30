@@ -26,7 +26,7 @@ jobs:
       - name: Build the pages
         run: |
           swift scripts/build-site.swift _site "${GITHUB_SHA::8}"
-          test "$(grep -c "?v=${GITHUB_SHA::8}\"" _site/index.html)" -eq 2
+          test "$(grep -c "?v=${GITHUB_SHA::8}\"" _site/index.html)" -eq 3
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request'
         with:
