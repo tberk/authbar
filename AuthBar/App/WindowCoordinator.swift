@@ -106,6 +106,14 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
         window.bringToFront()
     }
 
+    /// Settings grows at its bottom edge when a taller pane opens, which may reach past the display.
+    func windowDidResize(_ notification: Notification) {
+        guard let window = notification.object as? NSWindow, window === settingsWindow,
+              let visible = window.screen?.visibleFrame else { return }
+        let origin = window.frame.raised(into: visible).origin
+        if origin != window.frame.origin { window.setFrameOrigin(origin) }
+    }
+
     func windowWillClose(_ notification: Notification) {
         guard let window = notification.object as? NSWindow else { return }
         if window === addWindow { addWindow = nil }
@@ -115,6 +123,15 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
             return // never counted as a surface
         }
         model.surfaceDidDisappear()
+    }
+}
+
+extension NSRect {
+    /// The frame moved up until its bottom edge is inside `visible`, but never so far that the
+    /// top edge, where a window has its title bar, leaves it.
+    func raised(into visible: NSRect) -> NSRect {
+        guard minY < visible.minY else { return self }
+        return offsetBy(dx: 0, dy: max(0, min(visible.minY, visible.maxY - height) - minY))
     }
 }
 

@@ -96,25 +96,11 @@ enum AppAccent: String, CaseIterable, Sendable {
 /// How the panel lays out the accounts. Tiles fit about twice as many as rows.
 enum AppLayout: String, CaseIterable, Sendable {
     case tiles, list
-
-    var label: String {
-        switch self {
-        case .tiles: String(localized: "Tiles")
-        case .list: String(localized: "List")
-        }
-    }
 }
 
 /// How much room each account takes in the panel's list.
 enum AppDensity: String, CaseIterable, Sendable {
     case comfortable, compact
-
-    var label: String {
-        switch self {
-        case .comfortable: String(localized: "Comfortable")
-        case .compact: String(localized: "Compact")
-        }
-    }
 
     /// Compact puts the account name beside the issuer instead of under it.
     var rowHeight: CGFloat { self == .compact ? 34 : 46 }
@@ -225,6 +211,60 @@ struct MenuBarTint: Sendable, Equatable {
     let dark: [ThemeColor]
 
     func colors(isDark: Bool) -> [ThemeColor] { isDark ? dark : light }
+}
+
+/// The colours the user picked for the menu bar icon. Apart from `theme`, they don't depend on
+/// the theme in use.
+enum MenuBarIconColor: String, CaseIterable, Sendable {
+    case monochrome, theme
+    case blue, purple, pink, orange, green, graphite
+    // OLED is missing because its icon is black or white, like Monochrome.
+    case matrix, amber, synthwave
+
+    static let automatic: [Self] = [.monochrome, .theme]
+    static let plain = allCases.filter { $0.accent != nil }
+    static let themed = allCases.filter { $0.custom != nil }
+
+    /// The accent colour it stands for. Both use the same raw values, as for `custom`.
+    var accent: AppAccent? { AppAccent(rawValue: rawValue) }
+    /// The custom theme whose colours it borrows.
+    var custom: CustomTheme? { AppTheme(rawValue: rawValue)?.custom }
+
+    var label: String {
+        switch self {
+        case .monochrome: String(localized: "Monochrome", comment: "Menu bar icon colour choice: black or white, like the icons beside it.")
+        case .theme: String(localized: "Match theme", comment: "Menu bar icon colour choice: the colours of the theme in use.")
+        case .matrix, .amber, .synthwave: AppTheme(rawValue: rawValue)?.label ?? rawValue
+        case .blue, .purple, .pink, .orange, .green, .graphite: accent?.label ?? rawValue
+        }
+    }
+
+    /// `nil` leaves the icon monochrome. Match theme takes a custom theme's own colours and
+    /// the accent colour everywhere else.
+    @MainActor
+    func tint(theme: AppTheme) -> MenuBarTint? {
+        switch self {
+        case .monochrome: nil
+        case .theme: theme.custom?.menuBarTint ?? Theme.accentChoice.menuBarTint
+        default: custom?.menuBarTint ?? accent?.menuBarTint
+        }
+    }
+}
+
+/// The colours of a picture of the panel in Settings.
+struct MiniatureColors {
+    let panel: Color
+    let surface: Color
+    let line: Color
+    /// Account names.
+    let text: Color
+    let code: AnyShapeStyle
+    let accent: AnyShapeStyle
+    let onAccent: Color
+    /// Three monograms, repeated down the list.
+    let tiles: [Color]
+    var outlinesSelection = false
+    var cornerRadius: CGFloat = 3.5
 }
 
 /// Observable holder for the current look, so every view that reads a token
@@ -406,24 +446,32 @@ enum Theme {
                 Color(nsColor: dynamic(light: rgb(hue.1), dark: rgb(hue.3))))
     }
 
-    /// The colours of a theme's thumbnail in Settings, whatever theme is active.
-    /// Only the selection bar follows the accent.
-    static func preview(of theme: AppTheme) -> (left: Color, right: Color, selection: AnyShapeStyle, bar: Color) {
-        func c(_ hex: UInt32) -> Color { Color(nsColor: rgb(hex)) }
+    /// The colours of a theme's picture in Settings, whatever theme is active. Light and Dark
+    /// follow the accent. `isDark` picks the half of System to draw; custom themes ignore it.
+    static func miniature(of theme: AppTheme, isDark: Bool) -> MiniatureColors {
+        func c(_ hex: UInt32, _ alpha: CGFloat = 1) -> Color { Color(nsColor: rgb(hex, alpha)) }
+        func c(_ color: ThemeColor) -> Color { Color(nsColor: rgb(color)) }
         if let custom = theme.custom {
-            let panel = Color(nsColor: rgb(custom.palette.panel))
-            let selection = custom.accentGradient.map { stops in
-                AnyShapeStyle(LinearGradient(colors: stops.map { Color(nsColor: rgb($0)) },
-                                             startPoint: .leading, endPoint: .trailing))
-            } ?? AnyShapeStyle(Color(nsColor: rgb(custom.palette.accent)))
-            return (panel, panel, selection, Color(nsColor: rgb(custom.palette.edge)))
+            let palette = custom.palette
+            let gradient = custom.accentGradient.map { stops in
+                AnyShapeStyle(LinearGradient(colors: stops.map { c($0) }, startPoint: .leading, endPoint: .trailing))
+            }
+            return MiniatureColors(
+                panel: c(palette.panel), surface: c(palette.surface), line: c(palette.edge), text: c(palette.fg2),
+                code: gradient ?? AnyShapeStyle(c(palette.fg)), accent: gradient ?? AnyShapeStyle(c(palette.accent)),
+                onAccent: c(palette.onAccent),
+                tiles: custom.outlineHues.map { $0[1...3].map { c($0) } } ?? Array(repeating: c(palette.accentText), count: 3),
+                outlinesSelection: custom.outlinesSelection, cornerRadius: custom.cornerCap == nil ? 3.5 : 1.5)
         }
-        let p = accentChoice.palette
-        return switch theme {
-        case .system: (c(0xF6F6F8), c(0x17171A), AnyShapeStyle(c(p.fillLight)), c(0x9A9AA0))
-        case .light: (c(0xF6F6F8), c(0xF6F6F8), AnyShapeStyle(c(p.fillLight)), c(0xC4C4CA))
-        default: (c(0x17171A), c(0x17171A), AnyShapeStyle(c(p.fillDark)), c(0x5A5A60))
-        }
+        // At this size the tiles need more colour than the ones in the panel.
+        let accent = accentChoice.palette
+        return isDark
+            ? MiniatureColors(panel: c(0x17171A), surface: c(0x222226), line: c(0xFFFFFF, 0.10), text: c(0xB0B0B6),
+                              code: AnyShapeStyle(c(0xF5F5F7)), accent: AnyShapeStyle(c(accent.fillDark)), onAccent: .white,
+                              tiles: [c(0x9CC7FF), c(0xFFC08A), c(0x8FE3DA)])
+            : MiniatureColors(panel: c(0xF6F6F8), surface: .white, line: c(0x000000, 0.10), text: c(0x8A8A90),
+                              code: AnyShapeStyle(c(0x1D1D1F)), accent: AnyShapeStyle(c(accent.fillLight)), onAccent: .white,
+                              tiles: [c(0x7FB2F5), c(0xF2B27A), c(0x7CCFC6)])
     }
 
     /// An accent's swatch in Settings: its fill in the current appearance.

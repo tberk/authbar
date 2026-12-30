@@ -14,36 +14,46 @@ struct SecuritySettings: View {
         let note: LocalizedStringResource = model.keepOpenUntil == nil
             ? "AuthBar also locks right away when your Mac sleeps, the screen locks or you switch users."
             : "AuthBar stays open through sleep and screen lock until then. It still locks when you switch users or quit."
-        SettingsSection(warning: warning, note: note) {
-            SecurityGroup()
+        // The note belongs to locking until AuthBar is kept open, then to that. The sections
+        // themselves stay put: replacing the second one would cancel the start it is waiting for.
+        let isKeptOpen = model.keepOpenUntil != nil
+        VStack(spacing: 18) {
+            SettingsSection(note: isKeptOpen ? nil : note) { LockTimeoutRow() }
+            SettingsSection(warning: warning, note: isKeptOpen ? note : nil) { KeepOpenGroup() }
         }
     }
 }
 
-/// The Security group: the lock timeout, then "keep open for 24 hours" as a row,
-/// its inline confirmation, or its countdown while it runs.
-private struct SecurityGroup: View {
+/// How long AuthBar stays unlocked without being used.
+private struct LockTimeoutRow: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        @Bindable var settings = model.settings
+        FormRow(label: "Lock after") {
+            if model.keepOpenUntil != nil {
+                Text("Paused · back to \(shortDuration(settings.lockTimeout)) after",
+                     comment: "Beside “Lock after” while AuthBar is kept open for 24 hours. The placeholder is the usual timeout, such as “2 min”.")
+                    .font(Theme.font(12))
+                    .foregroundStyle(Theme.fg2)
+            } else {
+                SegmentedControl(selection: $settings.lockTimeout,
+                                 options: AppSettings.lockTimeoutChoices.map { ($0, shortDuration($0)) },
+                                 compact: true)
+                    .accessibilityLabel("Lock after")
+            }
+        }
+    }
+}
+
+/// "Keep open for 24 hours" as a row, its inline confirmation, or its countdown while it runs.
+private struct KeepOpenGroup: View {
     @Environment(AppModel.self) private var model
     @State private var isConfirming = false
     @State private var isStarting = false
 
     var body: some View {
-        @Bindable var settings = model.settings
         VStack(spacing: 0) {
-            FormRow(label: "Lock after") {
-                if model.keepOpenUntil != nil {
-                    Text("Paused · back to \(shortDuration(settings.lockTimeout)) after",
-                         comment: "Beside “Lock after” while AuthBar is kept open for 24 hours. The placeholder is the usual timeout, such as “2 min”.")
-                        .font(Theme.font(12))
-                        .foregroundStyle(Theme.fg2)
-                } else {
-                    SegmentedControl(selection: $settings.lockTimeout,
-                                     options: AppSettings.lockTimeoutChoices.map { ($0, shortDuration($0)) },
-                                     compact: true)
-                        .accessibilityLabel("Lock after")
-                }
-            }
-            ThemeDivider()
             if let deadline = model.keepOpenUntil {
                 KeepOpenCountdown(deadline: deadline, lock: model.lock)
             } else if isConfirming {

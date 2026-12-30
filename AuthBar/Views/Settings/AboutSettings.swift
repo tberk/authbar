@@ -19,6 +19,9 @@ struct AboutSettings: View {
                 VStack(spacing: 3) {
                     // The app's name is the same in every language.
                     Text(verbatim: "AuthBar").font(Theme.titleFont(17))
+                    Text("Version \(Self.version)", comment: "About pane: under the app name. The placeholder is a number such as 1.4.0.")
+                        .font(Theme.font(12.5).monospacedDigit())
+                        .foregroundStyle(Theme.fg2)
                     if BuildInfo.isDevelopment {
                         Text("Development build", comment: "About pane: shown under the app name in local Debug builds.")
                             .font(Theme.font(11.5, weight: .semibold))
@@ -29,37 +32,30 @@ struct AboutSettings: View {
                         .foregroundStyle(Theme.fg2)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
+                        .padding(.top, 6)
                 }
             }
             .padding(.horizontal, 40)
             .frame(maxWidth: .infinity)
             SettingsSection {
                 VStack(spacing: 0) {
-                    HStack {
-                        Text("Version").font(Theme.font(13))
-                        Spacer()
-                        Text(Self.version).font(Theme.font(13).monospacedDigit()).foregroundStyle(Theme.fg2)
-                    }
-                    .padding(.horizontal, 12)
-                    .frame(height: 44)
-                    .accessibilityElement(children: .combine)
-                    ThemeDivider()
                     LinkRow(label: "Website", url: AppLinks.website)
                     ThemeDivider()
                     LinkRow(label: "Source code", url: AppLinks.sourceCode)
-                    ThemeDivider()
-                    HStack(alignment: .firstTextBaseline, spacing: 9) {
-                        Image(systemName: "checkmark.shield")
-                            .font(Theme.font(13, weight: .medium))
-                            .foregroundStyle(Theme.ok)
-                            .accessibilityHidden(true)
-                        Text("Secrets stay in this Mac’s Keychain. AuthBar never syncs or connects to the network, and only exports when you ask, with Touch ID.")
-                            .themeNote()
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 10)
                 }
+            }
+            SettingsSection {
+                HStack(alignment: .firstTextBaseline, spacing: 9) {
+                    Image(systemName: "checkmark.shield")
+                        .font(Theme.font(13, weight: .medium))
+                        .foregroundStyle(Theme.ok)
+                        .accessibilityHidden(true)
+                    Text("Secrets stay in this Mac’s Keychain. AuthBar never syncs or connects to the network, and only exports when you ask, with Touch ID.")
+                        .themeNote()
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
             }
             if let copyright = Bundle.main.infoDictionary?["NSHumanReadableCopyright"] as? String {
                 Text(verbatim: copyright).themeNote()

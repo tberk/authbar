@@ -78,5 +78,55 @@ struct MenuBarIconTests {
     @Test func rawValuesAreStable() {
         #expect(MenuBarIcon.allCases.map(\.rawValue)
             == ["shield", "lock", "key", "halfShield", "code", "rain", "prompt", "sunset"])
+        #expect(MenuBarIconColor.allCases.map(\.rawValue)
+            == ["monochrome", "theme", "blue", "purple", "pink", "orange", "green", "graphite",
+                "matrix", "amber", "synthwave"])
+    }
+
+    // MARK: Icon colours
+
+    /// Every colour is offered once, and stands for an accent colour or a custom theme.
+    @Test func everyIconColourIsOffered() {
+        #expect(MenuBarIconColor.automatic + MenuBarIconColor.plain + MenuBarIconColor.themed == MenuBarIconColor.allCases)
+        #expect(MenuBarIconColor.plain.compactMap(\.accent) == AppAccent.allCases.filter { $0 != .system })
+        // OLED's icon is black or white, which Monochrome already offers.
+        #expect(MenuBarIconColor.themed.map(\.rawValue)
+            == AppTheme.allCases.filter { $0.custom != nil && $0 != .oled }.map(\.rawValue))
+        #expect(Set(MenuBarIconColor.allCases.map(\.label)).count == MenuBarIconColor.allCases.count)
+    }
+
+    /// A picked colour is the same in every theme. Only Match theme follows the theme.
+    @Test(arguments: AppTheme.allCases)
+    func iconColourDoesNotDependOnTheTheme(theme: AppTheme) {
+        #expect(MenuBarIconColor.monochrome.tint(theme: theme) == nil)
+        for color in MenuBarIconColor.plain { #expect(color.tint(theme: theme) == color.accent?.menuBarTint) }
+        for color in MenuBarIconColor.themed { #expect(color.tint(theme: theme) == color.custom?.menuBarTint) }
+        #expect(MenuBarIconColor.theme.tint(theme: theme) == theme.custom?.menuBarTint ?? Theme.accentChoice.menuBarTint)
+    }
+
+    /// Up to 1.4.0, "Colour icon" was a switch. The icon has to look the same after the update.
+    @Test(arguments: [(Bool?.none, MenuBarIconColor.monochrome), (false, .monochrome), (true, .theme)])
+    func keepsTheColourIconSwitch(wasOn: Bool?, expected: MenuBarIconColor) throws {
+        let (theme, accent, density) = (Theme.choice, ThemeState.shared.accent, Theme.density)
+        let suite = "AuthBarTests.menuBarIconColor.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer {
+            defaults.removePersistentDomain(forName: suite)
+            Theme.apply(theme)
+            Theme.apply(accent: accent)
+            Theme.apply(density: density)
+        }
+        if let wasOn { defaults.set(wasOn, forKey: "menuBarIconUsesColor") }
+        let settings = AppSettings(defaults: defaults)
+        #expect(settings.menuBarIconColor == expected)
+
+        // A new pick is stored and wins over the old switch.
+        var changes = 0
+        settings.onMenuBarIconChange = { changes += 1 }
+        settings.menuBarIconColor = .synthwave
+        #expect(changes == 1)
+        #expect(AppSettings(defaults: defaults).menuBarIconColor == .synthwave)
+        settings.menuBarIconColor = .monochrome
+        #expect(AppSettings(defaults: defaults).menuBarIconColor == .monochrome)
     }
 }

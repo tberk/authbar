@@ -36,6 +36,7 @@ enum SettingsPane: String, CaseIterable, Sendable {
 
 /// The Settings window: a row of tabs and the pane of the selected one. Like
 /// the system's own settings windows, it is as tall as its pane and named after it.
+/// A pane too tall for the display scrolls under the tabs.
 struct SettingsView: View {
     static let width: CGFloat = 480
 
@@ -44,26 +45,41 @@ struct SettingsView: View {
     @State private var host = HostWindow()
     /// `nil` until the first pane is measured: the window opens at that pane's height.
     @State private var shownHeight: CGFloat?
+    @State private var tabsHeight: CGFloat = 0
+    /// The pane's full height, also while it scrolls.
+    @State private var paneHeight: CGFloat?
     var actions = SettingsActions.none
 
     var body: some View {
         @Bindable var settings = model.settings
         let pane = settings.settingsPane
         VStack(spacing: 0) {
-            SettingsTabBar(selection: $settings.settingsPane)
-            ThemeDivider()
-            Group {
-                switch pane {
-                case .general: GeneralSettings()
-                case .appearance: AppearanceSettings()
-                case .security: SecuritySettings()
-                case .backup: BackupSettings(actions: actions)
-                case .about: AboutSettings()
-                }
+            VStack(spacing: 0) {
+                SettingsTabBar(selection: $settings.settingsPane)
+                ThemeDivider()
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 16)
-            .padding(.bottom, 20)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { tabsHeight = $0 }
+            let room = roomForPane
+            let fits = (paneHeight ?? 0) <= room
+            ScrollView {
+                Group {
+                    switch pane {
+                    case .general: GeneralSettings()
+                    case .appearance: AppearanceSettings()
+                    case .security: SecuritySettings()
+                    case .backup: BackupSettings(actions: actions)
+                    case .about: AboutSettings()
+                    }
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 16)
+                .padding(.bottom, 20)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { paneHeight = $0 }
+            }
+            .id(pane) // each pane starts at its top
+            .scrollDisabled(fits)
+            .scrollIndicators(fits ? .never : .automatic)
+            .frame(height: paneHeight.map { min($0, room) })
         }
         .frame(width: Self.width)
         .fixedSize(horizontal: false, vertical: true)
@@ -86,6 +102,15 @@ struct SettingsView: View {
             host.window?.title = String(localized: pane.title)
             host.window?.restyleCenteredTitle()
         }
+    }
+
+    /// What the window's display leaves for a pane, below the title bar and the tabs.
+    private var roomForPane: CGFloat {
+        let window = host.window
+        guard let screen = window?.screen ?? NSScreen.main else { return .infinity }
+        // The title bar with its empty compact toolbar, until the window is there to be measured.
+        let titleBarHeight = window.map { $0.frame.height - $0.contentLayoutRect.height } ?? 40
+        return screen.visibleFrame.height - titleBarHeight - tabsHeight
     }
 }
 
@@ -121,8 +146,11 @@ private struct SettingsTab: View {
                     .font(Theme.font(17))
                     .frame(height: 22)
                     .accessibilityHidden(true)
+                // Sized by the semibold label, so selecting a tab never shifts the others.
                 Text(pane.title)
-                    .font(Theme.font(11.5, weight: isSelected ? .semibold : .regular))
+                    .font(Theme.font(11.5, weight: .semibold))
+                    .hidden()
+                    .overlay { Text(pane.title).font(Theme.font(11.5, weight: isSelected ? .semibold : .regular)) }
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }

@@ -232,9 +232,49 @@ struct SettingsWindowTests {
 
         #expect(window.frame.width == SettingsView.width)
         // Every pane fits the smallest display a Mac has (the 13-inch MacBook Air's 832 pt).
-        #expect(heights.values.allSatisfy { $0 > 100 && $0 < 600 }, "\(heights)")
+        // On a display scaled to less than that, a tall pane scrolls.
+        #expect(heights.values.allSatisfy { $0 > 100 && $0 < 720 }, "\(heights)")
         // Each pane has its own height: none is padded out to the tallest.
         #expect(Set(heights.values).count == SettingsPane.allCases.count, "\(heights)")
+    }
+
+    /// A taller pane may not push the window's bottom edge off the display.
+    @Test func windowStaysOnTheDisplay() async throws {
+        let (theme, accent, density) = (Theme.choice, ThemeState.shared.accent, Theme.density)
+        let suite = "AuthBarTests.settingsWindow"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer {
+            defaults.removePersistentDomain(forName: suite)
+            Theme.apply(theme)
+            Theme.apply(accent: accent)
+            Theme.apply(density: density)
+        }
+        let model = AppModel(settings: AppSettings(defaults: defaults))
+        model.settings.settingsPane = .backup
+        let coordinator = WindowCoordinator(model: model)
+        let before = Set(NSApp.windows.map(ObjectIdentifier.init))
+        coordinator.showSettings()
+        let window = try #require(NSApp.windows.first { !before.contains(ObjectIdentifier($0)) && $0.isVisible })
+        defer { window.close() }
+        let short = try await settledHeight(of: window)
+        let visible = try #require(window.screen).visibleFrame
+        window.setFrameOrigin(NSPoint(x: visible.minX, y: visible.minY))
+        model.settings.settingsPane = .appearance
+        #expect(try await settledHeight(of: window, changingFrom: short) > short)
+        #expect(window.frame.minY >= visible.minY - 0.5 && window.frame.maxY <= visible.maxY + 0.5,
+                "\(window.frame) in \(visible)")
+    }
+
+    /// The window moves up only as far as it has to, and its title bar stays reachable.
+    @Test func raisesAWindowIntoTheDisplay() {
+        let display = NSRect(x: 0, y: 70, width: 1440, height: 800)
+        func raised(y: CGFloat, height: CGFloat) -> CGFloat {
+            NSRect(x: 10, y: y, width: 480, height: height).raised(into: display).minY
+        }
+        #expect(raised(y: 200, height: 400) == 200) // already inside
+        #expect(raised(y: 20, height: 400) == 70) // up to the bottom edge
+        #expect(raised(y: 20, height: 900) == 20) // taller than the display: its top is already past it
+        #expect(raised(y: -100, height: 900) == -30) // only until the top edges meet
     }
 
     /// The content height once it has stopped changing, having first moved off

@@ -146,10 +146,10 @@ HOW TO USE IT (no login, no demo account needed)
 - Click Unlock and use Touch ID or the Mac password.
 - Click + > Enter Setup Key. Enter any Issuer (e.g. Example) and Account name (e.g. reviewer@example.com), Secret key JBSWY3DPEHPK3PXP, then click Add Account.
 - Hover the account's tile to see the 6-digit code and the 30 s countdown. Click it to copy. Type in the search field and press Return to copy the top match.
-- Right-click a tile to pin, rename or delete it. Drag tiles to reorder. Settings > General > Layout switches between tiles and a list.
+- Right-click a tile to pin, rename or delete it. Drag tiles to reorder. Settings > General switches between tiles, a list and a compact list.
 - + > Scan Setup QR Code uses the Mac camera to read an otpauth:// QR code from any website's two-factor setup page. + > Import from Google Authenticator reads the transfer QR codes from Google Authenticator's Transfer accounts > Export screen.
 - ... (More) > Export Accounts saves an encrypted .authbar backup (asks for Touch ID and a passphrase) or shows transfer QR codes for a phone. + > Restore AuthBar Backup opens that file again.
-- ... > Settings has five panes. General: launch at login, account layout and the menu bar icon. Appearance: theme (System, Light, Dark, OLED, Matrix, Amber Terminal, Synthwave) and accent colour. Security: lock timeout, and Keep open for 24 hours (asks for Touch ID or the password, unless AuthBar was unlocked in the last 3 minutes). The bottom of the panel starts it too, shows the time left and can extend it, up to 48 hours. Backup: export and import. About: version and links.
+- ... > Settings has five panes. General: launch at login and account layout. Appearance: theme (System, Light, Dark, OLED, Matrix, Amber Terminal, Synthwave), accent colour, and the menu bar icon and its colours. Security: lock timeout, and Keep open for 24 hours (asks for Touch ID or the password, unless AuthBar was unlocked in the last 3 minutes). The bottom of the panel starts it too, shows the time left and can extend it, up to 48 hours. Backup: export and import. About: version and links.
 - The app also locks when the Mac sleeps or the screen locks, except while Keep open for 24 hours is running.
 No sample files are needed; the setup key above is enough to try every feature.
 

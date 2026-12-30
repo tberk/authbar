@@ -5,7 +5,8 @@ import AppKit
 ///
 /// To add one: add a case to `AppTheme`, describe it here and return it from
 /// `AppTheme.custom`. Settings, the screenshots and the contrast test pick it up
-/// from there.
+/// from there. To offer its colours for the menu bar icon in every theme, also add
+/// a case to `MenuBarIconColor`.
 struct CustomTheme: Sendable {
     /// The AppKit appearance behind it, for menus, alerts and system controls.
     let isDark: Bool
@@ -34,7 +35,7 @@ struct CustomTheme: Sendable {
     /// Outlines the selected account instead of filling it with the accent.
     var outlinesSelection = false
     var countdown = CountdownStyle.ring
-    /// The colours of the menu bar icon while "Colour icon" is on.
+    /// The colours of the menu bar icon while it matches the theme.
     var menuBarTint: MenuBarTint
     let palette: ThemePalette
 }
