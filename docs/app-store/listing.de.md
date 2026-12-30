@@ -61,21 +61,22 @@ AuthBar lebt nur in der Menüleiste: kein Symbol im Dock, kein Hauptfenster. Auf
 AuthBar ist Open Source: github.com/tberk/authbar
 ```
 
-### What's New in 1.4.0 (4000)
+### What's New in 1.5.0 (4000)
 
 ```
 Das erste Update seit 1.0: neues Aussehen, neue Designs und eine Möglichkeit, AuthBar den ganzen Tag geöffnet zu lassen.
 
 24 Stunden geöffnet lassen
-• Du arbeitest an einem Mac, dem du vertraust? Lass AuthBar 24 Stunden entsperrt. Du startest das unten im Panel oder unter Einstellungen › Sicherheit. Standardmäßig ausgeschaltet.
+• Du arbeitest an einem Mac, dem du vertraust? Lass AuthBar 24 Stunden entsperrt. Du startest das unten im Panel oder unter Einstellungen › Allgemein. Standardmäßig ausgeschaltet.
 • Das Panel zeigt, wie viel Zeit noch bleibt. Sobald höchstens ein Tag übrig ist, kannst du um weitere 24 Stunden verlängern.
 • „Jetzt sperren“, ein Benutzerwechsel und das Beenden von AuthBar beenden die 24 Stunden immer.
 
 Neue Gestaltung
 • Konten werden jetzt als Kacheln angezeigt, damit mehr davon ins Panel passen. Lieber die Liste? Wechsle unter Einstellungen › Allgemein zurück.
-• Zwei neue Designs: Amber Terminal und Synthwave. Matrix hat einen tieferen digitalen Regen und leuchtende Codes.
-• Wähle eine Akzentfarbe und ein Symbol für die Menüleiste.
-• Die Einstellungen sind in übersichtliche Bereiche aufgeteilt.
+• Drei neue Designs: OLED mit farbigen Umrissen auf reinem Schwarz, Phosphor mit leuchtend bernsteinfarbenem Bildschirm und Synthwave mit Neon-Codes über einem leuchtenden Raster. Matrix hat einen tieferen digitalen Regen und leuchtende Codes.
+• Hell und Dunkel sind dank mehr Kontrast besser lesbar.
+• Wähle eine Akzentfarbe und ein Symbol für die Menüleiste mit eigenen Farben.
+• Die Einstellungen sind in übersichtliche Bereiche aufgeteilt und öffnen sich über das Zahnrad im Panel.
 
 Sprachen
 • Jetzt auf Deutsch, vereinfachtem Chinesisch, Türkisch und Japanisch.

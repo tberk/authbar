@@ -61,21 +61,22 @@ AuthBar yalnızca menü çubuğunda yaşar: Dock simgesi yok, ana pencere yok. �
 AuthBar açık kaynaklıdır: github.com/tberk/authbar
 ```
 
-### What's New in 1.4.0 (4000)
+### What's New in 1.5.0 (4000)
 
 ```
 1.0’dan bu yana ilk güncelleme: yeni bir görünüm, yeni temalar ve AuthBar’ı gün boyu açık tutma seçeneği.
 
 24 saat açık tutun
-• Güvendiğiniz bir Mac’te mi çalışıyorsunuz? AuthBar’ın kilidini 24 saat açık tutun. Panelin altından veya Ayarlar › Güvenlik bölümünden başlatabilirsiniz. Varsayılan olarak kapalıdır.
+• Güvendiğiniz bir Mac’te mi çalışıyorsunuz? AuthBar’ın kilidini 24 saat açık tutun. Panelin altından veya Ayarlar › Genel bölümünden başlatabilirsiniz. Varsayılan olarak kapalıdır.
 • Panel ne kadar süre kaldığını gösterir. Bir gün veya daha az kaldığında 24 saat daha uzatabilirsiniz.
 • Şimdi Kilitle, kullanıcı değiştirme ve AuthBar’dan çıkma bu süreyi her zaman sonlandırır.
 
 Yeni tasarım
 • Hesaplar artık kutular hâlinde gösteriliyor, böylece panele daha fazlası sığıyor. Listeyi mi tercih ediyorsunuz? Ayarlar › Genel bölümünden geri dönebilirsiniz.
-• İki yeni tema: Amber Terminal ve Synthwave. Matrix’te daha derin bir dijital yağmur ve parlayan kodlar var.
-• Bir vurgu rengi ve menü çubuğu simgesi seçin.
-• Ayarlar artık düzenli bölümlere ayrıldı.
+• Üç yeni tema: tam siyah üzerinde renkli çerçeveleriyle OLED, parlayan kehribar rengi ekranıyla Phosphor ve ışıldayan bir ızgara üzerindeki neon kodlarıyla Synthwave. Matrix’te daha derin bir dijital yağmur ve parlayan kodlar var.
+• Açık ve Koyu temalar, artan kontrastla daha kolay okunuyor.
+• Bir vurgu rengi ve kendi renkleri olan bir menü çubuğu simgesi seçin.
+• Ayarlar artık düzenli bölümlere ayrıldı ve paneldeki dişli simgesinden açılıyor.
 
 Diller
 • Artık Türkçe, Almanca, Basitleştirilmiş Çince ve Japonca kullanılabilir.

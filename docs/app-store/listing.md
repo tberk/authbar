@@ -91,7 +91,7 @@ AuthBar lives only in the menu bar: no Dock icon, no main window. It can start a
 AuthBar is open source: github.com/tberk/authbar
 ```
 
-## What's New in 1.4.0 (4000)
+## What's New in 1.5.0 (4000)
 
 The first App Store update since 1.0. Replace the description with the one above:
 1.0 went live with the review notes pasted in its place. Upload all five
@@ -101,15 +101,16 @@ screenshots again.
 The first update since 1.0, with a new look, new themes and a way to keep AuthBar open all day.
 
 Keep open for 24 hours
-• Working at a Mac you trust? Keep AuthBar unlocked for 24 hours. Start it from the bottom of the panel or in Settings › Security. It's off by default.
+• Working at a Mac you trust? Keep AuthBar unlocked for 24 hours. Start it from the bottom of the panel or in Settings › General. It's off by default.
 • The panel shows how much time is left. Extend by another 24 hours when a day or less remains.
 • Lock Now, switching users and quitting AuthBar always end it.
 
 New design
 • Accounts now show as tiles, so more of them fit in the panel. Prefer the list? Switch back in Settings › General.
-• Two new themes: Amber Terminal and Synthwave. Matrix has deeper digital rain and glowing codes.
-• Choose an accent colour and a menu bar icon.
-• Settings is split into clear panes.
+• Three new themes: OLED with colour outlines on pure black, Phosphor with a glowing amber screen, and Synthwave with neon codes over a glowing grid. Matrix has deeper digital rain and glowing codes.
+• Light and Dark are easier to read, with more contrast.
+• Choose an accent colour, and a menu bar icon with its own colours.
+• Settings is split into clear panes and opens from the gear in the panel.
 
 Languages
 • Now in German, Simplified Chinese, Turkish and Japanese.
