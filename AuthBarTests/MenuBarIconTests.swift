@@ -120,6 +120,10 @@ struct MenuBarIconTests {
         let settings = AppSettings(defaults: defaults)
         #expect(settings.menuBarIconColor == expected)
 
+        // Increase Contrast turns colour off without forgetting the pick.
+        #expect(settings.effectiveMenuBarTint(increasesContrast: true) == nil)
+        #expect(settings.effectiveMenuBarTint(increasesContrast: false) == expected.tint(theme: settings.theme))
+
         // A new pick is stored and wins over the old switch.
         var changes = 0
         settings.onMenuBarIconChange = { changes += 1 }

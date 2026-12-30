@@ -51,6 +51,9 @@ private struct KeepOpenGroup: View {
     @Environment(AppModel.self) private var model
     @State private var isConfirming = false
     @State private var isStarting = false
+    /// While the buttons have only just changed. A window at the bottom of the display grows
+    /// upwards, which puts the confirming button where "Turn on…" was.
+    @State private var isSettling = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -58,10 +61,10 @@ private struct KeepOpenGroup: View {
                 KeepOpenCountdown(deadline: deadline, lock: model.lock)
             } else if isConfirming {
                 KeepOpenConfirmation(isStarting: isStarting, error: model.keepOpenError,
-                                     cancel: { isConfirming = false }, start: { isStarting = true })
+                                     cancel: { confirm(false) }, start: { isStarting = true })
             } else {
                 FormRow(label: "Keep open for 24 hours") {
-                    Button("Turn on…") { model.keepOpenError = nil; isConfirming = true }
+                    Button("Turn on…") { model.keepOpenError = nil; confirm(true) }
                         .buttonStyle(.themeRow)
                         .accessibilityLabel("Keep open for 24 hours")
                 }
@@ -70,8 +73,14 @@ private struct KeepOpenGroup: View {
         .task(id: isStarting) {
             guard isStarting else { return }
             defer { isStarting = false }
-            if await model.startKeepOpen() { isConfirming = false }
+            if await model.startKeepOpen() { confirm(false) }
         }
+        .ignoresSecondClick(while: $isSettling)
+    }
+
+    private func confirm(_ isConfirming: Bool) {
+        self.isConfirming = isConfirming
+        isSettling = true
     }
 }
 

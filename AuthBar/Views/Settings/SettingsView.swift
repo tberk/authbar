@@ -48,6 +48,8 @@ struct SettingsView: View {
     @State private var tabsHeight: CGFloat = 0
     /// The pane's full height, also while it scrolls.
     @State private var paneHeight: CGFloat?
+    /// The usable height of the window's display. `nil` until the first pane is measured.
+    @State private var displayHeight: CGFloat?
     var actions = SettingsActions.none
 
     var body: some View {
@@ -74,7 +76,10 @@ struct SettingsView: View {
                 .padding(.horizontal, 20)
                 .padding(.top, 16)
                 .padding(.bottom, 20)
-                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { paneHeight = $0 }
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
+                    paneHeight = $0
+                    displayHeight = currentDisplayHeight
+                }
             }
             .id(pane) // each pane starts at its top
             .scrollDisabled(fits)
@@ -98,6 +103,13 @@ struct SettingsView: View {
         .foregroundStyle(Theme.fg)
         .tint(Theme.accent)
         .hostWindow(host)
+        // The window may move to another display, and a display may change its resolution.
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didMoveNotification)) {
+            if $0.object as? NSWindow === host.window { displayHeight = currentDisplayHeight }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didChangeScreenParametersNotification)) { _ in
+            displayHeight = currentDisplayHeight
+        }
         .onChange(of: pane) {
             host.window?.title = String(localized: pane.title)
             host.window?.restyleCenteredTitle()
@@ -106,11 +118,14 @@ struct SettingsView: View {
 
     /// What the window's display leaves for a pane, below the title bar and the tabs.
     private var roomForPane: CGFloat {
-        let window = host.window
-        guard let screen = window?.screen ?? NSScreen.main else { return .infinity }
+        guard let height = displayHeight ?? currentDisplayHeight else { return .infinity }
         // The title bar with its empty compact toolbar, until the window is there to be measured.
-        let titleBarHeight = window.map { $0.frame.height - $0.contentLayoutRect.height } ?? 40
-        return screen.visibleFrame.height - titleBarHeight - tabsHeight
+        let titleBarHeight = host.window.map { $0.frame.height - $0.contentLayoutRect.height } ?? 40
+        return height - titleBarHeight - tabsHeight
+    }
+
+    private var currentDisplayHeight: CGFloat? {
+        (host.window.flatMap(Display.holdingTitleBar)?.visibleFrame ?? NSScreen.main?.visibleFrame)?.height
     }
 }
 

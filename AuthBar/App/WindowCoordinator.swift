@@ -109,7 +109,7 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
     /// Settings grows at its bottom edge when a taller pane opens, which may reach past the display.
     func windowDidResize(_ notification: Notification) {
         guard let window = notification.object as? NSWindow, window === settingsWindow,
-              let visible = window.screen?.visibleFrame else { return }
+              let visible = Display.holdingTitleBar(of: window)?.visibleFrame else { return }
         let origin = window.frame.raised(into: visible).origin
         if origin != window.frame.origin { window.setFrameOrigin(origin) }
     }
@@ -123,6 +123,29 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
             return // never counted as a surface
         }
         model.surfaceDidDisappear()
+    }
+}
+
+/// A display's frames, as `NSScreen` gives them.
+struct Display {
+    var frame: NSRect
+    var visibleFrame: NSRect
+
+    /// Tests put displays of their own here.
+    @MainActor static var all: () -> [Display] = {
+        NSScreen.screens.map { Display(frame: $0.frame, visibleFrame: $0.visibleFrame) }
+    }
+
+    /// The display most of the window's title bar is on. `NSWindow.screen` goes by the whole window,
+    /// so one that grows downwards onto a display below would count as being there.
+    @MainActor static func holdingTitleBar(of window: NSWindow) -> Display? {
+        let frame = window.frame
+        let titleBar = NSRect(x: frame.minX, y: frame.maxY - 28, width: frame.width, height: 28)
+        func area(_ display: Display) -> CGFloat {
+            let shared = display.frame.intersection(titleBar)
+            return shared.width * shared.height
+        }
+        return all().filter { area($0) > 0 }.max { area($0) < area($1) }
     }
 }
 

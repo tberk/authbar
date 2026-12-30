@@ -10,7 +10,9 @@ private final class KeyWindow: NSWindow {
     override var canBecomeKey: Bool { true }
 }
 
+/// One at a time: they share the made-up displays and the double click's length.
 @MainActor
+@Suite(.serialized)
 struct SettingsWindowTests {
     /// The raw values are stored in user defaults, so renaming one would forget the last pane.
     @Test func rawValuesAreStable() {
@@ -137,10 +139,10 @@ struct SettingsWindowTests {
     @Test func firstUseWarningIgnoresDoubleClickAndReturn() async throws {
         let suite = "AuthBarTests.keepOpenWarning"
         let defaults = try #require(UserDefaults(suiteName: suite))
-        let settleTime = KeepOpenBar.settleTime
-        KeepOpenBar.settleTime = 2
+        let settleTime = SecondClickGuard.settleTime
+        SecondClickGuard.settleTime = 2
         defer {
-            KeepOpenBar.settleTime = settleTime
+            SecondClickGuard.settleTime = settleTime
             defaults.removePersistentDomain(forName: suite)
         }
         let settings = AppSettings(defaults: defaults)
@@ -189,7 +191,7 @@ struct SettingsWindowTests {
         try await press("\r", code: 36)
         #expect(model.copiedAccountID == nil)
 
-        try await Task.sleep(for: .seconds(KeepOpenBar.settleTime))
+        try await Task.sleep(for: .seconds(SecondClickGuard.settleTime))
         try await click(300) // "Keep open" confirms
         try await click(315) // the lock button is there now
         #expect(starts == 1)
@@ -263,6 +265,113 @@ struct SettingsWindowTests {
         #expect(try await settledHeight(of: window, changingFrom: short) > short)
         #expect(window.frame.minY >= visible.minY - 0.5 && window.frame.maxY <= visible.maxY + 0.5,
                 "\(window.frame) in \(visible)")
+    }
+
+    /// A window at the bottom of the display grows upwards, so the button that confirms ends up
+    /// where "Turn on…" was. The second click of a double click may not press it.
+    @Test func confirmationIgnoresADoubleClick() async throws {
+        let settleTime = SecondClickGuard.settleTime
+        SecondClickGuard.settleTime = 2
+        defer { SecondClickGuard.settleTime = settleTime }
+        let edge = try leftEdge()
+        let display = NSRect(x: edge.x - 1000, y: edge.y, width: 1000, height: 750)
+        try await withSettings(on: .security, displays: [display]) { model, window in
+            window.setFrameOrigin(NSPoint(x: edge.x - 440, y: display.minY))
+            let short = try await settledHeight(of: window)
+            @MainActor func click(_ point: NSPoint) async throws {
+                for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
+                    let event = try #require(NSEvent.mouseEvent(
+                        with: type, location: window.convertPoint(fromScreen: point), modifierFlags: [],
+                        timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window.windowNumber,
+                        context: nil, eventNumber: 0, clickCount: 1, pressure: 1))
+                    window.sendEvent(event)
+                }
+                try await Task.sleep(for: .milliseconds(120))
+            }
+            // Up along the trailing edge, over the warning, until "Turn on…" is hit.
+            var button = NSPoint(x: window.frame.maxX - 60, y: display.minY + 30)
+            while try #require(window.contentView).frame.height == short {
+                button.y += 6
+                try #require(button.y < display.minY + 200, "no button found")
+                try await click(button)
+            }
+            button.y += 9 // from its bottom edge to its middle, where people click
+            #expect(try await settledHeight(of: window) > short)
+            #expect(abs(window.frame.minY - display.minY) < 0.5, "it grew upwards: \(window.frame), was \(short)")
+            try await click(button)
+            try await Task.sleep(for: .milliseconds(200))
+            #expect(model.keepOpenUntil == nil)
+            // The confirming button really is there: once the guard is over, the same click starts it.
+            try await Task.sleep(for: .seconds(SecondClickGuard.settleTime))
+            try await click(button)
+            for _ in 0..<100 where model.keepOpenUntil == nil { try await Task.sleep(for: .milliseconds(20)) }
+            #expect(model.keepOpenUntil != nil)
+        }
+    }
+
+    /// An open pane starts to scroll when its window moves to a display it is too tall for.
+    @Test func paneFollowsTheDisplay() async throws {
+        let edge = try leftEdge()
+        let tall = NSRect(x: edge.x - 1000, y: edge.y, width: 1000, height: 750)
+        let small = NSRect(x: edge.x, y: edge.y, width: 1000, height: 500)
+        try await withSettings(on: .appearance, displays: [tall, small]) { _, window in
+            window.setFrameOrigin(NSPoint(x: edge.x - 440, y: tall.minY))
+            let full = try await settledHeight(of: window)
+            #expect(full > small.height)
+            window.setFrameOrigin(NSPoint(x: small.minX, y: small.maxY - window.frame.height))
+            _ = try await settledHeight(of: window, changingFrom: full)
+            #expect(abs(window.frame.height - small.height) < 1)
+            window.setFrameOrigin(NSPoint(x: edge.x - 440, y: tall.minY))
+            #expect(try await settledHeight(of: window, changingFrom: small.height) == full)
+        }
+    }
+
+    /// With Reduce Motion the window grows in one step, which can put most of it on a display
+    /// below. It still belongs to the one its title bar is on.
+    @Test func growingOntoADisplayBelowMovesBackUp() async throws {
+        let edge = try leftEdge()
+        let upper = NSRect(x: edge.x - 1000, y: edge.y, width: 1000, height: 750)
+        let lower = upper.offsetBy(dx: 0, dy: -750)
+        try await withSettings(on: .appearance, displays: [upper, lower]) { _, window in
+            _ = try await settledHeight(of: window)
+            window.setFrameOrigin(NSPoint(x: edge.x - 440, y: upper.minY + 290 - window.frame.height))
+            window.delegate?.windowDidResize?(Notification(name: NSWindow.didResizeNotification, object: window))
+            #expect(window.frame.minY == upper.minY)
+            #expect(window.frame.maxY <= upper.maxY)
+        }
+    }
+
+    /// The bottom left corner of the leftmost display. macOS keeps 40 pt of a window with a title
+    /// bar on a real display, so the made-up ones start here, where the rest is out of sight.
+    private func leftEdge() throws -> NSPoint {
+        try #require(NSScreen.screens.min { $0.frame.minX < $1.frame.minX }).visibleFrame.origin
+    }
+
+    /// Opens Settings on made-up displays and with its own preferences.
+    private func withSettings(on pane: SettingsPane, displays: [NSRect],
+                              _ body: @MainActor (AppModel, NSWindow) async throws -> Void) async throws {
+        let (theme, accent, density, all) = (Theme.choice, ThemeState.shared.accent, Theme.density, Display.all)
+        let suite = "AuthBarTests.settingsDisplays.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        Display.all = { displays.map { Display(frame: $0, visibleFrame: $0) } }
+        defer {
+            Display.all = all
+            defaults.removePersistentDomain(forName: suite)
+            Theme.apply(theme)
+            Theme.apply(accent: accent)
+            Theme.apply(density: density)
+        }
+        let model = AppModel(settings: AppSettings(defaults: defaults), makeSession: {
+            KeychainSession(context: TestContext(), store: TestStore())
+        })
+        defer { model.lock() }
+        model.settings.settingsPane = pane
+        let coordinator = WindowCoordinator(model: model)
+        let before = Set(NSApp.windows.map(ObjectIdentifier.init))
+        coordinator.showSettings()
+        let window = try #require(NSApp.windows.first { !before.contains(ObjectIdentifier($0)) && $0.isVisible })
+        defer { window.close() }
+        try await body(model, window)
     }
 
     /// The window moves up only as far as it has to, and its title bar stays reachable.

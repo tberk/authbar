@@ -51,9 +51,8 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
     private func updateIcon() {
         guard let button = statusItem.button else { return }
         var colors: [ThemeColor] = []
-        // Increase Contrast asks for the system's own black or white, so colour steps aside.
-        if let tint = model.settings.effectiveMenuBarTint,
-           !NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast {
+        if let tint = model.settings.effectiveMenuBarTint(
+            increasesContrast: NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast) {
             let isDark = button.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
             colors = tint.colors(isDark: isDark)
         }

@@ -67,8 +67,11 @@ final class AppSettings {
         }
     }
 
-    /// The colours for the menu bar icon, or `nil` to leave it to the menu bar's own black or white.
-    var effectiveMenuBarTint: MenuBarTint? { menuBarIconColor.tint(theme: theme) }
+    /// The colours for the menu bar icon, or `nil` to leave it to the menu bar's own black or white,
+    /// which is also what Increase Contrast asks for.
+    func effectiveMenuBarTint(increasesContrast: Bool) -> MenuBarTint? {
+        increasesContrast ? nil : menuBarIconColor.tint(theme: theme)
+    }
 
     /// The panel warns once before "keep open" is first turned on from its bottom
     /// bar. Settings has its own confirmation, shown every time.

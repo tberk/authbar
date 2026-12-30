@@ -9,10 +9,8 @@ struct KeepOpenBar: View {
     /// The warning takes the bar over the first time, until it is answered. The
     /// panel's search field needs to know, as it holds the keyboard.
     @Binding var isConfirming: Bool
-    /// Ignores the second click of a double click after the warning appears or
-    /// goes, which would land on a button that wasn't there for the first.
+    /// While the warning has only just appeared or gone.
     @State private var isSettling = false
-    static var settleTime = NSEvent.doubleClickInterval // tests on a busy machine need longer
     /// Briefly takes the button's place once it has worked. It also catches the
     /// second click of a double click, which would otherwise extend a new window.
     @State private var done: LocalizedStringResource?
@@ -38,12 +36,7 @@ struct KeepOpenBar: View {
         }
         .onChange(of: model.isPanelVisible) { isConfirming = false }
         .onDisappear { isConfirming = false } // search or a copied code took the bar's place
-        .allowsHitTesting(!isSettling)
-        .task(id: isSettling) {
-            guard isSettling else { return }
-            do { try await Task.sleep(for: .seconds(Self.settleTime)) } catch { return }
-            isSettling = false
-        }
+        .ignoresSecondClick(while: $isSettling)
         .task(id: done) {
             guard done != nil else { return }
             do { try await Task.sleep(for: .seconds(1.8)) } catch { return }
@@ -160,6 +153,30 @@ struct KeepOpenBar: View {
 
     private static func timeLeft(_ minutes: Int, width: Duration.UnitsFormatStyle.UnitWidth) -> String {
         Duration.seconds(minutes * 60).formatted(.units(allowed: [.hours, .minutes], width: width))
+    }
+}
+
+/// Ignores the second click of a double click after buttons were replaced, as it
+/// would land on one that wasn't there for the first.
+struct SecondClickGuard: ViewModifier {
+    @Binding var isSettling: Bool
+    static var settleTime = NSEvent.doubleClickInterval // tests on a busy machine need longer
+
+    func body(content: Content) -> some View {
+        content
+            .allowsHitTesting(!isSettling)
+            .task(id: isSettling) {
+                guard isSettling else { return }
+                do { try await Task.sleep(for: .seconds(Self.settleTime)) } catch { return }
+                isSettling = false
+            }
+    }
+}
+
+extension View {
+    /// Set `isSettling` together with the change; it is cleared once a double click is over.
+    func ignoresSecondClick(while isSettling: Binding<Bool>) -> some View {
+        modifier(SecondClickGuard(isSettling: isSettling))
     }
 }
 

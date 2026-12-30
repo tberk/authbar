@@ -3,12 +3,17 @@ import SwiftUI
 /// The menu bar icon in the Appearance pane: how it looks in the menu bar, its shape and its colours.
 struct MenuBarIconSettings: View {
     @Environment(AppModel.self) private var model
+    @State var increasesContrast = NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast
 
     var body: some View {
         @Bindable var settings = model.settings
-        SettingsSection("Menu bar icon") {
+        let tint = settings.effectiveMenuBarTint(increasesContrast: increasesContrast)
+        let isColourOff = tint == nil && settings.effectiveMenuBarTint(increasesContrast: false) != nil
+        // Without this, choosing a colour would seem to do nothing.
+        let note: LocalizedStringResource = "The icon stays black or white while Increase Contrast is on in System Settings."
+        SettingsSection("Menu bar icon", note: isColourOff ? note : nil) {
             VStack(spacing: 0) {
-                MenuBarPicture(icon: settings.menuBarIcon, tint: settings.effectiveMenuBarTint).padding(12)
+                MenuBarPicture(icon: settings.menuBarIcon, tint: tint).padding(12)
                 ThemeDivider()
                 FormRow(label: LocalizedStringResource("Icon", comment: "Settings row: which icon AuthBar shows in the menu bar.")) {
                     MenuBarIconPicker(selection: $settings.menuBarIcon)
@@ -25,6 +30,10 @@ struct MenuBarIconSettings: View {
                     }
                 }
             }
+        }
+        .onReceive(NSWorkspace.shared.notificationCenter.publisher(
+            for: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification)) { _ in
+            increasesContrast = NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast
         }
     }
 

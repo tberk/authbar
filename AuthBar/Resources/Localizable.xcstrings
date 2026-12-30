@@ -6947,6 +6947,34 @@
         }
       }
     },
+    "The icon stays black or white while Increase Contrast is on in System Settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solange „Kontrast erhöhen“ in den Systemeinstellungen aktiviert ist, bleibt das Symbol schwarz oder weiß."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システム設定で“コントラストを上げる”がオンの間、アイコンは黒または白のままです。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem Ayarları’nda “Kontrastı artır” açıkken simge siyah veya beyaz kalır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在“系统设置”中开启“增强对比度”时，图标会保持黑色或白色。"
+          }
+        }
+      }
+    },
     "The key is the text a service shows next to its QR code, sometimes called a secret key." : {
       "localizations" : {
         "de" : {
