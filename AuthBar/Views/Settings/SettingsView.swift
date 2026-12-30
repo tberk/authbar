@@ -11,13 +11,12 @@ struct SettingsActions {
 
 /// The panes of the Settings window, in the order of their tabs.
 enum SettingsPane: String, CaseIterable, Sendable {
-    case general, appearance, security, backup, about
+    case general, appearance, backup, about
 
     var title: LocalizedStringResource {
         switch self {
         case .general: "General"
         case .appearance: "Appearance"
-        case .security: "Security"
         case .backup: "Backup"
         case .about: "About"
         }
@@ -27,7 +26,6 @@ enum SettingsPane: String, CaseIterable, Sendable {
         switch self {
         case .general: "gearshape"
         case .appearance: "paintpalette"
-        case .security: "lock"
         case .backup: "archivebox"
         case .about: "info.circle"
         }
@@ -36,14 +34,12 @@ enum SettingsPane: String, CaseIterable, Sendable {
 
 /// The Settings window: a row of tabs and the pane of the selected one. Like
 /// the system's own settings windows, it is as tall as its pane and named after it.
+/// A pane too tall for the display scrolls under the tabs.
 struct SettingsView: View {
     static let width: CGFloat = 480
 
     @Environment(AppModel.self) private var model
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var host = HostWindow()
-    /// `nil` until the first pane is measured: the window opens at that pane's height.
-    @State private var shownHeight: CGFloat?
     var actions = SettingsActions.none
 
     var body: some View {
@@ -52,32 +48,24 @@ struct SettingsView: View {
         VStack(spacing: 0) {
             SettingsTabBar(selection: $settings.settingsPane)
             ThemeDivider()
-            Group {
-                switch pane {
-                case .general: GeneralSettings()
-                case .appearance: AppearanceSettings()
-                case .security: SecuritySettings()
-                case .backup: BackupSettings(actions: actions)
-                case .about: AboutSettings()
+            ScrollView {
+                Group {
+                    switch pane {
+                    case .general: GeneralSettings()
+                    case .appearance: AppearanceSettings()
+                    case .backup: BackupSettings(actions: actions)
+                    case .about: AboutSettings()
+                    }
                 }
+                .padding(.horizontal, 20)
+                .padding(.top, 16)
+                .padding(.bottom, 20)
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 16)
-            .padding(.bottom, 20)
+            .id(pane) // each pane starts at its top
+            .scrollBounceBehavior(.basedOnSize)
         }
         .frame(width: Self.width)
-        .fixedSize(horizontal: false, vertical: true)
-        // The window is as tall as this view, and grows and shrinks at its
-        // bottom edge. Its height follows the pane's over a moment, also when a
-        // pane itself changes (a confirmation opens, an error appears); until
-        // it gets there the pane is pinned to the top and cut off below.
-        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
-            withAnimation(shownHeight == nil || reduceMotion ? nil : .easeInOut(duration: 0.2)) {
-                shownHeight = height
-            }
-        }
-        .frame(height: shownHeight, alignment: .top)
-        .clipped()
+        .fitsWindow()
         .background(Theme.window)
         .foregroundStyle(Theme.fg)
         .tint(Theme.accent)
@@ -121,8 +109,11 @@ private struct SettingsTab: View {
                     .font(Theme.font(17))
                     .frame(height: 22)
                     .accessibilityHidden(true)
+                // Sized by the semibold label, so selecting a tab never shifts the others.
                 Text(pane.title)
-                    .font(Theme.font(11.5, weight: isSelected ? .semibold : .regular))
+                    .font(Theme.font(11.5, weight: .semibold))
+                    .hidden()
+                    .overlay { Text(pane.title).font(Theme.font(11.5, weight: isSelected ? .semibold : .regular)) }
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }

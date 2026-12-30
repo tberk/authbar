@@ -2035,88 +2035,31 @@
         }
       }
     },
-    "Colour icon" : {
+    "Compact list" : {
+      "comment" : "Layout choice: accounts as shorter rows.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Farbiges Symbol"
+            "value" : "Kompakte Liste"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "カラーアイコン"
+            "value" : "コンパクトリスト"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Renkli simge"
+            "value" : "Sıkışık liste"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "彩色图标"
-          }
-        }
-      }
-    },
-    "Comfortable" : {
-      "comment" : "Row size choice: taller rows.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Großzügig"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ゆったり"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rahat"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "宽松"
-          }
-        }
-      }
-    },
-    "Compact" : {
-      "comment" : "Row size choice: shorter rows.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kompakt"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "コンパクト"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sıkışık"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "紧凑"
+            "value" : "紧凑列表"
           }
         }
       }
@@ -2632,34 +2575,6 @@
         }
       }
     },
-    "Export Accounts…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Konten exportieren …"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アカウントを書き出す…"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hesapları Dışa Aktar…"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "导出账户…"
-          }
-        }
-      }
-    },
     "Export an encrypted backup" : {
       "localizations" : {
         "de" : {
@@ -2826,6 +2741,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "延长 24 小时"
+          }
+        }
+      }
+    },
+    "For System, Light and Dark" : {
+      "comment" : "Under “Accent colour” in Settings while a theme with its own colours is on: the themes that use the accent colour.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für System, Hell und Dunkel"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システム、ライト、ダーク用"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem, Açık ve Koyu için"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用于系统、浅色和深色"
           }
         }
       }
@@ -3138,6 +3082,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "图标"
+          }
+        }
+      }
+    },
+    "Icon colour" : {
+      "comment" : "Settings row: the colours of AuthBar’s icon in the menu bar.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Symbolfarbe"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アイコンの色"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simge rengi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "图标颜色"
           }
         }
       }
@@ -3740,35 +3713,6 @@
         }
       }
     },
-    "Layout" : {
-      "comment" : "Settings row: show the accounts as tiles or as a list.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Darstellung"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "レイアウト"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yerleşim"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "布局"
-          }
-        }
-      }
-    },
     "Light" : {
       "comment" : "Theme choice.",
       "localizations" : {
@@ -3823,63 +3767,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "列表"
-          }
-        }
-      }
-    },
-    "List row density" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zeilendichte der Liste"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "リストの行の間隔"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Liste satırı yoğunluğu"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "列表行密度"
-          }
-        }
-      }
-    },
-    "List rows" : {
-      "comment" : "Settings row that picks Comfortable or Compact rows.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Listenzeilen"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "リストの行"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Liste satırları"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "列表行"
           }
         }
       }
@@ -4322,6 +4209,35 @@
         }
       }
     },
+    "Match theme" : {
+      "comment" : "Menu bar icon colour choice: the colours of the theme in use.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie Design"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "テーマに合わせる"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temayla aynı"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跟随主题"
+          }
+        }
+      }
+    },
     "Matrix" : {
       "comment" : "Theme name.",
       "localizations" : {
@@ -4375,35 +4291,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "不支持基于 MD5 的验证码。"
-          }
-        }
-      }
-    },
-    "Menu bar" : {
-      "comment" : "Settings heading: AuthBar’s icon in the menu bar.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Menüleiste"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "メニューバー"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Menü çubuğu"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "菜单栏"
           }
         }
       }
@@ -4465,31 +4352,31 @@
         }
       }
     },
-    "More" : {
-      "comment" : "Button that opens a menu with Settings, Export, Lock and Quit.",
+    "Monochrome" : {
+      "comment" : "Menu bar icon colour choice: black or white, like the icons beside it.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mehr"
+            "value" : "Einfarbig"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "その他"
+            "value" : "モノクロ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Daha Fazla"
+            "value" : "Tek renk"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "更多"
+            "value" : "单色"
           }
         }
       }
@@ -5140,34 +5027,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "橙色"
-          }
-        }
-      }
-    },
-    "Paint the icon in the theme’s colours. Light and Dark use your accent colour." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Färbt das Symbol in den Farben des Designs. Hell und Dunkel verwenden deine Akzentfarbe."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アイコンをテーマの色で表示します。“ライト”と“ダーク”ではアクセントカラーが使われます。"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Simgeyi temanın renkleriyle boyar. Açık ve Koyu temalar vurgu renginizi kullanır."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用主题的颜色为图标着色。“浅色”和“深色”使用你的强调色。"
           }
         }
       }
@@ -6354,6 +6213,35 @@
         }
       }
     },
+    "Settings" : {
+      "comment" : "Button in the panel that opens the Settings window.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置"
+          }
+        }
+      }
+    },
     "Settings…" : {
       "localizations" : {
         "de" : {
@@ -6695,34 +6583,6 @@
         }
       }
     },
-    "System follows your Mac. OLED, Matrix, Amber Terminal and Synthwave are always dark and keep their own colours." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "„System“ folgt deinem Mac. OLED, Matrix, Amber Terminal und Synthwave sind immer dunkel und behalten ihre eigenen Farben."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“システム”はMacの外観に従います。OLED、Matrix、Amber Terminal、Synthwaveは常にダークで、独自の色を使います。"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“Sistem”, Mac’inizin görünümünü izler. OLED, Matrix, Amber Terminal ve Synthwave her zaman koyudur ve kendi renklerini korur."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“系统”会跟随你的 Mac。OLED、Matrix、Amber Terminal 和 Synthwave 始终为深色，并保留各自的颜色。"
-          }
-        }
-      }
-    },
     "That QR code is from a different export. Finish this one first, or close and start again." : {
       "localizations" : {
         "de" : {
@@ -7059,6 +6919,34 @@
         }
       }
     },
+    "The icon stays black or white while Increase Contrast is on in System Settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solange „Kontrast erhöhen“ in den Systemeinstellungen aktiviert ist, bleibt das Symbol schwarz oder weiß."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システム設定で“コントラストを上げる”がオンの間、アイコンは黒または白のままです。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem Ayarları’nda “Kontrastı artır” açıkken simge siyah veya beyaz kalır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在“系统设置”中开启“增强对比度”时，图标会保持黑色或白色。"
+          }
+        }
+      }
+    },
     "The key is the text a service shows next to its QR code, sometimes called a secret key." : {
       "localizations" : {
         "de" : {
@@ -7307,6 +7195,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "主题"
+          }
+        }
+      }
+    },
+    "Themes with their own colours" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Designs mit eigenen Farben"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "独自の色を持つテーマ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kendi renkleri olan temalar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自带配色的主题"
           }
         }
       }
@@ -8070,30 +7986,31 @@
         }
       }
     },
-    "Version" : {
+    "Version %@" : {
+      "comment" : "About pane: under the app name. The placeholder is a number such as 1.4.0.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Version"
+            "value" : "Version %@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "バージョン"
+            "value" : "バージョン %@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sürüm"
+            "value" : "Sürüm %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "版本"
+            "value" : "版本 %@"
           }
         }
       }

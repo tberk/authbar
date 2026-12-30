@@ -4,12 +4,10 @@ import SwiftUI
 struct PanelActions {
     var addAccount: (AddAccountMode) -> Void
     var openSettings: () -> Void
-    var exportAccounts: () -> Void
     var startKeepOpen: () -> Void
     var extendKeepOpen: () -> Void
     var lock: () -> Void
     var unlock: () -> Void
-    var quit: () -> Void
     var close: () -> Void
 }
 
@@ -112,22 +110,12 @@ struct PanelView: View {
                 .help("Add account")
                 .accessibilityLabel("Add account")
             }
-            Menu {
-                Button("Settings…", action: actions.openSettings)
-                Button("Export Accounts…", action: actions.exportAccounts)
-                    .disabled(!model.isUnlocked || model.accounts.isEmpty)
-                Button("Lock Now", action: actions.lock).disabled(!model.isUnlocked)
-                Divider()
-                Button("Quit AuthBar", action: actions.quit)
-            } label: {
-                Image(systemName: "ellipsis").iconButtonChrome()
+            Button(action: actions.openSettings) {
+                Image(systemName: "gearshape").iconButtonChrome()
             }
-            .menuStyle(.button)
             .buttonStyle(.plain)
-            .menuIndicator(.hidden)
-            .fixedSize()
-            .help("More")
-            .accessibilityLabel("More")
+            .help(Text("Settings", comment: "Button in the panel that opens the Settings window."))
+            .accessibilityLabel(Text("Settings", comment: "Button in the panel that opens the Settings window."))
         }
         .padding(.leading, 12)
         .padding(.trailing, 8)

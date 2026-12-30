@@ -10,11 +10,22 @@ private final class KeyWindow: NSWindow {
     override var canBecomeKey: Bool { true }
 }
 
+/// One at a time: they share the made-up displays and the double click's length.
 @MainActor
+@Suite(.serialized)
 struct SettingsWindowTests {
     /// The raw values are stored in user defaults, so renaming one would forget the last pane.
     @Test func rawValuesAreStable() {
-        #expect(SettingsPane.allCases.map(\.rawValue) == ["general", "appearance", "security", "backup", "about"])
+        #expect(SettingsPane.allCases.map(\.rawValue) == ["general", "appearance", "backup", "about"])
+    }
+
+    /// Security was a pane of its own before it moved into General.
+    @Test func aPaneThatIsGoneOpensGeneral() throws {
+        let suite = "AuthBarTests.settingsPane"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        defaults.set("security", forKey: "settingsPane")
+        #expect(AppSettings(defaults: defaults).settingsPane == .general)
     }
 
     /// The About pane's links open in the browser, so they must be web pages, over TLS.
@@ -34,8 +45,8 @@ struct SettingsWindowTests {
         try #require(await model.startKeepOpen())
         model.surfaceDidAppear(isPanel: true)
         try #require(await model.loadCode(for: account) != nil)
-        let actions = PanelActions(addAccount: { _ in }, openSettings: {}, exportAccounts: {},
-                                   startKeepOpen: {}, extendKeepOpen: {}, lock: {}, unlock: {}, quit: {}, close: {})
+        let actions = PanelActions(addAccount: { _ in }, openSettings: {},
+                                   startKeepOpen: {}, extendKeepOpen: {}, lock: {}, unlock: {}, close: {})
         for theme in AppTheme.allCases {
             Theme.apply(theme)
             let states = VStack(spacing: 10) {
@@ -79,8 +90,8 @@ struct SettingsWindowTests {
     @Test func keepOpenBarFitsEveryTheme() async throws {
         let saved = Theme.choice
         defer { Theme.apply(saved) }
-        let actions = PanelActions(addAccount: { _ in }, openSettings: {}, exportAccounts: {},
-                                   startKeepOpen: {}, extendKeepOpen: {}, lock: {}, unlock: {}, quit: {}, close: {})
+        let actions = PanelActions(addAccount: { _ in }, openSettings: {},
+                                   startKeepOpen: {}, extendKeepOpen: {}, lock: {}, unlock: {}, close: {})
         /// `hoursAgo` is when the window started, so the bar shows what is left today.
         func model(hoursAgo: Double?, extended: Bool = false) async throws -> AppModel {
             let offset = Mutex(-(hoursAgo ?? 0) * 3600)
@@ -137,10 +148,10 @@ struct SettingsWindowTests {
     @Test func firstUseWarningIgnoresDoubleClickAndReturn() async throws {
         let suite = "AuthBarTests.keepOpenWarning"
         let defaults = try #require(UserDefaults(suiteName: suite))
-        let settleTime = KeepOpenBar.settleTime
-        KeepOpenBar.settleTime = 2
+        let settleTime = SecondClickGuard.settleTime
+        SecondClickGuard.settleTime = 2
         defer {
-            KeepOpenBar.settleTime = settleTime
+            SecondClickGuard.settleTime = settleTime
             defaults.removePersistentDomain(forName: suite)
         }
         let settings = AppSettings(defaults: defaults)
@@ -152,8 +163,8 @@ struct SettingsWindowTests {
         try #require(await model.unlock())
         var starts = 0
         var locks = 0
-        let actions = PanelActions(addAccount: { _ in }, openSettings: {}, exportAccounts: {}, startKeepOpen: { starts += 1 },
-                                   extendKeepOpen: {}, lock: { locks += 1 }, unlock: {}, quit: {}, close: {})
+        let actions = PanelActions(addAccount: { _ in }, openSettings: {}, startKeepOpen: { starts += 1 },
+                                   extendKeepOpen: {}, lock: { locks += 1 }, unlock: {}, close: {})
         let window = KeyWindow(contentRect: NSRect(origin: .zero, size: PanelView.size),
                                styleMask: .borderless, backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false
@@ -189,7 +200,7 @@ struct SettingsWindowTests {
         try await press("\r", code: 36)
         #expect(model.copiedAccountID == nil)
 
-        try await Task.sleep(for: .seconds(KeepOpenBar.settleTime))
+        try await Task.sleep(for: .seconds(SecondClickGuard.settleTime))
         try await click(300) // "Keep open" confirms
         try await click(315) // the lock button is there now
         #expect(starts == 1)
@@ -232,9 +243,191 @@ struct SettingsWindowTests {
 
         #expect(window.frame.width == SettingsView.width)
         // Every pane fits the smallest display a Mac has (the 13-inch MacBook Air's 832 pt).
-        #expect(heights.values.allSatisfy { $0 > 100 && $0 < 600 }, "\(heights)")
+        // On a display scaled to less than that, a tall pane scrolls.
+        #expect(heights.values.allSatisfy { $0 > 100 && $0 < 720 }, "\(heights)")
         // Each pane has its own height: none is padded out to the tallest.
         #expect(Set(heights.values).count == SettingsPane.allCases.count, "\(heights)")
+    }
+
+    /// The Add Account and Export windows are as tall as what they show, and a long import scrolls.
+    @Test func addAndExportFollowTheirContent() async throws {
+        let model = AppModel(makeSession: {
+            KeychainSession(context: TestContext(), store: TestStore([Account(issuer: "Example", name: "work")]))
+        })
+        defer { model.lock() }
+        model.surfaceDidAppear(isPanel: true)
+        try #require(await model.unlock())
+        func height(of view: some View) async throws -> CGFloat {
+            let window = NSWindow(contentViewController: NSHostingController(rootView: view.environment(model)))
+            window.styleMask = [.titled, .closable]
+            window.isReleasedWhenClosed = false
+            window.setFrameOrigin(NSPoint(x: -20_000, y: -20_000))
+            window.orderFrontRegardless()
+            defer { window.close() }
+            return try await settledHeight(of: window)
+        }
+        func preview(_ count: Int) -> some View {
+            ImportPreview(candidates: (0..<count).map {
+                ImportCandidate(issuer: "Example \($0)", name: "home", parameters: .standard,
+                                secret: SensitiveBytes(bytes: [1, 2, 3]))
+            }, issues: [], onBack: nil, close: {})
+            .frame(width: 480)
+            .fitsWindow()
+        }
+        let restore = try await height(of: AddAccountView(initialMode: .backup, close: {}))
+        let manual = try await height(of: AddAccountView(initialMode: .manual, close: {}))
+        let export = try await height(of: ExportView(close: {}))
+        #expect(restore > 150 && restore < export && export < manual && manual < 620, "\(restore) \(export) \(manual)")
+        let one = try await height(of: preview(1))
+        let three = try await height(of: preview(3))
+        #expect(abs(three - one - 2 * 49) < 1, "two more rows and their dividers: \(one) \(three)")
+        #expect(try await height(of: preview(200)) < 600)
+    }
+
+    /// A taller pane may not push the window's bottom edge off the display.
+    @Test func windowStaysOnTheDisplay() async throws {
+        let (theme, accent, density) = (Theme.choice, ThemeState.shared.accent, Theme.density)
+        let suite = "AuthBarTests.settingsWindow"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer {
+            defaults.removePersistentDomain(forName: suite)
+            Theme.apply(theme)
+            Theme.apply(accent: accent)
+            Theme.apply(density: density)
+        }
+        let model = AppModel(settings: AppSettings(defaults: defaults))
+        model.settings.settingsPane = .backup
+        let coordinator = WindowCoordinator(model: model)
+        let before = Set(NSApp.windows.map(ObjectIdentifier.init))
+        coordinator.showSettings()
+        let window = try #require(NSApp.windows.first { !before.contains(ObjectIdentifier($0)) && $0.isVisible })
+        defer { window.close() }
+        let short = try await settledHeight(of: window)
+        let visible = try #require(window.screen).visibleFrame
+        window.setFrameOrigin(NSPoint(x: visible.minX, y: visible.minY))
+        model.settings.settingsPane = .appearance
+        #expect(try await settledHeight(of: window, changingFrom: short) > short)
+        #expect(window.frame.minY >= visible.minY - 0.5 && window.frame.maxY <= visible.maxY + 0.5,
+                "\(window.frame) in \(visible)")
+    }
+
+    /// A window at the bottom of the display grows upwards, so the button that confirms ends up
+    /// where "Turn on…" was. The second click of a double click may not press it.
+    @Test func confirmationIgnoresADoubleClick() async throws {
+        let settleTime = SecondClickGuard.settleTime
+        SecondClickGuard.settleTime = 2
+        defer { SecondClickGuard.settleTime = settleTime }
+        let edge = try leftEdge()
+        let display = NSRect(x: edge.x - 1000, y: edge.y, width: 1000, height: 750)
+        try await withSettings(on: .general, displays: [display]) { model, window in
+            window.setFrameOrigin(NSPoint(x: edge.x - 440, y: display.minY))
+            let short = try await settledHeight(of: window)
+            @MainActor func click(_ point: NSPoint) async throws {
+                for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
+                    let event = try #require(NSEvent.mouseEvent(
+                        with: type, location: window.convertPoint(fromScreen: point), modifierFlags: [],
+                        timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window.windowNumber,
+                        context: nil, eventNumber: 0, clickCount: 1, pressure: 1))
+                    window.sendEvent(event)
+                }
+                try await Task.sleep(for: .milliseconds(120))
+            }
+            // Up along the trailing edge, over the warning, until "Turn on…" is hit.
+            var button = NSPoint(x: window.frame.maxX - 60, y: display.minY + 30)
+            while try #require(window.contentView).frame.height == short {
+                button.y += 6
+                try #require(button.y < display.minY + 200, "no button found")
+                try await click(button)
+            }
+            button.y += 9 // from its bottom edge to its middle, where people click
+            #expect(try await settledHeight(of: window) > short)
+            #expect(abs(window.frame.minY - display.minY) < 0.5, "it grew upwards: \(window.frame), was \(short)")
+            try await click(button)
+            try await Task.sleep(for: .milliseconds(200))
+            #expect(model.keepOpenUntil == nil)
+            // The confirming button really is there: once the guard is over, the same click starts it.
+            try await Task.sleep(for: .seconds(SecondClickGuard.settleTime))
+            try await click(button)
+            for _ in 0..<100 where model.keepOpenUntil == nil { try await Task.sleep(for: .milliseconds(20)) }
+            #expect(model.keepOpenUntil != nil)
+        }
+    }
+
+    /// An open pane starts to scroll when its window moves to a display it is too tall for.
+    @Test func paneFollowsTheDisplay() async throws {
+        let edge = try leftEdge()
+        let tall = NSRect(x: edge.x - 1000, y: edge.y, width: 1000, height: 750)
+        let small = NSRect(x: edge.x, y: edge.y, width: 1000, height: 500)
+        try await withSettings(on: .appearance, displays: [tall, small]) { _, window in
+            window.setFrameOrigin(NSPoint(x: edge.x - 440, y: tall.minY))
+            let full = try await settledHeight(of: window)
+            #expect(full > small.height)
+            window.setFrameOrigin(NSPoint(x: small.minX, y: small.maxY - window.frame.height))
+            _ = try await settledHeight(of: window, changingFrom: full)
+            #expect(abs(window.frame.height - small.height) < 1)
+            window.setFrameOrigin(NSPoint(x: edge.x - 440, y: tall.minY))
+            #expect(try await settledHeight(of: window, changingFrom: small.height) == full)
+        }
+    }
+
+    /// With Reduce Motion the window grows in one step, which can put most of it on a display
+    /// below. It still belongs to the one its title bar is on.
+    @Test func growingOntoADisplayBelowMovesBackUp() async throws {
+        let edge = try leftEdge()
+        let upper = NSRect(x: edge.x - 1000, y: edge.y, width: 1000, height: 750)
+        let lower = upper.offsetBy(dx: 0, dy: -750)
+        try await withSettings(on: .appearance, displays: [upper, lower]) { _, window in
+            _ = try await settledHeight(of: window)
+            window.setFrameOrigin(NSPoint(x: edge.x - 440, y: upper.minY + 290 - window.frame.height))
+            window.delegate?.windowDidResize?(Notification(name: NSWindow.didResizeNotification, object: window))
+            #expect(window.frame.minY == upper.minY)
+            #expect(window.frame.maxY <= upper.maxY)
+        }
+    }
+
+    /// The bottom left corner of the leftmost display. macOS keeps 40 pt of a window with a title
+    /// bar on a real display, so the made-up ones start here, where the rest is out of sight.
+    private func leftEdge() throws -> NSPoint {
+        try #require(NSScreen.screens.min { $0.frame.minX < $1.frame.minX }).visibleFrame.origin
+    }
+
+    /// Opens Settings on made-up displays and with its own preferences.
+    private func withSettings(on pane: SettingsPane, displays: [NSRect],
+                              _ body: @MainActor (AppModel, NSWindow) async throws -> Void) async throws {
+        let (theme, accent, density, all) = (Theme.choice, ThemeState.shared.accent, Theme.density, Display.all)
+        let suite = "AuthBarTests.settingsDisplays.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        Display.all = { displays.map { Display(frame: $0, visibleFrame: $0) } }
+        defer {
+            Display.all = all
+            defaults.removePersistentDomain(forName: suite)
+            Theme.apply(theme)
+            Theme.apply(accent: accent)
+            Theme.apply(density: density)
+        }
+        let model = AppModel(settings: AppSettings(defaults: defaults), makeSession: {
+            KeychainSession(context: TestContext(), store: TestStore())
+        })
+        defer { model.lock() }
+        model.settings.settingsPane = pane
+        let coordinator = WindowCoordinator(model: model)
+        let before = Set(NSApp.windows.map(ObjectIdentifier.init))
+        coordinator.showSettings()
+        let window = try #require(NSApp.windows.first { !before.contains(ObjectIdentifier($0)) && $0.isVisible })
+        defer { window.close() }
+        try await body(model, window)
+    }
+
+    /// The window moves up only as far as it has to, and its title bar stays reachable.
+    @Test func raisesAWindowIntoTheDisplay() {
+        let display = NSRect(x: 0, y: 70, width: 1440, height: 800)
+        func raised(y: CGFloat, height: CGFloat) -> CGFloat {
+            NSRect(x: 10, y: y, width: 480, height: height).raised(into: display).minY
+        }
+        #expect(raised(y: 200, height: 400) == 200) // already inside
+        #expect(raised(y: 20, height: 400) == 70) // up to the bottom edge
+        #expect(raised(y: 20, height: 900) == 20) // taller than the display: its top is already past it
+        #expect(raised(y: -100, height: 900) == -30) // only until the top edges meet
     }
 
     /// The content height once it has stopped changing, having first moved off

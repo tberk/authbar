@@ -30,12 +30,10 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
             rootView: PanelView(actions: .init(
                 addAccount: { [weak self] mode in self?.openAddAccount(mode) },
                 openSettings: { [weak self] in self?.openSettings() },
-                exportAccounts: { [weak self] in self?.openExport() },
                 startKeepOpen: { [weak self] in Task { await self?.keepOpenFromPanel { await $0.startKeepOpen() } } },
                 extendKeepOpen: { [weak self] in Task { await self?.keepOpenFromPanel { await $0.extendKeepOpen() } } },
                 lock: { [weak self] in self?.lockNow() },
                 unlock: { [weak self] in Task { await self?.unlockFromPanel() } },
-                quit: { NSApp.terminate(nil) },
                 close: { [weak self] in self?.popover.performClose(nil) }))
             .environment(model))
         model.settings.onMenuBarIconChange = { [weak self] in self?.updateIcon() }
@@ -51,9 +49,8 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
     private func updateIcon() {
         guard let button = statusItem.button else { return }
         var colors: [ThemeColor] = []
-        // Increase Contrast asks for the system's own black or white, so colour steps aside.
-        if let tint = model.settings.effectiveMenuBarTint,
-           !NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast {
+        if let tint = model.settings.effectiveMenuBarTint(
+            increasesContrast: NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast) {
             let isDark = button.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
             colors = tint.colors(isDark: isDark)
         }
@@ -70,7 +67,8 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
     @objc private func accessibilityDisplayOptionsChanged() { updateIcon() }
 
     @objc private func statusItemClicked(_ sender: NSStatusBarButton) {
-        if NSApp.currentEvent?.type == .rightMouseUp {
+        // A Control-click is a right-click on every Mac.
+        if let event = NSApp.currentEvent, event.type == .rightMouseUp || event.modifierFlags.contains(.control) {
             showMenu()
             return
         }
@@ -158,11 +156,6 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
     // and the new window can end up behind it.
     private func openAddAccount(_ mode: AddAccountMode) {
         windows.showAddAccount(mode: mode)
-        popover.performClose(nil)
-    }
-
-    private func openExport() {
-        windows.showExport()
         popover.performClose(nil)
     }
 

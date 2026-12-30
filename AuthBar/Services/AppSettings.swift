@@ -58,20 +58,19 @@ final class AppSettings {
         }
     }
 
-    /// Paints the menu bar icon in the theme's colours instead of the menu bar's
-    /// own black or white. Off by default, as macOS expects monochrome status items.
-    var menuBarIconUsesColor: Bool {
+    /// The colours of the menu bar icon, whatever the theme. Monochrome by default, as macOS
+    /// expects of status items.
+    var menuBarIconColor: MenuBarIconColor {
         didSet {
-            defaults.set(menuBarIconUsesColor, forKey: "menuBarIconUsesColor")
+            defaults.set(menuBarIconColor.rawValue, forKey: "menuBarIconColor")
             onMenuBarIconChange?()
         }
     }
 
-    /// The colours for the menu bar icon, or `nil` to leave it monochrome:
-    /// a custom theme's own, otherwise the accent colour.
-    var effectiveMenuBarTint: MenuBarTint? {
-        guard menuBarIconUsesColor else { return nil }
-        return theme.custom?.menuBarTint ?? Theme.accentChoice.menuBarTint
+    /// The colours for the menu bar icon, or `nil` to leave it to the menu bar's own black or white,
+    /// which is also what Increase Contrast asks for.
+    func effectiveMenuBarTint(increasesContrast: Bool) -> MenuBarTint? {
+        increasesContrast ? nil : menuBarIconColor.tint(theme: theme)
     }
 
     /// The panel warns once before "keep open" is first turned on from its bottom
@@ -104,7 +103,9 @@ final class AppSettings {
         let storedDensity = defaults.string(forKey: "density").flatMap(AppDensity.init) ?? .comfortable
         density = storedDensity
         menuBarIcon = defaults.string(forKey: "menuBarIcon").flatMap(MenuBarIcon.init) ?? .shield
-        menuBarIconUsesColor = defaults.bool(forKey: "menuBarIconUsesColor")
+        // Up to 1.4.0 this was a switch, "Colour icon", for what is now Match theme.
+        menuBarIconColor = defaults.string(forKey: "menuBarIconColor").flatMap(MenuBarIconColor.init)
+            ?? (defaults.bool(forKey: "menuBarIconUsesColor") ? .theme : .monochrome)
         hasSeenKeepOpenWarning = defaults.bool(forKey: "hasSeenKeepOpenWarning")
         settingsPane = defaults.string(forKey: "settingsPane").flatMap(SettingsPane.init) ?? .general
         launchAtLogin = SMAppService.mainApp.status == .enabled

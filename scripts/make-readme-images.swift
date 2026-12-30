@@ -236,7 +236,7 @@ struct WindowSet: View {
                         detail: "Scan the export QR codes, review, then add", dark: dark)
             }
             VStack(spacing: 26) {
-                Framed(image: shot("settings-security-\(suffix).png"), radius: 16, dark: dark)
+                Framed(image: shot("settings-general-\(suffix).png"), radius: 16, dark: dark)
                 Caption(title: "Locks itself", detail: "After a timeout, on sleep, screen lock or user switch",
                         dark: dark)
             }
@@ -532,7 +532,7 @@ func renderAppStore() {
     render(Slide(title: text.privacy.title, detail: text.privacy.detail) {
         HStack(alignment: .center, spacing: 40) {
             Framed(image: shot("locked-dark.png"), dark: true)
-            Framed(image: shot("settings-security-dark.png"), radius: 16, dark: true)
+            Framed(image: shot("settings-general-dark.png"), radius: 16, dark: true)
         }
     }, to: "04-private.png", in: appStoreOut)
 
