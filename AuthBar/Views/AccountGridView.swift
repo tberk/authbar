@@ -43,6 +43,8 @@ struct AccountGridView<Menu: View>: View {
             }
             .padding(.horizontal, 12) // in line with the search field and the bottom bar
             .padding(.bottom, 12)
+            // Not the scroll view itself: disabled, it hides its scroll bar and the tiles change size.
+            .disabled(model.isEditingAccounts)
         }
         // A drag that ended outside the grid never reports back; don't let it linger.
         .onChange(of: model.isPanelVisible) {
